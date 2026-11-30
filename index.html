@@ -923,6 +923,16 @@ details.more>summary{color:var(--mute);padding:10px 4px}
 details>summary{transition:color .2s}details[open]>summary{color:var(--acc-ink)}
 @media (prefers-reduced-motion:reduce){.modal.out,.modal.out>div,#toast.out,.lab-rv>*{animation:none!important}}
 .m3hint{text-align:center;font-size:12px;color:rgba(243,233,218,.55);margin:0;padding:0 16px calc(14px + env(safe-area-inset-bottom))}.hb3d{font:800 12px/1 system-ui,sans-serif;letter-spacing:.04em}
+/* 2.28: esemplari dello stesso modello — pila nell'elenco, pallini nella scheda */
+.card.stk,.gcard.stk{position:relative;box-shadow:var(--shadow),0 7px 0 -3px var(--glass-hi),0 13px 0 -6px var(--glass);margin-bottom:16px}.card.stk-open,.gcard.stk-open{margin-bottom:8px}
+.stkb{position:absolute;right:10px;bottom:9px;display:flex;align-items:center;gap:3px;border:0;border-radius:999px;padding:4px 8px 4px 6px;background:var(--glass-hi);color:var(--ink);font:750 11.5px/1 system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.12);z-index:2}.stkb .sw{width:10px;height:10px;margin-right:-3px;box-shadow:0 0 0 1.5px var(--bg)}.stkb b{margin-left:5px}.stkb em{font-style:normal;opacity:.6;margin-left:2px}
+.gcard .stkb{bottom:auto;top:8px;right:8px}
+.card.stk-kid{margin-left:18px;position:relative}.card.stk-kid::before{content:"";position:absolute;left:-11px;top:-8px;bottom:50%;width:8px;border-left:2px solid var(--line,rgba(127,127,127,.3));border-bottom:2px solid var(--line,rgba(127,127,127,.3));border-bottom-left-radius:8px}
+.gcard.stk-kid{outline:2px dashed var(--line,rgba(127,127,127,.35));outline-offset:-2px}.stkt{position:absolute;right:12px;top:8px;font:650 10.5px/1.2 system-ui,sans-serif;color:var(--mute);max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gcard .stkt{top:auto;bottom:6px}.card .stkt{top:auto;bottom:10px}.card.stk .meta,.card.stk-kid .meta{padding-right:96px}
+.sibs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 16px 2px;margin:0 -2px}.sibs::-webkit-scrollbar{display:none}
+.sib{flex:none;display:flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:5px 12px 5px 5px;background:var(--glass);color:var(--ink);font:600 13px/1.1 system-ui,sans-serif;box-shadow:var(--shadow);transition:background .2s,transform .2s}.sib img{width:28px;height:28px;border-radius:50%;object-fit:cover}.sib .sw{width:12px;height:12px}
+.sib.on{background:var(--acc,#f2a531);color:#2a1a08;box-shadow:0 0 0 2px var(--acc,#f2a531),var(--shadow)}.sib:active{transform:scale(.96)}
+.card.sibme{box-shadow:0 0 0 2px var(--acc,#f2a531),var(--shadow)}
 .isle{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 6px);z-index:90;display:none;align-items:center;gap:8px;max-width:min(92vw,360px);padding:8px 14px 8px 10px;border-radius:999px;background:#000;color:#fff;font:600 13px/1.1 system-ui,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.45),inset 0 0 0 .5px rgba(255,255,255,.12);transform:translateX(-50%);pointer-events:none;overflow:hidden}
 .isle.on{display:flex;animation:isle-in .42s cubic-bezier(.2,1.25,.35,1) both}.isle.out{animation:isle-out .3s ease both}
 @keyframes isle-in{from{transform:translateX(-50%) scale(.45,.7);opacity:0}}@keyframes isle-out{to{transform:translateX(-50%) scale(.5,.7);opacity:0}}
@@ -1083,7 +1093,7 @@ html.lgs #toast{-webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter
 <div id="pane0" aria-hidden="true"><div><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="5" width="11" height="8.5" rx="2"/><rect x="11.5" y="8" width="6.5" height="11" rx="1.8"/><circle cx="8" cy="16.5" r="3"/></svg><b>Scegli un oggetto</b><small>La scheda si apre qui accanto</small></div></div>
 <nav id="dock" aria-label="Sezioni"><div class="seg" id="seg"><button data-view="col">Collezione<i id="nC"></i></button><button data-view="wish">Wishlist<i id="nW"></i></button></div></nav>
 <button class="fab" id="fab" aria-label="Aggiungi"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="lensb" id="fabLens" aria-label="Mercatino: riconosci un oggetto" title="Mercatino"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9V6.5A2.5 2.5 0 0 1 6.5 4H9M15 4h2.5A2.5 2.5 0 0 1 20 6.5V9M20 15v2.5a2.5 2.5 0 0 1-2.5 2.5H15M9 20H6.5A2.5 2.5 0 0 1 4 17.5V15"/><circle cx="12" cy="12" r="3.3"/></svg></button>
-<div id="bulk" hidden><button data-b="luogo">📍 Luogo</button><button data-b="stato">Stato</button><button data-b="tag"># Etichette</button><button data-b="rac">🗂️ Raccolte</button><button data-b="ver">✓ Verificati</button><button data-b="cmp">⇆ Confronta</button><button data-b="merge">⧉ Unisci come esemplari</button><button data-b="del" class="dng">🗑</button></div>
+<div id="bulk" hidden><button data-b="luogo">📍 Luogo</button><button data-b="stato">Stato</button><button data-b="tag"># Etichette</button><button data-b="rac">🗂️ Raccolte</button><button data-b="ver">✓ Verificati</button><button data-b="cmp">⇆ Confronta</button><button data-b="sibs">🧩 Esemplari dello stesso modello</button><button data-b="del" class="dng">🗑</button></div>
 <div id="toast"></div>
 <div id="print"></div>
 
@@ -1093,8 +1103,9 @@ html.lgs #toast{-webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* versione dell'app: a ogni modifica sale (1.1, 1.2…; 2.0 per i cambi grandi). Deve coincidere con V in sw.js */
-const APP_VER='2.27';
+const APP_VER='2.28';
 const NOVITA=[
+ ['2.28','2026-11-30',['🧩 Esemplari rifatti: ogni pezzo è un oggetto completo, con colore, memoria, foto, modello 3D, scontorno, stato e interventi propri; gli esemplari dello stesso modello restano collegati. I tuoi esemplari di prima (es. i 4 iPod touch 5) sono stati trasformati da soli, ognuno con i suoi collaudi e la sua manutenzione','📚 Nell\'elenco gli esemplari formano una pila «×4» con i pallini dei colori: toccala per aprirla. Nella scheda, in alto, un pallino per esemplare per passare dall\'uno all\'altro; nel museo ognuno sta sul suo ripiano, con il colore sulla targhetta','✏️ Cambi un dato del modello (processore, descrizione, specifiche…) in un esemplare? L\'app chiede se applicarlo anche agli altri; colore, memoria, foto e stato restano di ciascuno','🔁 Scambio di pezzi negli interventi: scegli l\'altro oggetto (prima gli esemplari dello stesso modello e quelli tenuti per ricambi), cosa riceve questo e cosa riceve l\'altro; la voce compare nel registro di entrambi','➕ Nuovi esemplari: «＋ Aggiungi esemplare» nella scheda, «Dividi in N esemplari» per una quantità, «🔗 Collega un pezzo che hai già», «🧩 Esemplari dello stesso modello» nella selezione multipla; aggiungendo un doppione l\'app propone di farne un esemplare']],
  ['2.27','2026-11-28',['🔍 Museo, scaffali: tenendo premuto un oggetto compare un cursore che cambia la grandezza di quell\'oggetto soltanto (dal 30% al 125%, ↺ per tornare normale); la grandezza resta nella scheda e si sincronizza, così un iPod shuffle può stare piccolo accanto a un portatile','📦 Annunci della wishlist con la spedizione: campo «Spedizione (€)» (0 = gratis), letta da sola dalla pagina dell\'annuncio o dallo screenshot quando c\'è; nella scheda il totale con il dettaglio, nell\'elenco «da €…» e il controllo del budget usano il totale, e con «Preso!» il prezzo pagato include la spedizione']],
  ['2.26','2026-11-28',['🗂️ Raccolte come le etichette: un oggetto può stare in più raccolte (un PowerBook G4 è sia in «Apple» sia in «Portatili»). Nel modulo si scelgono a bottoncini, nei filtri e nei raggruppamenti l\'oggetto compare in ognuna, nel museo sta in tutte le sue sale; nella selezione multipla c\'è «🗂️ Raccolte» per aggiungerle o toglierle a molti oggetti insieme','🍎 Tutti gli oggetti di marca Apple sono entrati anche nella raccolta «Apple» (una volta sola, subito dopo la prima sincronizzazione)','＋ Nella foto della scheda il tasto «Adatta / riempi» è diventato «＋»: aggiunge scontorno per il museo, modello 3D, foto, allegati, interventi (anche dettati), accessori, collaudi, progetti, valore, prestito, raccolte ed etichette','✎ Vista 3D: un solo tasto «Modifica» per le etichette e l\'orientamento (capovolgi, ruota, ripristina), con le istruzioni in alto sopra le etichette; ⓘ ora mostra soltanto le etichette','⏳ Museo, linea del tempo: in verticale gli anni seguono il dito (trascinando in giù si va avanti e i pezzi vengono verso di te)','🔍 Museo, scaffali: tieni premuto e compare un cursore per ingrandire o rimpicciolire gli oggetti; quanti stanno su un ripiano si adatta (da 5 a 1) e la grandezza resta ricordata']],
  ['2.25','2026-11-27',['🗜️ Modelli .obj compressi prima di salvarli e inviarli: un file da 50–70 MB diventa di solito 2–4 MB. Il file viene letto senza vertici ripetuti, i triangoli oltre i 300.000 vengono ridotti rispettando bordi e cuciture delle texture, le coordinate sono salvate a 16 bit e compresse, le texture diventano JPEG fino a 2048 px','📦 Anche i .gltf e i .glb oltre i 12 MB vengono compressi allo stesso modo; quelli più piccoli restano come sono','⏳ Durante la conversione l\'isola in alto mostra a che punto è (lettura, riduzione dei triangoli, compressione) e alla fine dice quanto pesava e quanto pesa']],
@@ -1277,7 +1288,7 @@ const SECTIONS=[
  ['Aspetto e dati fisici',[['colore','Colore','color'],['dimensioni','Dimensioni'],['peso','Peso'],['prezzo','Prezzo di lancio']]],
  ['Wishlist',[['w_priorita','Priorità','select:Alta|Media|Bassa'],['w_budget','Budget massimo (€)','number'],['w_link','Link annuncio / dove cercarlo'],['w_note','Note per la ricerca (configurazione, colore, condizioni…)','area']],'wish'],
  ['Manutenzione',[['man_batt','Batteria','select:Ricaricabile (da tenere carica)|Tampone PRAM/BIOS|Nessuna'],['batt_stato','Stato della batteria','select:'+BATT_ST.join('|')],['man_freq','Accensione e ricarica ogni (mesi)','select:3|6|12|Mai (non serve)'],['man_on','Ultima accensione','date'],['man_charge','Ultima carica','date']],'own nopart noacc'],
- ['Collezione',[['raccolta','Raccolte (anche più di una, es. Apple e Portatili)','racc'],['ruolo','Ruolo','select:Collezione|In uso|Ricambi|Da vendere'],['tags','Etichette','tags'],['luogo','Luogo (dove si trova)','list:luoghi'],['quantita','Quantità','number'],['stato','Stato','select:'+STATI.join('|')],['scatola','Scatola / accessori','select:Sì|No|Parziale'],['condizione','Condizione estetica','area'],['acq_anno','Anno acquisto','number'],['acq_mese','Mese acquisto (se lo ricordi)','select:gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre'],['acq_prezzo','Pagato (€)','number'],['valore','Valore stimato (€)','number'],['note','Note','area']],'own']
+ ['Collezione',[['raccolta','Raccolte (anche più di una, es. Apple e Portatili)','racc'],['ruolo','Ruolo','select:Collezione|In uso|Ricambi|Da vendere'],['tags','Etichette','tags'],['etichetta','Per riconoscerlo tra gli esemplari (facoltativo, es. quello con la scatola)'],['luogo','Luogo (dove si trova)','list:luoghi'],['quantita','Quantità','number'],['stato','Stato','select:'+STATI.join('|')],['scatola','Scatola / accessori','select:Sì|No|Parziale'],['condizione','Condizione estetica','area'],['acq_anno','Anno acquisto','number'],['acq_mese','Mese acquisto (se lo ricordi)','select:gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre'],['acq_prezzo','Pagato (€)','number'],['valore','Valore stimato (€)','number'],['note','Note','area']],'own']
 ];
 const ALLF=SECTIONS.flatMap(s=>s[1]);
 const FACETS=[['lab','Laboratorio'],['manut','Manutenzione'],['raccolta','Raccolta'],['ruolo','Ruolo'],['completezza','Completezza'],['part_cat','Ricambi'],['fuori','In casa / fuori'],['tags','Etichette'],['w_priorita','Priorità'],['luogo','Luogo'],['marca','Marca'],['tipologia','Tipologia'],['linea','Linea'],['decennio','Decennio'],['anno','Anno'],['colore','Colore'],['stato','Stato']];
@@ -1294,7 +1305,7 @@ const PRIO={Alta:0,Media:1,Bassa:2};
 let SELM=null;
 const linkedTo=d=>d&&d.collegato?devices.find(x=>x.id===d.collegato):null;
 const LAYOUTS={list:['▤','Lista'],grid:['▦','Griglia'],time:['⏳','Linea del tempo']};
-const INT_TIPI=['Pulizia','Revisione / test','Sostituzione condensatori','Batteria PRAM / BIOS','Batteria','Riparazione','Upgrade','Sostituzione disco / SSD','Pasta termica','Retrobright','Taratura / convergenza (CRT)','Altro'];
+const INT_TIPI=['Scambio di pezzi','Pulizia','Revisione / test','Sostituzione condensatori','Batteria PRAM / BIOS','Batteria','Riparazione','Upgrade','Sostituzione disco / SSD','Pasta termica','Retrobright','Taratura / convergenza (CRT)','Altro'];
 /* sincronizzazione per campo: ogni modifica locale ricorda l'ora dei soli campi cambiati (o.fts) */
 const SIG=new Map();
 function strHash(t){let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)+'.'+t.length}
@@ -1384,7 +1395,13 @@ function render(){
     const inc=P.filter(d=>missing(d).length).length;if(inc&&!(S.sel.completezza||[]).length)sum+=`<button class="pill" data-inc>✎ ${inc} da completare</button>`}
   writeSum();
   {const sm=$('#smart');if(sm){const L=smartList();sm.hidden=!L.length||!!SELM;if(L.length)sm.innerHTML=smartHTML()}}
-  const block=a=>lay==='grid'?`<div class="grid">${a.map(gcard).join('')}</div>`:a.map(card).join('');
+  /* 2.28: gli esemplari dello stesso modello formano una pila (×N con i pallini dei colori) che si apre */
+  const block=a=>{const mk=x=>lay==='grid'?gcard(x):card(x),one=g=>{if(g.length<2)return mk(g[0]);const open=(S.stk||[]).includes(g[0].serie),G=groupOf(g[0]);
+      const dots=g.slice(0,5).map(x=>`<i class="sw" style="--c:${esc(colHex(x)||'transparent')}"></i>`).join('');
+      const head=mk(g[0]).replace(/^<div class="(g?card)"/,`<div class="$1 stk${open?' stk-open':''}"`).replace(/<\/div>$/,`<button class="stkb" data-stk="${esc(g[0].serie)}" aria-label="${g.length} esemplari: ${open?'chiudi':'apri'} la pila">${dots}<b>×${g.length}</b><em>${open?'▴':'▾'}</em></button></div>`);
+      return head+(open?g.slice(1).map(x=>mk(x).replace(/^<div class="(g?card)"/,'<div class="$1 stk-kid"').replace(/<\/div>$/,`<span class="stkt">${esc(sibTag(x,G))}</span></div>`)).join(''):'')};
+    const G=[],at=new Map();for(const d of a){if(d.serie&&at.has(d.serie))at.get(d.serie).push(d);else{const g=[d];if(d.serie)at.set(d.serie,g);G.push(g)}}
+    return lay==='grid'?`<div class="grid">${G.map(one).join('')}</div>`:G.map(one).join('')};
   const grp=curGroup();
   if(lay==='time')html+=timeline(items);
   else if(grp){
@@ -1396,7 +1413,7 @@ function render(){
     for(const k of keys){html+=`<div class="gh">${esc(k==='—'?none:k)} <small>${map.get(k).length}</small></div>`+block(map.get(k))}
   }else html+=block(items);
   /* 2.9: l'elenco si riordina con movimento quando cambiano filtri, ordine, gruppi, vista o sezione */
-  const sig=[S.view,JSON.stringify(S.sel),curSort(),grp,lay].join('|'),flip=render._sig&&render._sig!==sig&&!RM()&&!SELM,swap=render._view&&render._view!==S.view;render._sig=sig;render._view=S.view;
+  const sig=[S.view,JSON.stringify(S.sel),curSort(),grp,lay,(S.stk||[]).join(',')].join('|'),flip=render._sig&&render._sig!==sig&&!RM()&&!SELM,swap=render._view&&render._view!==S.view;render._sig=sig;render._view=S.view;
   const before=flip&&!swap?listRects(L):null;
   L.innerHTML=html;
   if(flip)flipList(L,before);
@@ -1606,6 +1623,7 @@ function openDetail(id,replace,morph,quiet,dir){
     <div class="hbr">${d.m3d?'<button class="hb hb3d" data-m3open aria-label="Modello 3D">3D</button>':''}<button class="hb hbadd" data-addx aria-label="Aggiungi" title="Aggiungi">＋</button><button class="hb" data-edit aria-label="Modifica">✎</button></div>
     <div class="cap">${sub?`<small>${esc(sub)}</small>`:''}<h1>${esc(d.nome)}</h1>${hchips?`<div class="hchips">${hchips}</div>`:''}</div>
   </div>`;
+  h+=sibPills(d);
   if(d.foto&&d.foto.length>1)h+=`<div class="thumbs">${d.foto.map((f,i)=>`<img src="${f}" alt="" data-view="${i}">`).join('')}</div>`;
   h+='<div class="dbody">';
   const ms=missing(d);
@@ -1624,12 +1642,12 @@ function openDetail(id,replace,morph,quiet,dir){
   }
   if(!d.wish){
     if(d.ruolo==='In uso')h+=`<div class="note" style="display:flex;gap:10px;align-items:center;margin-top:12px"><span style="flex:1">🟢 <b>In uso</b> tutti i giorni. Non conta nell'inventario, nel museo e tra i «da completare».</span><button class="btn sm" data-retire>Ritira in collezione</button></div>`;
-    h+=unitsHTML(d)+labHTML(d)+manHTML(d)+valoreHTML(d)+loanHTML(d);
+    h+=sibsHTML(d)+labHTML(d)+manHTML(d)+valoreHTML(d)+loanHTML(d);
     const mv=(d.spostamenti||[]).slice().reverse();
     if(mv.length)h+=`<details class="more"><summary>Spostamenti (${mv.length})</summary><div class="log">${mv.map(x=>`<div class="li"><span class="ld">${fmtD(x.data)}</span><span class="lb"><b>${esc(x.da||'—')} → ${esc(x.a||'—')}</b></span></div>`).join('')}</div></details>`;
     const ints=(d.interventi||[]).slice().sort((a,b)=>String(b.data||'').localeCompare(a.data||''));
     const spesa=ints.reduce((s,i)=>s+(parseFloat(i.costo)||0),0);
-    h+=`<div class="sec-t">Registro interventi${ints.length?` (${ints.length}${spesa?' · € '+spesa.toLocaleString('it'):''})`:''}</div>`+(ints.length?`<div class="log">${ints.map(i=>`<button class="li" data-int="${i.id}"><span class="ld">${fmtD(i.data)||'—'}</span><span class="lb"><b>${esc(i.tipo||'Intervento')}</b>${i.desc?`<span>${esc(i.desc)}</span>`:''}${i.costo||i.prossimo?`<small>${[i.costo?'€ '+esc(i.costo):'',i.prossimo?(i.fatto?'✔︎ promemoria fatto':(i.prossimo<today()?'⚠️ scaduto ':'⏰ prossimo ')+fmtD(i.prossimo)):''].filter(Boolean).join(' · ')}</small>`:''}</span></button>`).join('')}</div>`:'')+`<button class="btn sm sec" data-addint style="margin-top:8px">＋ Aggiungi intervento</button>`;
+    h+=`<div class="sec-t">Registro interventi${ints.length?` (${ints.length}${spesa?' · € '+spesa.toLocaleString('it'):''})`:''}</div>`+(ints.length?`<div class="log">${ints.map(i=>`<button class="li" data-int="${i.id}"><span class="ld">${fmtD(i.data)||'—'}</span><span class="lb"><b>${i.scambio?'🔁 ':''}${esc(i.tipo||'Intervento')}</b>${i.desc?`<span>${esc(i.desc)}</span>`:''}${i.scambio?`<small>con «${esc((devices.find(x=>x.id===i.scambio.con)||{nome:'un oggetto non più in collezione'}).nome)}»${(()=>{const x=devices.find(y=>y.id===i.scambio.con);return x&&sibTag(x)?' · '+esc(sibTag(x)):''})()}</small>`:''}${i.costo||i.prossimo?`<small>${[i.costo?'€ '+esc(i.costo):'',i.prossimo?(i.fatto?'✔︎ promemoria fatto':(i.prossimo<today()?'⚠️ scaduto ':'⏰ prossimo ')+fmtD(i.prossimo)):''].filter(Boolean).join(' · ')}</small>`:''}</span></button>`).join('')}</div>`:'')+`<button class="btn sm sec" data-addint style="margin-top:8px">＋ Aggiungi intervento</button>`;
   }
   h+=m3dHTML(d);
   h+=attHTML(d);
@@ -1720,7 +1738,7 @@ function openDetail(id,replace,morph,quiet,dir){
       if(t.closest('[data-spo]')){const b=t.closest('[data-spo]'),o=b.dataset.on!=='1';$('#spk',el).innerHTML=kv(d.specs.map(([a,v])=>o?[a,esc(v)]:[trLabel(a),esc(trVal(v,d))]));b.dataset.on=o?'1':'0';b.textContent=o?'Mostra in italiano':'Mostra originale';return}
       if(t.closest('[data-more]')){const ds=$('.desc>div',el);ds.classList.toggle('cl');t.textContent=ds.classList.contains('cl')?'Leggi tutto ▾':'Riduci ▴'}
       const go=t.closest('[data-go]');if(go){e.preventDefault();openDetail(go.dataset.go)}
-      const cd=t.closest('.card');if(cd)openDetail(cd.dataset.id);
+      const cd=t.closest('.card');if(cd&&cd.dataset.id!==d.id)openDetail(cd.dataset.id);
       if(t.closest('[data-addint]'))openIntervento(d);
       if(t.closest('[data-colnew]'))return openCollaudo(d,null);
       if(t.closest('[data-colplan]'))return openPlanColl(d,null);
@@ -1741,11 +1759,13 @@ function openDetail(id,replace,morph,quiet,dir){
       const li=t.closest('[data-int]');if(li)openIntervento(d,(d.interventi||[]).find(x=>x.id===li.dataset.int));
       if(t.closest('[data-cut]'))openCutout(d);
       if(t.closest('[data-split]'))return splitItem(d);
-      if(t.closest('[data-unit-new]'))return startUnits(d);
+      {const sb=t.closest('[data-sib]');if(sb){if(sb.dataset.sib!==d.id){hap.tick(.5);openDetail(sb.dataset.sib,true,false,true)}return}}
+      if(t.closest('[data-sibadd]'))return addSibling(d);
+      if(t.closest('[data-sibjoin]'))return pickSibling(d);
+      if(t.closest('[data-sibsplit]'))return splitToSibs(d);
+      if(t.closest('[data-sibleave]')){if(!await ask(`Togliere «${d.nome}»${sibTag(d)?' ('+sibTag(d)+')':''} dal gruppo degli esemplari? Resta un oggetto a sé.`,'Togli'))return;delete d.serie;await saveDev(d);render();toast('Ora è un oggetto a sé');return openDetail(d.id,true,false,true)}
       const mo=t.closest('[data-mon]'),mc=t.closest('[data-mch]');if(mo||mc){const uid_=(mo||mc).dataset[mo?'mon':'mch'],u=uid_?d.esemplari.find(x=>x.id===uid_):null;manLog(d,u,mo?'on':'charge');await saveDev(d);render();toast(mo?'Acceso oggi ⚡':'Caricato oggi 🔋');return openDetail(d.id,true)}
       if(t.closest('[data-retire]')&&await ask(`Ritirare «${d.nome}» dall'uso quotidiano e metterlo in collezione?`,'Ritira')){(d.ruoli=d.ruoli||[]).push({data:today(),da:'In uso',a:'Collezione'});d.ruolo='Collezione';await saveDev(d);render();toast('Benvenuto in collezione 🏛️');return openDetail(d.id,true)}
-      if(t.closest('[data-unit-add]'))return openUnit(d);
-      const un=t.closest('[data-unit]');if(un)return openUnit(d,d.esemplari.find(x=>x.id===un.dataset.unit));
       if(t.closest('[data-annadd]'))return askListing(d);
       const ae=t.closest('[data-annedit]');if(ae){e.preventDefault();const a=(d.annunci||[]).find(x=>x.id===ae.dataset.annedit);if(a)openAnnEdit(d,a);return}
       if(t.closest('[data-noop]')){e.preventDefault();return}
@@ -1789,28 +1809,45 @@ async function addToCard(el,d){const kd=kindOf(d.tipologia),obj=!['part','acc'].
     {ic:'🗂️',t:'Raccolte ed etichette',sub:'Es. Apple e Portatili, #Raro',g:5,f:()=>openForm(d,{focus:'raccolta'})}
   ].filter(Boolean);
   const i=await sheet(`Aggiungi a «${d.nome}»`,A);if(i>=0)A[i].f()}
+/* 2.28: scambio di pezzi tra due oggetti (per esempio tra esemplari, o con un pezzo tenuto per ricambi): una voce nel registro di entrambi */
+const swapDesc=(r,g,nome)=>{const t=[r&&`ricevuto ${r} da «${nome}»`,g&&`dato ${g}`].filter(Boolean).join(' · ')||`scambio di pezzi con «${nome}»`;return t[0].toUpperCase()+t.slice(1)};
+function swapCands(d){const kd=kindOf(d.tipologia),G=new Set(sibsOf(d).map(x=>x.id)),nrm=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,'');
+  const sc=x=>(G.has(x.id)?8:0)+(nrm(x.modello)&&nrm(x.modello)===nrm(d.modello)?4:0)+(x.ruolo==='Ricambi'?3:0)+(kindOf(x.tipologia)===kd?2:0)+(x.linea&&x.linea===d.linea?1:0);
+  return devices.filter(x=>!x.wish&&x.id!==d.id&&kindOf(x.tipologia)!=='acc').sort((a,b)=>sc(b)-sc(a)||String(a.nome).localeCompare(b.nome,'it'))}
 function openIntervento(d,it,pre={}){
-  const v=Object.assign({data:today()},pre,it||{});
+  const v=Object.assign({data:today()},pre,it||{}),sw=v.scambio||null,cand=swapCands(d),sibIds=new Set(sibsOf(d).map(x=>x.id));
   const h=`<datalist id="dl_int">${INT_TIPI.map(o=>`<option value="${esc(o)}">`).join('')}</datalist>
   <p style="margin:0 0 6px;color:var(--mute)">${esc(d.nome)}</p>
   <div class="grid2"><div><label class="f">Data</label><input class="in" type="date" id="i_data" value="${esc(v.data||'')}"></div><div><label class="f">Costo (€)</label><input class="in" type="number" inputmode="decimal" step="any" id="i_costo" value="${esc(v.costo||'')}"></div></div>
   <label class="f">Tipo di intervento</label><input class="in" id="i_tipo" list="dl_int" value="${esc(v.tipo||'')}" autocomplete="off" placeholder="Pulizia, condensatori, batteria PRAM…">
   <label class="f">Cosa è stato fatto</label><textarea class="in" id="i_desc" placeholder="Es. sostituiti C1–C12 della scheda analogica, pulito il lettore floppy">${esc(v.desc||'')}</textarea>
+  <details class="more swd" id="i_swd" ${sw?'open':''}><summary>🔁 Scambio di pezzi con un altro oggetto</summary>
+    <label class="f">Con quale oggetto</label><select class="in" id="i_swc"><option value="">— nessuno —</option>${cand.map(x=>`<option value="${x.id}" ${sw&&sw.con===x.id?'selected':''}>${sibIds.has(x.id)?'🧩 ':x.ruolo==='Ricambi'?'🔩 ':''}${esc(x.nome)}${sibTag(x)?' · '+esc(sibTag(x)):''}</option>`).join('')}</select>
+    <div class="grid2"><div><label class="f">Questo riceve</label><input class="in" id="i_swr" value="${esc(sw?sw.riceve||'':'')}" placeholder="Es. display" autocomplete="off"></div><div><label class="f">L'altro riceve</label><input class="in" id="i_swg" value="${esc(sw?sw.da||'':'')}" placeholder="Es. display rotto" autocomplete="off"></div></div>
+    <p class="note" style="margin:6px 0 0">La stessa voce compare anche nel registro dell'altro oggetto (🧩 = esemplari dello stesso modello, 🔩 = tenuti per ricambi).${sw&&devices.some(x=>x.id===sw.con)?` <a href="#" data-go="${sw.con}">Apri l'altro oggetto</a>`:''}</p></details>
   <label class="f">Promemoria: prossimo intervento (facoltativo)</label><input class="in" type="date" id="i_pross" value="${esc(v.prossimo||'')}">
   <div class="chips" style="margin-top:6px">${[['+3 mesi',91],['+6 mesi',182],['+1 anno',365],['+2 anni',730]].map(([l,n])=>`<button type="button" class="chip" data-plus="${n}">${l}</button>`).join('')}</div>
   <div class="row" style="margin-top:18px"><button class="btn" id="i_save" style="flex:1">Salva</button>${it?'<button class="btn dng" id="i_del">Elimina</button>':''}</div>`;
   openPage(it?'Intervento':'Nuovo intervento',h,{mount(el){
-    el.addEventListener('click',e=>{const p=e.target.closest('[data-plus]');if(p)$('#i_pross',el).value=addDays($('#i_data',el).value||today(),+p.dataset.plus)});
+    el.addEventListener('click',e=>{const p=e.target.closest('[data-plus]');if(p)$('#i_pross',el).value=addDays($('#i_data',el).value||today(),+p.dataset.plus);const g=e.target.closest('[data-go]');if(g){e.preventDefault();openDetail(g.dataset.go)}});
+    $('#i_swc',el).addEventListener('change',()=>{const t=$('#i_tipo',el);if($('#i_swc',el).value&&!t.value.trim())t.value='Scambio di pezzi'});
     const done=async msg=>{await saveDev(d);render();toast(msg);goBase(()=>openDetail(d.id))};
     $('#i_save',el).onclick=async()=>{
       const o={data:$('#i_data',el).value||today(),tipo:$('#i_tipo',el).value.trim(),desc:$('#i_desc',el).value.trim(),costo:$('#i_costo',el).value.trim(),prossimo:$('#i_pross',el).value};
+      const other=devices.find(x=>x.id===$('#i_swc',el).value)||null,rv=$('#i_swr',el).value.trim(),gv=$('#i_swg',el).value.trim(),prevSw=it&&it.scambio?Object.assign({},it.scambio):null;
+      if(other){o.scambio={con:other.id,riceve:rv,da:gv,link:prevSw&&prevSw.link||uid()};if(!o.tipo)o.tipo='Scambio di pezzi';if(!o.desc)o.desc=swapDesc(rv,gv,other.nome)}
       if(!o.tipo&&!o.desc){toast('Scrivi almeno il tipo o una descrizione');return}
       d.interventi=d.interventi||[];
-      if(it)Object.assign(it,o);else d.interventi.push(Object.assign({id:uid()},o));
+      if(it){Object.assign(it,o);if(!other)delete it.scambio}else d.interventi.push(Object.assign({id:uid()},o));
+      /* la voce gemella nell'altro oggetto (e via da quello di prima, se è cambiato) */
+      if(prevSw&&(!other||prevSw.con!==other.id)){const pv=devices.find(x=>x.id===prevSw.con);if(pv&&pv.interventi){pv.interventi=pv.interventi.filter(x=>!(x.scambio&&x.scambio.link===prevSw.link));await saveDev(pv)}}
+      if(other){const lk=o.scambio.link,po={data:o.data,tipo:'Scambio di pezzi',desc:swapDesc(gv,rv,d.nome),scambio:{con:d.id,riceve:gv,da:rv,link:lk}};other.interventi=other.interventi||[];
+        const tw=other.interventi.find(x=>x.scambio&&x.scambio.link===lk);if(tw)Object.assign(tw,po);else other.interventi.push(Object.assign({id:uid(),costo:''},po));await saveDev(other)}
       if(pre.from){const f=d.interventi.find(x=>x.id===pre.from);if(f)f.fatto=true}
       await done('Intervento salvato');
     };
-    if(it)$('#i_del',el).onclick=async()=>{if(!await ask('Eliminare questo intervento?','Elimina',true))return;d.interventi=d.interventi.filter(x=>x!==it);await done('Intervento eliminato')};
+    if(it)$('#i_del',el).onclick=async()=>{const pv=it.scambio&&devices.find(x=>x.id===it.scambio.con);if(!await ask(pv?`Eliminare questo intervento? Tolgo anche la voce dello scambio in «${pv.nome}».`:'Eliminare questo intervento?','Elimina',true))return;
+      d.interventi=d.interventi.filter(x=>x!==it);if(pv&&pv.interventi){pv.interventi=pv.interventi.filter(x=>!(x.scambio&&x.scambio.link===it.scambio.link));await saveDev(pv)}await done('Intervento eliminato')};
   }});
 }
 function openDue(){
@@ -3016,61 +3053,61 @@ const hasUnits=d=>Array.isArray(d&&d.esemplari)&&d.esemplari.length>0;
 function unitsSummary(d){const c=new Map();d.esemplari.forEach(u=>{const s=(u.stato||'stato ?').toLowerCase();c.set(s,(c.get(s)||0)+1)});return [...c].map(([s,n])=>n+' '+s).join(', ')}
 function unitFrom(o,keepSerial){return {id:uid(),etichetta:'',collegato:keepSerial?o.collegato||'':'',batt_stato:o.batt_stato||'',man_on:o.man_on||'',man_charge:o.man_charge||'',stato:o.stato||'',condizione:o.condizione||'',scatola:o.scatola||'',seriale:keepSerial?o.seriale||'':'',luogo:o.luogo||'',acq_prezzo:keepSerial?o.acq_prezzo||'':'',note:''}}
 function syncUnits(d){if(!hasUnits(d))return;d.quantita=d.esemplari.length;const ls=[...new Set(d.esemplari.map(u=>u.luogo||''))];if(ls.length===1&&ls[0]&&ls[0]!==(d.luogo||''))setLuogo(d,ls[0])}
-function unitsHTML(d){
-  if(d.wish)return '';
-  if(!hasUnits(d))return `<div class="sec-t">Esemplari</div><p class="note" style="margin-bottom:8px">Hai più pezzi identici ma diversi tra loro (uno funziona, uno no; uno con la scatola…)? Registra i dati di ogni singolo esemplare: i dati del modello restano in comune.</p><button class="btn sm sec" data-unit-new>＋ ${+d.quantita>1?`Dividi in ${+d.quantita} esemplari`:'Aggiungi un secondo esemplare'}</button>`;
-  return `<div class="sec-t">Esemplari (${d.esemplari.length}) · ${esc(unitsSummary(d))}</div><div class="log">${d.esemplari.map((u,i)=>{const sn=u.seriale?decodeSerial(u.seriale,d.anno):null;
-    return `<button class="li" data-unit="${u.id}"><span class="ld">#${i+1}</span><span class="lb"><b>${esc(u.etichetta||u.stato||'Esemplare '+(i+1))}</b><span>${esc([u.etichetta?u.stato:'',u.scatola?'scatola: '+u.scatola:'',u.luogo?'📍 '+u.luogo:'',u.collegato?'🔗 '+((devices.find(x=>x.id===u.collegato)||{}).nome||'?'):'',u.batt_stato?'🔋 '+u.batt_stato:'',u.acq_prezzo?'€ '+u.acq_prezzo:''].filter(Boolean).join(' · '))}</span>${u.seriale?`<small>SN ${esc(u.seriale)}${sn&&sn.quando?' · '+esc(sn.quando):''}</small>`:''}${u.condizione||u.note?`<small>${esc([u.condizione,u.note].filter(Boolean).join(' — '))}</small>`:''}</span></button>`}).join('')}</div><button class="btn sm sec" data-unit-add style="margin-top:8px">＋ Aggiungi esemplare</button>`;
-}
-async function startUnits(d){
-  const n=Math.max(parseInt(d.quantita,10)||1,1);
-  d.esemplari=Array.from({length:n},(_,i)=>unitFrom(d,i===0));delete d.collegato;
-  if(n>1){syncUnits(d);await saveDev(d);render();toast(`${n} esemplari creati: ora completa i dati di ognuno`,3500);return openDetail(d.id,true)}
-  syncUnits(d);openUnit(d,null,true);
-}
-function openUnit(d,u,fresh){
-  const isNew=!u;const v=u||Object.assign(unitFrom(d,false),{stato:''});const i=isNew?d.esemplari.length+1:d.esemplari.indexOf(u)+1;
-  const ls=[...new Set([...LUOGHI0,...devices.map(x=>x.luogo).filter(Boolean)])];
-  const h=`<p style="margin:0 0 6px;color:var(--mute)">${esc(d.nome)} · esemplare n. ${i}</p>
-  <label class="f">Etichetta (facoltativa, per riconoscerlo)</label><input class="in" id="u_et" value="${esc(v.etichetta)}" placeholder="Es. quello ingiallito, quello con la scatola" autocomplete="off">
-  <div class="grid2"><div><label class="f">Funzionamento</label><select class="in" id="u_st"><option value="">—</option>${STATI.map(x=>`<option ${x===v.stato?'selected':''}>${esc(x)}</option>`).join('')}</select></div>
-  <div><label class="f">Scatola / accessori</label><select class="in" id="u_sc"><option value="">—</option>${['Sì','No','Parziale'].map(x=>`<option ${x===v.scatola?'selected':''}>${x}</option>`).join('')}</select></div></div>
-  <label class="f">Va con (dispositivo della collezione)</label><select class="in" id="u_va">${devOpts(v.collegato)}</select>
-  <label class="f">Stato della batteria</label><select class="in" id="u_bs"><option value="">—</option>${BATT_ST.map(x=>`<option ${x===v.batt_stato?'selected':''}>${x}</option>`).join('')}</select>
-  <label class="f">Condizione estetica</label><textarea class="in" id="u_co" placeholder="Graffi, ingiallimento, crepe…">${esc(v.condizione)}</textarea>
-  <label class="f">Numero di serie</label><input class="in" id="u_sn" value="${esc(v.seriale)}" autocomplete="off"><div class="sn" id="u_snd"></div>
-  <div class="grid2"><div><label class="f">Luogo</label><input class="in" id="u_lu" list="dl_ul" value="${esc(v.luogo)}" autocomplete="off"><datalist id="dl_ul">${ls.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div>
-  <div><label class="f">Pagato (€)</label><input class="in" type="number" inputmode="decimal" step="any" id="u_pr" value="${esc(v.acq_prezzo)}"></div></div>
-  <label class="f">Note</label><textarea class="in" id="u_no" placeholder="Difetti, riparazioni, provenienza…">${esc(v.note)}</textarea>
-  <div class="row" style="margin-top:18px;flex-wrap:wrap"><button class="btn" id="u_ok" style="flex:1">Salva</button>${isNew?'':'<button class="btn sec" id="u_out">Separa</button><button class="btn dng" id="u_del">Elimina</button>'}</div>
-  ${isNew?'':'<p class="note">«Separa» lo trasforma in un oggetto a sé (con gli stessi dati del modello).</p>'}`;
-  openPage(isNew?'Nuovo esemplare':'Esemplare',h,{mount(el){
-    const sd=()=>{$('#u_snd',el).innerHTML=serialHTML({seriale:$('#u_sn',el).value,anno:d.anno}).replace(/^<div class="sn">|<\/div>$/g,'')};sd();$('#u_sn',el).oninput=sd;
-    const done=async msg=>{if(d.esemplari.length===1){const x=d.esemplari[0];['stato','condizione','scatola','seriale'].forEach(k=>{if(x[k])d[k]=x[k];else delete d[k]});if(x.luogo)setLuogo(d,x.luogo);if(x.note)d.note=[d.note,x.note].filter(Boolean).join('\n');delete d.esemplari;d.quantita=1}
-      syncUnits(d);await saveDev(d);render();toast(msg);goBase(()=>openDetail(d.id))};
-    $('#u_ok',el).onclick=async()=>{const o={etichetta:$('#u_et',el).value.trim(),stato:$('#u_st',el).value,scatola:$('#u_sc',el).value,condizione:$('#u_co',el).value.trim(),seriale:$('#u_sn',el).value.trim(),luogo:$('#u_lu',el).value.trim(),acq_prezzo:$('#u_pr',el).value.trim(),note:$('#u_no',el).value.trim(),collegato:$('#u_va',el).value,batt_stato:$('#u_bs',el).value};
-      if(isNew)d.esemplari.push(Object.assign(v,o));else Object.assign(u,o);await done(isNew?'Esemplare aggiunto':'Esemplare aggiornato')};
-    const del=$('#u_del',el);if(del)del.onclick=async()=>{if(!await ask(`Eliminare l'esemplare n. ${i}?`,'Elimina',true))return;d.esemplari=d.esemplari.filter(x=>x!==u);await done('Esemplare eliminato')};
-    const out=$('#u_out',el);if(out)out.onclick=async()=>{if(!await ask(`Separare l'esemplare n. ${i} in un oggetto a sé?`,'Separa'))return;
-      const c=cloneOne(d,{collegato:u.collegato||'',batt_stato:u.batt_stato||'',man_on:u.man_on||'',man_charge:u.man_charge||'',stato:u.stato,condizione:u.condizione,scatola:u.scatola,seriale:u.seriale,luogo:u.luogo,acq_prezzo:u.acq_prezzo||d.acq_prezzo,note:u.note,foto:d.foto,thumb:d.thumb});delete c.esemplari;
-      await saveDev(c);d.esemplari=d.esemplari.filter(x=>x!==u);await done('Separato in un nuovo oggetto')};
-  }});
-}
-async function mergeAsUnits(L,quiet){
-  const main=L[0],others=L.slice(1);
-  if(!quiet&&!await ask(`Unire ${L.length} oggetti in «${main.nome}» con ${L.length} esemplari? I dati del modello sono quelli di «${main.nome}»; di ogni oggetto restano stato, estetica, scatola, seriale, luogo, prezzo e note. Foto, allegati e interventi vengono riuniti.`,'Unisci'))return false;
-  const snap=[...L,...devices.filter(x=>L.slice(1).some(o=>o.id===x.collegato))].map(x=>JSON.parse(JSON.stringify(x)));
-  const units=d=>hasUnits(d)?d.esemplari:[Object.assign(unitFrom(d,true),{note:d.note&&d!==main?d.note:''})];
-  main.esemplari=L.flatMap(units);delete main.collegato;
-  for(const o of others){main.foto=[...new Set([...(main.foto||[]),...(o.foto||[])])];if(!main.thumb&&o.thumb)main.thumb=o.thumb;
-    if(o.allegati)main.allegati=[...(main.allegati||[]),...o.allegati];if(o.interventi)main.interventi=[...(main.interventi||[]),...o.interventi];
-    if(o.tags)main.tags=[...new Set([...(main.tags||[]),...o.tags])];
-    for(const a of devices.filter(x=>x.collegato===o.id)){a.collegato=main.id;await saveDev(a)}
-    await DB.del(o.id);markDeleted(o.id)}
-  devices=devices.filter(x=>!others.includes(x));syncUnits(main);await saveDev(main);render();
-  toast(`Uniti in «${main.nome}» (${main.esemplari.length} esemplari)`,7000,{label:'ANNULLA',fn:async()=>{for(const o of snap){unmarkDeleted(o.id);o.modificato=Date.now();stamp(o);idx(o);await DB.put(o);const i=devices.findIndex(x=>x.id===o.id);i<0?devices.push(o):devices[i]=o}render();dirty();toast('Annullato')}});
-  return true;
-}
+/* ===== 2.28: esemplari = oggetti fratelli. Ogni pezzo fisico è un oggetto completo (colore, memoria, foto, 3D, stato, interventi propri);
+   i fratelli hanno lo stesso campo «serie». Nell'elenco formano una pila, nella scheda si passa dall'uno all'altro ===== */
+const sibsOf=d=>d&&d.serie?devices.filter(x=>x.serie===d.serie&&x.id!==d.id):[];
+const groupOf=d=>[d,...sibsOf(d)].sort((a,b)=>(a.creato||0)-(b.creato||0)||String(a.id).localeCompare(b.id));
+/* cosa distingue un fratello dagli altri: il suo nome di riconoscimento, oppure colore, memoria, stato, luogo (quelli che cambiano) */
+function sibTag(d,G){G=G||groupOf(d);if(G.length<2)return '';if(d.etichetta)return d.etichetta;const ks=[];
+  for(const k of ['colore','storage','stato','luogo']){if(new Set(G.map(x=>x[k]||'')).size<2)continue;ks.push(k);if(new Set(G.map(x=>ks.map(q=>x[q]||'').join('|'))).size===G.length)break}
+  return ks.map(k=>d[k]).filter(Boolean).join(' · ')||'n. '+(G.indexOf(d)+1)}
+/* campi del pezzo (non si copiano su un nuovo esemplare) e campi del modello (si possono aggiornare per tutti) */
+const PIECE_KEYS=['seriale','stato','condizione','scatola','colore','colore_hex','storage','acq_anno','acq_mese','acq_prezzo','valore','valori','foto','thumb','scontorno','m3d','m3d2','mu_k','interventi','collaudi','progetti','manutenzioni','allegati','prestito','prestiti','spostamenti','ruoli','note','etichetta','batt_stato','man_on','man_charge','man_batt','verificato','ignoti','esemplari','collegato','montato_su','montato_il'];
+const MODEL_KEYS=['nome','marca','linea','tipologia','anno','modello','emc','identifier','ordine','intro','discontinued','cpu','ram','gpu','display','os_orig','os_max','connettivita','porte','batteria','dimensioni','peso','prezzo','descrizione','descrizione_orig','fonte','specs','m3cm','tv_pollici','tv_tubo','tv_formato','tv_standard','tv_freq','tv_ingressi','tv_audio','tv_televideo','tv_telecomando','tv_canali','tv_telaio','tv_consumo','acc_compat','acc_connettore','acc_uscita','acc_ingresso','acc_lunghezza','part_cat','part_spec','part_compat'];
+const plainCopy=d=>{const c=JSON.parse(JSON.stringify(d));Object.keys(c).forEach(k=>(k[0]==='_'||k==='fts'||k==='modificato')&&delete c[k]);return c};
+/* conversione degli esemplari della versione precedente: id ricavati dai dati (uguali su tutti i telefoni), ripetuta finché ne arrivano */
+const UNIT_PIECE=['stato','condizione','scatola','seriale','luogo','acq_prezzo','collegato','batt_stato','man_on','man_charge'];
+async function normUnits(){const del=deletedMap();let n=0;
+  for(const d of devices.filter(hasUnits)){const U=d.esemplari,serie=d.serie||hashId('serie|'+d.id),strip=x=>{const y=Object.assign({},x);delete y.es;return y};
+    const of=(k,u)=>(d[k]||[]).filter(x=>x&&x.es===u.id);
+    for(let i=1;i<U.length;i++){const u=U[i],id=hashId('es|'+d.id+'|'+u.id),mv={};
+      for(const k of ['collaudi','progetti','manutenzioni','interventi']){mv[k]=of(k,u);if(mv[k].length)d[k]=d[k].filter(x=>!mv[k].includes(x))}
+      if(devices.some(x=>x.id===id)||del.has(id))continue;
+      const c=plainCopy(d);for(const k of ['esemplari','interventi','collaudi','progetti','manutenzioni','valori','allegati','prestito','prestiti','spostamenti','ruoli','ignoti','verificato'])delete c[k];
+      for(const k of UNIT_PIECE)c[k]=u[k]||'';Object.assign(c,{id,serie,quantita:1,note:u.note||'',etichetta:u.etichetta||'',creato:(d.creato||0)+i});
+      for(const k of ['collaudi','progetti','manutenzioni','interventi'])if(mv[k].length)c[k]=mv[k].map(strip);
+      await saveDev(c);n++}
+    const u0=U[0]||{};for(const k of UNIT_PIECE){if(u0[k])d[k]=u0[k];else if(k!=='luogo'&&k!=='acq_prezzo')delete d[k]}
+    if(u0.note)d.note=[d.note,u0.note].filter(Boolean).join('\n');if(u0.etichetta)d.etichetta=u0.etichetta;
+    for(const k of ['collaudi','progetti','manutenzioni','interventi'])if(d[k])d[k]=d[k].map(x=>x&&x.es?strip(x):x);
+    if(U.length>1)d.serie=serie;d.quantita=1;delete d.esemplari;await saveDev(d);n++}
+  if(n)render();return n}
+/* unisce più oggetti (e i loro gruppi) nello stesso gruppo */
+async function linkSibs(L){const s=L.map(x=>x.serie).find(Boolean)||uid(),old=new Set(L.map(x=>x.serie).filter(Boolean));
+  for(const x of devices)if((L.includes(x)||(x.serie&&old.has(x.serie)))&&x.serie!==s){x.serie=s;await saveDev(x)}render();return s}
+/* nuovo esemplare: i dati del modello sì, quelli del pezzo no (colore, memoria, foto, 3D, stato… si inseriscono) */
+async function addSibling(d){if(!d.serie){d.serie=uid();await saveDev(d)}const c=plainCopy(d);for(const k of PIECE_KEYS)delete c[k];
+  Object.assign(c,{id:uid(),serie:d.serie,quantita:1,creato:Date.now()});openForm(c,{fromLookup:true});toast('Nuovo esemplare: indica colore, memoria, stato e foto, poi salva',4500)}
+/* «Quantità 4» di pezzi identici → 4 oggetti fratelli con le stesse foto (poi si cambia quello che li distingue) */
+async function splitToSibs(d){const n=parseInt(d.quantita,10)||1;if(n<2)return;
+  if(!await ask(`Dividere «${d.nome}» in ${n} esemplari? Ognuno diventa un oggetto con colore, memoria, foto, 3D, stato e interventi propri.`,'Dividi'))return;
+  d.serie=d.serie||uid();d.quantita=1;await saveDev(d);
+  for(let i=1;i<n;i++){const c=plainCopy(d);for(const k of ['interventi','collaudi','progetti','manutenzioni','valori','allegati','prestito','prestiti','spostamenti','ruoli','seriale','note','etichetta'])delete c[k];Object.assign(c,{id:uid(),creato:Date.now()+i});await saveDev(c)}
+  render();toast(`${n} esemplari: tocca i pallini in alto per completare ognuno`,4500);openDetail(d.id,true)}
+function pickSibling(d){const nrm=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,''),kd=kindOf(d.tipologia);
+  const score=x=>(nrm(x.modello)&&nrm(x.modello)===nrm(d.modello)?4:0)+(nrm(x.nome)===nrm(d.nome)?3:0)+(x.linea&&x.linea===d.linea?2:0)+(kindOf(x.tipologia)===kd?1:0);
+  const L=devices.filter(x=>!x.wish&&x.id!==d.id&&!(d.serie&&x.serie===d.serie)).sort((a,b)=>score(b)-score(a)||String(a.nome).localeCompare(b.nome,'it'));
+  openPage('Collega un altro esemplare',`<p class="note" style="margin-top:0">Scegli un pezzo che hai già dello stesso modello di «${esc(d.nome)}»: restano oggetti completi, nella collezione diventano una pila.</p><input class="in" id="sq" placeholder="Cerca…" autocomplete="off"><div id="sl"></div>`,{mount(el){
+    const draw=()=>{const q=$('#sq',el).value.trim().toLowerCase();$('#sl',el).innerHTML=L.filter(x=>!q||x._i.includes(q)).slice(0,40).map(x=>`<button class="res" data-sj="${x.id}"><b>${esc(x.nome)}</b><small>${esc([x.tipologia,x.anno,x.colore,x.storage,x.luogo,groupOf(x).length>1?'già in un gruppo di '+groupOf(x).length:''].filter(Boolean).join(' · '))}</small></button>`).join('')||'<p class="note">Nessun oggetto</p>'};
+    draw();$('#sq',el).oninput=draw;el.addEventListener('click',async e=>{const b=e.target.closest('[data-sj]');if(!b)return;const x=devices.find(y=>y.id===b.dataset.sj);if(!x)return;await linkSibs([d,x]);hap.thud(.5);toast(`«${x.nome}» è un esemplare di «${d.nome}»`);goBase(()=>openDetail(d.id))})}})}
+/* selettore in cima alla scheda: un pallino per esemplare */
+function sibPills(d){if(d.wish)return '';const G=groupOf(d);if(G.length<2)return '';
+  return `<div class="sibs" role="tablist" aria-label="Esemplari">${G.map(x=>`<button class="sib ${x===d?'on':''}" data-sib="${x.id}" role="tab" aria-selected="${x===d}">${x.thumb?`<img src="${x.thumb}" alt="">`:''}<i class="sw" style="--c:${esc(colHex(x)||'transparent')}"></i><span>${esc(sibTag(x,G))}</span></button>`).join('')}</div>`}
+function sibsHTML(d){if(d.wish)return '';const G=groupOf(d);
+  if(G.length<2){const n=+d.quantita>1&&!['acc','part'].includes(kindOf(d.tipologia))?+d.quantita:0;
+    return `<div class="sec-t">Esemplari</div><p class="note" style="margin-bottom:8px">Hai altri pezzi dello stesso modello? Ognuno diventa un oggetto completo (colore, memoria, foto, 3D, stato e interventi propri) e nella collezione si vedono come una pila; i dati del modello si aggiornano per tutti insieme.</p><div class="row" style="flex-wrap:wrap;gap:6px">${n?`<button class="btn sm sec" data-sibsplit>✂️ Dividi in ${n} esemplari</button>`:''}<button class="btn sm sec" data-sibadd>＋ Aggiungi un esemplare</button><button class="btn sm sec" data-sibjoin>🔗 Collega un pezzo che hai già</button></div>`}
+  const c=new Map();G.forEach(x=>{const st=(x.stato||'stato ?').toLowerCase();c.set(st,(c.get(st)||0)+1)});
+  return `<div class="sec-t">Esemplari (${G.length}) · ${esc([...c].map(([st,k])=>k+' '+st).join(', '))}</div>${G.map(x=>card(x).replace('<div class="card"',`<div class="card${x===d?' sibme':''}"`)).join('')}<div class="row" style="flex-wrap:wrap;gap:6px;margin-top:6px"><button class="btn sm sec" data-sibadd>＋ Aggiungi esemplare</button><button class="btn sm sec" data-sibjoin>🔗 Collega un altro pezzo</button><button class="btn sm sec" data-sibleave>Togli questo dal gruppo</button></div>`}
 async function splitItem(d){
   const n=parseInt(d.quantita,10)||1;if(n<2)return;
   if(!await ask(`Dividere «${d.nome}» (×${n}) in ${n} oggetti separati? Poi colleghi ognuno al suo dispositivo, con numero di serie e condizioni propri.`,'Dividi'))return;
@@ -4018,13 +4055,19 @@ function openForm(src,{fromLookup=false,focus=''}={}){
         if(!o.wish&&o.valore!==''&&String(+o.valore)!==String(+d.valore||'')){seedVal(o,d);o.valori.push({id:uid(),data:today(),valore:+o.valore,fonte:'Stima personale'})}
         const dup=devices.find(x=>x.id!==o.id&&!!x.wish===!!o.wish&&x.nome===o.nome&&(x.modello||'')===(o.modello||'')&&(x.emc||'')===(o.emc||'')&&(x.collegato||'')===(o.collegato||'')&&(x.seriale||'')===(o.seriale||''));
         const nrm=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,'');
-        const sim=isNew&&!o.wish?devices.find(x=>x.id!==o.id&&!x.wish&&kindOf(x.tipologia)===kindOf(o.tipologia)&&((nrm(o.modello).length>2&&nrm(x.modello)===nrm(o.modello))||(nrm(o.nome).length>2&&nrm(x.nome)===nrm(o.nome)))):null;
-        if(sim){const ch=await choose(`Hai già «${sim.nome}»${sim.luogo?' ('+sim.luogo+')':''}${hasUnits(sim)?`, con ${sim.esemplari.length} esemplari`:''}. È un altro pezzo dello stesso modello?`,[`Aggiungi come esemplare di «${sim.nome}»`,'Salva come oggetto a parte']);
+        const sim=isNew&&!o.wish&&!o.serie?devices.find(x=>x.id!==o.id&&!x.wish&&kindOf(x.tipologia)===kindOf(o.tipologia)&&((nrm(o.modello).length>2&&nrm(x.modello)===nrm(o.modello))||(nrm(o.nome).length>2&&nrm(x.nome)===nrm(o.nome)))):null;
+        if(sim){const n=groupOf(sim).length,ch=await choose(`Hai già «${sim.nome}»${sim.luogo?' ('+sim.luogo+')':''}${n>1?`, con ${n} esemplari`:''}. È un altro pezzo dello stesso modello?`,[`Sì, è un esemplare di «${sim.nome}»`,'No, è un oggetto a parte']);
           if(ch<0)return;
-          if(ch===0){stamp(o);idx(o);await DB.put(o);devices.push(o);await mergeAsUnits([sim,o],true);goBase(()=>openDetail(sim.id));return}}
+          if(ch===0){o.serie=sim.serie||uid();if(!sim.serie){sim.serie=o.serie;await saveDev(sim)}}}
         else if(dup&&isNew&&!await ask(`Esiste già «${dup.nome}»${linkedTo(dup)?' collegato a «'+linkedTo(dup).nome+'»':''}, senza differenze di numero di serie. Se è un altro esemplare, collegalo al suo dispositivo o indica il numero di serie; se sono pezzi identici e intercambiabili puoi anche usare «Quantità». Salvare comunque?`,'Salva'))return;
+        /* 2.28: dati del modello cambiati in un esemplare → si possono aggiornare anche gli altri (solo dove avevano lo stesso valore) */
+        const nv=v=>v==null||v===''||(Array.isArray(v)&&!v.length)?'':stable(v),sibs=isNew?[]:sibsOf(d),chg=MODEL_KEYS.filter(k=>nv(d[k])!==nv(o[k]));
         stamp(o);idx(o);await DB.put(o);
         const i=devices.findIndex(x=>x.id===o.id);i<0?devices.push(o):devices[i]=o;
+        if(sibs.length&&chg.length){const LB=Object.fromEntries([...TOP,...ALLF].map(([k,l])=>[k,String(l).replace(/\s*\(.*\)$/,'').replace(/\s*\*$/,'')]));LB.specs='Specifiche';LB.descrizione_orig='Descrizione originale';LB.m3cm='Grandezza reale';
+          const names=[...new Set(chg.map(k=>LB[k]||k))],txt=names.slice(0,4).join(', ')+(names.length>4?` e altri ${names.length-4}`:'');
+          if(await ask(`Applico le modifiche a ${txt} anche agli altri ${sibs.length} ${sibs.length===1?'esemplare':'esemplari'}? (Solo dove avevano lo stesso valore di prima: colore, memoria, foto e stato restano di ciascuno.)`,'Applica a tutti')){let k=0;
+            for(const x of sibs){let m=false;for(const f of chg)if(nv(x[f])===nv(d[f])){if(o[f]===undefined)delete x[f];else x[f]=JSON.parse(JSON.stringify(o[f]));m=true}if(m){await saveDev(x);k++}}if(k)toast(`Aggiornati anche ${k} ${k===1?'esemplare':'esemplari'}`)}}
         dirty();render();await savedMorph(el);goBase(()=>openDetail(o.id));toast('Salvato');setTimeout(autoTranslate,1200);
       }
     });
@@ -5838,7 +5881,7 @@ function museumPage({replace=false}={}){
       el.querySelectorAll('[data-room]').forEach(b=>{b.classList.toggle('on',b.dataset.room===room);if(b.dataset.room===room)b.scrollIntoView({inline:'center',block:'nearest'})});
       const its=all.filter(d=>roomsOf(d).includes(room));
       if(!its.length){wall.innerHTML=`<div class="mu-empty"><div style="font-size:56px">🏛️</div><p><b>Il museo è vuoto</b></p><p>Aggiungi oggetti alla collezione (con una foto) e torneranno qui, sugli scaffali della loro decade.</p></div>`;return}
-      let h='';for(let i=0;i<its.length;i+=3)h+=`<div class="mu-shelf" style="--i:${i/3}">${its.slice(i,i+3).map(d=>`<button class="mu-obj" data-mu="${d.id}" style="--ik:${ikOf(d)}"><span class="emo">${icon(d)}</span><span class="mu-plaque">${esc([d.anno,d.nome].filter(Boolean).join(' · '))}</span></button>`).join('')}<div class="mu-board"></div></div>`;
+      let h='';for(let i=0;i<its.length;i+=3)h+=`<div class="mu-shelf" style="--i:${i/3}">${its.slice(i,i+3).map(d=>`<button class="mu-obj" data-mu="${d.id}" style="--ik:${ikOf(d)}"><span class="emo">${icon(d)}</span><span class="mu-plaque">${esc([d.anno,d.nome,sibTag(d)].filter(Boolean).join(' · '))}</span></button>`).join('')}<div class="mu-board"></div></div>`;
       wall.innerHTML=h+`<p class="mu-hint">Tocca un oggetto per vederlo sul piedistallo · tieni premuto un oggetto per cambiarne la grandezza · ▶︎ per la visita guidata · inclina il telefono</p>`;
       let n=0;for(const d of its){const r=await museumImg(d);if(my!==gen)return;const b=wall.querySelector(`[data-mu="${d.id}"]`);if(!r||!b)continue;b.querySelector('.emo').outerHTML=o3HTML(d,r,{layers:1,i:n++})}
     };
@@ -5856,7 +5899,7 @@ async function openPlinth(list,start,auto,hero){
   const r0=await museumImg(list[start]);
   const slide=(d,j)=>{const f=keyTiles(d).slice(0,3).map(([a,b])=>b).join(' · ');const desc=(d.descrizione||'').split(/\n\s*\n/)[0];
     return `<section class="pl" data-pl="${d.id}"><div class="stage"><div class="beam"></div>${d.m3d?`<div class="m3w" data-m3w="${d.id}"></div><span class="m3tag">3D · trascina per girare</span>${d.m3d2?`<button class="m3sw pl-sw wait" data-m3sw="${d.id}">⇄ <span>${esc(m3Label(d.m3d2,1))}</span></button>`:''}`:''}${j===start?o3HTML(d,r0,{layers:3,uplit:true}):`<span class="emo">${icon(d)}</span>`}<div class="base"></div></div>
-    <div class="label"><small>${esc([d.marca,d.anno,d.luogo?'Collezione '+d.luogo:''].filter(Boolean).join(' · '))}</small><h3>${esc(d.nome)}</h3>${desc?`<p>${esc(desc.length>320?desc.slice(0,320)+'…':desc)}</p>`:''}${f?`<div class="facts">${esc(f)}</div>`:''}</div></section>`};
+    <div class="label"><small>${esc([d.marca,d.anno,d.luogo?'Collezione '+d.luogo:''].filter(Boolean).join(' · '))}</small><h3>${esc(d.nome)}${sibTag(d)?` <small class="pl-sib">${esc(sibTag(d))}</small>`:''}</h3>${desc?`<p>${esc(desc.length>320?desc.slice(0,320)+'…':desc)}</p>`:''}${f?`<div class="facts">${esc(f)}</div>`:''}</div></section>`};
   const body=`<div class="pl-prog" id="plp"></div><div class="pl-bar"><button class="hb" data-back aria-label="Indietro">←</button><span class="cnt" id="plc"></span><button class="hb" id="plplay" aria-label="Visita guidata">${auto?'⏸':'▶︎'}</button><button class="hb" id="plinfo" aria-label="Scheda">ⓘ</button></div><div class="pl-wrap" id="plw">${list.map(slide).join('')}</div>`;
   openPage('Piedistallo',body,{bare:true,cls:'museum pl-root',mount(el){
     const w=$('#plw',el),bar=$('#plp',el),SEC=8000;let i=start,timer=null,lock=null;const done=new Set([list[start].id]);
@@ -6142,6 +6185,7 @@ async function mergeRemote(arr,tomb,fetchPhoto){
     await localizePhotos(o,fetchPhoto);
     idx(o);await DB.put(o);const k=devices.findIndex(x=>x.id===o.id);k<0?devices.push(o):devices[k]=o;SIG.set(o.id,fieldSig(o));
   }
+  await normUnits();
   return {nuovi,agg,canc};
 }
 /* ---- GitHub con token (lettura e scrittura) ---- */
@@ -6324,7 +6368,7 @@ const selected=()=>[...(SELM||[])].map(id=>devices.find(x=>x.id===id)).filter(Bo
 async function bulkDone(msg){SELM=null;render();toast(msg,3500);goBase(()=>{render();if(history.state&&history.state.sel)history.back()})}
 $('#bulk').addEventListener('click',async e=>{const b=e.target.closest('[data-b]');if(!b||b.disabled)return;const L=selected(),n=L.length,a=b.dataset.b;
   if(a==='cmp')return openCompare(L);
-  if(a==='merge'){if(await mergeAsUnits(L)){SELM=null;render();if(history.state&&history.state.sel)history.back()}return}
+  if(a==='sibs'){if(n<2){toast('Seleziona almeno due oggetti');return}if(!await ask(`Segnare questi ${n} oggetti come esemplari dello stesso modello? Restano oggetti completi (colore, memoria, foto, 3D, stato e interventi propri); nella collezione si vedono come una pila.`,'Raggruppa'))return;await linkSibs(L);return bulkDone(`${n} esemplari dello stesso modello`)}
   if(a==='ver'){for(const d of L){d.verificato=today();await saveDev(d)}SELM=null;render();toast(`${n} oggetti verificati oggi ✓`);if(history.state&&history.state.sel)history.back();return}
   if(a==='del'){if(!await ask(`Eliminare ${n} oggetti?`,'Elimina',true))return;for(const d of L){await DB.del(d.id);markDeleted(d.id)}devices=devices.filter(x=>!L.includes(x));SELM=null;render();dirty();if(history.state&&history.state.sel)history.back();
     toast(`Eliminati ${n} oggetti`,7000,{label:'ANNULLA',fn:async()=>{for(const d of L){unmarkDeleted(d.id);d.modificato=Date.now();stamp(d);idx(d);await DB.put(d);devices.push(d)}render();dirty();toast('Ripristinati')}});return}
@@ -6449,6 +6493,7 @@ function openPeek(id,src){
   });
 }
 $('#list').addEventListener('click',e=>{if(Date.now()<lpSwallow){lpSwallow=0;return}
+  {const sk=e.target.closest('[data-stk]');if(sk){const k=sk.dataset.stk,a=S.stk||[];S.stk=a.includes(k)?a.filter(x=>x!==k):[...a,k];hap.tick(.5);render();return}}
   if(SELM){const c=e.target.closest('[data-id]');if(c){SELM.has(c.dataset.id)?SELM.delete(c.dataset.id):SELM.add(c.dataset.id);render()}return}if(e.target.closest('#dueB'))return openDue();
   if(e.target.closest('#manB'))return openMaintenance();
   if(e.target.closest('#memB'))return openDetail(e.target.closest('#memB').dataset.go);
@@ -6467,7 +6512,7 @@ $('#sum').addEventListener('click',e=>{if(e.target.closest('#syncS')){ghSync(tru
   if(e.target.closest('[data-selnone]'))return endSel();if(e.target.closest('[data-inc]')){S.sel.completezza=['Da completare'];render();return}const b=e.target.closest('[data-rm]');if(!b)return;const a=S.sel[b.dataset.rm]||[];S.sel[b.dataset.rm]=a.filter(x=>x!==b.dataset.v);render()});
 (async()=>{
   await DB.open();
-  devices=await DB.all();devices.forEach(d=>{idx(d);SIG.set(d.id,fieldSig(d))});
+  devices=await DB.all();devices.forEach(d=>{idx(d);SIG.set(d.id,fieldSig(d))});await normUnits().catch(e=>logErr('Esemplari · conversione',e));
   writeManCache();
   setTimeout(()=>m3Migrate().catch(()=>{}),1200);
   lgSet(LS.get('rd_glass','lite'));{const sc=()=>document.body.classList.toggle('scrolled',scrollY>($('#hdr').offsetHeight||90)-6);addEventListener('scroll',sc,{passive:true});sc()}addEventListener('resize',()=>{clearTimeout(segDrop.t);segDrop.t=setTimeout(()=>{const i=$('.segi');if(i&&i._s)i._s.init=false;segDrop()},120)});
