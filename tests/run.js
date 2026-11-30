@@ -199,20 +199,26 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
     await p.evaluate(() => goBase()); await p.waitForTimeout(300);
   });
 
-  await test('esemplari: un oggetto, più pezzi con dati propri (dividi, filtri, unisci, annulla)', async () => {
-    await seed(p, [{ id: 'm1', nome: 'Apple Pro Mouse', marca: 'Apple', tipologia: 'Mouse', anno: 2000, quantita: 2, stato: 'Funzionante', luogo: 'Alex' },
+  await test('esemplari come oggetti fratelli: dividi, colori propri, filtri, pila nell\'elenco, raggruppa', async () => {
+    await seed(p, [{ id: 'm1', nome: 'iPod touch 5', marca: 'Apple', tipologia: 'Lettore musicale', anno: 2012, quantita: 2, stato: 'Funzionante', luogo: 'Alex', colore: 'Nero', storage: '32 GB' },
       { id: 'k1', nome: 'Apple Pro Keyboard', tipologia: 'Tastiera', stato: 'Funzionante', luogo: 'Alex', seriale: 'KY1' },
       { id: 'k2', nome: 'Apple Pro Keyboard', tipologia: 'Tastiera', stato: 'Non funzionante', luogo: 'Damiano', note: 'tasto E rotto' }]);
-    await p.evaluate(() => openDetail('m1')); await p.click('[data-unit-new]'); await p.waitForTimeout(300);
-    const id2 = await p.evaluate(() => devices.find(d => d.id === 'm1').esemplari[1].id);
-    await p.click(`[data-unit="${id2}"]`); await p.selectOption('#u_st', 'Non funzionante'); await p.fill('#u_lu', 'Damiano'); await p.click('#u_ok'); await p.waitForTimeout(400);
-    eq(await p.evaluate(() => { const d = devices.find(x => x.id === 'm1'); return [d.quantita, unitsSummary(d), vals(d, 'luogo')]; }), [2, '1 funzionante, 1 non funzionante', ['Alex', 'Damiano']], 'esemplari');
-    eq(await p.evaluate(() => { S.sel = { stato: ['Non funzionante'] }; const r = devices.filter(d => pass(d)).map(d => d.id).sort(); S.sel = {}; return r; }), ['k2', 'm1'], 'filtro per stato');
+    await p.evaluate(() => openDetail('m1')); await p.click('[data-sibsplit]'); await p.click('.modal [data-y]'); await p.waitForTimeout(500);
+    const id2 = await p.evaluate(async () => { const g = groupOf(devices.find(d => d.id === 'm1')), b = g.find(x => x.id !== 'm1'); Object.assign(b, { colore: 'Blu', storage: '64 GB', stato: 'Non funzionante', luogo: 'Damiano' }); await saveDev(b); return b.id; });
+    eq(await p.evaluate(id => { const a = devices.find(x => x.id === 'm1'), b = devices.find(x => x.id === id), G = groupOf(a); return [G.length, a.quantita, b.quantita, a.serie === b.serie, [a.colore, b.colore], [a.storage, b.storage], G.map(x => sibTag(x, G))]; }, id2), [2, 1, 1, true, ['Nero', 'Blu'], ['32 GB', '64 GB'], ['Nero', 'Blu']], 'due oggetti completi, ognuno con colore e memoria propri');
+    eq(await p.evaluate(id => { S.sel = { stato: ['Non funzionante'] }; const r = devices.filter(d => pass(d)).map(d => d.id).sort(); S.sel = {}; return r.includes(id) && !r.includes('m1') && r.includes('k2'); }, id2), true, 'filtro per stato: conta il pezzo giusto');
+    await p.evaluate(() => goBase()); await p.waitForTimeout(400);
+    eq(await p.evaluate(id => [document.querySelectorAll('#list [data-stk]').length >= 1, !!document.querySelector(`#list [data-id="${id}"]`), /×2/.test(document.querySelector('#list [data-stk]').textContent)], id2), [true, false, true], 'nell\'elenco una pila ×2 (il secondo è nascosto)');
+    await p.click('#list [data-stk]'); await p.waitForTimeout(300);
+    ok(await p.evaluate(id => !!document.querySelector(`#list .stk-kid[data-id="${id}"]`), id2), 'toccando ×2 la pila si apre');
+    await p.click('#list [data-stk]'); await p.waitForTimeout(200);
+    await p.evaluate(() => openDetail('m1')); await p.waitForTimeout(400);
+    eq(await p.evaluate(() => [...document.querySelectorAll('.page.det .sib')].map(b => b.textContent.trim())), ['Nero', 'Blu'], 'nella scheda i pallini per passare da un esemplare all\'altro');
+    await p.evaluate(id => document.querySelector(`.page.det [data-sib="${id}"]`).click(), id2); await p.waitForTimeout(400);
+    eq(await p.evaluate(() => stack[stack.length - 1].dataset.did === [...document.querySelectorAll('.page.det .sib.on')].map(b => b.dataset.sib)[0]), true, 'toccando un pallino si passa a quell\'esemplare');
     await p.evaluate(() => goBase()); await p.waitForTimeout(300);
-    await p.click('[data-selon]'); await p.click('[data-id="k1"]'); await p.click('[data-id="k2"]'); await p.click('[data-b="merge"]'); await p.click('.modal [data-y]'); await p.waitForTimeout(400);
-    eq(await p.evaluate(() => [devices.some(x => x.id === 'k2'), devices.find(x => x.id === 'k1').esemplari.map(u => u.stato + '/' + u.luogo)]), [false, ['Funzionante/Alex', 'Non funzionante/Damiano']], 'unione');
-    await p.click('#toast button'); await p.waitForTimeout(300);
-    eq(await p.evaluate(() => [devices.some(x => x.id === 'k2'), !!devices.find(x => x.id === 'k1').esemplari]), [true, false], 'annulla unione');
+    await p.click('[data-selon]'); await p.click('[data-id="k1"]'); await p.click('[data-id="k2"]'); await p.click('[data-b="sibs"]'); await p.click('.modal [data-y]'); await p.waitForTimeout(400);
+    eq(await p.evaluate(() => { const a = devices.find(x => x.id === 'k1'), b = devices.find(x => x.id === 'k2'); return [!!a && !!b, !!a.serie && a.serie === b.serie, b.note]; }), [true, true, 'tasto E rotto'], 'raggruppa: restano due oggetti, nello stesso gruppo');
   });
 
   await test('ricerca per nome: tabelle dei modelli con rowspan e scelta del modello', async () => {
@@ -290,12 +296,10 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
   await test('raccolte, ruolo e «Va con» per singolo esemplare', async () => {
     await p.evaluate(async () => { for (const d of [{ id: 'atv', nome: 'Apple TV', tipologia: 'Lettore multimediale', raccolta: 'Apple' }, { id: 'gba', nome: 'GBA SP', tipologia: 'Console', raccolta: 'Console' }, { id: 'rem', nome: 'Apple Remote', tipologia: 'Accessorio', quantita: 2 }]) { d.creato = Date.now(); await saveDev(d); } render(); });
     eq(await p.evaluate(() => { const r = museumItems().filter(d => ['atv', 'gba'].includes(d.id)).map(roomOf); return [r, val(devices.find(d => d.id === 'mu'), 'ruolo')]; }), [['Apple', 'Console'], 'In uso'], 'sale per raccolta e ruolo');
-    await p.evaluate(() => openDetail('rem')); await p.click('[data-unit-new]'); await p.waitForTimeout(300);
-    const u1 = await p.evaluate(() => devices.find(d => d.id === 'rem').esemplari[0].id);
-    await p.click(`[data-unit="${u1}"]`); await p.selectOption('#u_va', 'atv'); await p.click('#u_ok'); await p.waitForTimeout(400);
+    await p.evaluate(async () => { const r = devices.find(d => d.id === 'rem'); r.quantita = 1; const r2 = Object.assign(plainCopy(r), { id: 'rem2', creato: Date.now() + 1 }); await saveDev(r2); await linkSibs([r, r2]); r.collegato = 'atv'; await saveDev(r); });
     await p.evaluate(() => openDetail('atv')); await p.waitForTimeout(300);
-    ok(await p.evaluate(() => /Accessori collegati \(1\)/.test(stack[stack.length - 1].textContent) && /esemplare n\. 1/.test(stack[stack.length - 1].textContent)), 'telecomando collegato come esemplare');
-    eq(await p.evaluate(() => missing(devices.find(d => d.id === 'rem')).includes('collegato')), false, 'esemplare sciolto non conta come mancante');
+    ok(await p.evaluate(() => /Accessori collegati \(1\)/.test(stack[stack.length - 1].textContent)), 'telecomando collegato (ogni esemplare è un oggetto con il suo «Va con»)');
+    eq(await p.evaluate(() => [groupOf(devices.find(d => d.id === 'rem')).length, devices.find(d => d.id === 'rem2').collegato || '']), [2, ''], 'l\'altro telecomando resta sciolto');
     await p.evaluate(() => goBase()); await p.waitForTimeout(300);
   });
 
@@ -610,7 +614,7 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
     await D.waitForTimeout(300); await D.click('[data-save]'); await D.waitForSelector('.modal .chs');
     ok(await D.evaluate(() => /Hai già «Macintosh Classic II» \(Damiano\)/.test(document.querySelector('.modal').textContent)), 'avviso');
     await D.click('.modal [data-c="0"]'); await D.waitForTimeout(700);
-    eq(await D.evaluate(() => { const d = devices.find(x => x.id === 'dpa'); return [d.esemplari.length, d.esemplari.map(u => u.stato), devices.filter(x => x.nome === 'Macintosh Classic II').length]; }), [2, ['Funzionante', 'Da riparare'], 1], 'unito come secondo esemplare');
+    eq(await D.evaluate(() => { const d = devices.find(x => x.id === 'dpa'), G = groupOf(d); return [G.length, G.map(x => x.stato), devices.filter(x => x.nome === 'Macintosh Classic II').length]; }), [2, ['Funzionante', 'Da riparare'], 2], 'salvato come secondo esemplare (un oggetto a sé nello stesso gruppo)');
     await D.context().close();
   });
 
@@ -1492,6 +1496,44 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
     await U.evaluate(async () => { const d = devices.find(x => x.id === 'w27'); d.annunci = [d.annunci[0]]; await saveDev(d); goBase(() => openDetail('w27')); }); await U.waitForTimeout(500);
     await U.evaluate(() => document.querySelector('.page.det [data-got]').click()); await U.waitForSelector('.modal [data-y]'); await U.click('.modal [data-y]'); await U.waitForTimeout(800);
     eq(await U.evaluate(() => { const d = devices.find(x => x.id === 'w27'); return [d.wish, d.acq_prezzo, /spedizione € 12/.test(d.note || '')]; }), [false, '107', true], '«Preso!»: il prezzo pagato include la spedizione');
+    await U.context().close();
+  });
+
+  await test('2.28: esemplari della versione precedente convertiti in oggetti, dati del modello per tutti, scambio di pezzi', async () => {
+    const U = await phone('X28');
+    const PNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+    const r = await U.evaluate(async PNG => { document.querySelectorAll('.modal').forEach(m => m.remove());
+      await saveDev({ id: 'it5', nome: 'iPod touch 5th Gen 16 GB', marca: 'Apple', tipologia: 'Lettore musicale', anno: 2012, colore: 'Grigio siderale', storage: '16 GB', cpu: 'A5', foto: [PNG], quantita: 4, creato: 1000,
+        esemplari: [{ id: 'u1', stato: 'Funzionante', condizione: 'Display rotto', luogo: 'Damiano', acq_prezzo: '11' }, { id: 'u2', stato: 'Funzionante', etichetta: 'quello blu' }, { id: 'u3', stato: 'Non funzionante', seriale: 'CCQX' }, { id: 'u4', stato: 'Da testare', note: 'senza tasto home' }],
+        collaudi: [{ id: 'c1', data: '2026-11-01', esito: 'ok', es: 'u3' }, { id: 'c0', data: '2026-10-01', esito: 'ok' }], manutenzioni: [{ data: '2026-11-28', tipo: 'on', es: 'u2' }], interventi: [{ id: 'i1', data: '2026-11-02', tipo: 'Pulizia' }] });
+      const n1 = await normUnits(), n2 = await normUnits(), G = groupOf(devices.find(d => d.id === 'it5'));
+      return { n: [n1 > 0, n2], len: G.length, det: G[1].id === hashId('es|it5|u2'), et: G.map(x => x.etichetta || ''), st: G.map(x => x.stato), es: G.some(x => x.esemplari), q: G.map(x => x.quantita), foto: G.map(x => (x.foto || []).length),
+        coll: G.map(x => (x.collaudi || []).map(c => c.id).join(',')), man: G.map(x => (x.manutenzioni || []).length), int: G.map(x => (x.interventi || []).length), ser: G.map(x => x.seriale || ''), noEs: G.every(x => (x.collaudi || []).every(c => !c.es)), tag: sibTag(G[1], G) };
+    }, PNG);
+    eq([r.n, r.len, r.det, r.es], [[true, 0], 4, true, false], 'quattro oggetti, id ricavati dai dati (uguali su ogni telefono), conversione una volta sola');
+    eq([r.et, r.st, r.q, r.foto, r.ser], [['', 'quello blu', '', ''], ['Funzionante', 'Funzionante', 'Non funzionante', 'Da testare'], [1, 1, 1, 1], [1, 1, 1, 1], ['', '', 'CCQX', '']], 'ogni esemplare tiene i suoi dati e parte con le foto del modello');
+    eq([r.coll, r.man, r.int, r.noEs, r.tag], [['c0', '', 'c1', ''], [0, 1, 0, 0], [1, 0, 0, 0], true, 'quello blu'], 'collaudi e manutenzione vanno all\'esemplare giusto');
+    // dati del modello: si possono aggiornare anche per gli altri, colore e memoria restano di ciascuno
+    await U.evaluate(() => goBase(() => openForm(devices.find(d => d.id === 'it5')))); await U.waitForSelector('[name="cpu"]');
+    await U.evaluate(() => { const f = stack[stack.length - 1]; f.querySelector('[name="cpu"]').value = 'Apple A5 (32 nm)'; f.querySelector('[name="colore"]').value = 'Blu'; f.querySelector('[name="storage"]').value = '32 GB'; f.querySelector('[data-save]').click(); });
+    await U.waitForSelector('.modal [data-y]');
+    eq(await U.evaluate(() => (document.querySelector('.modal').textContent.match(/modifiche a (.*?) anche agli altri (\d) esemplari/) || []).slice(1)), ['Processore', '3'], 'chiede se applicare agli altri esemplari (solo i dati del modello cambiati)');
+    await U.click('.modal [data-y]'); await U.waitForTimeout(800);
+    eq(await U.evaluate(() => { const G = groupOf(devices.find(d => d.id === 'it5')); return [G.map(x => x.cpu), G.map(x => x.colore), G.map(x => x.storage)]; }), [['Apple A5 (32 nm)', 'Apple A5 (32 nm)', 'Apple A5 (32 nm)', 'Apple A5 (32 nm)'], ['Blu', 'Grigio siderale', 'Grigio siderale', 'Grigio siderale'], ['32 GB', '16 GB', '16 GB', '16 GB']], 'processore per tutti; colore e memoria solo per questo');
+    // scambio di pezzi: una voce in entrambi i registri
+    const b = await U.evaluate(() => groupOf(devices.find(d => d.id === 'it5'))[1].id);
+    await U.evaluate(() => goBase(() => openIntervento(devices.find(d => d.id === 'it5')))); await U.waitForSelector('#i_swc', { state: 'attached' });
+    eq(await U.evaluate(b => [...document.querySelectorAll('#i_swc option')][1].value === b && /^🧩/.test(document.querySelectorAll('#i_swc option')[1].textContent), b), true, 'tra gli oggetti per lo scambio vengono prima gli esemplari dello stesso modello');
+    await U.evaluate(b => { const sel = document.querySelector('#i_swc'); sel.value = b; sel.dispatchEvent(new Event('change')); document.querySelector('#i_swr').value = 'display'; document.querySelector('#i_swg').value = 'display rotto'; document.querySelector('#i_save').click(); }, b); await U.waitForTimeout(700);
+    const sw = await U.evaluate(b => { const a = devices.find(d => d.id === 'it5'), o = devices.find(d => d.id === b), x = a.interventi.find(i => i.scambio), y = (o.interventi || []).find(i => i.scambio); return [x.tipo, x.desc, y.tipo, y.desc, x.scambio.link === y.scambio.link, y.scambio.con, y.scambio.riceve]; }, b);
+    eq(sw, ['Scambio di pezzi', 'Ricevuto display da «iPod touch 5th Gen 16 GB» · dato display rotto', 'Scambio di pezzi', 'Ricevuto display rotto da «iPod touch 5th Gen 16 GB» · dato display', true, 'it5', 'display rotto'], 'la stessa voce, vista dai due lati, in entrambi i registri');
+    await U.evaluate(() => goBase(() => openDetail('it5'))); await U.waitForTimeout(500);
+    ok(await U.evaluate(() => /🔁 Scambio di pezzi/.test(stack[stack.length - 1].textContent)), 'nel registro della scheda lo scambio si riconosce');
+    await U.evaluate(() => { const a = devices.find(d => d.id === 'it5'); document.querySelector(`.page.det [data-int="${a.interventi.find(i => i.scambio).id}"]`).click(); }); await U.waitForSelector('#i_del');
+    await U.click('#i_del'); await U.waitForSelector('.modal [data-y]');
+    ok(await U.evaluate(() => /Tolgo anche la voce dello scambio/.test(document.querySelector('.modal').textContent)), 'eliminando avvisa dell\'altra voce');
+    await U.click('.modal [data-y]'); await U.waitForTimeout(600);
+    eq(await U.evaluate(b => [devices.find(d => d.id === 'it5').interventi.some(i => i.scambio), (devices.find(d => d.id === b).interventi || []).some(i => i.scambio)], b), [false, false], 'tolte entrambe le voci');
     await U.context().close();
   });
 
