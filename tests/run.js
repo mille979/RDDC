@@ -1537,6 +1537,83 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
     await U.context().close();
   });
 
+  await test('2.29: computer — cruscotto, galleria larga, tabella, scorciatoie, tasto destro, trascina e rilascia, museo', async () => {
+    const U = await phone('K29', { viewport: { width: 1440, height: 900 } });
+    await U.evaluate(async () => { document.querySelectorAll('.modal').forEach(m => m.remove()); LS.set('rd_mig_apple', 1);
+      const L = [['k1', 'iBook G3', 1999, 'Damiano', '120'], ['k2', 'PowerBook G4', 2001, 'Alex', '300'], ['k3', 'iMac G3', 1998, 'Damiano', '80'], ['k4', 'MacBook Pro', 2008, 'Alex', '250'], ['k5', 'iBook G4', 2005, 'Damiano', '90'], ['k6', 'PowerBook G3', 1998, 'Alex', '150'], ['k7', 'MacBook', 2006, 'Damiano', '60']];
+      for (const [id, nome, anno, luogo, valore] of L) await saveDev({ id, nome, marca: 'Apple', tipologia: 'Portatile', anno, luogo, valore, stato: 'Funzionante', creato: Date.now() + anno });
+      S.layout = 'list'; S.sel = {}; render(); });
+    await U.waitForTimeout(400);
+    eq(await U.evaluate(() => [document.body.classList.contains('desk'), getComputedStyle(document.querySelector('#pane0')).display, !!document.querySelector('#dash .dash-k'), !!document.querySelector('#dash .oggi'), !!document.querySelector('#list .oggi'), document.querySelectorAll('#dash .dr').length]), [true, 'block', true, true, false, 7], 'a destra il cruscotto (con Oggi e gli ultimi arrivi), Oggi non è più nella colonna dell\'elenco');
+    // galleria a tutta larghezza, scheda come pannello a destra
+    await U.keyboard.press('2'); await U.waitForTimeout(500);
+    eq(await U.evaluate(() => [S.layout, document.body.classList.contains('desk-full'), getComputedStyle(document.querySelector('#pane0')).display, getComputedStyle(document.querySelector('#list .grid')).gridTemplateColumns.split(' ').length >= 5]), ['grid', true, 'none', true], 'tasto 2: galleria su tutta la larghezza, con almeno 5 colonne');
+    await U.click('#list .gcard[data-id="k2"]'); await U.waitForTimeout(700);
+    eq(await U.evaluate(() => { const r = stack[stack.length - 1].getBoundingClientRect(); return [stack[stack.length - 1].dataset.did, Math.round(r.right) === innerWidth, r.width < 900, r.left > 400]; }), ['k2', true, true, true], 'la scheda si apre come pannello a destra, la galleria resta visibile');
+    await U.keyboard.press('j'); await U.waitForTimeout(600);
+    ok(await U.evaluate(() => stack[stack.length - 1].dataset.did !== 'k2'), 'J con la scheda aperta passa all\'oggetto successivo');
+    await U.keyboard.press('Escape'); await U.waitForTimeout(600);
+    eq(await U.evaluate(() => stack.length), 0, 'Esc chiude la scheda');
+    // tabella
+    await U.keyboard.press('4'); await U.waitForTimeout(500);
+    ok(await U.evaluate(() => !!document.querySelector('#list .tbl') && document.body.classList.contains('desk-full')), 'tasto 4: vista tabella');
+    await U.click('.tbl th[data-tsort="anno"]'); await U.waitForTimeout(200); await U.click('.tbl th[data-tsort="anno"]'); await U.waitForTimeout(200);
+    eq(await U.evaluate(() => [...document.querySelectorAll('.tbl tbody tr')].map(r => r.querySelector('td[data-k="anno"]').textContent).slice(0, 3)), ['2008', '2006', '2005'], 'clic sull\'intestazione: ordinata per anno, al secondo clic al contrario');
+    await U.dblclick('.tbl tr[data-id="k3"] td[data-k="luogo"]'); await U.waitForSelector('.tbl td.editing input');
+    await U.fill('.tbl td.editing input', 'Studio'); await U.keyboard.press('Enter'); await U.waitForTimeout(500);
+    eq(await U.evaluate(() => { const d = devices.find(x => x.id === 'k3'); return [d.luogo, (d.spostamenti || []).slice(-1)[0].a, document.querySelector('.tbl tr[data-id="k3"] td[data-k="luogo"]').textContent, !!document.querySelector('.tbl td.tf')]; }), ['Studio', 'Studio', 'Studio', true], 'doppio clic: modifica nella cella, salvata (con lo spostamento nello storico)');
+    await U.keyboard.press('ArrowRight'); await U.waitForTimeout(100);
+    eq(await U.evaluate(() => document.querySelector('.tbl td.tf').dataset.k), 'stato', 'frecce: la cella col fuoco si sposta');
+    await U.keyboard.press('Escape');
+    const ids = await U.evaluate(() => [...document.querySelectorAll('.tbl tbody tr')].map(r => r.dataset.id));
+    await U.click(`.tbl tr[data-id="${ids[0]}"] [data-tchk]`); await U.click(`.tbl tr[data-id="${ids[3]}"] [data-tchk]`, { modifiers: ['Shift'] }); await U.waitForTimeout(200);
+    eq(await U.evaluate(() => SELM ? SELM.size : 0), 4, 'Maiusc + clic seleziona un intervallo di righe');
+    await U.evaluate(() => endSel()); await U.waitForTimeout(300);
+    const csv = await U.evaluate(() => { let got = null; window.dl = (n, ty, tx) => { got = [n, tx]; }; document.querySelector('[data-tcsv]').click(); return got; });
+    ok(/^RDDC-tabella-/.test(csv[0]) && csv[1].split('\n').length === 8 && /Nome;"?Marca/.test(csv[1].replace(/"/g, '')), 'CSV di quello che vedi (intestazione e 7 righe)');
+    // barra dei comandi
+    await U.keyboard.press('Control+k'); await U.waitForSelector('.modal.pal'); await U.keyboard.type('powerbook g4'); await U.waitForTimeout(150);
+    eq(await U.evaluate(() => document.querySelector('.pali.on b').textContent), 'PowerBook G4', 'Ctrl+K: cerca tra gli oggetti');
+    await U.keyboard.press('Enter'); await U.waitForTimeout(700);
+    eq(await U.evaluate(() => [!document.querySelector('.modal.pal'), stack[stack.length - 1].dataset.did]), [true, 'k2'], 'Invio apre l\'oggetto');
+    await U.keyboard.press('e'); await U.waitForTimeout(500);
+    ok(await U.evaluate(() => !!stack[stack.length - 1].querySelector('[data-save]')), 'E apre il modulo di modifica');
+    await U.evaluate(() => { const f = stack[stack.length - 1].querySelector('[name="nome"]'); f.value = 'PowerBook G4 Titanium'; }); await U.keyboard.press('Control+s'); await U.waitForTimeout(900);
+    eq(await U.evaluate(() => devices.find(d => d.id === 'k2').nome), 'PowerBook G4 Titanium', 'Ctrl+S salva il modulo');
+    await U.evaluate(() => goBase()); await U.waitForTimeout(400);
+    await U.keyboard.press('/'); await U.waitForSelector('.modal.pal'); await U.keyboard.type('museo'); await U.waitForTimeout(100);
+    eq(await U.evaluate(() => document.querySelector('.pali.on b').textContent), 'Museo', '/ apre la barra; si trovano anche i comandi');
+    await U.keyboard.press('Escape'); await U.waitForTimeout(300); await U.keyboard.press('?'); await U.waitForTimeout(200);
+    ok(await U.evaluate(() => !!document.querySelector('.modal.keys')), '? mostra le scorciatoie'); await U.keyboard.press('Escape'); await U.waitForTimeout(300);
+    // tasto destro e trascina e rilascia (vista lista)
+    await U.keyboard.press('1'); await U.waitForTimeout(500);
+    await U.click('#list .card[data-id="k1"]', { button: 'right' }); await U.waitForTimeout(700);
+    ok(await U.evaluate(() => !!document.querySelector('.peek')), 'tasto destro: il menu rapido della pressione lunga');
+    await U.keyboard.press('Escape'); await U.waitForTimeout(600);
+    await U.evaluate(() => openDetail('k1')); await U.waitForTimeout(600);
+    const drop = await U.evaluate(async () => { const c = document.createElement('canvas'); c.width = 40; c.height = 30; c.getContext('2d').fillRect(0, 0, 20, 20); const png = await new Promise(r => c.toBlob(r, 'image/png'));
+      const dt = new DataTransfer(); dt.items.add(new File([png], 'foto.png', { type: 'image/png' })); dt.items.add(new File(['%PDF-1.4 manuale'], 'manuale.pdf', { type: 'application/pdf' }));
+      stack[stack.length - 1].querySelector('.dbody').dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: dt })); await new Promise(r => setTimeout(r, 1200));
+      const d = devices.find(x => x.id === 'k1'); return [(d.foto || []).length, !!d.thumb, (d.allegati || []).map(a => a.nome)]; });
+    eq(drop, [1, true, ['manuale.pdf']], 'file trascinati sulla scheda: la foto tra le foto, il PDF tra gli allegati');
+    await U.evaluate(() => goBase()); await U.waitForTimeout(500);
+    const nw = await U.evaluate(async () => { const c = document.createElement('canvas'); c.width = 30; c.height = 30; c.getContext('2d').fillRect(0, 0, 9, 9); const png = await new Promise(r => c.toBlob(r, 'image/png'));
+      const dt = new DataTransfer(); dt.items.add(new File([png], 'nuovo.png', { type: 'image/png' })); document.querySelector('#list').dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: dt })); await new Promise(r => setTimeout(r, 1200));
+      const top = stack[stack.length - 1]; return [!!(top && top.querySelector('[data-save]')), top ? top.querySelectorAll('.pht').length : 0]; });
+    eq(nw, [true, 1], 'foto trascinata sull\'elenco: nuovo oggetto con quella foto');
+    await U.evaluate(() => goBase()); await U.waitForTimeout(400);
+    // museo: più oggetti per ripiano, piedistallo con la tastiera
+    await U.evaluate(() => { LS.set('rd_muview', ''); museumPage(); }); await U.waitForSelector('.mu-root .mu-obj'); await U.waitForTimeout(300);
+    eq(await U.evaluate(() => { const per = +document.querySelector('#muw').style.getPropertyValue('--per'), n = document.querySelectorAll('.mu-root .mu-obj').length; return [per >= 5, document.querySelector('.mu-root .mu-shelf').querySelectorAll('.mu-obj').length === Math.min(per, n)]; }), [true, true], 'museo: sullo schermo grande più di 3 oggetti per ripiano');
+    await U.evaluate(() => { const all = museumItems(); openPlinth(all, 0, false); }); await U.waitForSelector('#plc'); await U.waitForTimeout(500);
+    await U.keyboard.press('ArrowRight'); await U.waitForTimeout(500);
+    ok(await U.evaluate(() => /^2 \//.test(document.querySelector('#plc').textContent)), 'piedistallo: freccia a destra per il pezzo successivo');
+    await U.keyboard.press(' '); await U.waitForTimeout(200);
+    eq(await U.evaluate(() => document.querySelector('#plplay').textContent), '⏸', 'barra spaziatrice: parte la visita guidata');
+    await U.keyboard.press(' ');
+    await U.context().close();
+  });
+
   await test('2.7: vetro liquido simulato su iPhone (anche con Chrome)', async () => {
     const U = await phone('U5', { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/140.0 Mobile/15E148 Safari/604.1' });
     eq(await U.evaluate(() => [LG.supported(), document.documentElement.classList.contains('lg'), document.documentElement.classList.contains('lgs')]), [false, false, true], 'simulato al posto della rifrazione');
