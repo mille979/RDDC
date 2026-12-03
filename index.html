@@ -923,16 +923,18 @@ details.more>summary{color:var(--mute);padding:10px 4px}
 details>summary{transition:color .2s}details[open]>summary{color:var(--acc-ink)}
 @media (prefers-reduced-motion:reduce){.modal.out,.modal.out>div,#toast.out,.lab-rv>*{animation:none!important}}
 .m3hint{text-align:center;font-size:12px;color:rgba(243,233,218,.55);margin:0;padding:0 16px calc(14px + env(safe-area-inset-bottom))}.hb3d{font:800 12px/1 system-ui,sans-serif;letter-spacing:.04em}
-/* 2.28: esemplari dello stesso modello — pila nell'elenco, pallini nella scheda */
-.card.stk,.gcard.stk{position:relative;box-shadow:var(--shadow),0 7px 0 -3px var(--glass-hi),0 13px 0 -6px var(--glass);margin-bottom:16px}.card.stk-open,.gcard.stk-open{margin-bottom:8px}
-.stkb{position:absolute;right:10px;bottom:9px;display:flex;align-items:center;gap:3px;border:0;border-radius:999px;padding:4px 8px 4px 6px;background:var(--glass-hi);color:var(--ink);font:750 11.5px/1 system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.12);z-index:2}.stkb .sw{width:10px;height:10px;margin-right:-3px;box-shadow:0 0 0 1.5px var(--bg)}.stkb b{margin-left:5px}.stkb em{font-style:normal;opacity:.6;margin-left:2px}
-.gcard .stkb{bottom:auto;top:8px;right:8px}
-.card.stk-kid{margin-left:18px;position:relative}.card.stk-kid::before{content:"";position:absolute;left:-11px;top:-8px;bottom:50%;width:8px;border-left:2px solid var(--line,rgba(127,127,127,.3));border-bottom:2px solid var(--line,rgba(127,127,127,.3));border-bottom-left-radius:8px}
-.gcard.stk-kid{outline:2px dashed var(--line,rgba(127,127,127,.35));outline-offset:-2px}.stkt{position:absolute;right:12px;top:8px;font:650 10.5px/1.2 system-ui,sans-serif;color:var(--mute);max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gcard .stkt{top:auto;bottom:6px}.card .stkt{top:auto;bottom:10px}.card.stk .meta,.card.stk-kid .meta{padding-right:96px}
-.sibs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 16px 2px;margin:0 -2px}.sibs::-webkit-scrollbar{display:none}
-.sib{flex:none;display:flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:5px 12px 5px 5px;background:var(--glass);color:var(--ink);font:600 13px/1.1 system-ui,sans-serif;box-shadow:var(--shadow);transition:background .2s,transform .2s}.sib img{width:28px;height:28px;border-radius:50%;object-fit:cover}.sib .sw{width:12px;height:12px}
-.sib.on{background:var(--acc,#f2a531);color:#2a1a08;box-shadow:0 0 0 2px var(--acc,#f2a531),var(--shadow)}.sib:active{transform:scale(.96)}
-.card.sibme{box-shadow:0 0 0 2px var(--acc,#f2a531),var(--shadow)}
+/* 2.30: esemplari dentro l'oggetto — piccole schede nella scheda e nel modulo */
+.utabs{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:12px 16px 2px;margin:0 -2px}.utabs::-webkit-scrollbar{display:none}
+.utab{flex:none;display:flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:5px 12px 5px 6px;background:var(--glass);color:var(--ink);font:500 13px/1.1 system-ui,sans-serif;box-shadow:var(--shadow);transition:background .2s,transform .2s;cursor:pointer}
+.utab img{width:26px;height:26px;border-radius:50%;object-fit:cover}.utab .sw{width:12px;height:12px}.utab b{font-weight:750}.utab.add{padding:5px 12px;font-weight:800}
+.utab.on{background:var(--acc,#f2a531);color:#2a1a08;box-shadow:0 0 0 2px var(--acc,#f2a531),var(--shadow)}.utab:active{transform:scale(.96)}
+.usub{margin:10px 0 4px;padding:12px;border-radius:20px;background:color-mix(in srgb,var(--acc,#f2a531) 7%,var(--glass));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc,#f2a531) 25%,transparent)}.usub:empty{display:none}
+.usub-h b{display:block;font-size:15px}.usub-h small{color:var(--mute)}.usub .utabs{padding:10px 0 4px;margin:0}.ubody{margin-top:4px}.uhid{display:none!important}
+.ucnt .sw{width:10px;height:10px;margin-right:-3px;box-shadow:0 0 0 1.5px var(--card)}
+.uph{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0}.upt{position:relative;width:76px;height:76px;border-radius:14px;overflow:hidden;background:var(--chip)}.upt img{width:100%;height:100%;object-fit:cover}
+.upt button{position:absolute;top:4px;width:24px;height:24px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:12px;cursor:pointer}.upt [data-upr]{right:4px}.upt [data-upc]{left:4px}
+.upa{display:grid;place-items:center;width:76px;height:76px;border-radius:14px;border:2px dashed var(--line);color:var(--mute);font-size:22px;cursor:pointer;line-height:1}.upa small{font-size:11px}
+.ukv{margin-top:2px}
 /* 2.29: computer e schermi grandi (da 1100 px) */
 #pane0 .dash{display:none}.ghv{display:none}.tbar small{color:var(--mute)}
 kbd{display:inline-block;min-width:1.6em;padding:1px 6px;border-radius:6px;background:var(--chip);box-shadow:inset 0 -1px 0 var(--line);font:600 12px/1.5 ui-monospace,Menlo,Consolas,monospace;text-align:center;color:var(--ink)}
@@ -1154,7 +1156,7 @@ html.lgs #toast{-webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter
 <div id="pane0"><div class="p0" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="5" width="11" height="8.5" rx="2"/><rect x="11.5" y="8" width="6.5" height="11" rx="1.8"/><circle cx="8" cy="16.5" r="3"/></svg><b>Scegli un oggetto</b><small>La scheda si apre qui accanto</small></div><div class="dash" id="dash"></div></div>
 <nav id="dock" aria-label="Sezioni"><div class="seg" id="seg"><button data-view="col">Collezione<i id="nC"></i></button><button data-view="wish">Wishlist<i id="nW"></i></button></div></nav>
 <button class="fab" id="fab" aria-label="Aggiungi"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="lensb" id="fabLens" aria-label="Mercatino: riconosci un oggetto" title="Mercatino"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9V6.5A2.5 2.5 0 0 1 6.5 4H9M15 4h2.5A2.5 2.5 0 0 1 20 6.5V9M20 15v2.5a2.5 2.5 0 0 1-2.5 2.5H15M9 20H6.5A2.5 2.5 0 0 1 4 17.5V15"/><circle cx="12" cy="12" r="3.3"/></svg></button>
-<div id="bulk" hidden><button data-b="luogo">📍 Luogo</button><button data-b="stato">Stato</button><button data-b="tag"># Etichette</button><button data-b="rac">🗂️ Raccolte</button><button data-b="ver">✓ Verificati</button><button data-b="cmp">⇆ Confronta</button><button data-b="sibs">🧩 Esemplari dello stesso modello</button><button data-b="del" class="dng">🗑</button></div>
+<div id="bulk" hidden><button data-b="luogo">📍 Luogo</button><button data-b="stato">Stato</button><button data-b="tag"># Etichette</button><button data-b="rac">🗂️ Raccolte</button><button data-b="ver">✓ Verificati</button><button data-b="cmp">⇆ Confronta</button><button data-b="merge">⧉ Unisci come esemplari</button><button data-b="del" class="dng">🗑</button></div>
 <div id="toast"></div>
 <div id="print"></div>
 
@@ -1164,8 +1166,9 @@ html.lgs #toast{-webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* versione dell'app: a ogni modifica sale (1.1, 1.2…; 2.0 per i cambi grandi). Deve coincidere con V in sw.js */
-const APP_VER='2.29';
+const APP_VER='2.30';
 const NOVITA=[
+ ['2.30','2026-12-03',['🔒 Nuovo stato «Blocco iCloud» per i dispositivi bloccati (anche per il singolo esemplare, e nei filtri)','🧩 Esemplari rifatti: una sola voce nell\'elenco (con ×N e i pallini dei colori) e, nella scheda, una piccola scheda per esemplare; toccandola cambiano foto, colore, memoria, stato, batteria, accensione, prezzo pagato e valore mostrati','🔢 Nel modulo, indicando la quantità compaiono subito gli esemplari da compilare, ognuno con colore, memoria, stato, batteria, ultima accensione e carica, prezzo pagato, valore, numero di serie, scatola, luogo, «va con», estetica, note e foto','🔁 Gli oggetti fratelli della 2.28 sono tornati un oggetto solo con i loro esemplari (con i loro interventi, collaudi e manutenzione); gli oggetti con quantità maggiore di 1 hanno ricevuto i loro esemplari','🔧 Interventi per esemplare, e scambio di pezzi anche tra due esemplari dello stesso oggetto; «⧉ Unisci come esemplari» di nuovo nella selezione multipla']],
  ['2.29','2026-12-01',['🖥️ Sul computer (da 1100 px): a destra dell\'elenco un cruscotto con i numeri della collezione, Oggi, gli ultimi arrivi, i progetti aperti, i decenni e le raccolte (si tocca per filtrare)','▦ Galleria a tutta larghezza (5–8 colonne) con stato, colore, valore e luogo al passaggio del mouse; la scheda si apre come pannello a destra','☷ Vista tabella: colonne ordinabili e a scelta, modifica nella cella con doppio clic o Invio (frecce per spostarsi), Maiusc o Ctrl + clic per selezionare, CSV di quello che vedi','⌨︎ Scorciatoie: Ctrl+K o / barra dei comandi (oggetti e azioni), J/K oggetto successivo/precedente, E modifica, N aggiungi, 1–4 viste, Esc chiude, Ctrl+S salva, ? elenco','🖱️ Tasto destro su un oggetto = menu rapido; anteprima al passaggio del mouse nell\'elenco; trascina foto, PDF o modelli 3D su una scheda per aggiungerli, o foto sull\'elenco per un nuovo oggetto','🏛️ Museo sullo schermo grande: fino a 8 oggetti per ripiano; sul piedistallo frecce per passare da un pezzo all\'altro, barra spaziatrice per la visita, rotellina per avvicinarsi']],
  ['2.28','2026-11-30',['🧩 Esemplari rifatti: ogni pezzo è un oggetto completo, con colore, memoria, foto, modello 3D, scontorno, stato e interventi propri; gli esemplari dello stesso modello restano collegati. I tuoi esemplari di prima (es. i 4 iPod touch 5) sono stati trasformati da soli, ognuno con i suoi collaudi e la sua manutenzione','📚 Nell\'elenco gli esemplari formano una pila «×4» con i pallini dei colori: toccala per aprirla. Nella scheda, in alto, un pallino per esemplare per passare dall\'uno all\'altro; nel museo ognuno sta sul suo ripiano, con il colore sulla targhetta','✏️ Cambi un dato del modello (processore, descrizione, specifiche…) in un esemplare? L\'app chiede se applicarlo anche agli altri; colore, memoria, foto e stato restano di ciascuno','🔁 Scambio di pezzi negli interventi: scegli l\'altro oggetto (prima gli esemplari dello stesso modello e quelli tenuti per ricambi), cosa riceve questo e cosa riceve l\'altro; la voce compare nel registro di entrambi','➕ Nuovi esemplari: «＋ Aggiungi esemplare» nella scheda, «Dividi in N esemplari» per una quantità, «🔗 Collega un pezzo che hai già», «🧩 Esemplari dello stesso modello» nella selezione multipla; aggiungendo un doppione l\'app propone di farne un esemplare']],
  ['2.27','2026-11-28',['🔍 Museo, scaffali: tenendo premuto un oggetto compare un cursore che cambia la grandezza di quell\'oggetto soltanto (dal 30% al 125%, ↺ per tornare normale); la grandezza resta nella scheda e si sincronizza, così un iPod shuffle può stare piccolo accanto a un portatile','📦 Annunci della wishlist con la spedizione: campo «Spedizione (€)» (0 = gratis), letta da sola dalla pagina dell\'annuncio o dallo screenshot quando c\'è; nella scheda il totale con il dettaglio, nell\'elenco «da €…» e il controllo del budget usano il totale, e con «Preso!» il prezzo pagato include la spedizione']],
@@ -1299,7 +1302,7 @@ const DB={
 const BATT_ST=['Nuova','Buona','Regge','Tampona ma non regge','Morta','Assente'];
 /* batterie esaurite: fuori dal giro di ricarica, resta solo l'accensione */
 const BATT_NOCH=['Tampona ma non regge','Morta','Assente'];
-const STATI=['Funzionante','Da testare','Da riparare','Non funzionante','Per ricambi'];
+const STATI=['Funzionante','Blocco iCloud','Da testare','Da riparare','Non funzionante','Per ricambi'];
 const PART_CAT=['RAM','Disco / SSD','Batteria','Alimentatore','Scheda logica','Schermo / pannello','Tastiera / trackpad','Unità ottica','Ventola / dissipatore','Cavo / flat','Scheda di espansione','Altro'];
 const TIPI=['Ricambio','Computer desktop','All-in-one','Portatile','Server','Televisore CRT','Monitor CRT','Monitor','Smartphone','Tablet','Lettore musicale','Console','Fotocamera','Stampante','Periferica','Rete',
   'Alimentatore / caricabatterie','Cavo / adattatore','Tastiera','Mouse','Joystick / controller','Accessorio','Manuale / software','Scatola / imballo','Altro'];
@@ -1395,12 +1398,12 @@ const ESS={all:['foto','anno','marca','luogo','stato'],part0:['luogo'],pc:['mode
 const ESS_ALL=[...new Set(Object.values(ESS).flat())];
 const ESS_LAB={scontorno:'Scontorno per il museo',foto:'Foto',anno:'Anno',marca:'Marca',luogo:'Luogo',stato:'Stato',modello:'Modello',cpu:'Processore',ram:'RAM',tv_pollici:'Pollici',collegato:'Va con',part_cat:'Categoria'};
 const hasVal=(d,k)=>k==='foto'?!!(d.foto&&d.foto.length):k==='scontorno'?!!d.scontorno:!(d[k]===undefined||d[k]===null||d[k]==='');
-function missing(d){if(d.wish||d.ruolo==='In uso')return [];const ig=d.ignoti||[];const kd=kindOf(d.tipologia);return [...(kd==='part'?ESS.part0:ESS.all),...(ESS[kd]||[]),...(kd==='part'||kd==='acc'?[]:['scontorno'])].filter(k=>!(k==='stato'&&hasUnits(d)?d.esemplari.every(u=>u.stato):k==='collegato'&&hasUnits(d)?true:hasVal(d,k))&&!ig.includes(k))}
+function missing(d){if(d.wish||d.ruolo==='In uso')return [];const ig=d.ignoti||[];const kd=kindOf(d.tipologia);return [...(kd==='part'?ESS.part0:ESS.all),...(ESS[kd]||[]),...(kd==='part'||kd==='acc'?[]:['scontorno'])].filter(k=>!(k==='stato'&&hasUnits(d)?d.istanze.every(u=>u.stato):k==='collegato'&&hasUnits(d)?true:hasVal(d,k))&&!ig.includes(k))}
 const TAGS0=['Preferito','Raro','Da restaurare','Da vendere','Regalo'];
 const loanOverdue=d=>!!(d.prestito&&d.prestito.al&&d.prestito.al<today());
 /* 2.26: raccolte multiple, come le etichette (campo raccolta = elenco; le schede vecchie con una sola raccolta scritta come testo valgono ancora) */
 const racOf=d=>{const r=d&&d.raccolta;return [...new Set((Array.isArray(r)?r:r?String(r).split(/\s*,\s*/):[]).map(x=>String(x).trim()).filter(Boolean))]};
-function vals(d,k){if(k==='raccolta'){const r=racOf(d);return r.length?r:['—']}if(k==='lab'){if(d.wish)return ['—'];const a=[];if((d.progetti||[]).some(p=>p.stato!=='Finito'))a.push('In restauro');if(d.stato==='Da testare'||(hasUnits(d)&&d.esemplari.some(u=>u.stato==='Da testare')))a.push('Da collaudare');if((d.collaudi||[]).length)a.push('Collaudato');else if(!['acc','part'].includes(kindOf(d.tipologia)))a.push('Mai collaudato');return a.length?a:['—']}if(k==='tags')return d.tags&&d.tags.length?d.tags:['—'];if(hasUnits(d)&&['stato','luogo','scatola'].includes(k))return [...new Set(d.esemplari.map(u=>u[k]||(k==='luogo'?d.luogo:'')||'—'))];return [val(d,k)]}
+function vals(d,k){if(k==='raccolta'){const r=racOf(d);return r.length?r:['—']}if(k==='lab'){if(d.wish)return ['—'];const a=[];if((d.progetti||[]).some(p=>p.stato!=='Finito'))a.push('In restauro');if(d.stato==='Da testare'||(hasUnits(d)&&d.istanze.some(u=>u.stato==='Da testare')))a.push('Da collaudare');if((d.collaudi||[]).length)a.push('Collaudato');else if(!['acc','part'].includes(kindOf(d.tipologia)))a.push('Mai collaudato');return a.length?a:['—']}if(k==='tags')return d.tags&&d.tags.length?d.tags:['—'];if(hasUnits(d)&&['stato','luogo','scatola','colore','storage','batt_stato'].includes(k))return [...new Set(d.istanze.map(u=>u[k]||(k==='luogo'?d.luogo:'')||'—'))];return [val(d,k)]}
 function val(d,k){
   if(k==='ruolo')return d.wish?'—':(d.ruolo||'Collezione');
   if(k==='raccolta')return racOf(d).join(', ')||'—';
@@ -1411,7 +1414,7 @@ function val(d,k){
   if(k==='decennio')return d.anno?Math.floor(d.anno/10)*10+'s':'—';
   const v=d[k];return (v===undefined||v===null||v==='')?'—':String(v);
 }
-function idx(d){d._i=[...(d.esemplari||[]).flatMap(u=>[u.etichetta,u.stato,u.seriale,u.condizione,u.note]),...(d.annunci||[]).flatMap(a=>[a.titolo,a.sito,a.config,a.note,...(a.etichette||[])]),...(d.interventi||[]).flatMap(i=>[i.tipo,i.desc]),...(d.progetti||[]).flatMap(p=>[p.titolo,p.note,...(p.pezzi||[]).map(z=>z.t)]),...(d.tags||[]),...(d.allegati||[]).map(a=>a.nome),d.prestito&&d.prestito.a,d.nome,d.marca,d.tipologia,d.linea,d.anno,d.colore,...ALLF.filter(f=>!['descrizione','collegato'].includes(f[0])).map(f=>d[f[0]]),d.descrizione,...(d.specs||[]).map(p=>p[1])].filter(Boolean).join(' ').toLowerCase()}
+function idx(d){d._i=[...(d.istanze||[]).flatMap(u=>[u.etichetta,u.stato,u.seriale,u.condizione,u.note,u.colore,u.storage,u.luogo]),...(d.annunci||[]).flatMap(a=>[a.titolo,a.sito,a.config,a.note,...(a.etichette||[])]),...(d.interventi||[]).flatMap(i=>[i.tipo,i.desc]),...(d.progetti||[]).flatMap(p=>[p.titolo,p.note,...(p.pezzi||[]).map(z=>z.t)]),...(d.tags||[]),...(d.allegati||[]).map(a=>a.nome),d.prestito&&d.prestito.a,d.nome,d.marca,d.tipologia,d.linea,d.anno,d.colore,...ALLF.filter(f=>!['descrizione','collegato'].includes(f[0])).map(f=>d[f[0]]),d.descrizione,...(d.specs||[]).map(p=>p[1])].filter(Boolean).join(' ').toLowerCase()}
 function pass(d,skip){
   const q=S.q.trim().toLowerCase();
   if(q&&!q.split(/\s+/).every(w=>d._i.includes(w)))return false;
@@ -1444,7 +1447,7 @@ function render(){
   render.items=items.map(d=>d.id);
   if(SELM)sum=`<span><b>${SELM.size}</b> selezionati</span><button class="pill" data-selall>Tutti (${items.length})</button><button class="pill" data-selnone>Fine</button>`;
   else if(items.length)sum+=`<button class="pill" data-selon>☑︎ Seleziona</button>`;
-  $('#fab').hidden=!!SELM;$('#bulk').hidden=!SELM;if(SELM){const n=SELM.size;$('#bulk').querySelectorAll('button').forEach(b=>b.disabled=b.dataset.b==='cmp'?(n<2||n>3):b.dataset.b==='sibs'?n<2:!n)}
+  $('#fab').hidden=!!SELM;$('#bulk').hidden=!SELM;if(SELM){const n=SELM.size;$('#bulk').querySelectorAll('button').forEach(b=>b.disabled=b.dataset.b==='cmp'?(n<2||n>3):b.dataset.b==='merge'?n<2:!n)}
   if(W){const tot=items.reduce((s,d)=>s+(parseFloat(d.w_budget)||0),0);if(tot)sum+=`<span>· budget € ${tot.toLocaleString('it')}</span>`}
   for(const [k,a] of Object.entries(S.sel))(a||[]).forEach(v=>sum+=`<button class="pill x" data-rm="${esc(k)}" data-v="${esc(v)}">${esc(v)}</button>`);
   const writeSum=()=>{$('#sum').innerHTML=sum+'<button id="syncS" class="sync" hidden aria-label="Sincronizza ora"></button>';updSync(syncing?'run':undefined,true)};writeSum();
@@ -1463,13 +1466,7 @@ function render(){
     const inc=P.filter(d=>missing(d).length).length;if(inc&&!(S.sel.completezza||[]).length)sum+=`<button class="pill" data-inc>✎ ${inc} da completare</button>`}
   writeSum();
   {const sm=$('#smart');if(sm){const L=smartList();sm.hidden=!L.length||!!SELM;if(L.length)sm.innerHTML=smartHTML()}}
-  /* 2.28: gli esemplari dello stesso modello formano una pila (×N con i pallini dei colori) che si apre */
-  const block=a=>{const mk=x=>lay==='grid'?gcard(x):card(x),one=g=>{if(g.length<2)return mk(g[0]);const open=(S.stk||[]).includes(g[0].serie),G=groupOf(g[0]);
-      const dots=g.slice(0,5).map(x=>`<i class="sw" style="--c:${esc(colHex(x)||'transparent')}"></i>`).join('');
-      const head=mk(g[0]).replace(/^<div class="(g?card)"/,`<div class="$1 stk${open?' stk-open':''}"`).replace(/<\/div>$/,`<button class="stkb" data-stk="${esc(g[0].serie)}" aria-label="${g.length} esemplari: ${open?'chiudi':'apri'} la pila">${dots}<b>×${g.length}</b><em>${open?'▴':'▾'}</em></button></div>`);
-      return head+(open?g.slice(1).map(x=>mk(x).replace(/^<div class="(g?card)"/,'<div class="$1 stk-kid"').replace(/<\/div>$/,`<span class="stkt">${esc(sibTag(x,G))}</span></div>`)).join(''):'')};
-    const G=[],at=new Map();for(const d of a){if(d.serie&&at.has(d.serie))at.get(d.serie).push(d);else{const g=[d];if(d.serie)at.set(d.serie,g);G.push(g)}}
-    return lay==='grid'?`<div class="grid">${G.map(one).join('')}</div>`:G.map(one).join('')};
+  const block=a=>lay==='grid'?`<div class="grid">${a.map(gcard).join('')}</div>`:a.map(card).join('');
   const grp=curGroup();
   if(lay==='table')html+=tableHTML(items);
   else if(lay==='time')html+=timeline(items);
@@ -1482,7 +1479,7 @@ function render(){
     for(const k of keys){html+=`<div class="gh">${esc(k==='—'?none:k)} <small>${map.get(k).length}</small></div>`+block(map.get(k))}
   }else html+=block(items);
   /* 2.9: l'elenco si riordina con movimento quando cambiano filtri, ordine, gruppi, vista o sezione */
-  const sig=[S.view,JSON.stringify(S.sel),curSort(),grp,lay,(S.stk||[]).join(',')].join('|'),flip=render._sig&&render._sig!==sig&&!RM()&&!SELM,swap=render._view&&render._view!==S.view;render._sig=sig;render._view=S.view;
+  const sig=[S.view,JSON.stringify(S.sel),curSort(),grp,lay].join('|'),flip=render._sig&&render._sig!==sig&&!RM()&&!SELM,swap=render._view&&render._view!==S.view;render._sig=sig;render._view=S.view;
   const before=flip&&!swap?listRects(L):null;
   L.innerHTML=html;
   if(flip)flipList(L,before);
@@ -1504,7 +1501,7 @@ function card(d){
   const kd=kindOf(d.tipologia);
   const sub=[d.marca,d.linea,d.modello||d.identifier].filter(Boolean).join(' · ');
   const sub2=[d.tipologia,kd==='tv'?inch(d.tv_pollici):kd==='acc'?d.acc_uscita||d.acc_connettore:kd==='part'?[d.part_cat,d.part_spec].filter(Boolean).join(' · '):d.cpu].filter(Boolean).join(' · ');
-  const meta=d.wish?[d.w_priorita?`<span class="prio">★ ${esc(d.w_priorita)}</span>`:'',d.w_budget?`<span>≤ € ${esc(d.w_budget)}</span>`:'',d.colore?`<span><i class="sw" style="--c:${esc(colHex(d)||'transparent')}"></i>${esc(d.colore)}</span>`:'',annMeta(d)].join(''):[d.ruolo&&d.ruolo!=='Collezione'?`<span class="tg">${{'In uso':'🟢 in uso','Ricambi':'🔩 per ricambi','Da vendere':'💶 da vendere'}[d.ruolo]||esc(d.ruolo)}</span>`:'',manBadge(d),labBadge(d),hasUnits(d)?`<span class="tg">🧩 ${d.esemplari.length} esemplari · ${esc(unitsSummary(d))}</span>`:'',d.montato_su?`<span class="lk">🔧 montato su ${esc((devices.find(x=>x.id===d.montato_su)||{nome:'?'}).nome)}</span>`:'',d.seriale&&devices.some(x=>x!==d&&x.nome===d.nome)?`<span class="tg">SN …${esc(String(d.seriale).slice(-4))}</span>`:'',d.prestito?`<span class="lk" style="flex:none">${d.prestito.tipo==='Esposizione'?'🖼️ in mostra':'📤 '+esc((d.prestito.a||'in prestito').slice(0,14))}${loanOverdue(d)?' ⚠️':''}</span>`:'',linkedTo(d)?`<span class="lk">↳ ${esc(linkedTo(d).nome)}</span>`:'',missing(d).length?`<span class="inc">✎ ${missing(d).length} da completare</span>`:'',...(d.tags||[]).slice(0,2).map(t=>`<span class="tg">#${esc(t)}</span>`),d.colore?`<span><i class="sw" style="--c:${esc(colHex(d)||'transparent')}"></i>${esc(d.colore)}</span>`:'',d.luogo?`<span>📍 ${esc(d.luogo)}</span>`:'',+d.quantita>1?`<span class="qty">×${+d.quantita}</span>`:''].join('');
+  const meta=d.wish?[d.w_priorita?`<span class="prio">★ ${esc(d.w_priorita)}</span>`:'',d.w_budget?`<span>≤ € ${esc(d.w_budget)}</span>`:'',d.colore?`<span><i class="sw" style="--c:${esc(colHex(d)||'transparent')}"></i>${esc(d.colore)}</span>`:'',annMeta(d)].join(''):[d.ruolo&&d.ruolo!=='Collezione'?`<span class="tg">${{'In uso':'🟢 in uso','Ricambi':'🔩 per ricambi','Da vendere':'💶 da vendere'}[d.ruolo]||esc(d.ruolo)}</span>`:'',manBadge(d),labBadge(d),hasUnits(d)?`<span class="tg ucnt">${unitDots(d)} ×${d.istanze.length} · ${esc(unitsSummary(d))}</span>`:'',d.montato_su?`<span class="lk">🔧 montato su ${esc((devices.find(x=>x.id===d.montato_su)||{nome:'?'}).nome)}</span>`:'',d.seriale&&devices.some(x=>x!==d&&x.nome===d.nome)?`<span class="tg">SN …${esc(String(d.seriale).slice(-4))}</span>`:'',d.prestito?`<span class="lk" style="flex:none">${d.prestito.tipo==='Esposizione'?'🖼️ in mostra':'📤 '+esc((d.prestito.a||'in prestito').slice(0,14))}${loanOverdue(d)?' ⚠️':''}</span>`:'',linkedTo(d)?`<span class="lk">↳ ${esc(linkedTo(d).nome)}</span>`:'',missing(d).length?`<span class="inc">✎ ${missing(d).length} da completare</span>`:'',...(d.tags||[]).slice(0,2).map(t=>`<span class="tg">#${esc(t)}</span>`),d.colore&&!hasUnits(d)?`<span><i class="sw" style="--c:${esc(colHex(d)||'transparent')}"></i>${esc(d.colore)}</span>`:'',d.luogo?`<span>📍 ${esc(d.luogo)}</span>`:'',+d.quantita>1&&!hasUnits(d)?`<span class="qty">×${+d.quantita}</span>`:''].join('');
   const ai=!d.thumb&&d.wish&&(d.annunci||[]).find(a=>a.img);
   return `<div class="card" data-id="${d.id}"><div class="th">${d.thumb?`<img src="${d.thumb}" alt="">`:ai?`<img src="${esc(ai.img)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:icon(d)}</div><div class="ct"><b>${esc(d.nome)}</b>${sub?`<span>${esc(sub)}</span>`:''}${sub2?`<span>${esc(sub2)}</span>`:''}${meta?`<div class="meta">${meta}</div>`:''}</div>${d.anno&&kindOf(d.tipologia)!=='part'?`<div class="yr">${d.anno}</div>`:''}</div>`;
 }
@@ -1544,7 +1541,7 @@ function tSorted(items){const t=S.tsort;if(!t||!t.k)return items;const num=TNUM.
 let TF=null;/* cella con il fuoco: {id,k} */
 function tableHTML(items){const C=tCols(),t=S.tsort||{},L=tSorted(items);tableHTML.order=L.map(d=>d.id);
   const cell=(d,k,ty)=>{const v=tVal(d,k),f=TF&&TF.id===d.id&&TF.k===k?' tf':'';
-    const inner=k==='nome'?`<span class="tth">${d.thumb?`<img src="${d.thumb}" alt="">`:icon(d)}</span><a href="#" data-topen>${esc(v)}</a>${groupOf(d).length>1?` <small class="ttag">${esc(sibTag(d))}</small>`:''}`:k==='colore'&&v?`<i class="sw" style="--c:${esc(colHex(d)||'transparent')}"></i> ${esc(v)}`:(k==='valore'||k==='acq_prezzo')&&v!==''?'€ '+(+v).toLocaleString('it'):esc(v);
+    const inner=k==='nome'?`<span class="tth">${d.thumb?`<img src="${d.thumb}" alt="">`:icon(d)}</span><a href="#" data-topen>${esc(v)}</a>${hasUnits(d)?` <small class="ttag">×${d.istanze.length}</small>`:''}`:k==='colore'&&v?`<i class="sw" style="--c:${esc(colHex(d)||'transparent')}"></i> ${esc(v)}`:(k==='valore'||k==='acq_prezzo')&&v!==''?'€ '+(+v).toLocaleString('it'):esc(v);
     return `<td data-k="${k}" class="${ty?'ed':''}${TNUM.includes(k)?' num':''}${f}" ${ty?'tabindex="-1"':''}>${inner}</td>`};
   return `<div class="tbar"><span>${L.length} ${L.length===1?'riga':'righe'}</span><button class="pill" data-tcols>⚙︎ Colonne</button><button class="pill" data-tcsv>⬇︎ CSV</button><small>Doppio clic (o Invio) per modificare una cella · frecce per spostarti · Maiusc o Ctrl + clic per selezionare</small></div>
   <div class="tblw"><table class="tbl"><thead><tr><th class="tsel"><input type="checkbox" data-tall aria-label="Seleziona tutti" ${SELM&&L.length&&L.every(d=>SELM.has(d.id))?'checked':''}></th>${C.map(([k,l])=>`<th data-tsort="${k}" class="${t.k===k?'on':''}${TNUM.includes(k)?' num':''}">${esc(l)}${t.k===k?(t.dir<0?' ▾':' ▴'):''}</th>`).join('')}</tr></thead>
@@ -1748,22 +1745,24 @@ function openDetailFrom(card,id){
 }
 function openDetail(id,replace,morph,quiet,dir){
   const d=devices.find(x=>x.id===id);if(!d)return;
-  const ph=d.foto&&d.foto.length?d.foto[0]:'';
+  /* 2.30: con gli esemplari foto, colore, stato e luogo sono quelli dell'esemplare scelto nelle schede */
+  const U=unitSel(d),PH=[...((U&&U.foto)||[]),...(d.foto||[])],ph=PH[0]||'',V=U?Object.assign({},d,{storage:U.storage||d.storage}):d;
   const sub=[d.marca,d.linea&&d.linea!==d.marca?d.linea:'',kindOf(d.tipologia)==='part'?'':d.anno].filter(Boolean).join(' · ');
-  const hchips=[d.prestito&&`<span class="hchip">${d.prestito.tipo==='Esposizione'?'🖼️ In esposizione':'📤 In prestito'}${loanOverdue(d)?' ⚠️':''}</span>`,...(d.tags||[]).map(t=>`<span class="hchip">#${esc(t)}</span>`),d.wish&&'<span class="hchip">💭 Wishlist</span>',d.wish&&d.w_priorita&&`<span class="hchip">★ ${esc(d.w_priorita)}</span>`,d.wish&&d.w_budget&&`<span class="hchip">≤ € ${esc(d.w_budget)}</span>`,d.tipologia&&`<span class="hchip">${esc(d.tipologia)}</span>`,linkedTo(d)&&`<span class="hchip">↳ ${esc(linkedTo(d).nome)}</span>`,d.colore&&`<span class="hchip"><i class="sw" style="--c:${esc(colHex(d)||'transparent')}"></i>${esc(d.colore)}</span>`,d.luogo&&`<span class="hchip">📍 ${esc(d.luogo)}</span>`,d.stato&&`<span class="hchip">${esc(d.stato)}</span>`,+d.quantita>1&&`<span class="hchip">×${+d.quantita}</span>`].filter(Boolean).join('');
+  const hchips=[d.prestito&&`<span class="hchip">${d.prestito.tipo==='Esposizione'?'🖼️ In esposizione':'📤 In prestito'}${loanOverdue(d)?' ⚠️':''}</span>`,...(d.tags||[]).map(t=>`<span class="hchip">#${esc(t)}</span>`),d.wish&&'<span class="hchip">💭 Wishlist</span>',d.wish&&d.w_priorita&&`<span class="hchip">★ ${esc(d.w_priorita)}</span>`,d.wish&&d.w_budget&&`<span class="hchip">≤ € ${esc(d.w_budget)}</span>`,d.tipologia&&`<span class="hchip">${esc(d.tipologia)}</span>`,linkedTo(d)&&`<span class="hchip">↳ ${esc(linkedTo(d).nome)}</span>`,(U?U.colore:d.colore)&&`<span class="hchip"><i class="sw" style="--c:${esc(colHex(U||d)||'transparent')}"></i>${esc(U?U.colore:d.colore)}</span>`,(U?U.luogo||d.luogo:d.luogo)&&`<span class="hchip">📍 ${esc(U?U.luogo||d.luogo:d.luogo)}</span>`,(U?U.stato:d.stato)&&`<span class="hchip">${esc(U?U.stato:d.stato)}</span>`,+d.quantita>1&&`<span class="hchip">×${+d.quantita}</span>`].filter(Boolean).join('');
   let h=`<div class="hero ${ph?'':'noph'}">
     ${ph?`<img class="hbg" src="${ph}" alt=""><img class="himg" src="${ph}" alt="" data-view="0">`:`<div class="hicon">${icon(d)}</div>`}
     <button class="hb l" data-back aria-label="Indietro">${IC.back}</button>${(()=>{const L=render.items||[],i=L.indexOf(d.id);return i>=0&&L.length>1?`<span class="hpos">${i+1} / ${L.length}</span>`:''})()}
     <div class="hbr">${d.m3d?'<button class="hb hb3d" data-m3open aria-label="Modello 3D">3D</button>':''}<button class="hb hbadd" data-addx aria-label="Aggiungi" title="Aggiungi">＋</button><button class="hb" data-edit aria-label="Modifica">✎</button></div>
     <div class="cap">${sub?`<small>${esc(sub)}</small>`:''}<h1>${esc(d.nome)}</h1>${hchips?`<div class="hchips">${hchips}</div>`:''}</div>
   </div>`;
-  h+=sibPills(d);
-  if(d.foto&&d.foto.length>1)h+=`<div class="thumbs">${d.foto.map((f,i)=>`<img src="${f}" alt="" data-view="${i}">`).join('')}</div>`;
+  h+=unitTabs(d);
+  if(PH.length>1)h+=`<div class="thumbs">${PH.map((f,i)=>`<img src="${f}" alt="" data-view="${i}">`).join('')}</div>`;
   h+='<div class="dbody">';
   const ms=missing(d);
   if(ms.length)h+=`<div class="note incn"><b>✎ Da completare</b><div class="chips" style="margin:6px 0 2px">${ms.map(k=>`<span class="mchip"><button data-fix="${k}">${ESS_LAB[k]||k}</button><button data-unk="${k}" title="${k==='scontorno'?'Non serve':'Segna come sconosciuto'}">${k==='scontorno'?'non serve':'non si sa'}</button></span>`).join('')}</div><small>Tocca un dato per inserirlo, oppure «non si sa» se è ignoto o non esiste.</small></div>`;
-  const tl=keyTiles(d);
+  const tl=keyTiles(V);
   if(tl.length)h+=`<div class="tiles">${tl.map(([a,b])=>`<div class="tile"><small>${esc(a)}</small><b>${esc(b)}</b></div>`).join('')}</div>`;
+  h+=unitsHTML(d);
   if(d.descrizione){const long=d.descrizione.length>320;
     h+=`<div class="sec-t">Descrizione</div><div class="desc"><div class="${long?'cl':''}" id="dsct">${esc(d.descrizione)}</div></div><div class="row" style="flex-wrap:wrap;gap:4px">${long?'<button class="linkb" data-more>Leggi tutto ▾</button>':''}${d.descrizione_orig?'<button class="linkb" data-orig>Mostra originale</button>':''}</div>`}
   const kv=rows=>`<div class="kv">${rows.map(([a,b])=>`<div>${esc(a)}</div><div>${b}</div>`).join('')}</div>`;
@@ -1776,20 +1775,20 @@ function openDetail(id,replace,morph,quiet,dir){
   }
   if(!d.wish){
     if(d.ruolo==='In uso')h+=`<div class="note" style="display:flex;gap:10px;align-items:center;margin-top:12px"><span style="flex:1">🟢 <b>In uso</b> tutti i giorni. Non conta nell'inventario, nel museo e tra i «da completare».</span><button class="btn sm" data-retire>Ritira in collezione</button></div>`;
-    h+=sibsHTML(d)+labHTML(d)+manHTML(d)+valoreHTML(d)+loanHTML(d);
+    h+=labHTML(d)+manHTML(d)+valoreHTML(d)+loanHTML(d);
     const mv=(d.spostamenti||[]).slice().reverse();
     if(mv.length)h+=`<details class="more"><summary>Spostamenti (${mv.length})</summary><div class="log">${mv.map(x=>`<div class="li"><span class="ld">${fmtD(x.data)}</span><span class="lb"><b>${esc(x.da||'—')} → ${esc(x.a||'—')}</b></span></div>`).join('')}</div></details>`;
     const ints=(d.interventi||[]).slice().sort((a,b)=>String(b.data||'').localeCompare(a.data||''));
     const spesa=ints.reduce((s,i)=>s+(parseFloat(i.costo)||0),0);
-    h+=`<div class="sec-t">Registro interventi${ints.length?` (${ints.length}${spesa?' · € '+spesa.toLocaleString('it'):''})`:''}</div>`+(ints.length?`<div class="log">${ints.map(i=>`<button class="li" data-int="${i.id}"><span class="ld">${fmtD(i.data)||'—'}</span><span class="lb"><b>${i.scambio?'🔁 ':''}${esc(i.tipo||'Intervento')}</b>${i.desc?`<span>${esc(i.desc)}</span>`:''}${i.scambio?`<small>con «${esc((devices.find(x=>x.id===i.scambio.con)||{nome:'un oggetto non più in collezione'}).nome)}»${(()=>{const x=devices.find(y=>y.id===i.scambio.con);return x&&sibTag(x)?' · '+esc(sibTag(x)):''})()}</small>`:''}${i.costo||i.prossimo?`<small>${[i.costo?'€ '+esc(i.costo):'',i.prossimo?(i.fatto?'✔︎ promemoria fatto':(i.prossimo<today()?'⚠️ scaduto ':'⏰ prossimo ')+fmtD(i.prossimo)):''].filter(Boolean).join(' · ')}</small>`:''}</span></button>`).join('')}</div>`:'')+`<button class="btn sm sec" data-addint style="margin-top:8px">＋ Aggiungi intervento</button>`;
+    h+=`<div class="sec-t">Registro interventi${ints.length?` (${ints.length}${spesa?' · € '+spesa.toLocaleString('it'):''})`:''}</div>`+(ints.length?`<div class="log">${ints.map(i=>`<button class="li" data-int="${i.id}"><span class="ld">${fmtD(i.data)||'—'}</span><span class="lb"><b>${i.scambio?'🔁 ':''}${esc(i.tipo||'Intervento')}</b>${i.desc?`<span>${esc(i.desc)}</span>`:''}${i.scambio?`<small>con ${i.scambio.con===d.id?esc(unitRef(d,i.scambio.ces)):'«'+esc((devices.find(x=>x.id===i.scambio.con)||{nome:'un oggetto non più in collezione'}).nome)+'»'}</small>`:''}${i.es&&hasUnits(d)?`<small>${esc(unitRef(d,i.es))}</small>`:''}${i.costo||i.prossimo?`<small>${[i.costo?'€ '+esc(i.costo):'',i.prossimo?(i.fatto?'✔︎ promemoria fatto':(i.prossimo<today()?'⚠️ scaduto ':'⏰ prossimo ')+fmtD(i.prossimo)):''].filter(Boolean).join(' · ')}</small>`:''}</span></button>`).join('')}</div>`:'')+`<button class="btn sm sec" data-addint style="margin-top:8px">＋ Aggiungi intervento</button>`;
   }
   h+=m3dHTML(d);
   h+=attHTML(d);
   if(['pc','tv'].includes(kindOf(d.tipologia))&&!d.wish){const {sure,maybe}=partsFor(d);
     if(sure.length||maybe.length)h+=`<div class="sec-t">Ricambi in magazzino per questo oggetto (${sure.length+maybe.length})</div>`+sure.map(card).join('')+(maybe.length?`<p class="note" style="margin-bottom:4px">Forse compatibili (per modello o specifiche):</p>`+maybe.map(card).join(''):'');}
   if(kindOf(d.tipologia)==='part'&&d.montato_su){const m=devices.find(x=>x.id===d.montato_su);h+=`<div class="note">🔧 Montato su ${m?`<a href="#" data-go="${m.id}">${esc(m.nome)}</a>`:'un oggetto non più in collezione'}${d.montato_il?' il '+fmtD(d.montato_il):''}.</div>`}
-  const accs=devices.filter(x=>x.collegato===d.id),uacc=devices.filter(x=>hasUnits(x)&&x.esemplari.some(u=>u.collegato===d.id));
-  if(accs.length||uacc.length)h+=`<div class="sec-t">Accessori collegati (${accs.length+uacc.length})</div>`+accs.map(card).join('')+uacc.map(x=>card(x).replace('</b>',`</b><span>esemplare n. ${x.esemplari.findIndex(u=>u.collegato===d.id)+1}${(x.esemplari.find(u=>u.collegato===d.id)||{}).etichetta?' · '+esc(x.esemplari.find(u=>u.collegato===d.id).etichetta):''}</span>`)).join('');
+  const accs=devices.filter(x=>x.collegato===d.id),uacc=devices.filter(x=>hasUnits(x)&&x.istanze.some(u=>u.collegato===d.id));
+  if(accs.length||uacc.length)h+=`<div class="sec-t">Accessori collegati (${accs.length+uacc.length})</div>`+accs.map(card).join('')+uacc.map(x=>card(x).replace('</b>',`</b><span>esemplare n. ${x.istanze.findIndex(u=>u.collegato===d.id)+1}${(x.istanze.find(u=>u.collegato===d.id)||{}).etichetta?' · '+esc(x.istanze.find(u=>u.collegato===d.id).etichetta):''}</span>`)).join('');
   if(d.specs&&d.specs.length){
     h+=`<details class="more"><summary>Tutte le specifiche (${d.specs.length})</summary><div id="spk">${kv(d.specs.map(([a,b])=>[trLabel(a),esc(trVal(b,d))]))}</div><div class="row" style="flex-wrap:wrap;gap:4px">${trOn()?'<button class="linkb" data-spo>Mostra originale</button>':''}</div></details>`}
   if(d.fonte)h+=`<p class="note">Fonte: <a href="${esc(d.fonte)}" target="_blank" rel="noopener">${esc(shortUrl(d.fonte))}</a></p>`;
@@ -1867,7 +1866,7 @@ function openDetail(id,replace,morph,quiet,dir){
       {const mb=t.closest('[data-moreacts]');if(mb)return moreActs(el,mb)}
       if(t.closest('[data-addx]'))return addToCard(el,d);
       if(t.closest('[data-edit]'))openForm(d);
-      const v=t.closest('[data-view]');if(v)openViewer(d.foto,+v.dataset.view,{onCover:async k=>{d.foto.unshift(d.foto.splice(k,1)[0]);d.thumb=await shrink(d.foto[0],180,.75);CUTS.clear();await saveDev(d);render();toast('Nuova copertina ★');goBase(()=>openDetail(d.id))}});
+      const v=t.closest('[data-view]');if(v){const uu=unitSel(d),uf=(uu&&uu.foto)||[];openViewer([...uf,...(d.foto||[])],+v.dataset.view,{onCover:async k=>{if(k<uf.length){uf.unshift(uf.splice(k,1)[0]);uu.thumb=await shrink(uf[0],180,.75)}else{const j=k-uf.length;d.foto.unshift(d.foto.splice(j,1)[0]);d.thumb=await shrink(d.foto[0],180,.75);CUTS.clear()}await saveDev(d);render();toast('Nuova copertina ★');goBase(()=>openDetail(d.id))}})}
       if(t.closest('[data-orig]')){const b=t.closest('[data-orig]'),x=$('#dsct',el),o=b.dataset.on!=='1';x.textContent=o?d.descrizione_orig:d.descrizione;b.dataset.on=o?'1':'0';b.textContent=o?'Mostra traduzione':'Mostra originale';x.classList.remove('cl');return}
       if(t.closest('[data-spo]')){const b=t.closest('[data-spo]'),o=b.dataset.on!=='1';$('#spk',el).innerHTML=kv(d.specs.map(([a,v])=>o?[a,esc(v)]:[trLabel(a),esc(trVal(v,d))]));b.dataset.on=o?'1':'0';b.textContent=o?'Mostra in italiano':'Mostra originale';return}
       if(t.closest('[data-more]')){const ds=$('.desc>div',el);ds.classList.toggle('cl');t.textContent=ds.classList.contains('cl')?'Leggi tutto ▾':'Riduci ▴'}
@@ -1893,12 +1892,10 @@ function openDetail(id,replace,morph,quiet,dir){
       const li=t.closest('[data-int]');if(li)openIntervento(d,(d.interventi||[]).find(x=>x.id===li.dataset.int));
       if(t.closest('[data-cut]'))openCutout(d);
       if(t.closest('[data-split]'))return splitItem(d);
-      {const sb=t.closest('[data-sib]');if(sb){if(sb.dataset.sib!==d.id){hap.tick(.5);openDetail(sb.dataset.sib,true,false,true)}return}}
-      if(t.closest('[data-sibadd]'))return addSibling(d);
-      if(t.closest('[data-sibjoin]'))return pickSibling(d);
-      if(t.closest('[data-sibsplit]'))return splitToSibs(d);
-      if(t.closest('[data-sibleave]')){if(!await ask(`Togliere «${d.nome}»${sibTag(d)?' ('+sibTag(d)+')':''} dal gruppo degli esemplari? Resta un oggetto a sé.`,'Togli'))return;delete d.serie;await saveDev(d);render();toast('Ora è un oggetto a sé');return openDetail(d.id,true,false,true)}
-      const mo=t.closest('[data-mon]'),mc=t.closest('[data-mch]');if(mo||mc){const uid_=(mo||mc).dataset[mo?'mon':'mch'],u=uid_?d.esemplari.find(x=>x.id===uid_):null;manLog(d,u,mo?'on':'charge');await saveDev(d);render();toast(mo?'Acceso oggi ⚡':'Caricato oggi 🔋');return openDetail(d.id,true)}
+      {const ut=t.closest('[data-ut]');if(ut){if(USEL[d.id]!==ut.dataset.ut){USEL[d.id]=ut.dataset.ut;hap.tick(.5);openDetail(d.id,true,false,true)}return}}
+      if(t.closest('[data-unit-add]'))return addUnit(d);
+      {const ue=t.closest('[data-unit]');if(ue){const u=(d.istanze||[]).find(x=>x.id===ue.dataset.unit);if(u)return openUnit(d,u)}}
+      const mo=t.closest('[data-mon]'),mc=t.closest('[data-mch]');if(mo||mc){const uid_=(mo||mc).dataset[mo?'mon':'mch'],u=uid_?d.istanze.find(x=>x.id===uid_):null;manLog(d,u,mo?'on':'charge');await saveDev(d);render();toast(mo?'Acceso oggi ⚡':'Caricato oggi 🔋');return openDetail(d.id,true)}
       if(t.closest('[data-retire]')&&await ask(`Ritirare «${d.nome}» dall'uso quotidiano e metterlo in collezione?`,'Ritira')){(d.ruoli=d.ruoli||[]).push({data:today(),da:'In uso',a:'Collezione'});d.ruolo='Collezione';await saveDev(d);render();toast('Benvenuto in collezione 🏛️');return openDetail(d.id,true)}
       if(t.closest('[data-annadd]'))return askListing(d);
       const ae=t.closest('[data-annedit]');if(ae){e.preventDefault();const a=(d.annunci||[]).find(x=>x.id===ae.dataset.annedit);if(a)openAnnEdit(d,a);return}
@@ -1935,6 +1932,7 @@ async function addToCard(el,d){const kd=kindOf(d.tipologia),obj=!['part','acc'].
     own&&{ic:'🔧',t:'Intervento',sub:'Riparazione, pulizia, sostituzione…',g:2,f:()=>openIntervento(d)},
     own&&{ic:'🎙️',t:'Detta un intervento',sub:'Racconta cosa hai fatto: Gemini lo scrive nel registro',g:2,f:()=>openDictate(d)},
     own&&obj&&{ic:'🔌',t:'Accessorio',sub:'Alimentatore, cavo, custodia… collegato a questo oggetto',g:3,f:()=>openForm({tipologia:'Accessorio',marca:d.marca,collegato:d.id,luogo:d.luogo,acc_compat:d.nome})},
+    own&&kd!=='part'&&{ic:'🧩',t:'Esemplare',sub:'Un altro pezzo di questo modello, con colore, stato, prezzo e foto propri',g:3,f:()=>addUnit(d)},
     !own&&{ic:'🔗',t:'Annuncio',sub:'Un annuncio da tenere d\'occhio',g:3,f:()=>askListing(d)},
     own&&kd!=='part'&&{ic:'🧪',t:'Collaudo',sub:'Prova di funzionamento, voce per voce',g:4,f:()=>openCollaudo(d,null)},
     own&&{ic:'🛠️',t:'Progetto di restauro',g:4,f:()=>openNewProject(d)},
@@ -1943,22 +1941,25 @@ async function addToCard(el,d){const kd=kindOf(d.tipologia),obj=!['part','acc'].
     {ic:'🗂️',t:'Raccolte ed etichette',sub:'Es. Apple e Portatili, #Raro',g:5,f:()=>openForm(d,{focus:'raccolta'})}
   ].filter(Boolean);
   const i=await sheet(`Aggiungi a «${d.nome}»`,A);if(i>=0)A[i].f()}
-/* 2.28: scambio di pezzi tra due oggetti (per esempio tra esemplari, o con un pezzo tenuto per ricambi): una voce nel registro di entrambi */
-const swapDesc=(r,g,nome)=>{const t=[r&&`ricevuto ${r} da «${nome}»`,g&&`dato ${g}`].filter(Boolean).join(' · ')||`scambio di pezzi con «${nome}»`;return t[0].toUpperCase()+t.slice(1)};
-function swapCands(d){const kd=kindOf(d.tipologia),G=new Set(sibsOf(d).map(x=>x.id)),nrm=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,'');
-  const sc=x=>(G.has(x.id)?8:0)+(nrm(x.modello)&&nrm(x.modello)===nrm(d.modello)?4:0)+(x.ruolo==='Ricambi'?3:0)+(kindOf(x.tipologia)===kd?2:0)+(x.linea&&x.linea===d.linea?1:0);
+/* 2.28: scambio di pezzi tra due oggetti (o, dalla 2.30, tra due esemplari dello stesso oggetto, o con un pezzo tenuto per ricambi): una voce nel registro di entrambi */
+const swapDesc=(r,g,nome)=>{const t=[r&&`ricevuto ${r} da ${nome}`,g&&`dato ${g}`].filter(Boolean).join(' · ')||`scambio di pezzi con ${nome}`;return t[0].toUpperCase()+t.slice(1)};
+const unitRef=(d,id)=>{const i=(d.istanze||[]).findIndex(u=>u.id===id);return i<0?'un esemplare non più presente':`esemplare n. ${i+1}${unitLab(d.istanze[i],i)!=='n. '+(i+1)?' ('+unitLab(d.istanze[i],i)+')':''}`};
+function swapCands(d){const kd=kindOf(d.tipologia),nrm=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,'');
+  const sc=x=>(nrm(x.modello)&&nrm(x.modello)===nrm(d.modello)?4:0)+(x.ruolo==='Ricambi'?3:0)+(kindOf(x.tipologia)===kd?2:0)+(x.linea&&x.linea===d.linea?1:0);
   return devices.filter(x=>!x.wish&&x.id!==d.id&&kindOf(x.tipologia)!=='acc').sort((a,b)=>sc(b)-sc(a)||String(a.nome).localeCompare(b.nome,'it'))}
 function openIntervento(d,it,pre={}){
-  const v=Object.assign({data:today()},pre,it||{}),sw=v.scambio||null,cand=swapCands(d),sibIds=new Set(sibsOf(d).map(x=>x.id));
+  const v=Object.assign({data:today()},pre,it||{}),sw=v.scambio||null,cand=swapCands(d),U=hasUnits(d)?d.istanze:[],es0=v.es||(it?'':(unitSel(d)||{}).id||'');
+  const swv=sw?(sw.con===d.id?'u:'+(sw.ces||''):sw.con):'';
   const h=`<datalist id="dl_int">${INT_TIPI.map(o=>`<option value="${esc(o)}">`).join('')}</datalist>
   <p style="margin:0 0 6px;color:var(--mute)">${esc(d.nome)}</p>
+  ${U.length?`<label class="f">Esemplare</label><select class="in" id="i_es"><option value="">Tutto l'oggetto</option>${U.map((u,i)=>`<option value="${u.id}" ${u.id===es0?'selected':''}>n. ${i+1}${unitLab(u,i)!=='n. '+(i+1)?' · '+esc(unitLab(u,i)):''}</option>`).join('')}</select>`:''}
   <div class="grid2"><div><label class="f">Data</label><input class="in" type="date" id="i_data" value="${esc(v.data||'')}"></div><div><label class="f">Costo (€)</label><input class="in" type="number" inputmode="decimal" step="any" id="i_costo" value="${esc(v.costo||'')}"></div></div>
   <label class="f">Tipo di intervento</label><input class="in" id="i_tipo" list="dl_int" value="${esc(v.tipo||'')}" autocomplete="off" placeholder="Pulizia, condensatori, batteria PRAM…">
   <label class="f">Cosa è stato fatto</label><textarea class="in" id="i_desc" placeholder="Es. sostituiti C1–C12 della scheda analogica, pulito il lettore floppy">${esc(v.desc||'')}</textarea>
-  <details class="more swd" id="i_swd" ${sw?'open':''}><summary>🔁 Scambio di pezzi con un altro oggetto</summary>
-    <label class="f">Con quale oggetto</label><select class="in" id="i_swc"><option value="">— nessuno —</option>${cand.map(x=>`<option value="${x.id}" ${sw&&sw.con===x.id?'selected':''}>${sibIds.has(x.id)?'🧩 ':x.ruolo==='Ricambi'?'🔩 ':''}${esc(x.nome)}${sibTag(x)?' · '+esc(sibTag(x)):''}</option>`).join('')}</select>
+  <details class="more swd" id="i_swd" ${sw?'open':''}><summary>🔁 Scambio di pezzi</summary>
+    <label class="f">Con quale ${U.length?'esemplare o oggetto':'oggetto'}</label><select class="in" id="i_swc"><option value="">— nessuno —</option>${U.length?`<optgroup label="Esemplari di questo oggetto">${U.map((u,i)=>`<option value="u:${u.id}" ${swv==='u:'+u.id?'selected':''}>🧩 n. ${i+1}${unitLab(u,i)!=='n. '+(i+1)?' · '+esc(unitLab(u,i)):''}</option>`).join('')}</optgroup><optgroup label="Altri oggetti">`:''}${cand.map(x=>`<option value="${x.id}" ${swv===x.id?'selected':''}>${x.ruolo==='Ricambi'?'🔩 ':''}${esc(x.nome)}</option>`).join('')}${U.length?'</optgroup>':''}</select>
     <div class="grid2"><div><label class="f">Questo riceve</label><input class="in" id="i_swr" value="${esc(sw?sw.riceve||'':'')}" placeholder="Es. display" autocomplete="off"></div><div><label class="f">L'altro riceve</label><input class="in" id="i_swg" value="${esc(sw?sw.da||'':'')}" placeholder="Es. display rotto" autocomplete="off"></div></div>
-    <p class="note" style="margin:6px 0 0">La stessa voce compare anche nel registro dell'altro oggetto (🧩 = esemplari dello stesso modello, 🔩 = tenuti per ricambi).${sw&&devices.some(x=>x.id===sw.con)?` <a href="#" data-go="${sw.con}">Apri l'altro oggetto</a>`:''}</p></details>
+    <p class="note" style="margin:6px 0 0">La stessa voce compare anche nel registro dell'altro${U.length?' (🧩 = esemplari di questo oggetto':' ('}${U.length?', ':''}🔩 = tenuti per ricambi).${sw&&sw.con!==d.id&&devices.some(x=>x.id===sw.con)?` <a href="#" data-go="${sw.con}">Apri l'altro oggetto</a>`:''}</p></details>
   <label class="f">Promemoria: prossimo intervento (facoltativo)</label><input class="in" type="date" id="i_pross" value="${esc(v.prossimo||'')}">
   <div class="chips" style="margin-top:6px">${[['+3 mesi',91],['+6 mesi',182],['+1 anno',365],['+2 anni',730]].map(([l,n])=>`<button type="button" class="chip" data-plus="${n}">${l}</button>`).join('')}</div>
   <div class="row" style="margin-top:18px"><button class="btn" id="i_save" style="flex:1">Salva</button>${it?'<button class="btn dng" id="i_del">Elimina</button>':''}</div>`;
@@ -1968,20 +1969,23 @@ function openIntervento(d,it,pre={}){
     const done=async msg=>{await saveDev(d);render();toast(msg);goBase(()=>openDetail(d.id))};
     $('#i_save',el).onclick=async()=>{
       const o={data:$('#i_data',el).value||today(),tipo:$('#i_tipo',el).value.trim(),desc:$('#i_desc',el).value.trim(),costo:$('#i_costo',el).value.trim(),prossimo:$('#i_pross',el).value};
-      const other=devices.find(x=>x.id===$('#i_swc',el).value)||null,rv=$('#i_swr',el).value.trim(),gv=$('#i_swg',el).value.trim(),prevSw=it&&it.scambio?Object.assign({},it.scambio):null;
-      if(other){o.scambio={con:other.id,riceve:rv,da:gv,link:prevSw&&prevSw.link||uid()};if(!o.tipo)o.tipo='Scambio di pezzi';if(!o.desc)o.desc=swapDesc(rv,gv,other.nome)}
+      const es=$('#i_es',el)?$('#i_es',el).value:'';
+      const sv=$('#i_swc',el).value,same=sv.startsWith('u:'),ces=same?sv.slice(2):'',other=same?d:(devices.find(x=>x.id===sv)||null),rv=$('#i_swr',el).value.trim(),gv=$('#i_swg',el).value.trim(),prevSw=it&&it.scambio?Object.assign({},it.scambio):null;
+      if(same&&ces===es){toast('Scegli un altro esemplare per lo scambio');return}
+      const meName=es?unitRef(d,es):'«'+d.nome+'»',otName=same?unitRef(d,ces):other?'«'+other.nome+'»':'';
+      if(other){o.scambio={con:other.id,...(ces?{ces}:{}),riceve:rv,da:gv,link:prevSw&&prevSw.link||uid()};if(!o.tipo)o.tipo='Scambio di pezzi';if(!o.desc||(it&&it.scambio&&o.desc===it.desc))o.desc=swapDesc(rv,gv,otName)}
       if(!o.tipo&&!o.desc){toast('Scrivi almeno il tipo o una descrizione');return}
-      d.interventi=d.interventi||[];
-      if(it){Object.assign(it,o);if(!other)delete it.scambio}else d.interventi.push(Object.assign({id:uid()},o));
-      /* la voce gemella nell'altro oggetto (e via da quello di prima, se è cambiato) */
-      if(prevSw&&(!other||prevSw.con!==other.id)){const pv=devices.find(x=>x.id===prevSw.con);if(pv&&pv.interventi){pv.interventi=pv.interventi.filter(x=>!(x.scambio&&x.scambio.link===prevSw.link));await saveDev(pv)}}
-      if(other){const lk=o.scambio.link,po={data:o.data,tipo:'Scambio di pezzi',desc:swapDesc(gv,rv,d.nome),scambio:{con:d.id,riceve:gv,da:rv,link:lk}};other.interventi=other.interventi||[];
-        const tw=other.interventi.find(x=>x.scambio&&x.scambio.link===lk);if(tw)Object.assign(tw,po);else other.interventi.push(Object.assign({id:uid(),costo:''},po));await saveDev(other)}
+      d.interventi=d.interventi||[];let me=it;
+      if(it){Object.assign(it,o);if(!other)delete it.scambio;if(es)it.es=es;else delete it.es}else{me=Object.assign({id:uid()},o,es?{es}:{});d.interventi.push(me)}
+      /* la voce gemella (nell'altro oggetto o nello stesso, per l'altro esemplare); via da quella di prima se è cambiata */
+      if(prevSw&&(!other||prevSw.con!==other.id||(prevSw.ces||'')!==ces)){const pv=devices.find(x=>x.id===prevSw.con);if(pv&&pv.interventi){pv.interventi=pv.interventi.filter(x=>x===me||!(x.scambio&&x.scambio.link===prevSw.link));if(pv!==d)await saveDev(pv)}}
+      if(other){const lk=o.scambio.link,po={data:o.data,tipo:'Scambio di pezzi',desc:swapDesc(gv,rv,meName),scambio:{con:d.id,...(es?{ces:es}:{}),riceve:gv,da:rv,link:lk}};other.interventi=other.interventi||[];
+        const tw=other.interventi.find(x=>x!==me&&x.scambio&&x.scambio.link===lk);if(tw){Object.assign(tw,po);if(ces)tw.es=ces;else delete tw.es}else other.interventi.push(Object.assign({id:uid(),costo:''},po,ces?{es:ces}:{}));if(other!==d)await saveDev(other)}
       if(pre.from){const f=d.interventi.find(x=>x.id===pre.from);if(f)f.fatto=true}
       await done('Intervento salvato');
     };
-    if(it)$('#i_del',el).onclick=async()=>{const pv=it.scambio&&devices.find(x=>x.id===it.scambio.con);if(!await ask(pv?`Eliminare questo intervento? Tolgo anche la voce dello scambio in «${pv.nome}».`:'Eliminare questo intervento?','Elimina',true))return;
-      d.interventi=d.interventi.filter(x=>x!==it);if(pv&&pv.interventi){pv.interventi=pv.interventi.filter(x=>!(x.scambio&&x.scambio.link===it.scambio.link));await saveDev(pv)}await done('Intervento eliminato')};
+    if(it)$('#i_del',el).onclick=async()=>{const pv=it.scambio&&devices.find(x=>x.id===it.scambio.con);if(!await ask(pv?`Eliminare questo intervento? Tolgo anche la voce dello scambio ${pv===d?'dell\'altro esemplare':'in «'+pv.nome+'»'}.`:'Eliminare questo intervento?','Elimina',true))return;
+      d.interventi=d.interventi.filter(x=>x!==it);if(pv&&pv.interventi){pv.interventi=pv.interventi.filter(x=>!(x.scambio&&x.scambio.link===it.scambio.link));if(pv!==d)await saveDev(pv)}await done('Intervento eliminato')};
   }});
 }
 function openDue(){
@@ -1992,7 +1996,7 @@ function openDue(){
       if(b.dataset.apri)return openDetail(b.dataset.apri);
       const [did,iid]=(b.dataset.fatto||b.dataset.rinv).split('|');const d=devices.find(x=>x.id===did);const i=d&&(d.interventi||[]).find(x=>x.id===iid);if(!i)return;
       if(b.dataset.rinv){i.prossimo=addDays(i.prossimo,30);await saveDev(d);render();toast('Rinviato di un mese');history.back();setTimeout(openDue,50);return}
-      if(i.coll)return openCollaudo(d,i.es&&hasUnits(d)?d.esemplari.find(u=>u.id===i.es):null);
+      if(i.coll)return openCollaudo(d,i.es&&hasUnits(d)?d.istanze.find(u=>u.id===i.es):null);
       openIntervento(d,null,{tipo:i.tipo,from:i.id});
     });
   }});
@@ -2161,7 +2165,7 @@ function manTargets(d){
   if(d.wish||['In uso','Ricambi'].includes(d.ruolo)||d.man_freq==='Mai (non serve)'||['part','acc'].includes(kindOf(d.tipologia)))return [];
   const kd=kindOf(d.tipologia),rech=/^Ricaricabile/.test(manBatt(d));
   if(!(kd==='pc'||kd==='tv'||rech))return [];
-  return hasUnits(d)?d.esemplari.map((u,i)=>({d,u,i})):[{d,u:null,i:-1}];
+  return hasUnits(d)?d.istanze.map((u,i)=>({d,u,i})):[{d,u:null,i:-1}];
 }
 /* la ricarica serve solo a una batteria ricaricabile ancora viva: «morta» o «assente» (e i fissi) restano fuori */
 function manState(t){const x=t.u||t.d,c=manCfg(),fr=+t.d.man_freq||c.on,frc=+t.d.man_freq||c.charge,bs=x.batt_stato||t.d.batt_stato||'';
@@ -2181,7 +2185,7 @@ function manHTML(d){if(['part','acc'].includes(kindOf(d.tipologia)))return '';co
   const hist=(d.manutenzioni||[]).slice(-8).reverse();
   return `<div class="sec-t">Manutenzione</div>${manBatt(d)?`<p class="note" style="margin:0 0 6px">Batteria: ${esc(manBatt(d))}${d.batt_stato?' · stato: '+esc(d.batt_stato):''}${/^Tampone/.test(manBatt(d))?' · ⚠️ le batterie tampone col tempo possono perdere: controllala o rimuovila':''}</p>`:''}
     ${rows||'<p class="note">Fuori dal giro (ruolo, tipo o impostazione «Mai»).</p>'}
-    ${hist.length?`<details class="more"><summary>Storico (${(d.manutenzioni||[]).length})</summary><div class="log">${hist.map(m=>`<div class="li"><span class="ld">${fmtD(m.data)}</span><span class="lb"><b>${({on:'⚡ Acceso',charge:'🔋 Caricato',both:'⚡🔋 Acceso e caricato',ko:'✗ Non si accende',batt:'🪫 Batteria: '+String(m.bs||'').toLowerCase()})[m.tipo]||m.tipo}</b>${m.es&&hasUnits(d)?`<small>esemplare n. ${d.esemplari.findIndex(u=>u.id===m.es)+1}</small>`:''}</span></div>`).join('')}</div></details>`:''}`}
+    ${hist.length?`<details class="more"><summary>Storico (${(d.manutenzioni||[]).length})</summary><div class="log">${hist.map(m=>`<div class="li"><span class="ld">${fmtD(m.data)}</span><span class="lb"><b>${({on:'⚡ Acceso',charge:'🔋 Caricato',both:'⚡🔋 Acceso e caricato',ko:'✗ Non si accende',batt:'🪫 Batteria: '+String(m.bs||'').toLowerCase()})[m.tipo]||m.tipo}</b>${m.es&&hasUnits(d)?`<small>esemplare n. ${d.istanze.findIndex(u=>u.id===m.es)+1}</small>`:''}</span></div>`).join('')}</div></details>`:''}`}
 function manBadge(d){const ts=manTargets(d);if(!ts.length)return '';const st=ts.map(manState),on=st.some(x=>x.dueOn),ch=st.some(x=>x.dueCh);
   return on||ch?`<span class="mb">${on?'⚡ da accendere':''}${on&&ch?' · ':''}${ch?'🔋 da caricare':''}</span>`:''}
 function openMaintenance(){
@@ -2201,14 +2205,14 @@ function openMaintenance(){
     draw();
     $('#mon',el).onchange=e=>{only=e.target.checked;draw()};
     el.addEventListener('click',async e=>{const l=e.target.closest('[data-ml]');if(l){luogo=l.dataset.ml;LS.set('rd_man_l',luogo);return draw()}
-      const b=e.target.closest('[data-mg]');if(!b)return;const row=b.closest('[data-mid]'),d=devices.find(x=>x.id===row.dataset.mid);if(!d)return;const u=row.dataset.mu?d.esemplari.find(x=>x.id===row.dataset.mu):null,a=b.dataset.mg;
-      if(a==='ko'){const nm=unitName({d,u,i:u?d.esemplari.indexOf(u):-1}),hasB=!!manBatt(d),tamp=/^Tampone/.test(manBatt(d));
+      const b=e.target.closest('[data-mg]');if(!b)return;const row=b.closest('[data-mid]'),d=devices.find(x=>x.id===row.dataset.mid);if(!d)return;const u=row.dataset.mu?d.istanze.find(x=>x.id===row.dataset.mu):null,a=b.dataset.mg;
+      if(a==='ko'){const nm=unitName({d,u,i:u?d.istanze.indexOf(u):-1}),hasB=!!manBatt(d),tamp=/^Tampone/.test(manBatt(d));
         /* 2.9: la ✗ chiede cosa non va: batteria (aggiorna lo stato nella scheda, resta solo il giro di accensione) o non si accende */
         const opts=[...(hasB&&!tamp?[{ic:'🔋',t:'La batteria non regge',sub:'Si accende con l\'alimentatore ma la batteria tampona e non tiene la carica',bs:'Tampona ma non regge',g:1}]:[]),...(hasB?[{ic:'🪫',t:tamp?'Batteria tampone scarica o morta':'Batteria morta',sub:'Niente più ricariche: resta il giro di accensione',bs:'Morta',g:1}]:[]),{ic:'✗',t:'Non si accende',sub:'Lo segno «Da riparare» con una nota nel registro interventi',dng:1,g:2}];
         const i=opts.length>1?await sheet(`Cosa non va in «${nm}»?`,opts):(await ask(`«${nm}» non si accende? Lo segno «Da riparare» e aggiungo una nota nel registro interventi.`,'Sì, segna')?0:-1);if(i<0)return;
-        if(opts[i].bs){const x=u||d;x.batt_stato=opts[i].bs;if(!u&&hasUnits(d))d.esemplari.forEach(z=>z.batt_stato=opts[i].bs);x.man_on=today();(d.manutenzioni=d.manutenzioni||[]).push(Object.assign({data:today(),tipo:'batt',bs:opts[i].bs},u?{es:u.id}:{}));
+        if(opts[i].bs){const x=u||d;x.batt_stato=opts[i].bs;if(!u&&hasUnits(d))d.istanze.forEach(z=>z.batt_stato=opts[i].bs);x.man_on=today();(d.manutenzioni=d.manutenzioni||[]).push(Object.assign({data:today(),tipo:'batt',bs:opts[i].bs},u?{es:u.id}:{}));
           await saveDev(d);render();draw();buzz('ok');toast(`🔋 Batteria «${opts[i].bs.toLowerCase()}»: niente più ricariche, resta il giro di accensione`,4500);return}
-        manLog(d,u,'ko');(u||d).stato='Da riparare';(d.interventi=d.interventi||[]).push({id:uid(),data:today(),tipo:'Revisione / test',desc:'Giro di manutenzione: non si accende'+(u?` (esemplare n. ${d.esemplari.indexOf(u)+1})`:'')})}
+        manLog(d,u,'ko');(u||d).stato='Da riparare';(d.interventi=d.interventi||[]).push({id:uid(),data:today(),tipo:'Revisione / test',desc:'Giro di manutenzione: non si accende'+(u?` (esemplare n. ${d.istanze.indexOf(u)+1})`:'')})}
       else manLog(d,u,a);
       await saveDev(d);render();draw();buzz('long')});
   }});
@@ -2309,11 +2313,11 @@ const COLL_T={
  part:['Funziona (provato)|su quale computer','Nessun danno visibile']};
 const COLL_E={ok:'✓',ko:'✗',na:'–'};
 const collSum=c=>{const r=c.r||[],n=e=>r.filter(x=>x.e===e).length,ko=r.filter(x=>x.e==='ko');return [n('ok')+' ✓',ko.length?ko.length+' ✗ ('+ko.map(x=>x.t+(x.m?': '+x.m:'')).join(', ')+')':'',n('na')?n('na')+' non applicabili':'',r.filter(x=>!x.e).length?r.filter(x=>!x.e).length+' non provati':''].filter(Boolean).join(' · ')};
-const esLab=(d,id)=>{if(!id||!hasUnits(d))return '';const i=d.esemplari.findIndex(u=>u.id===id);return i<0?'':`esemplare n. ${i+1}${d.esemplari[i].etichetta?' ('+d.esemplari[i].etichetta+')':''}`};
+const esLab=(d,id)=>{if(!id||!hasUnits(d))return '';const i=d.istanze.findIndex(u=>u.id===id);return i<0?'':`esemplare n. ${i+1}${d.istanze[i].etichetta?' ('+d.istanze[i].etichetta+')':''}`};
 const collPlan=(d,u)=>(d.interventi||[]).find(i=>i.coll&&!i.fatto&&(!u||!i.es||i.es===u.id));
 function openCollaudo(d,u,prev){
   const ck=collKind(d),extra=LS.get('rd_coll_x',{})[ck]||[];
-  let unit=prev?(prev.es&&hasUnits(d)?d.esemplari.find(x=>x.id===prev.es):null):(u||null);
+  let unit=prev?(prev.es&&hasUnits(d)?d.istanze.find(x=>x.id===prev.es):null):(u||null);
   const rows=prev?prev.r.map(x=>Object.assign({},x)):[...COLL_T[ck],...extra].map(s=>{const [t,h]=s.split('|');return {t,h:h||'',e:'',m:''}});
   openPage(prev?'Collaudo del '+fmtD(prev.data):'Collaudo',`<p style="margin:0 0 4px;color:var(--mute)">${esc(d.nome)}</p>${!prev&&hasUnits(d)?`<div class="chips" id="cu"></div>`:''}
     <div id="csm" class="note" style="margin:6px 0"></div><div id="crs"></div>
@@ -2321,8 +2325,8 @@ function openCollaudo(d,u,prev){
     <button class="btn sm sec" data-call style="margin:4px 0 8px">✓ Tutti i restanti funzionano</button>
     <label class="f">Note</label><textarea class="in" id="cno" placeholder="Es. provato con alimentatore originale, sistema 10.4.11">${esc(prev?prev.note||'':'')}</textarea>
     <div class="row" style="margin-top:16px"><button class="btn" id="csv" style="flex:1">Salva collaudo</button>${prev?'<button class="btn dng" id="cdl">Elimina</button>':''}</div>`,{mount(el){
-    const drawU=()=>{const c=$('#cu',el);if(c)c.innerHTML=d.esemplari.map((x,i)=>`<button class="chip ${unit===x?'on':''}" data-cu="${x.id}">n. ${i+1}${x.etichetta?' · '+esc(x.etichetta):''}</button>`).join('')};
-    if(!prev&&hasUnits(d)&&!unit)unit=d.esemplari[0];drawU();
+    const drawU=()=>{const c=$('#cu',el);if(c)c.innerHTML=d.istanze.map((x,i)=>`<button class="chip ${unit===x?'on':''}" data-cu="${x.id}">n. ${i+1}${x.etichetta?' · '+esc(x.etichetta):''}</button>`).join('')};
+    if(!prev&&hasUnits(d)&&!unit)unit=d.istanze[0];drawU();
     const draw=()=>{
       $('#crs',el).innerHTML=rows.map((r,i)=>`<div class="crow ${r.e}" data-ci="${i}"><span>${esc(r.t)}${r.h&&!r.m?`<small>${esc(r.h)}</small>`:''}</span><div class="tri"><button data-ce="ok" aria-label="Funziona">✓</button><button data-ce="ko" aria-label="Non funziona">✗</button><button data-ce="na" aria-label="Non applicabile">–</button></div>${r.e==='ko'||r.h||r.m?`<input class="in" data-cm="${i}" value="${esc(r.m||'')}" placeholder="${esc(r.e==='ko'?'Cosa non va?':r.h||'Nota')}">`:''}</div>`).join('');
       const n=e=>rows.filter(r=>r.e===e).length,todo=rows.filter(r=>!r.e).length;
@@ -2331,7 +2335,7 @@ function openCollaudo(d,u,prev){
     el.addEventListener('input',e=>{const m=e.target.closest('[data-cm]');if(m)rows[+m.dataset.cm].m=m.value.trim()});
     el.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='cnv'){e.preventDefault();el.querySelector('[data-cadd]').click()}});
     el.addEventListener('click',async e=>{const t=e.target;
-      const cu=t.closest('[data-cu]');if(cu){unit=d.esemplari.find(x=>x.id===cu.dataset.cu);return drawU()}
+      const cu=t.closest('[data-cu]');if(cu){unit=d.istanze.find(x=>x.id===cu.dataset.cu);return drawU()}
       const ce=t.closest('[data-ce]');if(ce){const r=rows[+ce.closest('[data-ci]').dataset.ci];r.e=r.e===ce.dataset.ce?'':ce.dataset.ce;draw();buzz('tick')
         if(r.e==='ko'){const inp=el.querySelector(`[data-cm="${rows.indexOf(r)}"]`);inp&&inp.focus()}return}
       if(t.closest('[data-call]')){rows.forEach(r=>{if(!r.e)r.e='ok'});return draw()}
@@ -2414,8 +2418,8 @@ function openNewProject(d,replace){
   let unit=null;
   openPage('Nuovo progetto',`<p style="margin:0 0 4px;color:var(--mute)">${esc(d.nome)}</p>${hasUnits(d)?`<label class="f">Su quale esemplare</label><div class="chips" id="nu"></div>`:''}
     <label class="f">Parti da un modello</label><div id="ntp">${tpl.map(([x,i])=>`<button class="res" data-tp="${i}"><b>${esc(x[0])}</b><small>${x[3].length?esc(x[3].join(' · ')):'Nessuna fase: le aggiungi tu'}</small></button>`).join('')}</div>`,{replace,mount(el){
-    const drawU=()=>{const c=$('#nu',el);if(c)c.innerHTML=`<button class="chip ${!unit?'on':''}" data-nu="">Tutti</button>`+d.esemplari.map((x,i)=>`<button class="chip ${unit===x?'on':''}" data-nu="${x.id}">n. ${i+1}${x.etichetta?' · '+esc(x.etichetta):''}</button>`).join('')};drawU();
-    el.addEventListener('click',async e=>{const u=e.target.closest('[data-nu]');if(u){unit=u.dataset.nu?d.esemplari.find(x=>x.id===u.dataset.nu):null;return drawU()}
+    const drawU=()=>{const c=$('#nu',el);if(c)c.innerHTML=`<button class="chip ${!unit?'on':''}" data-nu="">Tutti</button>`+d.istanze.map((x,i)=>`<button class="chip ${unit===x?'on':''}" data-nu="${x.id}">n. ${i+1}${x.etichetta?' · '+esc(x.etichetta):''}</button>`).join('')};drawU();
+    el.addEventListener('click',async e=>{const u=e.target.closest('[data-nu]');if(u){unit=u.dataset.nu?d.istanze.find(x=>x.id===u.dataset.nu):null;return drawU()}
       const b=e.target.closest('[data-tp]');if(!b)return;const [nm,,tipo,fasi]=PROJ_TPL[+b.dataset.tp];
       const p=newProject(d,{titolo:nm==='Progetto libero'?'Restauro':nm,tipo,fasi,es:unit&&unit.id});await saveDev(d);render();openProject(d,p.id,true)});
   }});
@@ -2480,7 +2484,7 @@ function openProject(d,pid,replace){
       if(t.closest('[data-pzm]'))return pickPart(d,async part=>{(p.pezzi=p.pezzi||[]).push({id:uid(),t:part.nome+(part.part_spec?' ('+part.part_spec+')':''),part:part.id,stato:'Arrivato',prezzo:''});await save();history.back()});
       if(t.closest('[data-pg]'))return openGuides(d,p);
       const pv=t.closest('[data-pv]');if(pv){const [k,i]=pv.dataset.pv.split('|');return openViewer(p[k],+i,{onCover:null})}
-      if(t.closest('[data-pcol]'))return openCollaudo(d,p.es&&hasUnits(d)?d.esemplari.find(u=>u.id===p.es):null);
+      if(t.closest('[data-pcol]'))return openCollaudo(d,p.es&&hasUnits(d)?d.istanze.find(u=>u.id===p.es):null);
       if(t.closest('[data-pdel]')){if(!await ask(`Eliminare il progetto «${p.titolo}»? Fasi, pezzi, foto e tempi andranno persi.`,'Elimina',true))return;if(timerGet()&&timerGet().pid===p.id)LS.set('rd_timer',null);d.progetti=d.progetti.filter(x=>x!==p);await save();toast('Progetto eliminato');return history.back()}
       if(t.closest('[data-pend]'))return endProject(d,p,draw);
     });
@@ -2539,11 +2543,11 @@ async function endProject(d,p,redraw){
   await saveDev(d);
   if((p.dopo||[]).length&&await ask(`Aggiungo ${p.dopo.length===1?'la foto':'le '+p.dopo.length+' foto'} «dopo» alla galleria di «${d.nome}»?`,'Aggiungi')){d.foto=[...(d.foto||[]),...p.dopo.filter(f=>!(d.foto||[]).includes(f))];if(!d.thumb&&d.foto.length)d.thumb=await shrink(d.foto[0],180,.75);await saveDev(d)}
   render();toast('Progetto concluso 🎉 e scritto nel registro interventi',3200);
-  if(await ask('Fai subito il collaudo finale?','🧪 Collaudo'))return openCollaudo(d,p.es&&hasUnits(d)?d.esemplari.find(u=>u.id===p.es):null);
+  if(await ask('Fai subito il collaudo finale?','🧪 Collaudo'))return openCollaudo(d,p.es&&hasUnits(d)?d.istanze.find(u=>u.id===p.es):null);
   redraw&&redraw()}
 /* ---- elenchi del laboratorio ---- */
 function toTest(){const out=[];for(const d of devices){if(d.wish||d.ruolo==='In uso'||d.montato_su)continue;
-  if(hasUnits(d))d.esemplari.forEach((u,i)=>{if(u.stato==='Da testare')out.push({d,u})});else if(d.stato==='Da testare')out.push({d,u:null})}return out}
+  if(hasUnits(d))d.istanze.forEach((u,i)=>{if(u.stato==='Da testare')out.push({d,u})});else if(d.stato==='Da testare')out.push({d,u:null})}return out}
 const shopList=()=>allProjects().filter(({p})=>p.stato!=='Finito').flatMap(({d,p})=>(p.pezzi||[]).filter(z=>['Da comprare','Ordinato'].includes(z.stato)).map(z=>({d,p,z})));
 function projRow({d,p}){const pr=projProg(p),tm=timerGet(),run=tm&&tm.pid===p.id,tot=pzTot(p);
   return `<button class="pj" data-op="${d.id}|${p.id}"><div class="th">${(p.dopo||[])[0]&&p.stato==='Finito'?`<img src="${p.dopo[0]}" alt="">`:d.thumb?`<img src="${d.thumb}" alt="">`:icon(d)}</div><div class="pi"><b>${run?'⏱ ':''}${esc(p.titolo)}</b><small>${esc([d.nome+(p.es?' · '+esLab(d,p.es):''),pr.t?pr.n+'/'+pr.t+' fasi':'',p.min?hm(p.min):'',tot?eur2(tot):'',projBlocked(p)&&p.stato!=='Finito'?'🛒 pezzi da prendere':''].filter(Boolean).join(' · '))}</small>${pr.t&&p.stato!=='Finito'?`<div class="pbar"><i style="width:${pr.n/pr.t*100}%"></i></div>`:''}</div></button>`}
@@ -2581,8 +2585,8 @@ function openLab(tab='prog'){
       const go=t.closest('[data-go]');if(go)return openDetail(go.dataset.go);
       if(t.closest('[data-lnew]'))return pickDevice('Per quale oggetto?',devices.filter(x=>!x.wish).sort((a,b)=>String(a.nome).localeCompare(b.nome,'it')),d=>openNewProject(d,true));
       const op=t.closest('[data-op]');if(op){const [di,pi]=op.dataset.op.split('|');return openProject(devices.find(x=>x.id===di),pi)}
-      const oc=t.closest('[data-oc]');if(oc){const [di,ui]=oc.dataset.oc.split('|'),d=devices.find(x=>x.id===di);return openCollaudo(d,ui&&hasUnits(d)?d.esemplari.find(u=>u.id===ui):null)}
-      const opl=t.closest('[data-opl]');if(opl){const [di,ui]=opl.dataset.opl.split('|'),d=devices.find(x=>x.id===di);return openPlanColl(d,ui&&hasUnits(d)?d.esemplari.find(u=>u.id===ui):null)}
+      const oc=t.closest('[data-oc]');if(oc){const [di,ui]=oc.dataset.oc.split('|'),d=devices.find(x=>x.id===di);return openCollaudo(d,ui&&hasUnits(d)?d.istanze.find(u=>u.id===ui):null)}
+      const opl=t.closest('[data-opl]');if(opl){const [di,ui]=opl.dataset.opl.split('|'),d=devices.find(x=>x.id===di);return openPlanColl(d,ui&&hasUnits(d)?d.istanze.find(u=>u.id===ui):null)}
       const sz=t.closest('[data-sz]');if(sz){const [di,pi,zi]=sz.dataset.sz.split('|'),d=devices.find(x=>x.id===di),p=d.progetti.find(x=>x.id===pi),z=p.pezzi.find(x=>x.id===zi);await pzNext(d,p,z);return draw()}
       if(t.closest('[data-sshare]')){const txt='Lista della spesa RDDC\n'+shopList().map(({d,p,z})=>`${z.stato==='Ordinato'?'[ordinato] ':'☐ '}${z.t}${+z.qta>1?' ×'+z.qta:''}${z.prezzo?' – '+eur2(z.prezzo):''} (${d.nome})`).join('\n');
         try{if(navigator.share){await navigator.share({title:'Lista della spesa',text:txt});return}}catch(er){if(er&&er.name==='AbortError')return}
@@ -2624,7 +2628,7 @@ function labStats(){
   const byT=new Map();ap.forEach(({p})=>{const t=p.tipo||'Riparazione',r=byT.get(t)||{n:0,min:0,eur:0};r.n++;r.min+=p.min||0;r.eur+=pzTot(p);byT.set(t,r)});
   const ko=new Map();cs.forEach(({c})=>(c.r||[]).filter(x=>x.e==='ko').forEach(x=>ko.set(x.t,(ko.get(x.t)||0)+1)));
   const work=new Map();ap.forEach(({d,p})=>{const r=work.get(d.id)||{d,min:0,eur:0};r.min+=p.min||0;work.set(d.id,r)});ints.forEach(({d,i})=>{const r=work.get(d.id)||{d,min:0,eur:0};r.eur+=parseFloat(i.costo)||0;work.set(d.id,r)});
-  const st=new Map();L.filter(d=>d.ruolo!=='In uso'&&!d.montato_su).forEach(d=>(hasUnits(d)?d.esemplari.map(u=>u.stato):[d.stato]).forEach(s=>st.set(s||'Non indicato',(st.get(s||'Non indicato')||0)+1)));
+  const st=new Map();L.filter(d=>d.ruolo!=='In uso'&&!d.montato_su).forEach(d=>(hasUnits(d)?d.istanze.map(u=>u.stato):[d.stato]).forEach(s=>st.set(s||'Non indicato',(st.get(s||'Non indicato')||0)+1)));
   const order=[...STATI,'Non indicato'];
   const tile=(a,b)=>`<div class="tile"><small>${a}</small><b>${b}</b></div>`;
   let h=`<div class="tiles">${tile('Progetti finiti',`${fin.length} di ${ap.length}`)}${tile('Tempo di lavoro',hm(mins))}${tile('Spesa in pezzi',eur2(pz))}${tile('Spesa nel registro',eur2(spInt))}${tile('Collaudi',`${cs.length}${cs.length?` · ${Math.round(okC/cs.length*100)}% ok`:''}`)}${tile('Durata media',dur.length?`${Math.round(dur.reduce((s,x)=>s+x,0)/dur.length)} giorni`:'—')}</div>`;
@@ -2940,7 +2944,7 @@ async function labelRead(dataUrl,onStep){
     if(!Object.keys(r.o).some(k=>['marca','nome','modello','emc','identifier','seriale','ordine'].includes(k)&&r.o[k]))throw new AppErr('vuoto','etichetta non leggibile',{model:m});return r})}
 /* stima del valore di mercato: vendite concluse e annunci, con le fonti */
 async function valueEstimate(d,onStep){
-  const what=[d.marca,d.nome,d.modello&&`(${d.modello})`].filter(Boolean).join(' '),ctx=[d.stato&&'stato: '+d.stato,d.condizione&&'estetica: '+d.condizione,d.scatola&&'scatola: '+d.scatola,hasUnits(d)&&`${d.esemplari.length} esemplari (stima per uno)`].filter(Boolean).join('; ');
+  const what=[d.marca,d.nome,d.modello&&`(${d.modello})`].filter(Boolean).join(' '),ctx=[d.stato&&'stato: '+d.stato,d.condizione&&'estetica: '+d.condizione,d.scatola&&'scatola: '+d.scatola,hasUnits(d)&&`${d.istanze.length} esemplari (stima per uno)`].filter(Boolean).join('; ');
   const prompt=`Sei un esperto del mercato dell'elettronica vintage e da collezione. Stima il valore di mercato attuale in Italia/Europa, in euro, di questo oggetto usato:
 «${what}»${ctx?`
 Condizioni: ${ctx}`:''}
@@ -3264,67 +3268,103 @@ function openVersion(sha,when){
 const mainDevices=()=>devices.filter(x=>!x.wish&&!['acc','part'].includes(kindOf(x.tipologia))).sort((a,b)=>String(a.nome).localeCompare(b.nome,'it'));
 const devOpts=sel=>`<option value="">— nessuno —</option>`+mainDevices().map(x=>`<option value="${x.id}" ${x.id===sel?'selected':''}>${esc(x.nome)}${x.anno?' ('+x.anno+')':''}${x.luogo?' · '+esc(x.luogo):''}</option>`).join('');
 function cloneOne(a,extra){const c=JSON.parse(JSON.stringify(a));Object.keys(c).forEach(k=>k[0]==='_'&&delete c[k]);return Object.assign(c,{id:uid(),creato:Date.now(),seriale:'',interventi:[],quantita:1},extra)}
-/* ===== esemplari: più pezzi identici, ognuno con i suoi dati (funzionamento, estetica, scatola, seriale, luogo) ===== */
-const UNIT_KEYS=['stato','condizione','scatola','seriale','quantita'];
-const hasUnits=d=>Array.isArray(d&&d.esemplari)&&d.esemplari.length>0;
-function unitsSummary(d){const c=new Map();d.esemplari.forEach(u=>{const s=(u.stato||'stato ?').toLowerCase();c.set(s,(c.get(s)||0)+1)});return [...c].map(([s,n])=>n+' '+s).join(', ')}
-function unitFrom(o,keepSerial){return {id:uid(),etichetta:'',collegato:keepSerial?o.collegato||'':'',batt_stato:o.batt_stato||'',man_on:o.man_on||'',man_charge:o.man_charge||'',stato:o.stato||'',condizione:o.condizione||'',scatola:o.scatola||'',seriale:keepSerial?o.seriale||'':'',luogo:o.luogo||'',acq_prezzo:keepSerial?o.acq_prezzo||'':'',note:''}}
-function syncUnits(d){if(!hasUnits(d))return;d.quantita=d.esemplari.length;const ls=[...new Set(d.esemplari.map(u=>u.luogo||''))];if(ls.length===1&&ls[0]&&ls[0]!==(d.luogo||''))setLuogo(d,ls[0])}
-/* ===== 2.28: esemplari = oggetti fratelli. Ogni pezzo fisico è un oggetto completo (colore, memoria, foto, 3D, stato, interventi propri);
-   i fratelli hanno lo stesso campo «serie». Nell'elenco formano una pila, nella scheda si passa dall'uno all'altro ===== */
-const sibsOf=d=>d&&d.serie?devices.filter(x=>x.serie===d.serie&&x.id!==d.id):[];
-const groupOf=d=>[d,...sibsOf(d)].sort((a,b)=>(a.creato||0)-(b.creato||0)||String(a.id).localeCompare(b.id));
-/* cosa distingue un fratello dagli altri: il suo nome di riconoscimento, oppure colore, memoria, stato, luogo (quelli che cambiano) */
-function sibTag(d,G){G=G||groupOf(d);if(G.length<2)return '';if(d.etichetta)return d.etichetta;const ks=[];
-  for(const k of ['colore','storage','stato','luogo']){if(new Set(G.map(x=>x[k]||'')).size<2)continue;ks.push(k);if(new Set(G.map(x=>ks.map(q=>x[q]||'').join('|'))).size===G.length)break}
-  return ks.map(k=>d[k]).filter(Boolean).join(' · ')||'n. '+(G.indexOf(d)+1)}
-/* campi del pezzo (non si copiano su un nuovo esemplare) e campi del modello (si possono aggiornare per tutti) */
-const PIECE_KEYS=['seriale','stato','condizione','scatola','colore','colore_hex','storage','acq_anno','acq_mese','acq_prezzo','valore','valori','foto','thumb','scontorno','m3d','m3d2','mu_k','interventi','collaudi','progetti','manutenzioni','allegati','prestito','prestiti','spostamenti','ruoli','note','etichetta','batt_stato','man_on','man_charge','man_batt','verificato','ignoti','esemplari','collegato','montato_su','montato_il'];
-const MODEL_KEYS=['nome','marca','linea','tipologia','anno','modello','emc','identifier','ordine','intro','discontinued','cpu','ram','gpu','display','os_orig','os_max','connettivita','porte','batteria','dimensioni','peso','prezzo','descrizione','descrizione_orig','fonte','specs','m3cm','tv_pollici','tv_tubo','tv_formato','tv_standard','tv_freq','tv_ingressi','tv_audio','tv_televideo','tv_telecomando','tv_canali','tv_telaio','tv_consumo','acc_compat','acc_connettore','acc_uscita','acc_ingresso','acc_lunghezza','part_cat','part_spec','part_compat'];
-const plainCopy=d=>{const c=JSON.parse(JSON.stringify(d));Object.keys(c).forEach(k=>(k[0]==='_'||k==='fts'||k==='modificato')&&delete c[k]);return c};
-/* conversione degli esemplari della versione precedente: id ricavati dai dati (uguali su tutti i telefoni), ripetuta finché ne arrivano */
-const UNIT_PIECE=['stato','condizione','scatola','seriale','luogo','acq_prezzo','collegato','batt_stato','man_on','man_charge'];
-async function normUnits(){const del=deletedMap();let n=0;
-  for(const d of devices.filter(hasUnits)){const U=d.esemplari,serie=d.serie||hashId('serie|'+d.id),strip=x=>{const y=Object.assign({},x);delete y.es;return y};
-    const of=(k,u)=>(d[k]||[]).filter(x=>x&&x.es===u.id);
-    for(let i=1;i<U.length;i++){const u=U[i],id=hashId('es|'+d.id+'|'+u.id),mv={};
-      for(const k of ['collaudi','progetti','manutenzioni','interventi']){mv[k]=of(k,u);if(mv[k].length)d[k]=d[k].filter(x=>!mv[k].includes(x))}
-      if(devices.some(x=>x.id===id)||del.has(id))continue;
-      const c=plainCopy(d);for(const k of ['esemplari','interventi','collaudi','progetti','manutenzioni','valori','allegati','prestito','prestiti','spostamenti','ruoli','ignoti','verificato'])delete c[k];
-      for(const k of UNIT_PIECE)c[k]=u[k]||'';Object.assign(c,{id,serie,quantita:1,note:u.note||'',etichetta:u.etichetta||'',creato:(d.creato||0)+i});
-      for(const k of ['collaudi','progetti','manutenzioni','interventi'])if(mv[k].length)c[k]=mv[k].map(strip);
-      await saveDev(c);n++}
-    const u0=U[0]||{};for(const k of UNIT_PIECE){if(u0[k])d[k]=u0[k];else if(k!=='luogo'&&k!=='acq_prezzo')delete d[k]}
-    if(u0.note)d.note=[d.note,u0.note].filter(Boolean).join('\n');if(u0.etichetta)d.etichetta=u0.etichetta;
-    for(const k of ['collaudi','progetti','manutenzioni','interventi'])if(d[k])d[k]=d[k].map(x=>x&&x.es?strip(x):x);
-    if(U.length>1)d.serie=serie;d.quantita=1;delete d.esemplari;await saveDev(d);n++}
+/* ===== 2.30: esemplari dentro l'oggetto (campo «istanze»): una sola voce nell'elenco e una piccola scheda per esemplare.
+   Ognuno ha colore, memoria, stato, batteria, accensione e carica, prezzo pagato, valore, seriale, scatola, luogo, «va con», estetica, note e foto propri;
+   i dati del modello (nome, anno, processore, specifiche, descrizione…) e il modello 3D sono in comune ===== */
+const UNIT_KEYS=['stato','condizione','scatola','seriale','quantita','colore','colore_hex','storage','batt_stato','man_on','man_charge'];/* sull'oggetto nascosti quando ci sono esemplari */
+const UNIT_OWN=['etichetta','colore','colore_hex','storage','stato','condizione','scatola','seriale','luogo','collegato','batt_stato','man_on','man_charge','acq_prezzo','valore','note'];
+const UNIT_FIELDS=[['etichetta','Per riconoscerlo (facoltativo)','text','Es. quello con la scatola'],['colore','Colore','color'],['storage','Memoria','text','Es. 32 GB'],['stato','Stato','stato'],['batt_stato','Batteria','batt'],['man_on','Ultima accensione','date'],['man_charge','Ultima carica','date'],['acq_prezzo','Pagato (€)','number'],['valore','Valore (€)','number'],['seriale','Numero di serie','text'],['scatola','Scatola / accessori','scatola'],['luogo','Luogo','luogo'],['collegato','Va con','link'],['condizione','Condizione estetica','area','Graffi, ingiallimento, crepe…'],['note','Note','area','Difetti, riparazioni, provenienza…']];
+const hasUnits=d=>Array.isArray(d&&d.istanze)&&d.istanze.length>0;
+function unitsSummary(d){const c=new Map();d.istanze.forEach(u=>{const s=(u.stato||'stato ?').toLowerCase();c.set(s,(c.get(s)||0)+1)});return [...c].map(([s,n])=>n+' '+s).join(', ')}
+const unitLab=(u,i)=>u.etichetta||[u.colore,u.storage].filter(Boolean).join(' · ')||'n. '+(i+1);
+const unitDots=d=>hasUnits(d)?d.istanze.slice(0,6).map(u=>`<i class="sw" style="--c:${esc(colHex(u)||'transparent')}"></i>`).join(''):'';
+/* nuovo esemplare con i dati del pezzo presi dall'oggetto (keep: anche seriale, estetica, note…) */
+function unitFrom(o,keep){const u={id:uid()};for(const k of ['colore','colore_hex','storage','stato','batt_stato','man_on','man_charge','luogo'])if(o[k])u[k]=o[k];if(keep)for(const k of ['etichetta','condizione','scatola','seriale','collegato','note','acq_prezzo','valore'])if(o[k])u[k]=o[k];return u}
+/* quantità, luogo comune e somme di pagato e valore sull'oggetto (così statistiche e totali restano giusti) */
+function syncUnits(d){if(!hasUnits(d))return;const U=d.istanze;d.quantita=U.length;const ls=[...new Set(U.map(u=>u.luogo||''))];if(ls.length===1&&ls[0]&&ls[0]!==(d.luogo||''))setLuogo(d,ls[0]);
+  const sum=k=>{const v=U.filter(u=>u[k]!==''&&u[k]!=null&&isFinite(+u[k]));return v.length?String(Math.round(v.reduce((s,u)=>s+(+u[k]),0)*100)/100):null};const p=sum('acq_prezzo');if(p!=null)d.acq_prezzo=p;const v=sum('valore');if(v!=null)d.valore=v}
+/* torna a un oggetto solo: i dati del pezzo rimasto passano all'oggetto */
+function unitsCollapse(d){const u=hasUnits(d)?d.istanze[0]:null;if(u){for(const k of UNIT_OWN.filter(k=>!['etichetta','acq_prezzo','valore'].includes(k))){if(u[k])d[k]=u[k];else if(UNIT_KEYS.includes(k))delete d[k]}
+    if(u.acq_prezzo)d.acq_prezzo=u.acq_prezzo;if(u.valore)d.valore=u.valore;if(u.foto&&u.foto.length){d.foto=[...u.foto,...(d.foto||[])];if(u.thumb)d.thumb=u.thumb}}delete d.istanze;d.quantita=1}
+/* compatibilità: niente più gruppi di oggetti fratelli (2.28–2.29) */
+const sibsOf=()=>[],groupOf=d=>[d],sibTag=()=>'';
+/* conversione: vecchi esemplari, oggetti fratelli e quantità > 1 diventano esemplari dentro l'oggetto.
+   Id ricavati dai dati (due telefoni che convertono ottengono lo stesso risultato), ripetuta finché arriva qualcosa da convertire */
+async function normUnits(){let n=0;
+  for(const d of devices.slice()){const E=d['esemplari'];if(!Array.isArray(E))continue;if(E.length>1&&!hasUnits(d))d.istanze=E.map(u=>Object.assign({},u));delete d['esemplari'];syncUnits(d);await saveDev(d);n++}
+  const G=new Map();devices.forEach(d=>{if(d.serie){if(!G.has(d.serie))G.set(d.serie,[]);G.get(d.serie).push(d)}});
+  for(const L of G.values()){L.sort((a,b)=>(a.creato||0)-(b.creato||0)||String(a.id).localeCompare(b.id));const main=L[0];
+    /* un fratello con un suo modello 3D resta un oggetto a sé, così il modello non si perde */
+    const M=L.filter(x=>x===main||!(x.m3d&&!(main.m3d&&main.m3d.data===x.m3d.data)));
+    if(M.length<2||main.wish){for(const x of L){delete x.serie;await saveDev(x)}n++;continue}
+    const U=M.map(x=>{const u={id:x.id};for(const k of UNIT_OWN)if(x[k]!=null&&x[k]!=='')u[k]=x[k];if(x!==main&&x.foto&&x.foto.length&&JSON.stringify(x.foto)!==JSON.stringify(main.foto||[])){u.foto=x.foto.slice();if(x.thumb)u.thumb=x.thumb}return u});
+    for(const x of M.slice(1)){for(const k of ['interventi','collaudi','progetti','manutenzioni','allegati'])if((x[k]||[]).length)main[k]=[...(main[k]||[]),...x[k].map(r=>k==='allegati'?r:Object.assign({},r,{es:r.es||x.id}))];
+      if(x.tags)main.tags=[...new Set([...(main.tags||[]),...x.tags])];for(const a of devices.filter(y=>y.collegato===x.id)){a.collegato=main.id;await saveDev(a)}}
+    for(const k of ['interventi','collaudi','progetti','manutenzioni'])if(main[k])main[k]=main[k].map(r=>r.es?r:Object.assign({},r,{es:main.id}));
+    main.istanze=U;delete main.serie;syncUnits(main);await saveDev(main);
+    for(const x of M.slice(1)){await DB.del(x.id);markDeleted(x.id);devices=devices.filter(y=>y!==x)}
+    for(const x of L.filter(x=>!M.includes(x))){delete x.serie;await saveDev(x)}n++}
+  for(const d of devices){if(d.wish||hasUnits(d)||kindOf(d.tipologia)==='part')continue;const q=parseInt(d.quantita,10)||1;if(q<2||q>30)continue;
+    d.istanze=Array.from({length:q},(_,i)=>Object.assign(unitFrom(d,i===0),{id:hashId('q|'+d.id+'|'+i)}));syncUnits(d);await saveDev(d);n++}
   if(n)render();return n}
-/* unisce più oggetti (e i loro gruppi) nello stesso gruppo */
-async function linkSibs(L){const s=L.map(x=>x.serie).find(Boolean)||uid(),old=new Set(L.map(x=>x.serie).filter(Boolean));
-  for(const x of devices)if((L.includes(x)||(x.serie&&old.has(x.serie)))&&x.serie!==s){x.serie=s;await saveDev(x)}render();return s}
-/* nuovo esemplare: i dati del modello sì, quelli del pezzo no (colore, memoria, foto, 3D, stato… si inseriscono) */
-async function addSibling(d){if(!d.serie){d.serie=uid();await saveDev(d)}const c=plainCopy(d);for(const k of PIECE_KEYS)delete c[k];
-  Object.assign(c,{id:uid(),serie:d.serie,quantita:1,creato:Date.now()});openForm(c,{fromLookup:true});toast('Nuovo esemplare: indica colore, memoria, stato e foto, poi salva',4500)}
-/* «Quantità 4» di pezzi identici → 4 oggetti fratelli con le stesse foto (poi si cambia quello che li distingue) */
-async function splitToSibs(d){const n=parseInt(d.quantita,10)||1;if(n<2)return;
-  if(!await ask(`Dividere «${d.nome}» in ${n} esemplari? Ognuno diventa un oggetto con colore, memoria, foto, 3D, stato e interventi propri.`,'Dividi'))return;
-  d.serie=d.serie||uid();d.quantita=1;await saveDev(d);
-  for(let i=1;i<n;i++){const c=plainCopy(d);for(const k of ['interventi','collaudi','progetti','manutenzioni','valori','allegati','prestito','prestiti','spostamenti','ruoli','seriale','note','etichetta'])delete c[k];Object.assign(c,{id:uid(),creato:Date.now()+i});await saveDev(c)}
-  render();toast(`${n} esemplari: tocca i pallini in alto per completare ognuno`,4500);openDetail(d.id,true)}
-function pickSibling(d){const nrm=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,''),kd=kindOf(d.tipologia);
-  const score=x=>(nrm(x.modello)&&nrm(x.modello)===nrm(d.modello)?4:0)+(nrm(x.nome)===nrm(d.nome)?3:0)+(x.linea&&x.linea===d.linea?2:0)+(kindOf(x.tipologia)===kd?1:0);
-  const L=devices.filter(x=>!x.wish&&x.id!==d.id&&!(d.serie&&x.serie===d.serie)).sort((a,b)=>score(b)-score(a)||String(a.nome).localeCompare(b.nome,'it'));
-  openPage('Collega un altro esemplare',`<p class="note" style="margin-top:0">Scegli un pezzo che hai già dello stesso modello di «${esc(d.nome)}»: restano oggetti completi, nella collezione diventano una pila.</p><input class="in" id="sq" placeholder="Cerca…" autocomplete="off"><div id="sl"></div>`,{mount(el){
-    const draw=()=>{const q=$('#sq',el).value.trim().toLowerCase();$('#sl',el).innerHTML=L.filter(x=>!q||x._i.includes(q)).slice(0,40).map(x=>`<button class="res" data-sj="${x.id}"><b>${esc(x.nome)}</b><small>${esc([x.tipologia,x.anno,x.colore,x.storage,x.luogo,groupOf(x).length>1?'già in un gruppo di '+groupOf(x).length:''].filter(Boolean).join(' · '))}</small></button>`).join('')||'<p class="note">Nessun oggetto</p>'};
-    draw();$('#sq',el).oninput=draw;el.addEventListener('click',async e=>{const b=e.target.closest('[data-sj]');if(!b)return;const x=devices.find(y=>y.id===b.dataset.sj);if(!x)return;await linkSibs([d,x]);hap.thud(.5);toast(`«${x.nome}» è un esemplare di «${d.nome}»`);goBase(()=>openDetail(d.id))})}})}
-/* selettore in cima alla scheda: un pallino per esemplare */
-function sibPills(d){if(d.wish)return '';const G=groupOf(d);if(G.length<2)return '';
-  return `<div class="sibs" role="tablist" aria-label="Esemplari">${G.map(x=>`<button class="sib ${x===d?'on':''}" data-sib="${x.id}" role="tab" aria-selected="${x===d}">${x.thumb?`<img src="${x.thumb}" alt="">`:''}<i class="sw" style="--c:${esc(colHex(x)||'transparent')}"></i><span>${esc(sibTag(x,G))}</span></button>`).join('')}</div>`}
-function sibsHTML(d){if(d.wish)return '';const G=groupOf(d);
-  if(G.length<2){const n=+d.quantita>1&&!['acc','part'].includes(kindOf(d.tipologia))?+d.quantita:0;
-    return `<div class="sec-t">Esemplari</div><p class="note" style="margin-bottom:8px">Hai altri pezzi dello stesso modello? Ognuno diventa un oggetto completo (colore, memoria, foto, 3D, stato e interventi propri) e nella collezione si vedono come una pila; i dati del modello si aggiornano per tutti insieme.</p><div class="row" style="flex-wrap:wrap;gap:6px">${n?`<button class="btn sm sec" data-sibsplit>✂️ Dividi in ${n} esemplari</button>`:''}<button class="btn sm sec" data-sibadd>＋ Aggiungi un esemplare</button><button class="btn sm sec" data-sibjoin>🔗 Collega un pezzo che hai già</button></div>`}
-  const c=new Map();G.forEach(x=>{const st=(x.stato||'stato ?').toLowerCase();c.set(st,(c.get(st)||0)+1)});
-  return `<div class="sec-t">Esemplari (${G.length}) · ${esc([...c].map(([st,k])=>k+' '+st).join(', '))}</div>${G.map(x=>card(x).replace('<div class="card"',`<div class="card${x===d?' sibme':''}"`)).join('')}<div class="row" style="flex-wrap:wrap;gap:6px;margin-top:6px"><button class="btn sm sec" data-sibadd>＋ Aggiungi esemplare</button><button class="btn sm sec" data-sibjoin>🔗 Collega un altro pezzo</button><button class="btn sm sec" data-sibleave>Togli questo dal gruppo</button></div>`}
+/* ---- nella scheda: piccole schede per passare da un esemplare all'altro, e i dati di quello scelto ---- */
+const USEL={};
+const unitSel=d=>hasUnits(d)?(d.istanze.find(u=>u.id===USEL[d.id])||d.istanze[0]):null;
+function unitTabs(d){if(d.wish||!hasUnits(d))return '';const s=unitSel(d);
+  return `<div class="utabs" role="tablist" aria-label="Esemplari">${d.istanze.map((u,i)=>{const im=u.thumb||(u.foto||[])[0],lb=unitLab(u,i);return `<button class="utab ${u===s?'on':''}" data-ut="${u.id}" role="tab" aria-selected="${u===s}">${im?`<img src="${im}" alt="">`:''}<i class="sw" style="--c:${esc(colHex(u)||'transparent')}"></i><span><b>n. ${i+1}</b>${lb!=='n. '+(i+1)?' '+esc(lb):''}</span></button>`}).join('')}<button class="utab add" data-unit-add aria-label="Aggiungi un esemplare">＋</button></div>`}
+function unitsHTML(d){if(d.wish)return '';
+  if(!hasUnits(d))return ['part'].includes(kindOf(d.tipologia))?'':`<div class="sec-t">Esemplari</div><p class="note" style="margin-bottom:8px">Hai più pezzi di questo modello? Aggiungi un esemplare (o indica la quantità nel modulo): resta una sola voce nell'elenco e per ogni pezzo segni colore, memoria, stato, batteria, accensione, prezzo pagato, valore e foto.</p><button class="btn sm sec" data-unit-add>＋ Aggiungi un secondo esemplare</button>`;
+  const u=unitSel(d),i=d.istanze.indexOf(u),sn=u.seriale?decodeSerial(u.seriale,d.anno):null,eur=v=>'€ '+(+v).toLocaleString('it'),va=u.collegato&&devices.find(x=>x.id===u.collegato);
+  const rows=[['Colore',u.colore?`<span style="display:inline-flex;gap:7px;align-items:center"><i class="sw" style="--c:${esc(colHex(u)||'transparent')};width:16px;height:16px"></i>${esc(u.colore)}</span>`:''],['Memoria',esc(u.storage||'')],['Stato',esc(u.stato||'')],['Batteria',esc(u.batt_stato||'')],['Ultima accensione',u.man_on?fmtD(u.man_on):''],['Ultima carica',u.man_charge?fmtD(u.man_charge):''],['Pagato',u.acq_prezzo!==undefined&&u.acq_prezzo!==''?eur(u.acq_prezzo):''],['Valore',u.valore!==undefined&&u.valore!==''?eur(u.valore):''],['Numero di serie',u.seriale?esc(u.seriale)+(sn&&sn.quando?` <small style="color:var(--mute)">· ${esc(sn.quando)}</small>`:''):''],['Scatola / accessori',esc(u.scatola||'')],['Luogo',esc(u.luogo||'')],['Va con',va?`<a href="#" data-go="${va.id}">${esc(va.nome)}</a>`:''],['Estetica',esc(u.condizione||'')],['Note',esc(u.note||'')]].filter(r=>r[1]);
+  return `<div class="sec-t">Esemplare n. ${i+1} di ${d.istanze.length}${u.etichetta?' · '+esc(u.etichetta):''}</div><p class="note" style="margin:0 0 6px">${esc(unitsSummary(d))}</p>${rows.length?`<div class="kv ukv">${rows.map(([a,b])=>`<div>${a}</div><div>${b}</div>`).join('')}</div>`:'<p class="note">Nessun dato per questo esemplare: tocca «Modifica esemplare».</p>'}
+  <div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px"><button class="btn sm" data-unit="${u.id}">✎ Modifica esemplare</button>${['part','acc'].includes(kindOf(d.tipologia))?'':`<button class="btn sm sec" data-mon="${u.id}">⚡ Acceso oggi</button>`}<button class="btn sm sec" data-unit-add>＋ Aggiungi esemplare</button></div>`}
+/* un esemplare in più: quando l'oggetto non ne ha, il primo prende i dati del pezzo dell'oggetto */
+function addUnit(d){if(!hasUnits(d))d.istanze=[unitFrom(d,true)];const s=unitSel(d),u={id:uid()};if(s&&s.luogo)u.luogo=s.luogo;openUnit(d,u,true)}
+/* modulo del singolo esemplare */
+function unitFieldHTML(k,l,t,v,ph){v=v==null?'':v;
+  if(t==='stato')return `<label class="f">${l}</label><select class="in" data-uf="${k}"><option value="">—</option>${[...new Set([...STATI,v].filter(Boolean))].map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
+  if(t==='batt')return `<label class="f">${l}</label><select class="in" data-uf="${k}"><option value="">—</option>${BATT_ST.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
+  if(t==='scatola')return `<label class="f">${l}</label><select class="in" data-uf="${k}"><option value="">—</option>${['Sì','No','Parziale'].map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select>`;
+  if(t==='link')return `<label class="f">${l}</label><select class="in" data-uf="${k}">${devOpts(v)}</select>`;
+  if(t==='area')return `<label class="f">${l}</label><textarea class="in" data-uf="${k}" placeholder="${esc(ph||'')}">${esc(v)}</textarea>`;
+  if(t==='color')return `<label class="f">${l}</label><div class="row"><span class="swbig ${v?'':'none'}" data-ufsw style="--c:${esc(nameHex(v)||'transparent')}"></span><input class="in" data-uf="${k}" list="dl_ucol" value="${esc(v)}" autocomplete="off" placeholder="Es. Blu, Argento, Giallo"></div>`;
+  return `<label class="f">${l}</label><input class="in" data-uf="${k}" ${t==='number'?'type="number" inputmode="decimal" step="any"':t==='date'?'type="date"':''} ${k==='luogo'?'list="dl_ulu"':''} value="${esc(v)}" placeholder="${esc(ph||'')}" autocomplete="off">`}
+const unitLists=()=>`<datalist id="dl_ucol">${COLORI.map(c=>`<option value="${esc(c[0])}">`).join('')}</datalist><datalist id="dl_ulu">${[...new Set([...LUOGHI0,...devices.map(x=>x.luogo).filter(Boolean)])].map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`;
+/* campi di un esemplare dentro un contenitore: scrivono subito nell'oggetto u */
+function unitBind(box,u){box.addEventListener('input',e=>{const f=e.target.closest('[data-uf]');if(!f)return;const k=f.dataset.uf;u[k]=f.value.trim?f.value.trim():f.value;if(k==='colore'){delete u.colore_hex;const sw=box.querySelector('[data-ufsw]');if(sw){const h=nameHex(u.colore);sw.style.setProperty('--c',h||'transparent');sw.classList.toggle('none',!h)}}});
+  box.addEventListener('change',e=>{const f=e.target.closest('select[data-uf]');if(f)u[f.dataset.uf]=f.value})}
+const unitPhotosHTML=u=>`<div class="uph">${(u.foto||[]).map((f,i)=>`<span class="upt"><img src="${f}" alt="">${i?`<button type="button" data-upc="${i}" aria-label="Usa come prima">★</button>`:''}<button type="button" data-upr="${i}" aria-label="Togli">✕</button></span>`).join('')}<label class="upa">＋<small>Foto</small><input type="file" accept="image/*" multiple hidden data-upf></label></div>`;
+function unitPhotosBind(box,u,redraw){box.addEventListener('change',async e=>{const f=e.target.closest('[data-upf]');if(!f)return;for(const x of [...f.files]){try{const src=isHeic(x)?await heicToJpeg(x):x;u.foto=[...(u.foto||[]),await shrink(src,1200)];if(u.foto.length===1)u.thumb=await shrink(src,180,.75)}catch(er){logErr('Esemplare · foto',er)}}redraw()});
+  box.addEventListener('click',async e=>{const r=e.target.closest('[data-upr]');if(r){u.foto.splice(+r.dataset.upr,1);if(+r.dataset.upr===0)u.thumb=u.foto[0]?await shrink(u.foto[0],180,.75):'';if(!u.foto.length){delete u.foto;delete u.thumb}redraw();return}
+    const c=e.target.closest('[data-upc]');if(c){u.foto.unshift(u.foto.splice(+c.dataset.upc,1)[0]);u.thumb=await shrink(u.foto[0],180,.75);redraw()}})}
+function openUnit(d,u,isNew){const w=JSON.parse(JSON.stringify(u)),i=isNew?d.istanze.length:d.istanze.indexOf(u);
+  const h=`<p style="margin:0 0 6px;color:var(--mute)">${esc(d.nome)} · esemplare n. ${i+1}</p>${unitLists()}<div id="ufb">${UNIT_FIELDS.map(([k,l,t,ph])=>`<div>${unitFieldHTML(k,l,t,w[k],ph)}</div>`).join('')}</div>
+  <label class="f">Foto di questo esemplare</label><div id="upb"></div><div class="sn" id="usnd"></div>
+  <div class="row" style="margin-top:18px;flex-wrap:wrap"><button class="btn" id="u_ok" style="flex:1">Salva</button>${isNew?'':'<button class="btn sec" id="u_out">Separa</button><button class="btn dng" id="u_del">Elimina</button>'}</div>${isNew?'':'<p class="note">«Separa» lo trasforma in un oggetto a sé (con gli stessi dati del modello).</p>'}`;
+  openPage(isNew?'Nuovo esemplare':'Esemplare n. '+(i+1),h,{mount(el){
+    const fb=$('#ufb',el),pb=$('#upb',el);unitBind(fb,w);const dp=()=>{pb.innerHTML=unitPhotosHTML(w)};dp();unitPhotosBind(pb,w,dp);
+    const sd=()=>{$('#usnd',el).innerHTML=w.seriale?serialHTML({seriale:w.seriale,anno:d.anno}).replace(/^<div class="sn">|<\/div>$/g,''):''};sd();fb.addEventListener('input',e=>{if(e.target.dataset.uf==='seriale')sd()});
+    const done=async msg=>{syncUnits(d);if(d.istanze.length<2)unitsCollapse(d);await saveDev(d);render();toast(msg);goBase(()=>openDetail(d.id))};
+    $('#u_ok',el).onclick=async()=>{for(const k of Object.keys(w))if(w[k]===''||w[k]==null)delete w[k];if(isNew){d.istanze.push(w);USEL[d.id]=w.id}else{for(const k of Object.keys(u))delete u[k];Object.assign(u,w)}await done(isNew?'Esemplare aggiunto':'Esemplare aggiornato')};
+    const del=$('#u_del',el);if(del)del.onclick=async()=>{if(!await ask(`Eliminare l'esemplare n. ${i+1}?`,'Elimina',true))return;d.istanze=d.istanze.filter(x=>x!==u);await done('Esemplare eliminato')};
+    const out=$('#u_out',el);if(out)out.onclick=async()=>{if(!await ask(`Separare l'esemplare n. ${i+1} in un oggetto a sé?`,'Separa'))return;
+      const c=cloneOne(d,{});delete c.istanze;for(const k of ['interventi','collaudi','progetti','manutenzioni','valori','allegati','prestito','prestiti','spostamenti'])delete c[k];
+      for(const k of UNIT_KEYS.filter(k=>k!=='quantita'))delete c[k];for(const k of UNIT_OWN)if(u[k])c[k]=u[k];if(u.foto&&u.foto.length){c.foto=u.foto.slice();c.thumb=u.thumb||''}
+      for(const k of ['interventi','collaudi','progetti','manutenzioni']){const mv=(d[k]||[]).filter(r=>r.es===u.id);if(mv.length){c[k]=mv.map(r=>{const y=Object.assign({},r);delete y.es;return y});d[k]=d[k].filter(r=>r.es!==u.id)}}
+      c.quantita=1;await saveDev(c);d.istanze=d.istanze.filter(x=>x!==u);await done('Separato in un nuovo oggetto')};
+  }})}
+/* più oggetti dello stesso modello → un oggetto con i loro esemplari (con «Annulla») */
+async function mergeAsUnits(L,quiet){const main=L[0],others=L.slice(1);
+  if(!quiet&&!await ask(`Unire ${L.length} oggetti in «${main.nome}»? Resta una sola voce con gli esemplari: di ognuno restano colore, memoria, stato, batteria, prezzo, valore, seriale, luogo, note e foto; interventi e allegati vengono riuniti.`,'Unisci'))return false;
+  const snap=[...L,...devices.filter(x=>others.some(o=>o.id===x.collegato))].map(x=>JSON.parse(JSON.stringify(x)));
+  const asUnit=x=>{const u={id:x===main?uid():x.id};for(const k of UNIT_OWN)if(x[k]!=null&&x[k]!=='')u[k]=x[k];if(x!==main&&x.foto&&x.foto.length){u.foto=x.foto.slice();if(x.thumb)u.thumb=x.thumb}return u};
+  const units=x=>hasUnits(x)?x.istanze.map(u=>Object.assign({},u)):[asUnit(x)];
+  main.istanze=L.flatMap(units);
+  for(const o of others){const oid=hasUnits(o)?null:o.id;for(const k of ['interventi','collaudi','progetti','manutenzioni','allegati'])if((o[k]||[]).length)main[k]=[...(main[k]||[]),...o[k].map(r=>k==='allegati'||r.es||!oid?r:Object.assign({},r,{es:oid}))];
+    if(o.tags)main.tags=[...new Set([...(main.tags||[]),...o.tags])];for(const a of devices.filter(x=>x.collegato===o.id)){a.collegato=main.id;await saveDev(a)}await DB.del(o.id);markDeleted(o.id)}
+  devices=devices.filter(x=>!others.includes(x));syncUnits(main);await saveDev(main);render();
+  if(!quiet)toast(`Uniti in «${main.nome}» (${main.istanze.length} esemplari)`,7000,{label:'ANNULLA',fn:async()=>{for(const o of snap){unmarkDeleted(o.id);o.modificato=Date.now();stamp(o);idx(o);await DB.put(o);const i=devices.findIndex(x=>x.id===o.id);i<0?devices.push(o):devices[i]=o}render();dirty();toast('Annullato')}});
+  return true}
 async function splitItem(d){
   const n=parseInt(d.quantita,10)||1;if(n<2)return;
   if(!await ask(`Dividere «${d.nome}» (×${n}) in ${n} oggetti separati? Poi colleghi ognuno al suo dispositivo, con numero di serie e condizioni propri.`,'Dividi'))return;
@@ -4192,6 +4232,24 @@ function openForm(src,{fromLookup=false,focus=''}={}){
     drawPh();
     const applyKind=()=>{const k=kindOf(fm.tipologia.value);el.querySelectorAll('[data-when]').forEach(x=>{const w=x.dataset.when.split(' '),kinds=w.filter(v=>['pc','tv','part','acc'].includes(v));x.hidden=(w.includes('wish')&&!d.wish)||(w.includes('own')&&!!d.wish)||(w.includes('nopart')&&k==='part')||(w.includes('noacc')&&k==='acc')||(kinds.length>0&&!kinds.includes(k))})};
     applyKind();fm.tipologia.addEventListener('input',applyKind);
+    /* 2.30: esemplari nel modulo — con quantità maggiore di 1 compaiono subito le schede dei pezzi, ognuno con i suoi dati */
+    let units=hasUnits(d)?JSON.parse(JSON.stringify(d.istanze)):[],uc=0;const isPart=()=>kindOf(fm.tipologia.value)==='part';
+    const wrapOf=x=>{let n=x;while(n&&n.parentElement&&!n.parentElement.querySelector(':scope>.sec-t'))n=n.parentElement;return n};
+    const ub=document.createElement('div');ub.className='usub';wrapOf(fm.quantita).after(ub);
+    const HIDE=['stato','condizione','scatola','seriale','colore','batt_stato','man_on','man_charge'].map(k=>fm.querySelector(`[name="${k}"]`)).filter(Boolean).map(wrapOf);
+    const udraw=()=>{const on=units.length>1;HIDE.forEach(w=>w.classList.toggle('uhid',on));if(!on){ub.innerHTML='';return}uc=Math.max(0,Math.min(uc,units.length-1));const u=units[uc];
+      ub.innerHTML=`<div class="usub-h"><b>Esemplari (${units.length})</b><small>Ogni pezzo ha i suoi dati: tocca una scheda per passare all'altro</small></div><div class="utabs">${units.map((x,i)=>`<button type="button" class="utab ${i===uc?'on':''}" data-uct="${i}"><i class="sw" style="--c:${esc(colHex(x)||'transparent')}"></i><span><b>n. ${i+1}</b>${unitLab(x,i)!=='n. '+(i+1)?' '+esc(unitLab(x,i)):''}</span></button>`).join('')}</div>${unitLists()}<div class="ubody">${UNIT_FIELDS.map(([k,l,t,ph])=>`<div>${unitFieldHTML(k,l,t,u[k],ph)}</div>`).join('')}<label class="f">Foto di questo esemplare</label><div class="uphb"></div></div>`;
+      const body=ub.querySelector('.ubody');unitBind(body,u);const pb=ub.querySelector('.uphb'),dp=()=>{pb.innerHTML=unitPhotosHTML(u)};dp();unitPhotosBind(pb,u,dp)};
+    ub.addEventListener('click',e=>{const t=e.target.closest('[data-uct]');if(t){uc=+t.dataset.uct;udraw();hap.tick(.3)}});
+    const uGrow=()=>{const n=parseInt(fm.quantita.value,10)||1;if(isPart()||fm.querySelector('[name="wish"]:checked')||d.wish||n<2||n>30||n<=units.length)return;
+      if(!units.length){const c=collect(fm);units=[unitFrom(c,true)]}const base=units[0];while(units.length<n)units.push(Object.assign(unitFrom(base,false),{}));uc=units.length>1&&uc===0&&!hasUnits(d)?0:uc;udraw()};
+    fm.quantita.addEventListener('input',uGrow);
+    fm.quantita.addEventListener('change',async()=>{const n=Math.max(1,parseInt(fm.quantita.value,10)||1);if(n>=units.length||!units.length)return uGrow();
+      const gone=units.slice(n),full=gone.some(u=>Object.keys(u).some(k=>k!=='id'&&u[k]!==''&&u[k]!=null));
+      if(full&&!await ask(n<2?'Tornare a un pezzo solo? I dati degli altri esemplari si perdono (quelli del primo restano).':`Togliere gli ultimi ${gone.length} esemplari con i loro dati?`,'Togli',true)){fm.quantita.value=units.length;return}
+      if(n<2){const u=units[0];for(const k of ['stato','condizione','scatola','seriale','colore','batt_stato','man_on','man_charge']){const f=fm.querySelector(`[name="${k}"]`);if(f&&u[k]!=null)f.value=u[k]}if(u.colore_hex&&fm.colore_hex)fm.colore_hex.value=u.colore_hex;
+        if(u.acq_prezzo&&fm.acq_prezzo)fm.acq_prezzo.value=u.acq_prezzo;if(u.foto&&u.foto.length){foto.splice(0,0,...u.foto);if(!thumb)thumb=u.thumb||'';drawPh()}units=[]}else units=units.slice(0,n);udraw()});
+    udraw();
     /* 2.8.1: tagli di memoria trovati online, da scegliere con un tocco (aggiornano anche il nome se li contiene) */
     (d.tagli||[]).forEach(t=>{const inp=fm[t.k];if(!inp||!t.opts||t.opts.length<2)return;
       const box=document.createElement('div');box.className='chips cuts';box.dataset.cuts=t.k;
@@ -4267,25 +4325,21 @@ function openForm(src,{fromLookup=false,focus=''}={}){
         const cur=collect(fm);
         if(!cur.nome){toast('Inserisci il nome');fm.nome.focus();return}
         const o=Object.assign({},d,cur,{foto,thumb});
-        if(hasUnits(o))o.quantita=o.esemplari.length;
+        if(units.length>1&&!isPart()&&!o.wish){o.istanze=units.map(u=>{const c=Object.assign({},u);for(const k of Object.keys(c))if(c[k]===''||c[k]==null)delete c[k];return c});syncUnits(o)}else if(hasUnits(o)){delete o.istanze;o.quantita=Math.max(1,parseInt(o.quantita,10)||1)}
+        if(hasUnits(o))o.quantita=o.istanze.length;
         if(!isNew&&(d.luogo||'')!==(o.luogo||''))o.spostamenti=[...(d.spostamenti||[]),{data:today(),da:d.luogo||'',a:o.luogo||''}];
         o.id=o.id||uid();o.creato=o.creato||Date.now();o.modificato=Date.now();
         if(!o.wish&&o.valore!==''&&String(+o.valore)!==String(+d.valore||'')){seedVal(o,d);o.valori.push({id:uid(),data:today(),valore:+o.valore,fonte:'Stima personale'})}
         const dup=devices.find(x=>x.id!==o.id&&!!x.wish===!!o.wish&&x.nome===o.nome&&(x.modello||'')===(o.modello||'')&&(x.emc||'')===(o.emc||'')&&(x.collegato||'')===(o.collegato||'')&&(x.seriale||'')===(o.seriale||''));
         const nrm=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,'');
-        const sim=isNew&&!o.wish&&!o.serie?devices.find(x=>x.id!==o.id&&!x.wish&&kindOf(x.tipologia)===kindOf(o.tipologia)&&((nrm(o.modello).length>2&&nrm(x.modello)===nrm(o.modello))||(nrm(o.nome).length>2&&nrm(x.nome)===nrm(o.nome)))):null;
-        if(sim){const n=groupOf(sim).length,ch=await choose(`Hai già «${sim.nome}»${sim.luogo?' ('+sim.luogo+')':''}${n>1?`, con ${n} esemplari`:''}. È un altro pezzo dello stesso modello?`,[`Sì, è un esemplare di «${sim.nome}»`,'No, è un oggetto a parte']);
+        const sim=isNew&&!o.wish?devices.find(x=>x.id!==o.id&&!x.wish&&kindOf(x.tipologia)===kindOf(o.tipologia)&&((nrm(o.modello).length>2&&nrm(x.modello)===nrm(o.modello))||(nrm(o.nome).length>2&&nrm(x.nome)===nrm(o.nome)))):null;
+        if(sim){const n=hasUnits(sim)?sim.istanze.length:1,ch=await choose(`Hai già «${sim.nome}»${sim.luogo?' ('+sim.luogo+')':''}${n>1?`, con ${n} esemplari`:''}. È un altro pezzo dello stesso modello?`,[`Sì, aggiungilo come esemplare di «${sim.nome}»`,'No, è un oggetto a parte']);
           if(ch<0)return;
-          if(ch===0){o.serie=sim.serie||uid();if(!sim.serie){sim.serie=o.serie;await saveDev(sim)}}}
+          if(ch===0){if(!hasUnits(sim))sim.istanze=[unitFrom(sim,true)];const add=hasUnits(o)?o.istanze:[(()=>{const u={id:uid()};for(const k of UNIT_OWN)if(o[k]!=null&&o[k]!=='')u[k]=o[k];if(foto.length){u.foto=foto.slice();if(thumb)u.thumb=thumb}return u})()];
+            sim.istanze.push(...add);syncUnits(sim);await saveDev(sim);USEL[sim.id]=add[0].id;render();await savedMorph(el);goBase(()=>openDetail(sim.id));toast(`Aggiunto come esemplare di «${sim.nome}»`);return}}
         else if(dup&&isNew&&!await ask(`Esiste già «${dup.nome}»${linkedTo(dup)?' collegato a «'+linkedTo(dup).nome+'»':''}, senza differenze di numero di serie. Se è un altro esemplare, collegalo al suo dispositivo o indica il numero di serie; se sono pezzi identici e intercambiabili puoi anche usare «Quantità». Salvare comunque?`,'Salva'))return;
-        /* 2.28: dati del modello cambiati in un esemplare → si possono aggiornare anche gli altri (solo dove avevano lo stesso valore) */
-        const nv=v=>v==null||v===''||(Array.isArray(v)&&!v.length)?'':stable(v),sibs=isNew?[]:sibsOf(d),chg=MODEL_KEYS.filter(k=>nv(d[k])!==nv(o[k]));
         stamp(o);idx(o);await DB.put(o);
         const i=devices.findIndex(x=>x.id===o.id);i<0?devices.push(o):devices[i]=o;
-        if(sibs.length&&chg.length){const LB=Object.fromEntries([...TOP,...ALLF].map(([k,l])=>[k,String(l).replace(/\s*\(.*\)$/,'').replace(/\s*\*$/,'')]));LB.specs='Specifiche';LB.descrizione_orig='Descrizione originale';LB.m3cm='Grandezza reale';
-          const names=[...new Set(chg.map(k=>LB[k]||k))],txt=names.slice(0,4).join(', ')+(names.length>4?` e altri ${names.length-4}`:'');
-          if(await ask(`Applico le modifiche a ${txt} anche agli altri ${sibs.length} ${sibs.length===1?'esemplare':'esemplari'}? (Solo dove avevano lo stesso valore di prima: colore, memoria, foto e stato restano di ciascuno.)`,'Applica a tutti')){let k=0;
-            for(const x of sibs){let m=false;for(const f of chg)if(nv(x[f])===nv(d[f])){if(o[f]===undefined)delete x[f];else x[f]=JSON.parse(JSON.stringify(o[f]));m=true}if(m){await saveDev(x);k++}}if(k)toast(`Aggiornati anche ${k} ${k===1?'esemplare':'esemplari'}`)}}
         dirty();render();await savedMorph(el);goBase(()=>openDetail(o.id));toast('Salvato');setTimeout(autoTranslate,1200);
       }
     });
@@ -6389,6 +6443,7 @@ async function localizePhotos(d,fetchPhoto){
   if(d.thumb)d.thumb=await conv(d.thumb);
   if(d.scontorno)d.scontorno=await conv(d.scontorno);
   if(Array.isArray(d.progetti))for(const p of d.progetti)for(const k of ['prima','dopo'])if(Array.isArray(p[k]))p[k]=await Promise.all(p[k].map(conv));
+  if(Array.isArray(d.istanze))for(const u of d.istanze){if(Array.isArray(u.foto))u.foto=await Promise.all(u.foto.map(conv));if(u.thumb)u.thumb=await conv(u.thumb)}
 }
 /* unisce il contenuto remoto: aggiunge i nuovi, aggiorna i più recenti, applica le eliminazioni */
 async function mergeRemote(arr,tomb,fetchPhoto){
@@ -6406,7 +6461,7 @@ async function mergeRemote(arr,tomb,fetchPhoto){
     const i=devices.findIndex(x=>x.id===d.id);let o=d;
     if(i<0)nuovi++;
     else{const m=fieldMerge(devices[i],d);if(!m.changed)continue;agg++;o=m.out;
-      if(!m.keys.some(k=>['foto','thumb','scontorno','progetti'].includes(k))){idx(o);await DB.put(o);devices[i]=o;SIG.set(o.id,fieldSig(o));continue}}
+      if(!m.keys.some(k=>['foto','thumb','scontorno','progetti','istanze'].includes(k))){idx(o);await DB.put(o);devices[i]=o;SIG.set(o.id,fieldSig(o));continue}}
     await localizePhotos(o,fetchPhoto);
     idx(o);await DB.put(o);const k=devices.findIndex(x=>x.id===o.id);k<0?devices.push(o):devices[k]=o;SIG.set(o.id,fieldSig(o));
   }
@@ -6449,7 +6504,7 @@ function ghSync(manual){
         const files=new Map(),m3up=[];
         const conv=async(u,dir='foto',nm='')=>{if(typeof u!=='string'||!u.startsWith('data:'))return u;const [meta,b64]=u.split(',');const ext=/image\/png/.test(meta)?'png':/image\/webp/.test(meta)?'webp':/image\/jpe?g/.test(meta)?'jpg':((nm.match(/\.(\w{1,5})$/)||[])[1]||'bin').toLowerCase();const path=`${dir}/${await sha1hex(b64bytes(b64))}.${ext}`;if(!tmap.has(path))files.set(path,b64);return path};
         const out=[];for(const d of devices){const o=Object.fromEntries(Object.entries(d).filter(([k])=>k[0]!=='_'));if(Array.isArray(o.foto))o.foto=await Promise.all(o.foto.map(u=>conv(u)));if(o.thumb)o.thumb=await conv(o.thumb);if(o.scontorno)o.scontorno=await conv(o.scontorno);for(const k of ['m3d','m3d2'])if(o[k]&&o[k].data){let src=o[k].data;if(/^local:/.test(src)){const b=await m3Local(src);if(!b)continue;src=await blobToDataURL(new Blob([b],{type:'application/octet-stream'}))}
-          const p=await conv(src,'modelli',o[k].nome);if(/^(data|local):/.test(o[k].data))m3up.push({id:d.id,k,path:p});o[k]=Object.assign({},o[k],{data:p})}if(Array.isArray(o.allegati))o.allegati=await Promise.all(o.allegati.map(async a=>Object.assign({},a,{data:await conv(a.data,'allegati',a.nome)})));if(Array.isArray(o.progetti))o.progetti=await Promise.all(o.progetti.map(async p=>{const c=Object.assign({},p);for(const k of ['prima','dopo'])if(Array.isArray(c[k]))c[k]=await Promise.all(c[k].map(u=>conv(u)));return c}));out.push(o)}
+          const p=await conv(src,'modelli',o[k].nome);if(/^(data|local):/.test(o[k].data))m3up.push({id:d.id,k,path:p});o[k]=Object.assign({},o[k],{data:p})}if(Array.isArray(o.allegati))o.allegati=await Promise.all(o.allegati.map(async a=>Object.assign({},a,{data:await conv(a.data,'allegati',a.nome)})));if(Array.isArray(o.progetti))o.progetti=await Promise.all(o.progetti.map(async p=>{const c=Object.assign({},p);for(const k of ['prima','dopo'])if(Array.isArray(c[k]))c[k]=await Promise.all(c[k].map(u=>conv(u)));return c}));if(Array.isArray(o.istanze))o.istanze=await Promise.all(o.istanze.map(async x=>{const c=Object.assign({},x);if(Array.isArray(c.foto))c.foto=await Promise.all(c.foto.map(u=>conv(u)));if(c.thumb)c.thumb=await conv(c.thumb);return c}));out.push(o)}
         out.sort((a,b)=>String(a.id).localeCompare(b.id));
         const elim=[...deletedMap()].map(([id,t])=>({id,t})).sort((a,b)=>a.id.localeCompare(b.id));
         const remSorted=arr.slice().sort((a,b)=>String(a.id).localeCompare(b.id));
@@ -6458,7 +6513,7 @@ function ghSync(manual){
         /* file in foto/ e allegati/ (e nelle vecchie cartelle numerate) che nessun oggetto usa più */
         const FILE_RE=/(?:^|\/)((?:foto|allegati|modelli|\d+)\/[0-9a-f]{40}\.\w{1,7})$/,refs=new Set();
         const ref=u=>{if(typeof u==='string'){const m=u.match(FILE_RE);if(m)refs.add(m[1])}};
-        for(const o of out){(o.foto||[]).forEach(ref);ref(o.thumb);ref(o.scontorno);o.m3d&&ref(o.m3d.data);o.m3d2&&ref(o.m3d2.data);(o.allegati||[]).forEach(a=>ref(a.data));(o.progetti||[]).forEach(p=>[...(p.prima||[]),...(p.dopo||[])].forEach(ref))}
+        for(const o of out){(o.foto||[]).forEach(ref);ref(o.thumb);ref(o.scontorno);o.m3d&&ref(o.m3d.data);o.m3d2&&ref(o.m3d2.data);(o.allegati||[]).forEach(a=>ref(a.data));(o.progetti||[]).forEach(p=>[...(p.prima||[]),...(p.dopo||[])].forEach(ref));(o.istanze||[]).forEach(x=>{(x.foto||[]).forEach(ref);ref(x.thumb)})}
         for(const p of files.keys())refs.add(p);
         const orphans=[...tmap.keys()].filter(p=>/^(foto|allegati|modelli|\d+)\/[0-9a-f]{40}\.\w{1,7}$/.test(p)&&!refs.has(p));
         const ics=buildICS(out),calNew=tmap.get('calendario.ics')!==await gitBlobSha(ics);
@@ -6593,7 +6648,7 @@ const selected=()=>[...(SELM||[])].map(id=>devices.find(x=>x.id===id)).filter(Bo
 async function bulkDone(msg){SELM=null;render();toast(msg,3500);goBase(()=>{render();if(history.state&&history.state.sel)history.back()})}
 $('#bulk').addEventListener('click',async e=>{const b=e.target.closest('[data-b]');if(!b||b.disabled)return;const L=selected(),n=L.length,a=b.dataset.b;
   if(a==='cmp')return openCompare(L);
-  if(a==='sibs'){if(n<2){toast('Seleziona almeno due oggetti');return}if(!await ask(`Segnare questi ${n} oggetti come esemplari dello stesso modello? Restano oggetti completi (colore, memoria, foto, 3D, stato e interventi propri); nella collezione si vedono come una pila.`,'Raggruppa'))return;await linkSibs(L);return bulkDone(`${n} esemplari dello stesso modello`)}
+  if(a==='merge'){if(await mergeAsUnits(L)){SELM=null;render();if(history.state&&history.state.sel)history.back()}return}
   if(a==='ver'){for(const d of L){d.verificato=today();await saveDev(d)}SELM=null;render();toast(`${n} oggetti verificati oggi ✓`);if(history.state&&history.state.sel)history.back();return}
   if(a==='del'){if(!await ask(`Eliminare ${n} oggetti?`,'Elimina',true))return;for(const d of L){await DB.del(d.id);markDeleted(d.id)}devices=devices.filter(x=>!L.includes(x));SELM=null;render();dirty();if(history.state&&history.state.sel)history.back();
     toast(`Eliminati ${n} oggetti`,7000,{label:'ANNULLA',fn:async()=>{for(const d of L){unmarkDeleted(d.id);d.modificato=Date.now();stamp(d);idx(d);await DB.put(d);devices.push(d)}render();dirty();toast('Ripristinati')}});return}
@@ -6719,7 +6774,6 @@ function openPeek(id,src){
 }
 $('#list').addEventListener('click',e=>{if(Date.now()<lpSwallow){lpSwallow=0;return}
   if(e.target.closest('.tbl,.tbar'))return tableClick(e);
-  {const sk=e.target.closest('[data-stk]');if(sk){const k=sk.dataset.stk,a=S.stk||[];S.stk=a.includes(k)?a.filter(x=>x!==k):[...a,k];hap.tick(.5);render();return}}
   if(SELM){const c=e.target.closest('[data-id]');if(c){SELM.has(c.dataset.id)?SELM.delete(c.dataset.id):SELM.add(c.dataset.id);render()}return}
   if(oggiGo(e))return;const c=e.target.closest('[data-id]');if(c)openDetailFrom(c,c.dataset.id)});
 $('#list').addEventListener('dblclick',e=>{const td=e.target.closest('.tbl td.ed');if(td)tEdit(td)});
