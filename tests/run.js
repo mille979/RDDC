@@ -1618,6 +1618,22 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
     await U.context().close();
   });
 
+  await test('2.30.1: le schede degli esemplari scorrono col dito senza passare all\'oggetto vicino', async () => {
+    const U = await phone('T301', { hasTouch: true, isMobile: true });
+    await U.evaluate(async () => { document.querySelectorAll('.modal').forEach(m => m.remove());
+      await saveDev({ id: 'ta', nome: 'iBook G3', tipologia: 'Portatile', anno: 1999, creato: Date.now(), istanze: ['Mirtillo', 'Mandarino', 'Lime', 'Fragola', 'Uva', 'Grafite', 'Neve', 'Indaco'].map((c, i) => ({ id: 'u' + i, colore: c, storage: '6 GB', stato: 'Funzionante' })) });
+      await saveDev({ id: 'tb', nome: 'iBook G4', tipologia: 'Portatile', anno: 2004, creato: Date.now() }); render(); openDetail('ta'); });
+    await U.waitForTimeout(700);
+    const r = await U.evaluate(() => { const b = document.querySelector('.page.det .utabs').getBoundingClientRect(); return { x: b.x + b.width - 30, y: b.y + b.height / 2, over: document.querySelector('.page.det .utabs').scrollWidth > b.width }; });
+    ok(r.over, 'otto esemplari: la fila delle schede è più larga dello schermo');
+    const c = await U.context().newCDPSession(U), T = (type, x, y) => c.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+    await T('touchStart', r.x, r.y); for (let i = 1; i <= 12; i++) { await T('touchMove', r.x - i * 22, r.y); await U.waitForTimeout(16); } await T('touchEnd'); await U.waitForTimeout(700);
+    eq(await U.evaluate(() => [stack.length, stack[stack.length - 1].dataset.did, document.querySelector('.page.det .utabs').scrollLeft > 0]), [1, 'ta', true], 'trascinando sulle schede scorre la fila e resta lo stesso oggetto');
+    await U.evaluate(() => [...document.querySelectorAll('.page.det [data-ut]')].pop().click()); await U.waitForTimeout(600);
+    eq(await U.evaluate(() => { const ut = document.querySelector('.page.det .utabs'), on = ut.querySelector('.utab.on'), a = ut.getBoundingClientRect(), b = on.getBoundingClientRect(); return [on.dataset.ut, b.left >= a.left - 1 && b.right <= a.right + 1]; }), ['u7', true], 'scelto l\'ultimo esemplare, la sua scheda resta in vista');
+    await U.context().close();
+  });
+
   await test('2.7: vetro liquido simulato su iPhone (anche con Chrome)', async () => {
     const U = await phone('U5', { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/140.0 Mobile/15E148 Safari/604.1' });
     eq(await U.evaluate(() => [LG.supported(), document.documentElement.classList.contains('lg'), document.documentElement.classList.contains('lgs')]), [false, false, true], 'simulato al posto della rifrazione');
