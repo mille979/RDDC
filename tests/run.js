@@ -199,13 +199,14 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
     await p.evaluate(() => goBase()); await p.waitForTimeout(300);
   });
 
-  await test('esemplari dentro l\'oggetto: quantità → schede dei pezzi, colori propri, filtri, una voce nell\'elenco, unisci', async () => {
+  await test('esemplari dentro l\'oggetto: «duplica» → schede dei pezzi, colori propri, filtri, una voce nell\'elenco, unisci', async () => {
     await seed(p, [{ id: 'm1', nome: 'iPod touch 5', marca: 'Apple', tipologia: 'Lettore musicale', anno: 2012, quantita: 1, stato: 'Funzionante', luogo: 'Alex', colore: 'Nero', storage: '32 GB', acq_prezzo: '20' },
       { id: 'k1', nome: 'Apple Pro Keyboard', tipologia: 'Tastiera', stato: 'Funzionante', luogo: 'Alex', seriale: 'KY1' },
       { id: 'k2', nome: 'Apple Pro Keyboard', tipologia: 'Tastiera', stato: 'Non funzionante', luogo: 'Damiano', note: 'tasto E rotto' }]);
-    await p.evaluate(() => openForm(devices.find(d => d.id === 'm1'))); await p.waitForSelector('[name="quantita"]');
-    await p.evaluate(() => { const f = stack[stack.length - 1].querySelector('[name="quantita"]'); f.value = '2'; f.dispatchEvent(new Event('input', { bubbles: true })); }); await p.waitForTimeout(200);
-    eq(await p.evaluate(() => { const pg = stack[stack.length - 1]; return [pg.querySelectorAll('.usub [data-uct]').length, pg.querySelector('[name="stato"]').closest('.uhid') !== null, pg.querySelector('.usub [data-uf="colore"]').value]; }), [2, true, 'Nero'], 'quantità 2: compaiono subito due schede da compilare (stato e colore dell\'oggetto nascosti)');
+    await p.evaluate(() => openForm(devices.find(d => d.id === 'm1'))); await p.waitForSelector('.usub [data-udup]');
+    eq(await p.evaluate(() => { const pg = stack[stack.length - 1]; return [pg.querySelector('[name="quantita"]').closest('.uhid') !== null, /1 esemplare/.test(pg.querySelector('.usub').textContent)]; }), [true, true], 'la quantità non si scrive a mano: la contano gli esemplari');
+    await p.evaluate(() => stack[stack.length - 1].querySelector('.usub [data-udup]').click()); await p.waitForTimeout(200);
+    eq(await p.evaluate(() => { const pg = stack[stack.length - 1]; return [pg.querySelectorAll('.usub [data-uct]').length, pg.querySelector('[name="stato"]').closest('.uhid') !== null, pg.querySelector('.usub [data-uf="colore"]').value, pg.querySelector('.usub [data-uf="storage"]').value, pg.querySelector('.usub .utab.on').dataset.uct]; }), [2, true, 'Nero', '32 GB', '1'], '«duplica»: compare il secondo esemplare con gli stessi dati, da modificare (stato e colore dell\'oggetto nascosti)');
     await p.evaluate(() => { const pg = stack[stack.length - 1]; pg.querySelector('[data-uct="1"]').click(); const set = (k, v) => { const f = pg.querySelector(`.usub [data-uf="${k}"]`); f.value = v; f.dispatchEvent(new Event(f.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true })); }; set('colore', 'Blu'); set('storage', '64 GB'); set('stato', 'Blocco iCloud'); set('acq_prezzo', '15'); set('valore', '40'); set('luogo', 'Damiano'); pg.querySelector('[data-save]').click(); }); await p.waitForTimeout(900);
     eq(await p.evaluate(() => { const d = devices.find(x => x.id === 'm1'); return [d.quantita, d.istanze.map(u => [u.colore, u.storage, u.stato].join('/')), d.acq_prezzo, d.valore, unitsSummary(d), vals(d, 'luogo').sort(), vals(d, 'colore').sort()]; }), [2, ['Nero/32 GB/Funzionante', 'Blu/64 GB/Blocco iCloud'], '35', '40', '1 funzionante, 1 blocco icloud', ['Alex', 'Damiano'], ['Blu', 'Nero']], 'due esemplari con colore, memoria e stato propri; pagato e valore sommati sull\'oggetto');
     eq(await p.evaluate(() => { S.sel = { stato: ['Blocco iCloud'] }; const r = devices.filter(d => pass(d)).map(d => d.id).sort(); S.sel = {}; return r; }), ['m1'], 'filtro per stato: «Blocco iCloud» trova l\'oggetto con quell\'esemplare');
@@ -214,7 +215,7 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
     await p.evaluate(() => openDetail('m1')); await p.waitForTimeout(400);
     eq(await p.evaluate(() => [...document.querySelectorAll('.page.det .utab[data-ut]')].map(b => b.textContent.trim())), ['n. 1 Nero · 32 GB', 'n. 2 Blu · 64 GB'], 'nella scheda una piccola scheda per esemplare');
     await p.evaluate(() => document.querySelectorAll('.page.det [data-ut]')[1].click()); await p.waitForTimeout(400);
-    eq(await p.evaluate(() => [/Esemplare n\. 2 di 2/.test(stack[stack.length - 1].textContent), [...stack[stack.length - 1].querySelectorAll('.hchip')].map(x => x.textContent).includes('Blocco iCloud'), /64 GB/.test(stack[stack.length - 1].querySelector('.tiles').textContent)]), [true, true, true], 'toccando la seconda si vedono i suoi dati (stato, memoria)');
+    eq(await p.evaluate(() => { const ub = stack[stack.length - 1].querySelector('.ublock'); return [/Esemplare n\. 2 di 2/.test(ub.textContent), /Blocco iCloud/.test(ub.querySelector('.ukv').textContent), /64 GB/.test(ub.querySelector('.ukv').textContent)]; }), [true, true, true], 'toccando la seconda si vedono i suoi dati (stato, memoria) nella sua scheda');
     await p.evaluate(() => goBase()); await p.waitForTimeout(300);
     await p.click('[data-selon]'); await p.click('[data-id="k1"]'); await p.click('[data-id="k2"]'); await p.click('[data-b="merge"]'); await p.click('.modal [data-y]'); await p.waitForTimeout(400);
     eq(await p.evaluate(() => [devices.some(x => x.id === 'k2'), devices.find(x => x.id === 'k1').istanze.map(u => u.stato + '/' + u.luogo), devices.find(x => x.id === 'k1').istanze[1].note]), [false, ['Funzionante/Alex', 'Non funzionante/Damiano'], 'tasto E rotto'], 'unisci come esemplari: una voce sola, ognuno con i suoi dati');
@@ -1442,7 +1443,7 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
     await U.evaluate(() => goBase(() => openDetail('ra'))); await U.waitForSelector('.page.det [data-addx]');
     ok(await U.evaluate(() => !document.querySelector('[data-fit]')), 'niente più «Adatta / riempi»');
     await U.click('.page.det [data-addx]'); await U.waitForSelector('.modal.sheet');
-    eq(await U.evaluate(() => [...document.querySelectorAll('.modal.sheet .shi b')].map(b => b.textContent)), ['Scontorno per il museo', 'Modello 3D', 'Foto', 'Allegato', 'Intervento', 'Detta un intervento', 'Accessorio', 'Esemplare', 'Collaudo', 'Progetto di restauro', 'Valore', 'Prestito o esposizione', 'Raccolte ed etichette'], '«＋» raccoglie tutto quello che si può aggiungere');
+    eq(await U.evaluate(() => [...document.querySelectorAll('.modal.sheet .shi b')].map(b => b.textContent)), ['Scontorno per il museo', 'Modello 3D', 'Foto', 'Allegato', 'Intervento', 'Detta un intervento', 'Accessorio', 'Esemplare uguale', 'Collaudo', 'Progetto di restauro', 'Valore', 'Prestito o esposizione', 'Raccolte ed etichette'], '«＋» raccoglie tutto quello che si può aggiungere');
     await U.evaluate(() => [...document.querySelectorAll('.modal.sheet .shi')].find(b => b.querySelector('b').textContent === 'Intervento').click()); await U.waitForTimeout(500);
     ok(await U.evaluate(() => !!stack[stack.length - 1].querySelector('#i_tipo')), 'scegliendo «Intervento» si apre il modulo dell\'intervento');
     // vista 3D: un solo tasto Modifica con l'orientamento, pannello in alto
@@ -1624,6 +1625,7 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
       await saveDev({ id: 'ta', nome: 'iBook G3', tipologia: 'Portatile', anno: 1999, creato: Date.now(), istanze: ['Mirtillo', 'Mandarino', 'Lime', 'Fragola', 'Uva', 'Grafite', 'Neve', 'Indaco'].map((c, i) => ({ id: 'u' + i, colore: c, storage: '6 GB', stato: 'Funzionante' })) });
       await saveDev({ id: 'tb', nome: 'iBook G4', tipologia: 'Portatile', anno: 2004, creato: Date.now() }); render(); openDetail('ta'); });
     await U.waitForTimeout(700);
+    await U.evaluate(() => document.querySelector('.page.det .utabs').scrollIntoView({ block: 'center' })); await U.waitForTimeout(300);
     const r = await U.evaluate(() => { const b = document.querySelector('.page.det .utabs').getBoundingClientRect(); return { x: b.x + b.width - 30, y: b.y + b.height / 2, over: document.querySelector('.page.det .utabs').scrollWidth > b.width }; });
     ok(r.over, 'otto esemplari: la fila delle schede è più larga dello schermo');
     const c = await U.context().newCDPSession(U), T = (type, x, y) => c.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
@@ -1631,6 +1633,39 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
     eq(await U.evaluate(() => [stack.length, stack[stack.length - 1].dataset.did, document.querySelector('.page.det .utabs').scrollLeft > 0]), [1, 'ta', true], 'trascinando sulle schede scorre la fila e resta lo stesso oggetto');
     await U.evaluate(() => [...document.querySelectorAll('.page.det [data-ut]')].pop().click()); await U.waitForTimeout(600);
     eq(await U.evaluate(() => { const ut = document.querySelector('.page.det .utabs'), on = ut.querySelector('.utab.on'), a = ut.getBoundingClientRect(), b = on.getBoundingClientRect(); return [on.dataset.ut, b.left >= a.left - 1 && b.right <= a.right + 1]; }), ['u7', true], 'scelto l\'ultimo esemplare, la sua scheda resta in vista');
+    await U.context().close();
+  });
+
+  await test('2.31: con più esemplari la scheda dalla manutenzione in giù è dell\'esemplare; quantità automatica e «duplica»; data d\'acquisto e foto per esemplare', async () => {
+    const U = await phone('T231');
+    const px = await U.evaluate(() => { const c = document.createElement('canvas'); c.width = c.height = 40; const g = c.getContext('2d'); g.fillStyle = '#c33'; g.fillRect(0, 0, 40, 40); return c.toDataURL('image/jpeg'); });
+    const m = await U.evaluate(async px => { document.querySelectorAll('.modal').forEach(m => m.remove());
+      await saveDev({ id: 'z1', nome: 'iPod nano 3G', marca: 'Apple', tipologia: 'Lettore musicale', anno: 2007, luogo: 'Alex', stato: 'Funzionante', creato: Date.now(), acq_anno: 2020, acq_mese: 'marzo', acq_prezzo: '50',
+        interventi: [{ id: 'i0', data: '2024-01-02', tipo: 'Pulizia', desc: 'vecchio intervento' }, { id: 'i1', data: '2024-02-03', tipo: 'Batteria', desc: 'solo del secondo', es: 'zu1' }],
+        prestito: { a: 'Marco', dal: '2026-01-01' }, spostamenti: [{ data: '2025-05-05', da: 'Damiano', a: 'Alex' }], valori: [{ id: 'v0', data: '2023-01-01', valore: 80, fonte: 'Stima personale' }],
+        istanze: [{ id: 'zu0', colore: 'Argento', storage: '4 GB', stato: 'Funzionante', luogo: 'Alex' }, { id: 'zu1', colore: 'Verde', storage: '8 GB', stato: 'Per ricambi', luogo: 'Alex', foto: [px], thumb: px }] });
+      await normUnits(); render(); const d = devices.find(x => x.id === 'z1');
+      return [d.interventi.map(i => i.es), !!d.prestito, d.istanze[0].prestito && d.istanze[0].prestito.a, (d.istanze[0].spostamenti || []).length, (d.spostamenti || []).length, d.istanze.map(u => [u.acq_anno, u.acq_mese].join(' ')), d.istanze[0].acq_prezzo, (d.valori || []).length,
+        missing(d).includes('foto'), missing(d).includes('stato'), !!document.querySelector('#list [data-id="z1"] .th img'), wrapData(2020).yr.filter(x => x.id === 'z1').length]; }, px);
+    eq(m, [['zu0', 'zu1'], false, 'Marco', 1, 0, ['2020 marzo', '2020 marzo'], '50', 1, false, false, true, 2],
+      'conversione: interventi, prestito e spostamenti al primo esemplare, data d\'acquisto a tutti, pagato al primo; la foto di un esemplare conta come foto dell\'oggetto; Wrapped conta i pezzi');
+    await U.evaluate(() => openDetail('z1')); await U.waitForTimeout(600);
+    const a = await U.evaluate(() => { const pg = stack[stack.length - 1], kv = pg.querySelector('.kv:not(.ukv)'), ub = pg.querySelector('.ublock');
+      return [!!ub, !!ub.querySelector('.ubar .utabs'), kv ? /Stato|Luogo|Acquist/.test(kv.textContent) : false, /vecchio intervento/.test(ub.textContent), /solo del secondo/.test(ub.textContent), /Marco/.test(ub.textContent), !!pg.querySelector('.hero img, .ph img')]; });
+    eq(a, [true, true, false, true, false, true, true], 'scheda: fuori dalle schede nessun dato del pezzo; nel blocco dell\'esemplare n. 1 i suoi registri e il suo prestito; la foto grande viene dall\'esemplare che ce l\'ha');
+    const top = await U.evaluate(() => { const b = stack[stack.length - 1].querySelector('.body'); b.scrollTop = 400; return b.scrollTop; });
+    await U.evaluate(() => stack[stack.length - 1].querySelectorAll('[data-ut]')[1].click()); await U.waitForTimeout(500);
+    eq(await U.evaluate(top => { const pg = stack[stack.length - 1], ub = pg.querySelector('.ublock'); return [Math.abs(pg.querySelector('.body').scrollTop - top) < 4, /solo del secondo/.test(ub.textContent), /vecchio intervento/.test(ub.textContent), /Marco/.test(ub.textContent)]; }, top), [true, true, false, false], 'passando al n. 2 la pagina resta dov\'era e si vedono solo i suoi dati');
+    await U.evaluate(() => stack[stack.length - 1].querySelector('.ublock [data-unit-add]').click()); await U.waitForTimeout(500);
+    eq(await U.evaluate(() => { const pg = stack[stack.length - 1], v = k => pg.querySelector(`[data-uf="${k}"]`).value; return [v('colore'), v('storage'), v('stato'), v('acq_anno'), v('seriale'), !!pg.querySelector('.upt img')]; }), ['Verde', '8 GB', 'Per ricambi', '2020', '', false], '«Duplica esemplare»: il nuovo ha i dati di quello scelto (senza seriale e foto)');
+    await U.evaluate(() => { const pg = stack[stack.length - 1], f = pg.querySelector('[data-uf="colore"]'); f.value = 'Blu'; f.dispatchEvent(new Event('input', { bubbles: true })); pg.querySelector('#u_ok').click(); }); await U.waitForTimeout(700);
+    eq(await U.evaluate(() => { const d = devices.find(x => x.id === 'z1'); return [d.istanze.length, d.quantita, d.istanze[2].colore, d.istanze[2].storage, unitSel(d) === d.istanze[2]]; }), [3, 3, 'Blu', '8 GB', true], 'salvato: tre esemplari, la quantità si aggiorna da sola');
+    await U.evaluate(() => goBase(() => openForm({}))); await U.waitForTimeout(500);
+    eq(await U.evaluate(() => { const pg = stack[stack.length - 1], q = pg.querySelector('[name="quantita"]'); return [q.value, q.closest('.uhid') !== null, !!pg.querySelector('.usub [data-udup]')]; }), ['1', true, true], 'oggetto nuovo: quantità 1, non da scrivere, e il tasto per un esemplare uguale');
+    await U.evaluate(() => { const pg = stack[stack.length - 1], t = pg.querySelector('[name="tipologia"]'); t.value = 'Ricambio'; t.dispatchEvent(new Event('input', { bubbles: true })); t.dispatchEvent(new Event('change', { bubbles: true })); }); await U.waitForTimeout(200);
+    eq(await U.evaluate(() => { const pg = stack[stack.length - 1]; return [pg.querySelector('[name="quantita"]').closest('.uhid') === null, pg.querySelector('.usub').innerHTML]; }), [true, ''], 'per i ricambi (scorte) la quantità resta da scrivere');
+    await U.evaluate(() => goBase(() => openCutout(devices.find(x => x.id === 'z1')))); await U.waitForTimeout(500);
+    eq(await U.evaluate(() => { const pg = stack[stack.length - 1]; return [pg.querySelector('#cuse').textContent.trim(), !!pg.querySelector('.cut-src #cimp'), !!pg.querySelector('.cut-act #cuse'), /Usa questo/.test(pg.textContent)]; }), ['💾 Salva come scontorno', true, true, false], 'scontorno: tasti chiari («Salva come scontorno»), la foto dell\'esemplare si può usare');
     await U.context().close();
   });
 
