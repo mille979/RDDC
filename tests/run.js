@@ -938,7 +938,7 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
     eq(await U.evaluate(() => [window._sh, !!document.querySelector('.modal')]), [-1, false], 'foglio chiuso trascinandolo in basso (come Annulla)');
     await U.evaluate(() => { S.sel = {}; S.q = ''; render(); S.sort = S.sort === 'anno_d' ? 'anno_a' : 'anno_d'; LS.set('rd_sort', S.sort); render(); });
     ok(await U.evaluate(() => [...document.querySelectorAll('#list [data-id]')].some(x => x.getAnimations().length)), 'cambiando l\'ordine le schede si spostano con un\'animazione');
-    ok(await U.evaluate(async () => { const m = await (await fetch('manifest.webmanifest')).json(); return m.shortcuts.map(s => s.url).join() === './index.html?azione=aggiungi,./index.html?azione=manutenzione,./index.html?azione=cerca'; }), 'scorciatoie nel manifest');
+    ok(await U.evaluate(async () => { const m = await (await fetch('manifest.webmanifest')).json(); return m.shortcuts.map(s => s.url).join() === './index.html?azione=aggiungi,./index.html?azione=guida,./index.html?azione=manutenzione,./index.html?azione=cerca'; }), 'scorciatoie nel manifest');
     await U.goto(URL0 + '?azione=aggiungi'); await U.waitForFunction(() => typeof stack !== 'undefined' && stack.length && /Aggiungi/.test(stack[stack.length - 1].querySelector('h2').textContent), null, { timeout: 5000 });
     eq(await U.evaluate(() => location.search), '', 'scorciatoia «Aggiungi» apre la pagina e pulisce l\'indirizzo');
     await U.context().close();
