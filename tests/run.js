@@ -1701,6 +1701,77 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
     await U.context().close();
   });
 
+  await test('2.33: «Conviene?» da screenshot condiviso, con la wishlist, Ctrl+V, scorciatoia e finestra volante', async () => {
+    const res = { marca: 'Apple', nome: 'iPod nano 4ª generazione', modello: 'A1285', anno: 2008, titolo: 'iPod nano 8GB viola', prezzo: '25', spedizione: 5, sito: 'Vinted', luogo: 'Milano', min: 18, tipico: 28, max: 45, base: '12 venduti su eBay', giudizio: 'buono', motivo: 'Sotto il tipico, batteria da verificare.', offerta: 22,
+      problemi: ['Batteria che non tiene la carica', 'Rotella che perde colpi'], controlli: ['Prova la batteria per 10 minuti', 'Prova tutti i tasti'], domande: ['La batteria tiene ancora?', 'Ha mai avuto riparazioni?'], rossi: ['Foto solo da spento'], verdi: ['Scatola originale'], sapere: ['Cavo 30 pin'] };
+    const gemRoute = (ctx, calls) => ctx.route('https://generativelanguage.googleapis.com/**', r => {
+      const q = r.request(), H = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'content-type': 'application/json' };
+      if (q.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: H });
+      if (new URL(q.url()).pathname.endsWith('/models')) return r.fulfill({ status: 200, headers: H, body: JSON.stringify({ models: [{ name: 'models/gemini-3.5-flash', supportedGenerationMethods: ['generateContent'] }] }) });
+      calls.push(JSON.parse(q.postData()));
+      return r.fulfill({ status: 200, headers: H, body: JSON.stringify({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: '```json\n' + JSON.stringify(res) + '\n```' }] }, groundingMetadata: { groundingChunks: [{ web: { uri: 'https://vertexaisearch.cloud.google.com/grounding-api-redirect/x', title: 'ebay.it' } }] } }] }) });
+    });
+    const mkShot = (w, h) => new Promise(ok => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.fillStyle = '#000'; g.font = '50px sans-serif'; g.fillText('iPod nano 25 €', 40, 300); c.toBlob(b => ok(new File([b], 'shot.png', { type: 'image/png' })), 'image/png'); });
+    const U = await phone('T233'), calls = [];
+    await U.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(URL0).origin });
+    await gemRoute(U.context(), calls);
+    await U.evaluate(async () => { document.querySelectorAll('.modal').forEach(m => m.remove()); LS.set('rd_gem', { key: 'AIzaTEST' });
+      for (const d of [{ id: 'g1', nome: 'Game Boy Advance SP', marca: 'Nintendo', modello: 'AGS-001', tipologia: 'Console portatile', valore: '90' }, { id: 'g2', nome: 'Game Boy Advance SP AC Adapter', marca: 'Nintendo', tipologia: 'Alimentatore / caricabatterie' },
+        { id: 'w1', wish: true, nome: 'iPod Nano 4th Gen', marca: 'Apple', modello: 'A1285', w_budget: '20' }]) await saveDev(Object.assign(d, { creato: Date.now() }));
+      render(); });
+    eq(await U.evaluate(() => { const m = buyMatch({ marca: 'Nintendo', nome: 'Game Boy Advance SP' }), w = buyMatch({ marca: 'Apple', nome: 'iPod nano', modello: 'A1285' }); return [m.own.map(d => d.id), m.wish.length, w.wish.map(d => d.id)]; }), [['g1'], 0, ['w1']], 'collegamento con la collezione: il Game Boy sì, il suo alimentatore no; la wishlist per numero di modello');
+    eq(await U.evaluate(() => { const r = buyNorm({ prezzo: '1.200,00 €', min: '2000', max: 1000, tipico: 1500, problemi: ['a', 3, null, ''], giudizio: 'boh' }); return [r.prezzo, r.min, r.max, r.giudizio, r.problemi]; }), [1200, 1000, 2000, 'buono', ['a', '3']], 'risposta ripulita: prezzi all\'italiana, forbice girata, giudizio calcolato se manca');
+    // screenshot condiviso da un'app di annunci → «Conviene?»
+    await U.evaluate(async mk => { const f = await (new Function('return ' + mk))()(1080, 2000); openShared({ files: [f], meta: { title: '', text: '', url: '' } }); }, mkShot.toString());
+    await U.waitForSelector('[data-sh="buy"]'); await U.click('[data-sh="buy"]');
+    await U.waitForSelector('.buyv', { timeout: 10000 });
+    const b = calls[0], parts = b.contents[0].parts;
+    eq([!!(parts[0].inline_data && /^image\/jpeg$/.test(parts[0].inline_data.mime_type) && parts[0].inline_data.data.length > 1000), /Ignora finestre/.test(parts[1].text), JSON.stringify(b.tools)], [true, true, '[{"google_search":{}}]'], 'a Gemini va lo screenshot con la ricerca web');
+    eq(await U.evaluate(() => { const t = stack[stack.length - 1].textContent; return [stack.length, /👍 Buon prezzo/.test(t), /€ 30/.test(t), /€ 25 \+ € 5 sped\./.test(t), /Offri circa € 22/.test(t), /In wishlist: iPod Nano 4th Gen · budget € 20 superato/.test(t), /Fonti consultate \(1\)/.test(t), document.querySelectorAll('.bck input').length, !!document.querySelector('.bbar .bpin')]; }),
+      [1, true, true, true, true, true, true, 2, true], 'giudizio, totale con spedizione, offerta, budget della wishlist, fonti, lista da spuntare e barra dei prezzi');
+    await U.click('[data-ba="ask"]'); await U.waitForTimeout(200);
+    ok(await U.evaluate(async () => /• La batteria tiene ancora\?\n• Ha mai avuto riparazioni\?/.test(await navigator.clipboard.readText())), 'domande al venditore copiate');
+    eq(await U.evaluate(() => { const x = buyRecent()[0]; return [buyRecent().length, /^data:image/.test(x.th), '_blob' in x, x.r.nome]; }), [1, true, false, 'iPod nano 4ª generazione'], 'tra le analisi recenti (con la miniatura, senza lo screenshot intero)');
+    await U.click('[data-ba="to"][data-id="w1"]'); await U.waitForTimeout(800);
+    eq(await U.evaluate(() => { const w = devices.find(d => d.id === 'w1'), a = (w.annunci || [])[0] || {}; return [w.annunci.length, a.prezzo, a.spedizione, a.sito, /🧭 Buon prezzo · forbice € 18–€ 45 · offri € 22/.test(a.note), (w.allegati || []).length, stack[stack.length - 1].dataset.did]; }),
+      [1, '25', '5', 'Vinted', true, 1, 'w1'], 'annuncio aggiunto al desiderio con il giudizio e lo screenshot');
+    // dai recenti → nuovo desiderio precompilato
+    await U.evaluate(() => goBase(() => openBuy())); await U.waitForSelector('[data-br]'); await U.click('[data-br]'); await U.waitForSelector('.buyv');
+    await U.click('[data-ba="new"]'); await U.waitForSelector('#f [name=nome]');
+    eq(await U.evaluate(() => ['nome', 'modello', 'w_budget'].map(k => (document.querySelector(`#f [name=${k}]`) || {}).value)), ['Apple iPod nano 4ª generazione', 'A1285', '22'], 'nuovo desiderio con modello e offerta come budget');
+    ok(await U.evaluate(() => /Da controllare: Prova la batteria/.test((document.querySelector('#f [name=w_note]') || {}).value || '')), 'cosa controllare nelle note del desiderio');
+    // Ctrl+V con uno screenshot: dalla schermata principale sì, dentro un modulo no
+    const pasteShot = () => U.evaluate(async mk => { const f = await (new Function('return ' + mk))()(1600, 900), dt = new DataTransfer(); dt.items.add(f); document.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true })); }, mkShot.toString());
+    const n0 = calls.length; await pasteShot(); await U.waitForTimeout(400);
+    eq(await U.evaluate(() => stack[stack.length - 1].classList.contains('buyp')), false, 'con un modulo aperto Ctrl+V non parte');
+    await U.evaluate(() => goBase()); await U.waitForTimeout(300); await pasteShot(); await U.waitForSelector('.buyv', { timeout: 10000 });
+    eq([calls.length, await U.evaluate(() => [stack.length, stack[0].classList.contains('buyp')])], [n0 + 1, [1, true]], 'Ctrl+V dalla schermata principale analizza lo screenshot');
+    // senza Gemini
+    await U.evaluate(() => { LS.set('rd_gem', {}); goBase(() => openBuy()); }); await U.waitForTimeout(300);
+    ok(await U.evaluate(() => /Serve Gemini/.test(stack[0].textContent) && !!stack[0].querySelector('[data-bi="set"]')), 'senza Gemini lo dice e porta al collegamento');
+    eq(await U.evaluate(async () => { const m = await (await fetch('manifest.webmanifest')).json(); return m.shortcuts.some(s => s.url === './index.html?azione=guida'); }), true, 'scorciatoia «Conviene?» sull\'icona');
+    await U.goto(URL0 + '?azione=guida'); await U.waitForFunction(() => typeof stack !== 'undefined' && stack.length && stack[stack.length - 1].classList.contains('buyp'), null, { timeout: 5000 });
+    ok(await U.evaluate(() => location.search === ''), 'la scorciatoia apre «Conviene?» e pulisce l\'indirizzo');
+    await U.context().close();
+    // computer: finestra volante che guarda lo schermo condiviso
+    const D = await phone('T233D', { viewport: { width: 1280, height: 800 } }), dc = [];
+    await gemRoute(D.context(), dc);
+    await D.evaluate(() => { document.querySelectorAll('.modal').forEach(m => m.remove()); LS.set('rd_gem', { key: 'AIzaTEST' });
+      if (!('documentPictureInPicture' in window)) window.documentPictureInPicture = { requestWindow: async () => window.open('', '', 'popup,width=380,height=600') };
+      navigator.mediaDevices.getDisplayMedia = async () => { const c = document.createElement('canvas'); c.width = 1600; c.height = 900; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 1600, 900); g.fillStyle = '#000'; g.font = '60px sans-serif'; g.fillText('iPod nano 25 €', 100, 200); const s = c.captureStream(5); window._tick = setInterval(() => g.fillRect(0, 0, 1, 1), 100); return s; };
+      openBuy(); });
+    const popP = D.context().waitForEvent('page'); await D.click('[data-bi="pip"]'); const P = await popP; await P.waitForSelector('[data-bm="share"]');
+    await P.click('[data-bm="share"]'); await P.waitForSelector('[data-bm="go"]');
+    ok(await P.evaluate(() => /schermo condiviso/.test(document.body.textContent)), 'finestrella: schermo condiviso');
+    await P.click('[data-bm="go"]'); await P.waitForSelector('.buyv', { timeout: 10000 });
+    eq([dc.length, !!dc[0].contents[0].parts[0].inline_data, await P.evaluate(() => [/Buon prezzo/.test(document.body.textContent), document.querySelectorAll('.buyl li').length > 0, !!document.querySelector('[data-ba="ask"]')])], [1, true, [true, true, false]], 'analisi dalla finestrella, in versione compatta');
+    await P.click('[data-bm="open"]'); await D.waitForTimeout(400);
+    eq(await D.evaluate(() => [stack[stack.length - 1].classList.contains('buyp'), /Domande al venditore/i.test(stack[stack.length - 1].textContent), buyRecent().length]), [true, true, 1], '«Apri tutto in RDDC» mostra l\'analisi completa nella finestra principale');
+    await P.click('[data-bm="stop"]'); await P.waitForSelector('[data-bm="share"]');
+    ok(true, 'smette di guardare lo schermo');
+    await D.context().close();
+  });
+
   await test('2.7: vetro liquido simulato su iPhone (anche con Chrome)', async () => {
     const U = await phone('U5', { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/140.0 Mobile/15E148 Safari/604.1' });
     eq(await U.evaluate(() => [LG.supported(), document.documentElement.classList.contains('lg'), document.documentElement.classList.contains('lgs')]), [false, false, true], 'simulato al posto della rifrazione');

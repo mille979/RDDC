@@ -674,7 +674,31 @@ details.more>summary{color:var(--mute);padding:10px 4px}
 .chs{display:flex;flex-direction:column;gap:8px}.chs .btn{width:100%}
 .vest{text-align:center;padding:14px;border-radius:22px;background:var(--card);box-shadow:var(--shadow)}.vest small{display:block;color:var(--mute);font-size:12.5px}.vest b{display:block;font-size:34px;letter-spacing:-.02em;margin:2px 0 10px}
 .vrange{position:relative;height:8px;border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 30%,transparent),var(--acc));margin:0 6px}.vrange i{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--card);box-shadow:0 0 0 3px var(--acc);transform:translate(-50%,-50%)}
-.vr2{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin:6px 2px 4px}.vf{margin:4px 0 8px;padding-left:20px;font-size:14px}.vf li{margin:2px 0}
+.vr2{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin:6px 2px 4px}
+/* 2.33 «Conviene?» */
+.buyin{display:grid;gap:8px;margin-bottom:6px}.buyin .btn{width:100%}
+.page.buydrop{outline:3px dashed var(--acc);outline-offset:-10px}
+.buyv{padding:14px;border-radius:22px;background:var(--card);box-shadow:var(--shadow);margin-bottom:4px}
+.buyh{display:flex;gap:12px;align-items:center;min-width:0}.buyh img{width:58px;height:58px;border-radius:12px;object-fit:cover;object-position:top;flex:none;background:var(--line)}
+.buyh>div{min-width:0}.buyh small{display:block;color:var(--mute);font-size:12.5px}.buyh b{display:block;font-size:17px;line-height:1.2}.buyh span{display:block;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.buyg{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:12px 0 2px}.buyg em{font-style:normal;font-weight:700;padding:4px 12px;border-radius:999px;font-size:15px;background:var(--chip)}
+.buyg strong{font-size:28px;letter-spacing:-.02em;line-height:1.1}.buyg small{color:var(--mute);font-size:13px}
+.bv-ok .buyg em{background:color-mix(in srgb,var(--acc2) 22%,transparent);color:var(--acc2)}.bv-mid .buyg em{background:color-mix(in srgb,var(--acc) 26%,transparent);color:var(--acc-ink)}.bv-bad .buyg em{background:color-mix(in srgb,var(--dng) 17%,transparent);color:var(--dng)}
+.buyv>p{margin:4px 0 6px;font-size:14px}
+.bbar{position:relative;height:10px;border-radius:5px;background:color-mix(in srgb,var(--mute) 18%,transparent);margin:32px 8px 0}
+.bzone{position:absolute;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,var(--acc2),var(--acc),var(--dng))}
+.btyp{position:absolute;top:-3px;bottom:-3px;width:2px;border-radius:1px;background:var(--ink);opacity:.45;transform:translateX(-1px)}
+.bpin{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 3px var(--ink);transform:translate(-50%,-50%)}
+.bpin b{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap;background:var(--ink);color:var(--bg);padding:1px 7px;border-radius:7px}
+.buymeta{margin:12px 2px 8px;font-size:12.5px;color:var(--mute)}.buyoff{margin:6px 0 0;font-size:14.5px}.buyoff b{color:var(--acc-ink);font-size:16px}
+.buyc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}.buyc .chip{text-align:left}.chip.bud-ok{box-shadow:inset 0 0 0 1.5px var(--acc2)}.chip.bud-no{box-shadow:inset 0 0 0 1.5px var(--dng)}
+.buyl{list-style:none;padding-left:0}.buyl li{position:relative;padding-left:20px;margin:5px 0}.buyl li::before{content:'•';position:absolute;left:6px;color:var(--mute)}.buyl li:has(i)::before{content:none}.buyl li i{position:absolute;left:0;font-style:normal;font-size:13px}
+.buyk{margin:2px 0 8px}.bck{display:flex;gap:10px;align-items:flex-start;padding:6px 2px;font-size:14px;cursor:pointer}.bck input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--acc2)}.bck:has(input:checked) span{text-decoration:line-through;opacity:.55}
+.buyact{display:grid;gap:8px;margin-top:14px}.buyact .btn{width:100%}.buyact .row .btn.again{width:auto;flex:none}
+.buyrec{display:flex;gap:12px;align-items:center}.buyrec img,.buyrec>i{width:44px;height:44px;border-radius:10px;object-fit:cover;object-position:top;flex:none;display:grid;place-items:center;font-style:normal;background:var(--line)}.buyrec span{min-width:0}.buyrec b,.buyrec small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.buymini{margin:0;padding:12px 12px 20px;background:var(--bg)!important;min-height:100vh;box-sizing:border-box}
+.bm-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.bm-top b{font-size:17px}.bm-live{color:var(--acc2);font-weight:600}
+.bm-act{gap:8px;margin-bottom:10px}.buymini .buyg strong{font-size:24px}.buymini .sec-t{margin-top:12px}.vf{margin:4px 0 8px;padding-left:20px;font-size:14px}.vf li{margin:2px 0}
 .scanv{position:fixed;inset:0;z-index:70;background:#000;display:grid;place-items:center;animation:vt-fade-in .2s cubic-bezier(.25,.8,.25,1) both}.scanv.out{animation:vt-fade-out .2s cubic-bezier(.25,.8,.25,1) both}
 .scanv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.scanf{position:relative;width:min(78vw,340px);height:min(40vw,170px);border-radius:22px;box-shadow:0 0 0 9999px rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.9)}
 .scanv p{position:absolute;top:calc(env(safe-area-inset-top) + 24px);left:0;right:0;text-align:center;color:#fff;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.6)}.scanv .btn{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 28px)}
@@ -1179,8 +1203,9 @@ html.lgs #toast{-webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* versione dell'app: a ogni modifica sale (1.1, 1.2…; 2.0 per i cambi grandi). Deve coincidere con V in sw.js */
-const APP_VER='2.32';
+const APP_VER='2.33';
 const NOVITA=[
+ ['2.33','2026-12-08',['🧭 «Conviene?», la guida all\'acquisto: da uno screenshot (o dal link, o dal testo) di un annuncio Gemini riconosce il modello, cerca le vendite concluse e dice se il prezzo è un affare, giusto o caro, con la forbice dei prezzi, il totale con la spedizione e quanto offrire; poi i difetti tipici del modello, cosa controllare (da spuntare al ritiro), le domande per il venditore da copiare in chat e i segnali buoni e cattivi visti nell\'annuncio','📦 Ti dice se ce l\'hai già (con quanti esemplari e quanto vale il tuo) o se è nella wishlist, con il budget rispettato o superato; con un tocco l\'annuncio finisce nel desiderio (con il giudizio e lo screenshot) o diventa un desiderio nuovo con modello, offerta come budget e cosa controllare','📱 Sul telefono: screenshot → Condividi → RDDC → «🧭 Conviene?», oppure dall\'icona (tieni premuto → «Conviene?»), dal menu, da «+» e dalla barra dei comandi; «📋 Incolla lo screenshot» legge gli appunti','🪟 Sul computer (Chrome o Edge): una finestra volante sempre in primo piano guarda lo schermo o la finestra che scegli e analizza l\'annuncio con un tocco, in versione compatta, con «Apri tutto in RDDC»; in alternativa «🖥️ Cattura lo schermo», oppure Win+Maiusc+S e poi Ctrl+V in RDDC','🕘 Le ultime analisi restano in «Recenti»']],
  ['2.32','2026-12-08',['↔️ Scorrere tra le schede è un carosello: trascinando di lato l\'oggetto vicino entra già affiancato (dietro non si vede più l\'elenco) e al rilascio scatta in posizione con una molla che parte dalla velocità del dito; all\'inizio e alla fine dell\'elenco si tira solo il contenuto. Anche con le frecce della tastiera','🖼️ Gli angoli arrotondati della foto in cima alla scheda restano tondi anche mentre si scorre','🧹 Via i riquadri che spiegavano le funzioni: restano solo gli stati, gli errori e i dati','✕ Nella ricerca (e negli altri campi «Cerca…») una ✕ svuota il testo con un tocco']],
  ['2.31','2026-12-04',['🧩 Con più esemplari la scheda dell\'oggetto mostra solo il modello: da Laboratorio e Manutenzione in giù tutto è dell\'esemplare scelto (registro interventi, collaudi, progetti, valore, prestito, spostamenti, allegati), con la fila delle schede che resta in alto mentre scorri; passando da un esemplare all\'altro la pagina resta dov\'era','⧉ La quantità ora la contano gli esemplari: nel modulo e nella scheda il tasto «Duplica esemplare» ne aggiunge uno con gli stessi dati di quello scelto, da cambiare dove serve (numero di serie e foto si rimettono); a mano resta solo per i ricambi','📅 Data d\'acquisto per esemplare: Wrapped, statistiche, «La collezione che cresce» e il grafico della spesa contano ogni pezzo alla sua data','📷 Un oggetto con le foto solo negli esemplari non risulta più «senza foto» (elenco, da completare, statistiche, museo e scontorno)','🔢 Un oggetto nuovo parte sempre da quantità 1','🔘 Tasti più chiari: nello scontorno «💾 Salva come scontorno» (attivo solo se c\'è qualcosa di nuovo da salvare), «Rifai lo scontorno» e «Importa un PNG già scontornato» affiancati, «Rimuovi» accanto al salvataggio; in Manutenzione una legenda per ⚡ 🔋 ✗','✨ Animazioni con un\'andatura più morbida (curve di easing nuove in tutta l\'app)']],
  ['2.30.1','2026-12-03',['👆 Le schede degli esemplari scorrono col dito: il gesto di lato per passare all\'oggetto vicino non parte più da lì, e la scheda scelta resta in vista']],
@@ -2147,6 +2172,7 @@ function openListing(url,hint,{replace=false,target=null,shots=[]}={}){
     const keep=()=>{const g=id=>{const x=$(id,el);return x?x.value:null};const t=g('#at');if(t!=null){a.titolo=t.trim();a.prezzo=parsePrice(g('#ap'));a.spedizione=parsePrice(g('#asp'));a.sito=g('#as').trim();a.desc=g('#ad').trim();Object.assign(a,annNoteRead(el))}};
     const draw=()=>{const cropU=crop?URL.createObjectURL(crop):'';
       box.innerHTML=`${a.url?annCard(a):''}
+      ${a.url||sh.length?'<button class="btn sec" id="abuy" style="width:100%;margin-top:8px">🧭 Conviene? Prezzo giusto e difetti</button>':''}
       ${blocked?'<p class="note">Il sito non ha mostrato l\'anteprima. Puoi completare a mano o leggere i dati da uno screenshot.</p>':''}
       <button class="btn sec" id="ash" style="width:100%;margin:8px 0">📷 ${sh.length?'Rileggi da un altro screenshot':'Leggi i dati da uno screenshot'}</button><input type="file" id="ashf" accept="image/*" multiple hidden><div id="aprog"></div>
       <label class="f">Titolo</label><input class="in" id="at" value="${esc(a.titolo)}" autocomplete="off">
@@ -2160,6 +2186,7 @@ function openListing(url,hint,{replace=false,target=null,shots=[]}={}){
       ${wl.length?`<label class="f" style="margin-top:14px">…oppure aggiungilo a un desiderio esistente</label><input class="in" id="wq" placeholder="Cerca nella wishlist…" autocomplete="off"><div id="wl"></div>`:''}`}`;
       const drawWl=()=>{const l=$('#wl',el);if(!l)return;const q=$('#wq',el).value.trim().toLowerCase();l.innerHTML=wl.filter(x=>!q||x._i.includes(q)).slice(0,20).map(x=>`<button class="res" data-to="${x.id}"><b>${esc(x.nome)}</b><small>${esc([x.w_priorita&&'★ '+x.w_priorita,x.w_budget&&'≤ € '+x.w_budget,(x.annunci||[]).length&&x.annunci.length+' annunci'].filter(Boolean).join(' · '))}</small></button>`).join('')};
       drawWl();const wq=$('#wq',el);if(wq)wq.oninput=drawWl;
+      const bb=$('#abuy',el);if(bb)bb.onclick=()=>{keep();openBuy({shots:sh,url:a.url,text:[a.titolo,a.prezzo&&'Prezzo: € '+a.prezzo,a.spedizione!==''&&a.spedizione!=null&&'Spedizione: '+(a.spedizione==='0'?'gratis':'€ '+a.spedizione),a.desc].filter(Boolean).join('\n')})};
       $('#ash',el).onclick=()=>$('#ashf',el).click();$('#ashf',el).onchange=e=>{const fs=[...e.target.files];if(fs.length){keep();readShots(fs)}}};
     const readShots=async fs=>{sh=fs;const pr=$('#aprog',el);
       try{if(pr){pr.innerHTML=loader('scan','Leggo lo screenshot…','La prima volta scarico il lettore di testo')+'';pr.querySelector('.ldr').insertAdjacentHTML('beforeend','<div class="bar2"><i></i></div>');pr.scrollIntoView({behavior:'smooth',block:'center'})}
@@ -2186,6 +2213,191 @@ function openListing(url,hint,{replace=false,target=null,shots=[]}={}){
       draw();if(shots.length)readShots(shots)})();
   }});
 }
+/* ===== 2.33: «Conviene?» guida all'acquisto: screenshot, link o testo di un annuncio → prezzo giusto, difetti tipici, cosa controllare ===== */
+const BUY_V={affare:['🔥','Affare','ok'],buono:['👍','Buon prezzo','ok'],giusto:['⚖️','Prezzo giusto','mid'],caro:['💸','Caro','bad'],evita:['⛔','Da evitare','bad']};
+const buyTot=r=>r&&r.prezzo!=null?Math.round((r.prezzo+(r.spedizione||0))*100)/100:null;
+const buyName=r=>[r.marca&&!(r.nome||'').toLowerCase().startsWith(r.marca.toLowerCase())?r.marca:'',r.nome].filter(Boolean).join(' ')||r.titolo||'Annuncio';
+const BUY_PROMPT=(img,url,text)=>`Sei un esperto di elettronica vintage e da collezione (computer, console, telefoni, televisori, accessori) e aiuti un collezionista a decidere se comprare un oggetto trovato su un'app di annunci (Subito, Vinted, eBay, Facebook Marketplace, Wallapop…).
+${img?`Nell'immagine c'è lo screenshot dell'annuncio: leggi titolo, prezzo, spese di spedizione, descrizione, condizioni, luogo e guarda le foto dell'oggetto. Ignora finestre e pannelli che non c'entrano con l'annuncio (per esempio una finestrella «RDDC»).`:''}${url?`
+Link dell'annuncio: ${url}`:''}${text?`
+Testo dell'annuncio: «${String(text).slice(0,3000)}»`:''}
+Riconosci il modello esatto. Cerca sul web i prezzi di vendite concluse degli ultimi 12-18 mesi in Italia/Europa (eBay venduti, Subito, Vinted, aste, forum di collezionisti) per un esemplare in condizioni simili, e i difetti noti di quel modello.
+Per il giudizio considera il totale (prezzo + spedizione), le condizioni e cosa è incluso.
+Rispondi SOLO con un oggetto JSON in italiano (ometti quello che non sai, non inventare):
+{"marca":"","nome":"nome commerciale del modello","modello":"numero di modello","anno":numero,"tipologia":"",
+"titolo":"titolo dell'annuncio","prezzo":numero,"spedizione":numero (0 se gratuita; ometti se non indicata),"sito":"","condizione":"","luogo":"",
+"min":numero,"tipico":numero,"max":numero,"base":"su cosa si basa la forbice, in una frase",
+"giudizio":"affare"|"buono"|"giusto"|"caro"|"evita","motivo":"perché, in una frase","offerta":numero (prezzo ragionevole da proporre),
+"problemi":["difetti tipici di questo modello"],"controlli":["cosa verificare prima di pagare o al ritiro"],"domande":["domande da fare al venditore"],
+"rossi":["segnali preoccupanti visti nell'annuncio"],"verdi":["segnali buoni visti nell'annuncio"],"sapere":["altro da sapere: versioni, accessori che dovrebbero esserci, ricambi"],
+"certezza":"alta"|"media"|"bassa"}`;
+function buyNorm(o){o=o||{};
+  const n=x=>{if(x==null||x==='')return null;const v=typeof x==='number'?x:parseFloat(parsePrice(String(x).replace(/[^\d.,]/g,'')));return isFinite(v)?Math.round(v*100)/100:null};
+  const s=x=>typeof x==='string'?clean(x):typeof x==='number'?String(x):'',L=x=>(Array.isArray(x)?x:[]).map(s).filter(Boolean).slice(0,8),g=String(o.giudizio||'').toLowerCase().trim();
+  const r={marca:s(o.marca),nome:s(o.nome),modello:s(o.modello),anno:n(o.anno)?Math.round(n(o.anno)):null,tipologia:s(o.tipologia),titolo:s(o.titolo),prezzo:n(o.prezzo),spedizione:n(o.spedizione),sito:s(o.sito),condizione:s(o.condizione),luogo:s(o.luogo),
+    min:n(o.min),tipico:n(o.tipico),max:n(o.max),base:s(o.base),giudizio:BUY_V[g]?g:'',motivo:s(o.motivo),offerta:n(o.offerta),
+    problemi:L(o.problemi),controlli:L(o.controlli),domande:L(o.domande),rossi:L(o.rossi),verdi:L(o.verdi),sapere:L(o.sapere),certezza:s(o.certezza)};
+  if(r.tipico==null&&r.min!=null&&r.max!=null)r.tipico=Math.round((r.min+r.max)/2);
+  if(r.min==null&&r.tipico!=null)r.min=r.tipico;if(r.max==null&&r.tipico!=null)r.max=r.tipico;
+  if(r.min!=null&&r.max!=null&&r.min>r.max)[r.min,r.max]=[r.max,r.min];
+  const t=buyTot(r);if(!r.giudizio&&t!=null&&r.tipico)r.giudizio=t<=r.min*.85?'affare':t<=r.tipico*.92?'buono':t<=r.tipico*1.1?'giusto':'caro';
+  return r}
+async function buyAnalyze({img='',url='',text=''},onStep){
+  const parts=[];if(img)parts.push({inline_data:{mime_type:(img.match(/^data:([^;]+)/)||[])[1]||'image/jpeg',data:img.split(',')[1]}});
+  parts.push({text:BUY_PROMPT(!!img,url,text)});
+  return gemAsk('','',onStep,async(m,search)=>{const r=await gemCall(m,parts,search,!search),o=buyNorm(r.o);
+    if(!o.nome&&!o.titolo&&o.tipico==null)throw new AppErr('vuoto','annuncio non riconosciuto',{model:m});
+    return Object.assign(o,{sources:r.sources,model:m,noSearch:!search})})}
+/* cosa c'entra con la collezione: già posseduto, in wishlist (con il budget) */
+function buyMatch(r){const N=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(),T=x=>N(x).split(' ').filter(Boolean);
+  const mod=N(r.modello),brand=N(r.marca),nm=T(r.nome).filter(w=>w!==brand);
+  const sub=(a,b)=>a.length&&a.every(w=>b.includes(w))&&(a.length>1||a[0].length>=5)&&b.length-a.length<=2;
+  /* un alimentatore o un cavo «per Game Boy Advance SP» non è il Game Boy: gli accessori contano solo se anche l'annuncio è un accessorio */
+  const ACC=/alimentator|caricabatt|cavo|accessori|adattator|adapter|charger|cable|batteri|custodia|ricambi/i,accL=ACC.test([r.tipologia,r.nome].join(' '));
+  const hit=d=>{const dm=N(d.modello);if(mod&&dm&&(dm===mod||dm.split(' ').includes(mod)||mod.split(' ').includes(dm)))return true;
+    if(brand&&d.marca&&N(d.marca)!==brand)return false;if(!accL&&ACC.test([d.tipologia,d.nome].join(' ')))return false;
+    const dn=T(d.nome).filter(w=>w!==N(d.marca));return !!nm.length&&(sub(dn,nm)||sub(nm,dn))};
+  const all=devices.filter(hit);return {own:all.filter(d=>!d.wish),wish:all.filter(d=>d.wish)}}
+const buyRecent=()=>LS.get('rd_buy',[]);
+function buySave(e){const L=buyRecent().filter(x=>x.id!==e.id);const {_blob,...keep}=e;L.unshift(keep);try{LS.set('rd_buy',L.slice(0,12))}catch(_){try{LS.set('rd_buy',L.slice(0,4))}catch(__){}}}
+function buyBar(r){if(r.min==null||r.max==null)return '';const t=buyTot(r),lo=Math.min(r.min,t??r.min),hi=Math.max(r.max,t??r.max),pad=Math.max((hi-lo)*.1,hi*.06,5),a=lo-pad,b=hi+pad,P=v=>Math.round(Math.min(100,Math.max(0,(v-a)/(b-a)*100))*10)/10;
+  return `<div class="bbar"><span class="bzone" style="left:${P(r.min)}%;width:${Math.max(1,P(r.max)-P(r.min))}%"></span>${r.tipico!=null?`<span class="btyp" style="left:${P(r.tipico)}%"></span>`:''}${t!=null?`<span class="bpin" style="left:${P(t)}%"><b>${eurIt(t)}</b></span>`:''}</div>
+  <div class="vr2"><span>${eurIt(r.min)}</span>${r.tipico!=null?`<span>tipico ${eurIt(r.tipico)}</span>`:''}<span>${eurIt(r.max)}</span></div>`}
+function buyHTML(e,{mini=false}={}){const r=e.r,v=BUY_V[r.giudizio],t=buyTot(r),M=buyMatch(r),li=(a,ic)=>a.map(x=>`<li>${ic?`<i>${ic}</i>`:''}${esc(x)}</li>`).join(''),cut=a=>mini?a.slice(0,3):a;
+  const chips=[...M.own.map(d=>{const k=pieces(d).length;return `<button class="chip" data-bo="${d.id}">📦 Ce l'hai già: ${esc(d.nome)}${k>1?` · ${k} esemplari`:''}${+d.valore?` · vale ${eurIt(d.valore)}`:''}</button>`}),
+    ...M.wish.map(d=>{const b=+d.w_budget;return `<button class="chip ${b&&t!=null?(t<=b?'bud-ok':'bud-no'):''}" data-bo="${d.id}">💭 In wishlist: ${esc(d.nome)}${b?` · budget ${eurIt(b)}${t!=null?(t<=b?' ✓':' superato'):''}`:''}</button>`})].join('');
+  const sec=(ic,tit,body)=>body?`<div class="sec-t">${ic} ${tit}</div>${body}`:'';
+  return `<div class="buyv ${v?'bv-'+v[2]:''}"><div class="buyh">${e.th?`<img src="${e.th}" alt="">`:''}<div><small>${esc([r.sito||(e.url?siteName(e.url):''),r.luogo,r.anno].filter(Boolean).join(' · '))}</small><b>${esc(buyName(r))}</b>${r.titolo&&r.titolo!==buyName(r)?`<span>${esc(r.titolo)}</span>`:''}</div></div>
+    <div class="buyg">${v?`<em>${v[0]} ${v[1]}</em>`:''}${t!=null?`<strong>${eurIt(t)}</strong>${r.spedizione>0?`<small>${eurIt(r.prezzo)} + ${eurIt(r.spedizione)} sped.</small>`:r.spedizione===0?'<small>spedizione gratis</small>':''}`:''}</div>
+    ${r.motivo?`<p>${esc(r.motivo)}</p>`:''}${buyBar(r)}
+    ${r.offerta?`<p class="buyoff">Offri circa <b>${eurIt(r.offerta)}</b></p>`:''}${chips?`<div class="buyc">${chips}</div>`:''}</div>
+  ${sec('⚠️','Difetti tipici',r.problemi.length?`<ul class="vf buyl">${li(cut(r.problemi))}</ul>`:'')}
+  ${sec('🔍','Cosa controllare',r.controlli.length?`<div class="buyk">${cut(r.controlli).map(x=>`<label class="bck"><input type="checkbox"><span>${esc(x)}</span></label>`).join('')}</div>`:'')}
+  ${mini?'':sec('💬','Domande al venditore',r.domande.length?`<ul class="vf buyl">${li(r.domande)}</ul><button class="btn sm sec" data-ba="ask">📋 Copia le domande</button>`:'')}
+  ${sec('🚦','Dall\'annuncio',r.rossi.length||r.verdi.length?`<ul class="vf buyl buys">${li(cut(r.rossi),'🚩')}${li(cut(r.verdi),'✅')}</ul>`:'')}
+  ${mini?'':sec('💡','Da sapere',r.sapere.length?`<ul class="vf buyl">${li(r.sapere)}</ul>`:'')}
+  <p class="buymeta">${r.base?esc(r.base)+' · ':''}Gemini${r.model?` (${esc(r.model)})`:''}${r.noSearch?' senza ricerca web: prezzi meno affidabili':''}${r.certezza?' · certezza '+esc(r.certezza):''}</p>
+  ${!mini&&(r.sources||[]).length?`<details class="more"><summary>Fonti consultate (${r.sources.length})</summary>${r.sources.map(x=>`<a class="res" href="${esc(x.uri)}" target="_blank" rel="noopener"><b>${esc(x.title)}</b></a>`).join('')}</details>`:''}`}
+/* screenshot → dataURL per Gemini (lato lungo 2000 px: il testo resta leggibile) e miniatura per i recenti */
+async function buyPrep(blob){const [img,th]=await Promise.all([shrink(blob,2000,.86),shrink(blob,200,.7)]);return {img,th}}
+async function clipImage(){if(!(navigator.clipboard&&navigator.clipboard.read))return null;const items=await navigator.clipboard.read();
+  for(const it of items){const ty=it.types.find(x=>/^image\//.test(x));if(ty)return await it.getType(ty)}return null}
+const buyDesk=()=>!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)&&!!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia);
+async function grabScreen(stream){const tr=stream.getVideoTracks()[0];
+  if(window.ImageCapture){try{const bmp=await new ImageCapture(tr).grabFrame();return await bmpBlob(bmp,bmp.width,bmp.height)}catch(e){}}
+  const v=document.createElement('video');v.muted=true;v.playsInline=true;v.srcObject=stream;await v.play();if(!v.videoWidth)await new Promise(r=>v.onloadedmetadata=r);await new Promise(r=>setTimeout(r,150));
+  const b=await bmpBlob(v,v.videoWidth,v.videoHeight);v.pause();v.srcObject=null;return b}
+async function bmpBlob(src,W,H){const k=Math.min(1,2400/Math.max(W,H)),c=document.createElement('canvas');c.width=Math.round(W*k);c.height=Math.round(H*k);c.getContext('2d').drawImage(src,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',.9))}
+function screenOpts(){const o={video:{frameRate:5},audio:false,selfBrowserSurface:'exclude',surfaceSwitching:'include'};
+  if(window.CaptureController){try{const cc=new CaptureController();try{cc.setFocusBehavior('no-focus-change')}catch(_){}o.controller=cc}catch(_){}}return o}
+/* pagina iniziale: incolla, scegli, link o testo; su computer anche la finestra volante e la cattura dello schermo */
+function openBuy({shots=[],url='',text='',replace=false}={}){
+  if(shots.length||url||text)return buyGo({blob:shots.find(isImgFile)||null,url,text},{replace});
+  const canPaste=!!(navigator.clipboard&&navigator.clipboard.read),pip='documentPictureInPicture' in window;
+  const recHTML=()=>{const L=buyRecent();return L.length?`<div class="sec-t">Recenti</div>${L.map(x=>{const v=BUY_V[x.r.giudizio],t=buyTot(x.r);return `<button class="res buyrec" data-br="${x.id}">${x.th?`<img src="${x.th}" alt="">`:'<i>🧭</i>'}<span><b>${esc(buyName(x.r))}</b><small>${esc([v&&v[0]+' '+v[1],t!=null&&eurIt(t),agoShort(x.t)].filter(Boolean).join(' · '))}</small></span></button>`}).join('')}`:''};
+  openPage('Conviene?',`${gemOn()?'':'<div class="note">⚠️ Serve Gemini <button class="btn sm" data-bi="set">Collega</button></div>'}
+    <div class="buyin">${canPaste?'<button class="btn" data-bi="paste">📋 Incolla lo screenshot</button>':''}
+    <button class="btn ${canPaste?'sec':''}" data-bi="pick">🖼️ Scegli lo screenshot</button><input type="file" id="bif" accept="image/*" hidden>
+    ${pip?'<button class="btn sec" data-bi="pip">🪟 Finestra volante sullo schermo</button>':''}${buyDesk()?'<button class="btn sec" data-bi="cap">🖥️ Cattura lo schermo</button>':''}</div>
+    <label class="f">…oppure link o testo dell'annuncio</label><div class="row"><input class="in" id="bu" placeholder="https://… o «iMac G3 blu, 80 €»" autocomplete="off"><button class="btn sm" data-bi="go">Analizza</button></div>
+    <div id="brec">${recHTML()}</div>`,{replace,cls:'buyp',mount(el){
+    const pick=$('#bif',el);pick.onchange=()=>{const f=pick.files[0];if(f)buyGo({blob:f})};
+    $('#bu',el).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();el.querySelector('[data-bi="go"]').click()}});
+    el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('buydrop')});el.addEventListener('dragleave',()=>el.classList.remove('buydrop'));
+    el.addEventListener('drop',e=>{e.preventDefault();el.classList.remove('buydrop');const f=[...(e.dataTransfer.files||[])].find(isImgFile);if(f)buyGo({blob:f})});
+    el.addEventListener('click',async e=>{const b=e.target.closest('[data-bi],[data-br]');if(!b)return;
+      if(b.dataset.br){const x=buyRecent().find(y=>y.id===b.dataset.br);if(x)openBuyResult(x);return}
+      const a=b.dataset.bi;
+      if(a==='set')return openGemSettings();
+      if(a==='pick')return pick.click();
+      if(a==='pip')return openBuyFloat();
+      if(a==='go'){const v=$('#bu',el).value.trim();if(!v)return toast('Incolla un link o scrivi cosa vendono');const m=v.match(/https?:\/\/\S+/);return buyGo({url:m?m[0]:'',text:clean(v.replace(/https?:\/\/\S+/g,''))})}
+      if(a==='paste'){try{const f=await clipImage();if(f)return buyGo({blob:f});const t=await navigator.clipboard.readText().catch(()=>'');if(t.trim()){$('#bu',el).value=t.trim();return el.querySelector('[data-bi="go"]').click()}toast('Negli appunti non c\'è uno screenshot')}catch(er){toast('Non riesco a leggere gli appunti: usa «Scegli lo screenshot»',3500)}return}
+      if(a==='cap'){let st;try{st=await navigator.mediaDevices.getDisplayMedia(screenOpts())}catch(er){if(er&&er.name!=='NotAllowedError')toast('Cattura non riuscita: '+er.message,3500);return}
+        try{const f=await grabScreen(st);buyGo({blob:f})}finally{st.getTracks().forEach(t=>t.stop())}}});
+    el._buyRec=()=>{const r=$('#brec',el);if(r)r.innerHTML=recHTML()}}});
+}
+/* risultato: pagina con l'analisi, poi in wishlist o già posseduto */
+function buyGo({blob=null,url='',text=''},{replace=false}={}){
+  const e={id:uid(),t:Date.now(),url,text,th:'',r:null,_blob:blob};
+  const el=openPage('Conviene?',`<div id="bo">${loader(blob?'scan':'web',blob?'Guardo lo screenshot…':'Leggo l\'annuncio…')}</div>`,{replace,cls:'buyp'});
+  const out=$('#bo',el);
+  const run=async()=>{
+    if(!gemOn()){out.innerHTML=`<div class="note">⚠️ Serve Gemini <button class="btn sm" data-ba="set">Collega</button></div>${blob||url?'<button class="btn sec" data-ba="ocr" style="width:100%;margin-top:8px">🏷️ Leggi solo titolo e prezzo</button>':''}`;return}
+    out.innerHTML=loader('web','Gemini valuta l\'annuncio…','di solito 10–40 secondi');
+    const step=(m,tried,search)=>{const x=$('.ldr small',out);if(x)x.textContent=(tried.length?tried.map(t=>`${t[0]}: ${GEM_WHY[t[1]]||t[1]}`).join(' · ')+' → ':'')+`provo ${m}${search?'':' senza ricerca web'}`};
+    try{let img='';if(blob){const p=await buyPrep(blob);img=p.img;e.th=p.th}
+      let tx=text;if(url&&!blob&&String(text).length<60){const p=await linkPreview(url,text).catch(()=>null);if(p){tx=[p.titolo,p.prezzo&&'Prezzo: € '+p.prezzo,p.spedizione!==''&&'Spedizione: '+(p.spedizione==='0'?'gratis':'€ '+p.spedizione),p.desc,text].filter(Boolean).join('\n');if(p.img&&!e.th)e.th=p.img}}
+      e.r=await buyAnalyze({img,url,text:tx},step)}
+    catch(er){logErr('Gemini · Conviene?',er);errBox(out,er,'Gemini',run,'gem');return}
+    buySave(e);buzz('ok');draw();const s=stack.find(p=>p._buyRec);if(s)s._buyRec()};
+  const draw=()=>{const M=buyMatch(e.r);out.innerHTML=buyHTML(e)+`<div class="buyact">${M.wish.map(d=>`<button class="btn" data-ba="to" data-id="${d.id}">🏷️ Aggiungi l'annuncio a «${esc(d.nome)}»</button>`).join('')}
+    <div class="row"><button class="btn sec again" data-ba="again" title="Analizza di nuovo" aria-label="Analizza di nuovo">↻</button><button class="btn ${M.wish.length?'sec':''}" data-ba="new" style="flex:1">💭 Nuovo desiderio</button></div></div>`};
+  out.addEventListener('click',async ev=>{const b=ev.target.closest('[data-ba],[data-bo]');if(!b)return;
+    if(b.dataset.bo)return openDetail(b.dataset.bo);
+    const a=b.dataset.ba;
+    if(a==='set')return openGemSettings();
+    if(a==='ocr')return openListing(url,text,{shots:blob?[blob]:[]});
+    if(a==='again')return run();
+    if(a==='ask'){const q=e.r.domande;try{await navigator.clipboard.writeText(`Ciao! Qualche domanda sull'annuncio${e.r.titolo?` «${e.r.titolo}»`:''}:\n${q.map(x=>'• '+x).join('\n')}`);toast('Domande copiate: incollale nella chat')}catch(er){toast('Copia non riuscita')}return}
+    if(a==='new'||a==='to'){b.disabled=true;await buyToWish(e,a==='to'?devices.find(d=>d.id===b.dataset.id):null)}});
+  run();
+  return el}
+function openBuyResult(x){const el=openPage('Conviene?','<div id="bo"></div>',{cls:'buyp'}),out=$('#bo',el),M=buyMatch(x.r);
+  out.innerHTML=buyHTML(x)+`<div class="buyact">${M.wish.map(d=>`<button class="btn" data-ba="to" data-id="${d.id}">🏷️ Aggiungi l'annuncio a «${esc(d.nome)}»</button>`).join('')}<button class="btn ${M.wish.length?'sec':''}" data-ba="new" style="width:100%">💭 Nuovo desiderio</button></div>`;
+  out.addEventListener('click',async ev=>{const b=ev.target.closest('[data-ba],[data-bo]');if(!b)return;if(b.dataset.bo)return openDetail(b.dataset.bo);
+    if(b.dataset.ba==='ask'){try{await navigator.clipboard.writeText(`Ciao! Qualche domanda sull'annuncio${x.r.titolo?` «${x.r.titolo}»`:''}:\n${x.r.domande.map(q=>'• '+q).join('\n')}`);toast('Domande copiate: incollale nella chat')}catch(er){toast('Copia non riuscita')}return}
+    if(b.dataset.ba==='new'||b.dataset.ba==='to'){b.disabled=true;await buyToWish(x,b.dataset.ba==='to'?devices.find(d=>d.id===b.dataset.id):null)}});
+  return el}
+async function buyToWish(e,target){const r=e.r,v=BUY_V[r.giudizio];
+  const ann={id:uid(),url:e.url||'',sito:r.sito||(e.url?siteName(e.url):''),titolo:r.titolo||buyName(r),prezzo:r.prezzo!=null?String(r.prezzo):'',spedizione:r.spedizione!=null?String(r.spedizione):'',img:/^https?:/.test(e.th||'')?e.th:'',
+    desc:[r.condizione&&'Condizione: '+r.condizione,r.luogo&&'Luogo: '+r.luogo].filter(Boolean).join('\n'),data:today(),config:[r.modello,r.anno].filter(Boolean).join(' · '),etichette:[],
+    note:['🧭 '+(v?v[1]:'Analizzato'),r.min!=null?`forbice ${eurIt(r.min)}–${eurIt(r.max)}`:'',r.offerta?`offri ${eurIt(r.offerta)}`:''].filter(Boolean).join(' · ')};
+  const media=async d=>{const f=e._blob;if(!f)return;try{const {crop,full}=await shotParts(f),bmp=await createImageBitmap(f);
+      if(!(d.foto&&d.foto.length)&&bmp.height>bmp.width*1.3){d.foto=[await shrink(crop,1200)];d.thumb=await shrink(crop,180,.75)}
+      d.allegati=[...(d.allegati||[]),{id:uid(),nome:'Screenshot annuncio '+(ann.sito||'')+' '+today()+'.jpg',mime:'image/jpeg',size:Math.round(full.length*.75),data:full,t:today()}]}catch(er){}};
+  if(target){(target.annunci=target.annunci||[]).push(ann);if(!target.w_link&&ann.url)target.w_link=ann.url;await media(target);await saveDev(target);render();toast(`Annuncio aggiunto a «${target.nome}»`);goBase(()=>openDetail(target.id));return}
+  const d={id:uid(),wish:true,w_priorita:'Media',nome:buyName(r),marca:r.marca||'',modello:r.modello||'',anno:r.anno?String(r.anno):'',tipologia:TIPI.includes(r.tipologia)?r.tipologia:'',annunci:[ann],creato:Date.now(),
+    w_budget:r.offerta?String(Math.round(r.offerta)):'',w_note:[r.problemi.length&&'Difetti tipici: '+r.problemi.join('; '),r.controlli.length&&'Da controllare: '+r.controlli.join('; ')].filter(Boolean).join('\n')};
+  if(ann.url)d.w_link=ann.url;await media(d);S.view='wish';openForm(d,{fromLookup:true});toast('Controlla e salva',2500)}
+/* finestra volante (computer, Chrome/Edge): sempre in primo piano, guarda lo schermo condiviso e analizza con un tocco */
+let BUYPIP=null;
+async function openBuyFloat(){if(BUYPIP&&!BUYPIP.closed){BUYPIP.focus();return}
+  let pw;try{pw=await documentPictureInPicture.requestWindow({width:380,height:600})}catch(er){toast('Finestra volante non disponibile: '+er.message,3500);return}
+  BUYPIP=pw;const D=pw.document;document.querySelectorAll('style,link[rel=stylesheet]').forEach(s=>D.head.append(s.cloneNode(true)));
+  for(const at of document.documentElement.attributes)D.documentElement.setAttribute(at.name,at.value);D.title='Conviene? · RDDC';
+  const B=D.body;B.className='buymini';let st=null,last=null,busy=false;
+  const ui=()=>{B.innerHTML=`<div class="bm-top"><b>🧭 Conviene?</b>${st?'<small class="bm-live">● schermo condiviso</small>':''}</div>
+    <div class="row bm-act">${st?'<button class="btn" data-bm="go" style="flex:1">🔍 Analizza</button><button class="btn sec" data-bm="stop" title="Smetti di guardare lo schermo" aria-label="Smetti di guardare lo schermo">⏹</button>':'<button class="btn" data-bm="share" style="flex:1">🖥️ Scegli cosa guardare</button>'}</div>
+    <div id="bmo"></div>`;if(last)show(last)};
+  const out=()=>D.getElementById('bmo');
+  const show=x=>{out().innerHTML=buyHTML(x,{mini:true})+'<button class="btn sec" data-bm="open" style="width:100%;margin-top:8px">Apri tutto in RDDC</button>'};
+  const stop=()=>{if(st){st.getTracks().forEach(t=>t.stop());st=null}};
+  const run=async blob=>{if(busy)return;busy=true;const o=out();
+    if(!gemOn()){o.innerHTML='<div class="note">⚠️ Serve Gemini</div>';busy=false;return}
+    o.innerHTML=loader('web','Gemini valuta l\'annuncio…','');
+    const step=(m,tried,search)=>{const x=o.querySelector('.ldr small');if(x)x.textContent=`provo ${m}${search?'':' senza ricerca web'}`};
+    try{const {img,th}=await buyPrep(blob),r=await buyAnalyze({img},step);last={id:uid(),t:Date.now(),url:'',text:'',th,r,_blob:blob};buySave(last);const s=stack.find(p=>p._buyRec);if(s)s._buyRec();show(last)}
+    catch(er){logErr('Gemini · Conviene? (finestra)',er);o.innerHTML=errCard(er,{where:'Gemini',retry:false})}
+    busy=false};
+  B.addEventListener('click',async ev=>{const b=ev.target.closest('[data-bm],[data-bo]');if(!b)return;
+    if(b.dataset.bo){window.focus();return openDetail(b.dataset.bo)}
+    const a=b.dataset.bm;
+    /* il tocco nella finestrella vale anche per la pagina principale (attivazione condivisa); se non basta si chiede dalla finestrella */
+    if(a==='share'){const pm=pw.navigator.mediaDevices;
+      try{try{st=await navigator.mediaDevices.getDisplayMedia(screenOpts())}catch(er){if(er.name==='NotAllowedError'||!(pm&&pm.getDisplayMedia))throw er;st=await pm.getDisplayMedia(screenOpts())}}
+      catch(er){if(er&&er.name!=='NotAllowedError')out().innerHTML=`<p class="note">Condivisione non riuscita: ${esc(er.message)}</p>`;return}
+      st.getVideoTracks()[0].addEventListener('ended',()=>{st=null;ui()});ui()}
+    if(a==='stop'){stop();ui()}
+    if(a==='go'&&st){b.disabled=true;try{run(await grabScreen(st))}finally{b.disabled=false}}
+    if(a==='open'&&last){window.focus();openBuyResult(last)}});
+  D.addEventListener('paste',ev=>{const f=[...((ev.clipboardData||{}).files||[])].find(isImgFile);if(f){ev.preventDefault();run(f)}});
+  D.addEventListener('dragover',ev=>ev.preventDefault());D.addEventListener('drop',ev=>{ev.preventDefault();const f=[...(ev.dataTransfer.files||[])].find(isImgFile);if(f)run(f)});
+  pw.addEventListener('pagehide',()=>{stop();BUYPIP=null});
+  ui()}
+/* Ctrl+V con uno screenshot negli appunti (es. Win+Maiusc+S) fuori dai campi: «Conviene?» */
+document.addEventListener('paste',e=>{if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;const top=stack[stack.length-1];if(top&&!top.classList.contains('buyp'))return;
+  const f=[...((e.clipboardData||{}).files||[])].find(isImgFile);if(!f)return;e.preventDefault();buyGo({blob:f})});
 /* ===== manutenzione: giro di accensioni e ricariche ===== */
 const manCfg=()=>Object.assign({on:6,charge:6,notif:false,cal:true},LS.get('rd_man',{}));
 const addMonths=(s,n)=>{const d=new Date(s+'T12:00');d.setMonth(d.getMonth()+n);return d.toISOString().slice(0,10)};
@@ -3201,14 +3413,14 @@ function detailStep(id,dir){const L=render.items||[],i=L.indexOf(id);if(i<0)retu
   hap.tick(.6);openDetail(n,true,false,true,dir>0?'next':'prev')}
 addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key)||e.target.closest('input,textarea,select'))return;const top=stack[stack.length-1];if(!top||!top.classList.contains('det')||!top.dataset.did)return;detailStep(top.dataset.did,e.key==='ArrowRight'?1:-1)});
 /* ===== 2.29: scorciatoie da tastiera e barra dei comandi ===== */
-const KEYS=[['Ctrl + K · /','Barra dei comandi: azioni e oggetti'],['J · K','Oggetto successivo / precedente (anche con la scheda aperta)'],['Invio','Apre l\'oggetto evidenziato · nella tabella modifica la cella'],['← →','Oggetto precedente / successivo nella scheda · nella tabella cambia cella'],['E','Modifica l\'oggetto aperto'],['N','Aggiungi un oggetto'],['1 · 2 · 3 · 4','Vista lista, griglia, linea del tempo, tabella'],['Esc','Chiude finestra, scheda o selezione'],['Ctrl + S','Salva il modulo aperto'],['?','Questo elenco']];
+const KEYS=[['Ctrl + K · /','Barra dei comandi: azioni e oggetti'],['J · K','Oggetto successivo / precedente (anche con la scheda aperta)'],['Invio','Apre l\'oggetto evidenziato · nella tabella modifica la cella'],['← →','Oggetto precedente / successivo nella scheda · nella tabella cambia cella'],['E','Modifica l\'oggetto aperto'],['N','Aggiungi un oggetto'],['1 · 2 · 3 · 4','Vista lista, griglia, linea del tempo, tabella'],['Esc','Chiude finestra, scheda o selezione'],['Ctrl + S','Salva il modulo aperto'],['Ctrl + V','Con uno screenshot negli appunti: «Conviene?»'],['?','Questo elenco']];
 function openKeys(){const m=document.createElement('div');m.className='modal keys';m.innerHTML=`<div><p><b>⌨︎ Scorciatoie da tastiera</b></p><div class="kl">${KEYS.map(([k,t])=>`<div><span>${k.split(' · ').map(x=>x.split(' + ').map(y=>`<kbd>${esc(y)}</kbd>`).join(' + ')).join(' <i>o</i> ')}</span><small>${esc(t)}</small></div>`).join('')}</div><div class="row" style="justify-content:flex-end"><button class="btn" data-n>Chiudi</button></div></div>`;
   m.onclick=e=>{if(e.target===m||e.target.matches('[data-n]'))m.remove()};document.body.append(m);lgScan(m)}
 const setLay=k=>{if(k==='table'&&!desk()){toast('La tabella è per gli schermi grandi',2000);return}goBase(()=>{S.layout=k;render();toast('Vista: '+LAYOUTS[k][1],1200)})};
 const PAL=()=>[['➕','Aggiungi un oggetto','nuovo',()=>openAdd()],['🏛️','Museo','scaffali sale',()=>openMuseum()],['⏳','Linea del tempo del museo','macchina del tempo anni',()=>openTimeMachine()],['📊','Statistiche','numeri valore grafici',()=>openStats()],
   ['🛠️','Laboratorio','progetti collaudi lista della spesa',()=>openLab('prog')],['⚡','Giro di manutenzione','accendere ricaricare batterie',()=>openMaintenance()],['🔍','Mercatino','fotocamera riconosci',()=>openMarket()],['🌳','Linee e cosa manca','albero famiglia',()=>openLines()],
   ['🎁','RDDC Wrapped','anno riassunto',()=>openWrapped()],['📈','La collezione che cresce','crescita replay',()=>openGrowth()],['🥊','Sfida','duello confronto',()=>openDuel()],['🎲','Indovina l\'anno','gioco',()=>openGuess()],
-  ['🏷️','Caccia del weekend','annunci cerca',()=>openHunt()],['🎙️','Detta un intervento','dettatura voce',()=>openDictate()],['📦','Inventario per luogo','controlla luoghi',()=>openInventory()],['☁️','Sincronizza ora','github aggiorna',()=>ghOn()?ghSync(true):syncDB(true)],
+  ['🧭','Conviene? Guida all\'acquisto','annuncio prezzo mercatino screenshot schermo comprare',()=>openBuy()],['🏷️','Caccia del weekend','annunci cerca',()=>openHunt()],['🎙️','Detta un intervento','dettatura voce',()=>openDictate()],['📦','Inventario per luogo','controlla luoghi',()=>openInventory()],['☁️','Sincronizza ora','github aggiorna',()=>ghOn()?ghSync(true):syncDB(true)],
   ['🗃️','Collezione','oggetti',()=>goBase(()=>{S.view='col';render()})],['💭','Wishlist','desideri',()=>goBase(()=>{S.view='wish';render()})],
   ['▤','Vista lista','elenco',()=>setLay('list')],['▦','Vista griglia','galleria',()=>setLay('grid')],['⏳','Vista linea del tempo','anni',()=>setLay('time')],['☷','Vista tabella','foglio colonne',()=>setLay('table')],
   ['⚙︎','Impostazioni','opzioni',()=>openSettings()],['✨','Novità','versione',()=>openNovita()],['⌨︎','Scorciatoie da tastiera','tasti aiuto',()=>openKeys()]];
@@ -3512,7 +3724,8 @@ function openShared({files,meta}){
     ${others.length?`<div class="log" style="margin-bottom:10px">${others.map(f=>`<div class="att"><span class="ai">${isHeic(f)?'🖼️':attIcon({mime:f.type})}</span><span class="an"><b>${esc(f.name)}</b><small>${isHeic(f)?'HEIC: diventa un allegato':esc(f.type||'file')+' · '+fmtSize(f.size)}</small></span></div>`).join('')}</div>`:''}
     ${!files.length&&link?`<p class="note">Ricevuto un link: ${esc(link[0])}</p>`:''}
     ${files.length?`<p style="margin:4px 0 8px">${imgs.length?`${imgs.length} foto`:''}${imgs.length&&others.length?' e ':''}${others.length?`${others.length} ${others.length===1?'file (allegato)':'file (allegati)'}`:''}: dove li metto?</p>
-    <button class="btn" data-sh="new" style="width:100%">➕ Nuovo oggetto</button>
+    ${imgs.length&&!others.length?'<button class="btn" data-sh="buy" style="width:100%;margin-bottom:8px">🧭 Conviene? Analizza l\'annuncio</button>':''}
+    <button class="btn ${imgs.length&&!others.length?'sec':''}" data-sh="new" style="width:100%">➕ Nuovo oggetto</button>
     ${imgs.length&&!others.length?'<button class="btn sec" data-sh="ann" style="width:100%;margin-top:8px">🏷️ È lo screenshot di un annuncio: leggi il testo</button>':''}
     <label class="f" style="margin-top:14px">…oppure aggiungili a un oggetto esistente</label><input class="in" id="shq" placeholder="Cerca per nome, modello…" autocomplete="off"><div id="shl"></div>`:''}`;
   openPage('Ricevuto da un\'altra app',h,{mount(el){
@@ -3521,6 +3734,7 @@ function openShared({files,meta}){
       const l=$('#shl',el);if(l)l.innerHTML=r.map(d=>`<button class="res" data-sh="${d.id}"><b>${esc(d.nome)}</b><small>${esc([d.marca,d.anno,d.wish?'wishlist':d.luogo].filter(Boolean).join(' · '))}</small></button>`).join('')||'<p class="note">Nessun oggetto trovato</p>'};
     list();const q=$('#shq',el);if(q)q.oninput=list;
     el.addEventListener('click',async e=>{const b=e.target.closest('[data-sh]');if(!b)return;
+      if(b.dataset.sh==='buy')return openBuy({shots:imgs,url:lk?lk[0]:'',text:clean([meta.title,meta.text].filter(Boolean).join(' ').replace(/https?:\/\/\S+/g,'')),replace:true});
       if(b.dataset.sh==='ann')return openListing(lk?lk[0]:'',[meta.title,meta.text].filter(Boolean).join(' '),{shots:imgs});
       b.disabled=true;toast('Preparo le foto…');
       const {foto,thumb,allegati}=await sharedToData(files);
@@ -5188,6 +5402,7 @@ function openAdd(){
   <button class="res" data-a="lookacc"><b>🔌 Cerca un accessorio o un ricambio</b><small>Codice (A1424, M5769), codice prodotto, codice a barre o nome: dizionario interno, The Apple Wiki, Wikipedia, iFixit, Icecat.</small></button>
   <button class="res" data-a="gem"><b>✨ Chiedi a Gemini</b><small>Per gli oggetti rari: Gemini cerca sul web e compila la scheda${gemOn()?'':' (serve una chiave API gratuita)'}.</small></button>
   <button class="res" data-a="link"><b>🏷️ Da un annuncio (Vinted, Subito, eBay…)</b><small>Incolla il link: titolo, prezzo e foto finiscono nella wishlist. Dalle app: Condividi → RDDC.</small></button>
+  <button class="res" data-a="buy"><b>🧭 Conviene?</b><small>Prima di comprare: screenshot o link di un annuncio → prezzo giusto, difetti tipici, domande al venditore.</small></button>
   <button class="res" data-a="paste"><b>📋 Incolla la scheda da EveryMac</b><small>Se la ricerca automatica non funziona: copia la pagina del modello da EveryMac e incollala qui.</small></button>
   <button class="res" data-a="man"><b>✍️ Computer o dispositivo a mano</b><small>Per oggetti senza scheda online.</small></button>
   <button class="res" data-a="tv"><b>📺 Televisore CRT</b><small>Scheda con pollici, tubo, PAL/NTSC, ingressi SCART/RF…</small></button>
@@ -5198,6 +5413,7 @@ function openAdd(){
       if(a==='acc')openForm({...W,tipologia:'Alimentatore / caricabatterie',quantita:1},{fromLookup:true});
       if(a==='paste')openImport({replace:true,onResult:toForm});
       if(a==='link')askListing();
+      if(a==='buy')openBuy({replace:true});
       if(a==='gem')openGemini({replace:true,onResult:toForm});
       if(a==='label')openLabel({replace:true,onResult:toForm});
       if(a==='look')openLookup({prefill:'',marca:'Apple',replaceSelf:true,onResult:toForm});
@@ -6359,6 +6575,7 @@ function openMenu(){
   <button class="res" data-m="gaps"><b>🌳 Linee e cosa manca</b><small>Le linee come linee della metro: cosa hai, cosa manca (in wishlist con un tocco); nuove linee con Gemini${linesLive().length?` · ${linesLive().length} ${linesLive().length===1?'linea tua':'linee tue'}`:''}</small></button>
   <button class="res" data-m="duel"><b>🥊 Sfida</b><small>Due pezzi faccia a faccia: processore, RAM, anno, valore… vince chi vince più categorie</small></button>
   <button class="res" data-m="grow"><b>📈 La collezione che cresce</b><small>Il replay dei tuoi acquisti mese per mese, da salvare come video</small></button>
+  <button class="res" data-m="buy"><b>🧭 Conviene?</b><small>Screenshot o link di un annuncio: prezzo giusto, difetti tipici, cosa controllare${(n=>n?` · ${n} ${n===1?'analisi recente':'analisi recenti'}`:'')(buyRecent().length)}</small></button>
   <button class="res" data-m="hunt"><b>🗺️ Caccia del weekend</b><small>Fiere, mostre-scambio e mercatini vicino a te, cercati da Gemini</small></button>
   <button class="res" data-m="guess"><b>🎲 Indovina l'anno</b><small>Un gioco con i tuoi pezzi, da passare agli amici</small></button>
   <button class="res" data-m="cat"><b>🖨️ Catalogo PDF</b><small>Un catalogo impaginato da stampare o salvare in PDF, con foto e schede.</small></button>
@@ -6421,6 +6638,7 @@ function menuWire(el){
       if(a==='duel')openDuel();
       if(a==='grow')openGrowth();
       if(a==='hunt')openHunt();
+      if(a==='buy')openBuy();
       if(a==='cat')openCatalog();
       if(a==='due')openDue();
       if(a==='inv')openInventory();
@@ -6905,7 +7123,7 @@ $('#sum').addEventListener('click',e=>{if(e.target.closest('#syncS')){ghSync(tru
   if(/[?&]manutenzione=1/.test(location.search)){history.replaceState({p:0},'',location.pathname);setTimeout(openMaintenance,300)}
   if(!RM()){document.body.classList.add('boot');setTimeout(()=>document.body.classList.remove('boot'),900)}
   /* 2.9: scorciatoie dall'icona dell'app (tenendo premuta l'icona) */
-  {const az=(location.search.match(/[?&]azione=(\w+)/)||[])[1];if(az){history.replaceState({p:0},'',location.pathname);setTimeout(()=>{if(az==='aggiungi')openAdd();else if(az==='manutenzione')openMaintenance();else if(az==='cerca'){scrollTo(0,0);$('#q').focus()}},350)}}
+  {const az=(location.search.match(/[?&]azione=(\w+)/)||[])[1];if(az){history.replaceState({p:0},'',location.pathname);setTimeout(()=>{if(az==='aggiungi')openAdd();else if(az==='guida')openBuy();else if(az==='manutenzione')openMaintenance();else if(az==='cerca'){scrollTo(0,0);$('#q').focus()}},350)}}
   if(/[?&]condividi=1/.test(location.search)){history.replaceState({p:0},'',location.pathname);readShared().then(r=>{if(r.files.length||r.meta.url||r.meta.text)openShared(r);else toast('Niente da aggiungere')}).catch(()=>toast('Condivisione non riuscita'))}
   render();
   if(location.protocol!=='file:'){
