@@ -636,7 +636,7 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
     const r = await p.evaluate(() => [stack[stack.length - 1].querySelector('.hpos').textContent, render.items.length]);
     eq(r[0], `2 / ${r[1]}`, 'posizione nell\'elenco');
     await p.evaluate(() => detailStep(render.items[1], 1)); await p.waitForTimeout(500);
-    eq(await p.evaluate(() => [stack.length, stack[stack.length - 1].dataset.did === render.items[2], stack[stack.length - 1].classList.contains('sw-next')]), [1, true, true], 'scheda successiva al posto della precedente');
+    eq(await p.evaluate(() => [stack.length, stack[stack.length - 1].dataset.did === render.items[2], stack[stack.length - 1].classList.contains('sw-snap'), document.querySelectorAll('.sw-peek').length]), [1, true, true, 0], 'scheda successiva al posto della precedente (scorre come un carosello)');
     await p.evaluate(() => goBase()); await p.waitForTimeout(400);
   });
 
@@ -1666,6 +1666,38 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
     eq(await U.evaluate(() => { const pg = stack[stack.length - 1]; return [pg.querySelector('[name="quantita"]').closest('.uhid') === null, pg.querySelector('.usub').innerHTML]; }), [true, ''], 'per i ricambi (scorte) la quantità resta da scrivere');
     await U.evaluate(() => goBase(() => openCutout(devices.find(x => x.id === 'z1')))); await U.waitForTimeout(500);
     eq(await U.evaluate(() => { const pg = stack[stack.length - 1]; return [pg.querySelector('#cuse').textContent.trim(), !!pg.querySelector('.cut-src #cimp'), !!pg.querySelector('.cut-act #cuse'), /Usa questo/.test(pg.textContent)]; }), ['💾 Salva come scontorno', true, true, false], 'scontorno: tasti chiari («Salva come scontorno»), la foto dell\'esemplare si può usare');
+    await U.context().close();
+  });
+
+  await test('2.32: carosello tra le schede con scatto, angoli della foto, niente riquadri di spiegazione, ✕ nella ricerca', async () => {
+    const U = await phone('T232', { hasTouch: true, isMobile: true });
+    await U.evaluate(async () => { document.querySelectorAll('.modal').forEach(m => m.remove());
+      for (const [i, n] of ['Alfa', 'Beta', 'Gamma'].entries()) await saveDev({ id: 'c' + i, nome: 'Carosello ' + n, tipologia: 'Portatile', anno: 2000 + i, creato: Date.now(), descrizione: 'Testo '.repeat(80) });
+      S.q = 'Carosello'; $('#q').value = 'Carosello'; render(); openDetail('c0'); });
+    await U.waitForTimeout(800);
+    const c = await U.context().newCDPSession(U), T = (type, x, y) => c.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+    const y = 700;
+    await T('touchStart', 330, y); for (let i = 1; i <= 8; i++) { await T('touchMove', 330 - i * 20, y); await U.waitForTimeout(16); } await U.waitForTimeout(80);
+    eq(await U.evaluate(() => { const pk = document.querySelector('.sw-peek'), cur = stack[0], a = cur.getBoundingClientRect(), b = pk && pk.getBoundingClientRect(); return [!!pk, pk && pk.dataset.peek, pk ? Math.round(b.left - a.right) : null, /Carosello Beta/.test(pk ? pk.textContent : '')]; }), [true, 'c1', 0, true], 'trascinando, la scheda successiva entra affiancata (nessun vuoto: dietro non si vede l\'elenco)');
+    for (let i = 9; i <= 12; i++) { await T('touchMove', 330 - i * 20, y); await U.waitForTimeout(16); } await T('touchEnd'); await U.waitForTimeout(900);
+    eq(await U.evaluate(() => [stack.length, stack[0].dataset.did, document.querySelectorAll('.page').length, document.querySelectorAll('.sw-peek').length, stack[0].style.transform, stack[0].classList.contains('pg-swap')]), [1, 'c1', 1, 0, '', false], 'rilasciato: scatta sulla successiva, che diventa la scheda vera (niente anteprime rimaste)');
+    await T('touchStart', 300, y); for (let i = 1; i <= 3; i++) { await T('touchMove', 300 - i * 15, y); await U.waitForTimeout(16); } await U.waitForTimeout(300); await T('touchEnd'); await U.waitForTimeout(800);
+    eq(await U.evaluate(() => [stack[0].dataset.did, document.querySelectorAll('.page').length, stack[0].style.transform, stack[0].classList.contains('sw-drag')]), ['c1', 1, '', false], 'spostamento piccolo: torna a posto con la molla');
+    await T('touchStart', 300, y); for (let i = 1; i <= 12; i++) { await T('touchMove', 300 - i * 22, y); await U.waitForTimeout(16); } await T('touchEnd'); await U.waitForTimeout(900);
+    await T('touchStart', 300, y); for (let i = 1; i <= 8; i++) { await T('touchMove', 300 - i * 22, y); await U.waitForTimeout(16); } await U.waitForTimeout(80);
+    eq(await U.evaluate(() => [stack[0].dataset.did, document.querySelectorAll('.sw-peek').length, stack[0].style.transform, /translate/.test(stack[0].querySelector('.body').style.transform)]), ['c2', 0, '', true], 'all\'ultimo oggetto non entra nessuna scheda: si tira solo il contenuto');
+    await T('touchEnd'); await U.waitForTimeout(800);
+    await U.keyboard.press('ArrowLeft'); await U.waitForTimeout(900);
+    eq(await U.evaluate(() => [stack[0].dataset.did, document.querySelectorAll('.page').length, document.querySelectorAll('.sw-peek').length]), ['c1', 1, 0], 'anche con le frecce scorre come un carosello');
+    eq(await U.evaluate(() => /inset/.test(getComputedStyle(stack[0].querySelector('.hero')).clipPath)), true, 'la foto in alto è ritagliata con gli angoli arrotondati anche mentre si scorre');
+    await U.evaluate(() => goBase(() => openMaintenance())); await U.waitForTimeout(500);
+    eq(await U.evaluate(() => /Giro di accensioni e ricariche:/.test(stack[stack.length - 1].textContent)), false, 'niente riquadri che spiegano (Manutenzione)');
+    await U.evaluate(() => goBase(() => openFilters())); await U.waitForTimeout(400);
+    eq(await U.evaluate(() => /Tocca più valori|salvali con un nome/.test(stack[stack.length - 1].textContent)), false, 'niente riquadri che spiegano (Filtri)');
+    await U.evaluate(() => goBase()); await U.waitForTimeout(400);
+    eq(await U.evaluate(() => [document.querySelector('#top .qwrap').classList.contains('has'), render.items.length]), [true, 3], 'con una ricerca compare la ✕');
+    await U.click('#top .qx'); await U.waitForTimeout(300);
+    eq(await U.evaluate(() => [S.q, $('#q').value, document.querySelector('#top .qwrap').classList.contains('has'), render.items.length === pool().filter(d => pass(d)).length]), ['', '', false, true], 'la ✕ svuota la ricerca');
     await U.context().close();
   });
 
