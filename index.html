@@ -933,6 +933,10 @@ details>summary{transition:color .2s}details[open]>summary{color:var(--acc-ink)}
 .utab.on{background:var(--acc,#f2a531);color:#2a1a08;box-shadow:0 0 0 2px var(--acc,#f2a531),var(--shadow)}.utab:active{transform:scale(.96)}
 .usub{margin:10px 0 4px;padding:12px;border-radius:20px;background:color-mix(in srgb,var(--acc,#f2a531) 7%,var(--glass));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc,#f2a531) 25%,transparent)}.usub:empty{display:none}
 .ubtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.ubtns .btn{flex:1 1 140px}.btn.ukill{color:var(--dng)}
+.qwrap{position:relative;flex:1;min-width:0;display:flex}.qwrap>input{flex:1;min-width:0;width:100%;padding-right:46px!important}
+.qx{position:absolute;right:7px;top:50%;width:30px;height:30px;margin-top:-15px;padding:0;border:0;border-radius:50%;background:var(--chip);color:var(--mute);display:grid;place-items:center;cursor:pointer;opacity:0;transform:scale(.5);pointer-events:none;transition:opacity .16s cubic-bezier(.25,.8,.25,1),transform .26s cubic-bezier(.34,1.56,.64,1)}
+.qx svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}.qwrap.has .qx{opacity:1;transform:none;pointer-events:auto}.qx:active{transform:scale(.88)}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
 .usub-h b{display:block;font-size:15px}.usub-h small{color:var(--mute)}.usub .utabs{padding:10px 0 4px;margin:0}.ubody{margin-top:4px}.uhid{display:none!important}
 .ucnt .sw{width:10px;height:10px;margin-right:-3px;box-shadow:0 0 0 1.5px var(--card)}
 .uph{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0}.upt{position:relative;width:76px;height:76px;border-radius:14px;overflow:hidden;background:var(--chip)}.upt img{width:100%;height:100%;object-fit:cover}
@@ -1044,7 +1048,7 @@ kbd{display:inline-block;min-width:1.6em;padding:1px 6px;border-radius:6px;backg
 .page.det .hero>.hb,.page.det .hero>.hbr,.page.det .hero>.hpos{transition:opacity .22s cubic-bezier(.25,.8,.25,1)}.page.det.pd-drag .hero>.hb,.page.det.pd-drag .hero>.hbr,.page.det.pd-drag .hero>.hpos{opacity:calc(1 - var(--pp,0)*4);transition:opacity .08s linear}
 .page.det.pd-drag{will-change:transform;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.28)}.page.det.pd-fly{pointer-events:none}.page.det.pd-fly .hero>:not(.himg):not(.hbg){opacity:0;transition:opacity .16s}.page.det.pd-fly .body{overflow:hidden}
 .pd-dim{position:fixed;inset:0;z-index:19;background:color-mix(in srgb,var(--bg) 55%,rgba(0,0,0,.35));pointer-events:none}
-.page.det.sw-drag{will-change:transform;box-shadow:0 0 0 1px var(--line),0 0 46px rgba(0,0,0,.22)}.page.det.sw-drag.pg-swapout{animation:none}
+.page.det.sw-drag{will-change:transform;overflow:hidden}.page.det.sw-peek{pointer-events:none}.page.det.sw-drag.pg-swapout{animation:none}
 @keyframes sw-in-r{from{transform:translate3d(100%,0,0)}to{transform:none}}@keyframes sw-in-l{from{transform:translate3d(-100%,0,0)}to{transform:none}}
 #pane0{display:none}
 /* Fold aperto, tablet: elenco a sinistra, schede e pagine nel pannello a destra */
@@ -1081,7 +1085,8 @@ kbd{display:inline-block;min-width:1.6em;padding:1px 6px;border-radius:6px;backg
 .hb{width:44px;height:44px;border:0;color:#fff;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 0 0 1px rgba(255,255,255,.22),0 6px 18px rgba(0,0,0,.18);-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5)}
 .hb .ic{width:21px;height:21px}
 .hchip{border:0;border-radius:999px;padding:5px 11px;background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.hero{border-radius:0 0 30px 30px}
+/* 2.32: il ritaglio arrotondato regge anche mentre si scorre (su iPhone sfondo sfocato ed etichette di vetro uscivano dagli angoli) */
+.hero{border-radius:0 0 30px 30px;clip-path:inset(0 round 0 0 30px 30px);isolation:isolate;transform:translateZ(0)}
 .thumbs{padding:14px 14px 0}.thumbs img{border-radius:15px;box-shadow:var(--drop)}
 .dbody{padding:4px 14px calc(34px + env(safe-area-inset-bottom))}
 .acts{gap:8px;margin-top:26px}
@@ -1174,8 +1179,9 @@ html.lgs #toast{-webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* versione dell'app: a ogni modifica sale (1.1, 1.2…; 2.0 per i cambi grandi). Deve coincidere con V in sw.js */
-const APP_VER='2.31';
+const APP_VER='2.32';
 const NOVITA=[
+ ['2.32','2026-12-08',['↔️ Scorrere tra le schede è un carosello: trascinando di lato l\'oggetto vicino entra già affiancato (dietro non si vede più l\'elenco) e al rilascio scatta in posizione con una molla che parte dalla velocità del dito; all\'inizio e alla fine dell\'elenco si tira solo il contenuto. Anche con le frecce della tastiera','🖼️ Gli angoli arrotondati della foto in cima alla scheda restano tondi anche mentre si scorre','🧹 Via i riquadri che spiegavano le funzioni: restano solo gli stati, gli errori e i dati','✕ Nella ricerca (e negli altri campi «Cerca…») una ✕ svuota il testo con un tocco']],
  ['2.31','2026-12-04',['🧩 Con più esemplari la scheda dell\'oggetto mostra solo il modello: da Laboratorio e Manutenzione in giù tutto è dell\'esemplare scelto (registro interventi, collaudi, progetti, valore, prestito, spostamenti, allegati), con la fila delle schede che resta in alto mentre scorri; passando da un esemplare all\'altro la pagina resta dov\'era','⧉ La quantità ora la contano gli esemplari: nel modulo e nella scheda il tasto «Duplica esemplare» ne aggiunge uno con gli stessi dati di quello scelto, da cambiare dove serve (numero di serie e foto si rimettono); a mano resta solo per i ricambi','📅 Data d\'acquisto per esemplare: Wrapped, statistiche, «La collezione che cresce» e il grafico della spesa contano ogni pezzo alla sua data','📷 Un oggetto con le foto solo negli esemplari non risulta più «senza foto» (elenco, da completare, statistiche, museo e scontorno)','🔢 Un oggetto nuovo parte sempre da quantità 1','🔘 Tasti più chiari: nello scontorno «💾 Salva come scontorno» (attivo solo se c\'è qualcosa di nuovo da salvare), «Rifai lo scontorno» e «Importa un PNG già scontornato» affiancati, «Rimuovi» accanto al salvataggio; in Manutenzione una legenda per ⚡ 🔋 ✗','✨ Animazioni con un\'andatura più morbida (curve di easing nuove in tutta l\'app)']],
  ['2.30.1','2026-12-03',['👆 Le schede degli esemplari scorrono col dito: il gesto di lato per passare all\'oggetto vicino non parte più da lì, e la scheda scelta resta in vista']],
  ['2.30','2026-12-03',['🔒 Nuovo stato «Blocco iCloud» per i dispositivi bloccati (anche per il singolo esemplare, e nei filtri)','🧩 Esemplari rifatti: una sola voce nell\'elenco (con ×N e i pallini dei colori) e, nella scheda, una piccola scheda per esemplare; toccandola cambiano foto, colore, memoria, stato, batteria, accensione, prezzo pagato e valore mostrati','🔢 Nel modulo, indicando la quantità compaiono subito gli esemplari da compilare, ognuno con colore, memoria, stato, batteria, ultima accensione e carica, prezzo pagato, valore, numero di serie, scatola, luogo, «va con», estetica, note e foto','🔁 Gli oggetti fratelli della 2.28 sono tornati un oggetto solo con i loro esemplari (con i loro interventi, collaudi e manutenzione); gli oggetti con quantità maggiore di 1 hanno ricevuto i loro esemplari','🔧 Interventi per esemplare, e scambio di pezzi anche tra due esemplari dello stesso oggetto; «⧉ Unisci come esemplari» di nuovo nella selezione multipla']],
@@ -1450,7 +1456,7 @@ function save(){LS.set('rd_state',S)}
 
 /* ============ lista principale ============ */
 function render(){
-  save();$('#bView').innerHTML=IC[LAYOUTS[S.layout]?S.layout:'list'];
+  save();{const qi=$('#q');if(qi&&qi._clrUpd)qi._clrUpd()}$('#bView').innerHTML=IC[LAYOUTS[S.layout]?S.layout:'list'];
   const P=pool(),W=isWishView();
   document.querySelectorAll('#seg [data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===S.view));segDrop();$('#ttl').textContent=isWishView()?'Wishlist':'Collezione';
   {const bump=(el,v)=>{if(!el)return;const o=el.textContent;el.textContent=v;if(o!==''&&o!==String(v)&&!RM())el.animate([{scale:1},{scale:1.45},{scale:1}],{duration:380,easing:'cubic-bezier(.2,.9,.3,1.4)'})};bump($('#nC'),devices.filter(d=>!d.wish).length);bump($('#nW'),devices.filter(d=>d.wish).length)}
@@ -1539,7 +1545,7 @@ function dashHTML(){const own=devices.filter(d=>!d.wish),n=own.length,pz=own.red
   <div class="dash-c"><section><div class="sec-t">Ultimi arrivi</div><div class="dash-r">${recent.map(d=>{const ph=wrPh(d)||thOf(d);return `<button class="dr" data-id="${d.id}"><span class="dri">${ph?`<img src="${esc(ph)}" alt="" loading="lazy" class="${d.scontorno?'':'ph'}">`:`<span class="emo">${icon(d)}</span>`}</span><b>${esc(d.nome)}</b><small>${esc([d.anno,sibTag(d)].filter(Boolean).join(' · '))}</small></button>`}).join('')}</div></section>
   ${decs.length?`<section><div class="sec-t">Per decennio</div>${decs.map(([k,v])=>`<button class="bar dbar" data-ddec="${k}"><span>${k}</span><div style="width:${v/mx*60}%"></div><span>${v}</span></button>`).join('')}</section>`:''}
   ${rac.size?`<section><div class="sec-t">Raccolte</div><div class="chips">${[...rac].sort((a,b)=>b[1]-a[1]).map(([r,v])=>`<button class="chip" data-drac="${esc(r)}">🗂️ ${esc(r)} <small>${v}</small></button>`).join('')}</div></section>`:''}</div></div>
-  <p class="note dash-tip"><kbd>Ctrl</kbd> + <kbd>K</kbd> barra dei comandi · <kbd>?</kbd> tutte le scorciatoie · trascina foto, PDF o modelli 3D su una scheda per aggiungerli</p>`}
+  `}
 /* Oggi: stessi comandi nell'elenco e nel cruscotto */
 function oggiGo(e){const t=e.target;
   if(t.closest('#dueB')){openDue();return true}if(t.closest('#manB')){openMaintenance();return true}if(t.closest('#memB')){openDetail(t.closest('#memB').dataset.go);return true}
@@ -1586,7 +1592,7 @@ function tableClick(e){const t=e.target;
   if(SELM){SELM.has(id)?SELM.delete(id):SELM.add(id);render();return}
   openDetailFrom(tr,id)}
 function openTCols(){const on=new Set(tCols().map(c=>c[0]));
-  openPage('Colonne della tabella',`<p class="note" style="margin-top:0">Scegli le colonne da mostrare (il nome c'è sempre).</p><div class="chips" id="tcc">${TCOLS.filter(c=>c[0]!=='nome').map(([k,l])=>`<button class="chip ${on.has(k)?'on':''}" data-tc="${k}">${esc(l)}</button>`).join('')}</div><div class="row" style="margin-top:16px"><button class="btn sec" id="tc0">Predefinite</button><button class="btn" id="tcok" style="flex:1">Fatto</button></div>`,{mount(el){
+  openPage('Colonne della tabella',`<div class="chips" id="tcc">${TCOLS.filter(c=>c[0]!=='nome').map(([k,l])=>`<button class="chip ${on.has(k)?'on':''}" data-tc="${k}">${esc(l)}</button>`).join('')}</div><div class="row" style="margin-top:16px"><button class="btn sec" id="tc0">Predefinite</button><button class="btn" id="tcok" style="flex:1">Fatto</button></div>`,{mount(el){
     el.addEventListener('click',e=>{const b=e.target.closest('[data-tc]');if(b){b.classList.toggle('on');hap.tick(.3)}});
     $('#tc0',el).onclick=()=>{el.querySelectorAll('[data-tc]').forEach(b=>b.classList.toggle('on',TCOLS0.includes(b.dataset.tc)))};
     $('#tcok',el).onclick=()=>{LS.set('rd_tcols',['nome',...[...el.querySelectorAll('[data-tc].on')].map(b=>b.dataset.tc)]);render();goBase()}}})}
@@ -1633,7 +1639,7 @@ function openFilters(){
   const el=openPage('Filtri e ordinamento','',{actions:'<button class="btn sm sec" data-reset>Azzera</button>'});
   const draw=()=>{
     const SL=smartList(),cur=smartNow();
-    let h=`<div class="sec-t" style="margin-top:4px">Filtri salvati</div>${SL.length?`<div class="chips">${SL.map(f=>`<span class="mchip"><button data-sapply="${f.id}">★ ${esc(f.n)}</button><button data-sdel="${f.id}" aria-label="Elimina">✕</button></span>`).join('')}</div>`:'<p class="note" style="margin:0 0 6px">Scegli ricerca e filtri qui sotto, poi salvali con un nome: compaiono come capsule sotto la barra di ricerca.</p>'}
+    let h=`<div class="sec-t" style="margin-top:4px">Filtri salvati</div>${SL.length?`<div class="chips">${SL.map(f=>`<span class="mchip"><button data-sapply="${f.id}">★ ${esc(f.n)}</button><button data-sdel="${f.id}" aria-label="Elimina">✕</button></span>`).join('')}</div>`:''}
     <div class="row" style="margin:6px 0 4px"><input class="in" id="sName" placeholder="${smartEmpty(cur)?'Prima scegli qualche filtro':'Nome, es. Portatili da testare'}" ${smartEmpty(cur)?'disabled':''} autocomplete="off"><button class="btn sm" data-ssave ${smartEmpty(cur)?'disabled':''}>Salva</button></div>`;
     h+=`<div class="grid2"><div><label class="f">Raggruppa per</label><select class="in" id="gSel">${Object.entries(GROUPS).map(([k,v])=>`<option value="${k}" ${curGroup()===k?'selected':''}>${v}</option>`).join('')}</select></div>
     <div><label class="f">Ordina per</label><select class="in" id="sSel">${Object.entries(SORTS).map(([k,v])=>`<option value="${k}" ${curSort()===k?'selected':''}>${v}</option>`).join('')}</select></div></div>`;
@@ -1644,7 +1650,7 @@ function openFilters(){
       if(!keys.length||(keys.length===1&&keys[0]==='—'&&!(S.sel[k]||[]).length))continue;
       h+=`<div class="sec-t">${lab}</div><div class="chips">`+keys.map(v=>`<button class="chip ${(S.sel[k]||[]).includes(v)?'on':''}" data-k="${k}" data-v="${esc(v)}">${k==='colore'&&v!=='—'?`<i class="sw" style="--c:${esc(nameHex(v)||'transparent')};margin:0 6px 0 0;opacity:1"></i>`:''}${esc(v)}<i>${cnt.get(v)}</i></button>`).join('')+'</div>';
     }
-    $('.body',el).innerHTML=h+`<p class="note">Tocca più valori nello stesso gruppo per combinarli (es. Apple + Commodore). I gruppi diversi si sommano (es. Luogo Damiano + Decennio 1990s).</p>`;
+    $('.body',el).innerHTML=h+``;
   };
   draw();
   el.addEventListener('click',e=>{
@@ -1764,7 +1770,7 @@ function openDetailFrom(card,id){
   img.style.visibility='hidden';
   hap.tick(.4);heroFly(d.foto[0],img.currentSrc||img.src,F,()=>el.isConnected?heroRect(el):null,{dur:440,onDone(){el.classList.remove('fly-in');img.style.visibility='';hap.thud(.3)}});
 }
-function openDetail(id,replace,morph,quiet,dir){
+function openDetail(id,replace,morph,quiet,dir,peek){
   const d=devices.find(x=>x.id===id);if(!d)return;
   /* 2.30: con gli esemplari foto, colore, stato e luogo sono quelli dell'esemplare scelto nelle schede */
   const U=unitSel(d),PH=(d.foto&&d.foto.length)||!U?(d.foto||[]):((U.foto||[]).length?U.foto:fotoOf(d)),ph=PH[0]||'',V=U&&d.istanze.some(u=>u.storage)?Object.assign({},d,{storage:''}):d;
@@ -1779,7 +1785,7 @@ function openDetail(id,replace,morph,quiet,dir){
   if(PH.length>1)h+=`<div class="thumbs">${PH.map((f,i)=>`<img src="${f}" alt="" data-view="${i}">`).join('')}</div>`;
   h+='<div class="dbody">';
   const ms=missing(d);
-  if(ms.length)h+=`<div class="note incn"><b>✎ Da completare</b><div class="chips" style="margin:6px 0 2px">${ms.map(k=>`<span class="mchip"><button data-fix="${k}">${ESS_LAB[k]||k}</button><button data-unk="${k}" title="${k==='scontorno'?'Non serve':'Segna come sconosciuto'}">${k==='scontorno'?'non serve':'non si sa'}</button></span>`).join('')}</div><small>Tocca un dato per inserirlo, oppure «non si sa» se è ignoto o non esiste.</small></div>`;
+  if(ms.length)h+=`<div class="note incn"><b>✎ Da completare</b><div class="chips" style="margin:6px 0 2px">${ms.map(k=>`<span class="mchip"><button data-fix="${k}">${ESS_LAB[k]||k}</button><button data-unk="${k}" title="${k==='scontorno'?'Non serve':'Segna come sconosciuto'}">${k==='scontorno'?'non serve':'non si sa'}</button></span>`).join('')}</div></div>`;
   const tl=keyTiles(V);
   if(tl.length)h+=`<div class="tiles">${tl.map(([a,b])=>`<div class="tile"><small>${esc(a)}</small><b>${esc(b)}</b></div>`).join('')}</div>`;
   if(!hasUnits(d))h+=unitsHTML(d);
@@ -1794,7 +1800,7 @@ function openDetail(id,replace,morph,quiet,dir){
     if(rows.length)h+=`<div class="sec-t">${t}</div>`+kv(rows);
   }
   if(!d.wish){
-    if(d.ruolo==='In uso')h+=`<div class="note" style="display:flex;gap:10px;align-items:center;margin-top:12px"><span style="flex:1">🟢 <b>In uso</b> tutti i giorni. Non conta nell'inventario, nel museo e tra i «da completare».</span><button class="btn sm" data-retire>Ritira in collezione</button></div>`;
+    if(d.ruolo==='In uso')h+=`<div class="note" style="display:flex;gap:10px;align-items:center;margin-top:12px"><span style="flex:1">🟢 <b>In uso</b></span><button class="btn sm" data-retire>Ritira in collezione</button></div>`;
     h+=hasUnits(d)?unitBlockHTML(d):labHTML(d)+manHTML(d)+valoreHTML(d)+loanHTML(d)+movesHTML(d.spostamenti)+registroHTML(d);
 
   }
@@ -1829,14 +1835,15 @@ function openDetail(id,replace,morph,quiet,dir){
       {a:d.m3d?'data-m3more':'data-m3add',ic:'🧊',t:d.m3d?'Modello 3D…':'Aggiungi un modello 3D',sub:d.m3d?'Sostituisci, seconda modalità, nomi, togli':'Gaussian splat (.spz, .sog, .ply) o modello a triangoli (.obj con .mtl e texture, .glb)',g:'Oggetto'},
       !(unitSel(d)||d).prestito&&{a:'data-loan',ic:'📤',t:'Presta / esponi',g:'Oggetto'},{a:'data-cmp',ic:'⇆',t:'Confronta con…',g:'Oggetto'},{a:'data-dup',ic:'⧉',t:'Duplica',g:'Oggetto'},
       {a:'data-del',ic:'🗑️',t:'Elimina',dng:1,g:'—'}])+'</div>'}
+  if(peek)return h;
   return openPage(d.nome,h,{replace,bare:true,cls:'det'+(morph||quiet||dir?' no-anim':'')+(morph?' fly-in':'')+(quiet?' quiet':'')+(dir?' sw-'+dir:''),mount(el){
     el.dataset.did=d.id;
     /* 2.30.1: la fila degli esemplari scorre col dito (il gesto di lato per l'oggetto vicino non parte da lì) e tiene in vista quello scelto */
     {const ut=$('.utabs',el),on=ut&&ut.querySelector('.utab.on');if(on)ut.scrollLeft=Math.max(0,on.offsetLeft-(ut.clientWidth-on.offsetWidth)/2)}
     {/* gesti (2.7): di lato si passa all'oggetto vicino, verso il basso (dalla cima) si chiude come nella galleria */
-      let sx=0,sy=0,st=0,dx=0,dy=0,mode=0,lx=0,ly=0,lt=0,vx=0,vy=0,dim=null,raf=0;const can=k=>{const L=render.items||[],i=L.indexOf(d.id);return i>=0&&!!L[i+k]};
+      let sx=0,sy=0,st=0,dx=0,dy=0,mode=0,lx=0,ly=0,lt=0,vx=0,vy=0,dim=null,raf=0,pk=null,pkK=0;const can=k=>{const L=render.items||[],i=L.indexOf(d.id);return i>=0&&!!L[i+k]};
       const bd=()=>$('.body',el);
-      el.addEventListener('touchstart',e=>{st=0;mode=0;dx=dy=0;if(e.touches.length!==1||el.classList.contains('pd-fly')||e.target.closest('.thumbs,.photos,.chips,.chart,.pcmp,input,textarea,select,.hchips,.utabs,.modal'))return;sx=lx=e.touches[0].clientX;sy=ly=e.touches[0].clientY;if(sx<24||sx>innerWidth-24)return;st=lt=Date.now();vx=vy=0},{passive:true});
+      el.addEventListener('touchstart',e=>{st=0;mode=0;dx=dy=0;if(e.touches.length!==1||el._swBusy||el.classList.contains('pd-fly')||e.target.closest('.thumbs,.photos,.chips,.chart,.pcmp,input,textarea,select,.hchips,.utabs,.modal'))return;sx=lx=e.touches[0].clientX;sy=ly=e.touches[0].clientY;if(sx<24||sx>innerWidth-24)return;st=lt=Date.now();vx=vy=0},{passive:true});
       el.addEventListener('touchmove',e=>{if(!st||mode<0)return;const t=e.touches[0],ddx=t.clientX-sx,ddy=t.clientY-sy;
         /* tirando giù dalla cima: niente scorrimento né rimbalzo nativo fin dal primo movimento, così il dito sposta solo la scheda */
         if(!mode&&ddy>0&&ddy>=Math.abs(ddx)&&bd().scrollTop<=0&&e.cancelable&&!RM())e.preventDefault();
@@ -1848,11 +1855,15 @@ function openDetail(id,replace,morph,quiet,dir){
         if(e.cancelable)e.preventDefault();const now=Date.now();if(now>lt){vx=(t.clientX-lx)/(now-lt);vy=(t.clientY-ly)/(now-lt)}lx=t.clientX;ly=t.clientY;lt=now;
         if(mode===1)dx=can(ddx<0?1:-1)?ddx:ddx*.22;else{dx=ddx;dy=Math.max(0,t.clientY-sy);const arm=dy>110;if(arm!==!!el._arm){el._arm=arm;hap.tick(arm?.75:.3)}}
         if(!raf)raf=requestAnimationFrame(paint)},{passive:false});
-      const paint=()=>{raf=0;if(mode===1){el.style.transform=`translate3d(${dx}px,0,0)`;return}if(mode!==2)return;
+      /* 2.32: di lato è un carosello — la scheda vicina entra affiancata (niente elenco dietro); al bordo dell'elenco si tira solo il contenuto */
+      const paint=()=>{raf=0;if(mode===1){const k=dx<0?1:-1;
+          if(can(k)){if(pkK!==k){pk&&pk.remove();pk=swPeek(el,d.id,k);pkK=pk?k:0}bd().style.transform='';swSet(el,dx);swSet(pk,dx+k*el.offsetWidth)}
+          else{if(pk){pk.remove();pk=null;pkK=0}swSet(el,0);bd().style.transform=`translate3d(${dx}px,0,0)`}return}if(mode!==2)return;
         const p=Math.min(1,dy/(innerHeight*.6)),sc=1-p*.45;el.style.transform=`translate3d(${dx}px,${dy}px,0) scale(${sc})`;el.style.setProperty('--pp',p.toFixed(3));if(dim)dim.style.opacity=String(1-p*1.15)};
       const end=()=>{if(raf){cancelAnimationFrame(raf);raf=0;paint()}const m=mode;st=0;mode=0;if(m===2)return pullEnd();if(m!==1)return;const w=el.offsetWidth,k=dx<0?1:-1,fast=Math.abs(vx)>.45&&Math.abs(dx)>30&&Math.sign(vx)===Math.sign(dx);
-        if((Math.abs(dx)>w*.22||fast)&&can(k)){el.style.transition='transform .22s cubic-bezier(.3,.7,.3,1)';el.style.transform=`translate3d(${-k*w}px,0,0)`;detailStep(d.id,k)}
-        else{el.style.transition='transform .3s cubic-bezier(.2,.9,.3,1.12)';el.style.transform='';setTimeout(()=>{if(!el.style.transform){el.classList.remove('sw-drag');el.style.transition=''}},320);if(Math.abs(dx)>14&&!can(k))detailStep(d.id,k)}};
+        const p=pk&&pkK===k?pk:null;pk=null;pkK=0;
+        if((Math.abs(dx)>w*.22||fast)&&can(k)&&swGo(el,d.id,k,dx,vx,p))return;
+        swBack(el,p,k,dx,vx);if(Math.abs(dx)>14&&!can(k))detailStep(d.id,k)};
       const pullEnd=()=>{
         if(!(dy>110||(vy>.5&&dy>36))){el.style.transition='transform .38s cubic-bezier(.2,.9,.3,1.12)';el.style.transform='';if(dim){dim.style.transition='opacity .3s';dim.style.opacity='1';const x=dim;setTimeout(()=>x.remove(),380);dim=null}
           el.style.setProperty('--pp','0');setTimeout(()=>{if(!el.style.transform){el.classList.remove('pd-drag');el.style.transition='';el.style.transformOrigin=''}},400);return}
@@ -1979,7 +1990,7 @@ function openIntervento(d,it,pre={}){
   <details class="more swd" id="i_swd" ${sw?'open':''}><summary>🔁 Scambio di pezzi</summary>
     <label class="f">Con quale ${U.length?'esemplare o oggetto':'oggetto'}</label><select class="in" id="i_swc"><option value="">— nessuno —</option>${U.length?`<optgroup label="Esemplari di questo oggetto">${U.map((u,i)=>`<option value="u:${u.id}" ${swv==='u:'+u.id?'selected':''}>🧩 n. ${i+1}${unitLab(u,i)!=='n. '+(i+1)?' · '+esc(unitLab(u,i)):''}</option>`).join('')}</optgroup><optgroup label="Altri oggetti">`:''}${cand.map(x=>`<option value="${x.id}" ${swv===x.id?'selected':''}>${x.ruolo==='Ricambi'?'🔩 ':''}${esc(x.nome)}</option>`).join('')}${U.length?'</optgroup>':''}</select>
     <div class="grid2"><div><label class="f">Questo riceve</label><input class="in" id="i_swr" value="${esc(sw?sw.riceve||'':'')}" placeholder="Es. display" autocomplete="off"></div><div><label class="f">L'altro riceve</label><input class="in" id="i_swg" value="${esc(sw?sw.da||'':'')}" placeholder="Es. display rotto" autocomplete="off"></div></div>
-    <p class="note" style="margin:6px 0 0">La stessa voce compare anche nel registro dell'altro${U.length?' (🧩 = esemplari di questo oggetto':' ('}${U.length?', ':''}🔩 = tenuti per ricambi).${sw&&sw.con!==d.id&&devices.some(x=>x.id===sw.con)?` <a href="#" data-go="${sw.con}">Apri l'altro oggetto</a>`:''}</p></details>
+    ${sw&&sw.con!==d.id&&devices.some(x=>x.id===sw.con)?`<p style="margin:6px 0 0"><a href="#" data-go="${sw.con}">Apri l'altro oggetto</a></p>`:''}</details>
   <label class="f">Promemoria: prossimo intervento (facoltativo)</label><input class="in" type="date" id="i_pross" value="${esc(v.prossimo||'')}">
   <div class="chips" style="margin-top:6px">${[['+3 mesi',91],['+6 mesi',182],['+1 anno',365],['+2 anni',730]].map(([l,n])=>`<button type="button" class="chip" data-plus="${n}">${l}</button>`).join('')}</div>
   <div class="row" style="margin-top:18px"><button class="btn" id="i_save" style="flex:1">Salva</button>${it?'<button class="btn dng" id="i_del">Elimina</button>':''}</div>`;
@@ -2011,7 +2022,7 @@ function openIntervento(d,it,pre={}){
 function openDue(){
   const due=dueList();
   const h=due.length?due.map(({d,i})=>`<div class="res"><b>${esc(d.nome)}</b><small>${esc(i.tipo||'Intervento')} · ${i.prossimo<today()?'⚠️ scaduto il ':'previsto il '}${fmtD(i.prossimo)}</small><div class="row" style="margin-top:8px"><button class="btn sm" data-fatto="${d.id}|${i.id}">✔︎ Fatto</button><button class="btn sm sec" data-apri="${d.id}">Apri scheda</button><button class="btn sm sec" data-rinv="${d.id}|${i.id}">+1 mese</button></div></div>`).join(''):'<p>Nessun intervento in programma.</p>';
-  openPage('Interventi in programma',h+'<p class="note">Compaiono qui gli interventi con un promemoria nei prossimi 14 giorni (o scaduti). «Fatto» registra l\'intervento di oggi.</p>',{mount(el){
+  openPage('Interventi in programma',h+'',{mount(el){
     el.addEventListener('click',async e=>{const b=e.target.closest('[data-fatto],[data-apri],[data-rinv]');if(!b)return;
       if(b.dataset.apri)return openDetail(b.dataset.apri);
       const [did,iid]=(b.dataset.fatto||b.dataset.rinv).split('|');const d=devices.find(x=>x.id===did);const i=d&&(d.interventi||[]).find(x=>x.id===iid);if(!i)return;
@@ -2071,7 +2082,7 @@ function openAnnEdit(d,a){
   }});
 }
 function annunciHTML(d){const L=(d.annunci||[]);
-  return `<div class="sec-t">Annunci${L.length?` (${L.length})`:''}</div>${L.map(a=>annCard(a,true)).join('')}<div class="row" style="flex-wrap:wrap;gap:6px;margin-top:6px"><button class="btn sm sec" data-annadd>＋ Aggiungi link di un annuncio</button>${L.length?'<button class="btn sm sec" data-annupd>↻ Aggiorna prezzi</button>':''}</div>${L.length?'':'<p class="note">Suggerimento: dall\'app Vinted o Subito usa «Condividi» → RDDC per aggiungere l\'annuncio al volo.</p>'}`}
+  return `<div class="sec-t">Annunci${L.length?` (${L.length})`:''}</div>${L.map(a=>annCard(a,true)).join('')}<div class="row" style="flex-wrap:wrap;gap:6px;margin-top:6px"><button class="btn sm sec" data-annadd>＋ Aggiungi link di un annuncio</button>${L.length?'<button class="btn sm sec" data-annupd>↻ Aggiorna prezzi</button>':''}</div>${L.length?'':''}`}
 async function refreshListings(d){toast('Aggiorno gli annunci…',8000);let k=0;
   for(const a of d.annunci||[]){const r=await linkPreview(a.url);if(r.prezzo&&r.prezzo!==a.prezzo){a.prezzo_prima=a.prezzo;a.prezzo=r.prezzo;k++}if(r.spedizione!==''&&r.spedizione!==(a.spedizione||'')){a.spedizione=r.spedizione;k++}if(r.img&&!a.img)a.img=r.img;a.agg=today()}
   await saveDev(d);render();toast(k?`${k} prezzi cambiati`:'Prezzi invariati');openDetail(d.id,true)}
@@ -2123,7 +2134,7 @@ async function shotParts(f){
   const full=c2.toDataURL('image/jpeg',.72);return {crop,full}}
 function askListing(target){
   openPage('Annuncio',`<p style="margin-top:0">Incolla l'indirizzo di un annuncio (Vinted, Subito, eBay, Marketplace…)</p><div class="row"><input class="in" id="lu" placeholder="https://…" inputmode="url" autocomplete="off"><button class="btn sm sec" id="lpst">📋</button></div><button class="btn" id="lgo" style="width:100%;margin-top:10px">Continua</button>
-  <div class="sec-t">…oppure da uno screenshot</div><p class="note" style="margin-top:0">Utile quando il sito non mostra l'anteprima (Subito, Facebook, eBay): fai uno <b>screenshot lungo</b> dell'annuncio e sceglilo qui. Il testo si legge sul telefono.</p><button class="btn sec" id="lsh" style="width:100%">📷 Scegli lo screenshot</button><input type="file" id="lshf" accept="image/*" multiple hidden>`,{mount(el){
+  <div class="sec-t">…oppure da uno screenshot</div><button class="btn sec" id="lsh" style="width:100%">📷 Scegli lo screenshot</button><input type="file" id="lshf" accept="image/*" multiple hidden>`,{mount(el){
     $('#lpst',el).onclick=async()=>{try{$('#lu',el).value=await navigator.clipboard.readText()}catch(e){toast('Tieni premuto nel campo → Incolla')}};
     $('#lgo',el).onclick=()=>{const m=$('#lu',el).value.match(/https?:\/\/\S+/);if(!m)return toast('Non sembra un link');openListing(m[0],$('#lu',el).value,{replace:true,target})};
     $('#lsh',el).onclick=()=>$('#lshf',el).click();
@@ -2210,7 +2221,7 @@ function manBadge(d){const ts=manTargets(d);if(!ts.length)return '';const st=ts.
   return on||ch?`<span class="mb">${on?'⚡ da accendere':''}${on&&ch?' · ':''}${ch?'🔋 da caricare':''}</span>`:''}
 function openMaintenance(){
   let luogo=LS.get('rd_man_l','tutti'),only=true;const start=manDue().length;
-  openPage('Manutenzione',`<p class="note" style="margin-top:0">Giro di accensioni e ricariche: segna ogni oggetto quando lo accendi o lo metti in carica. Promemoria ogni ${manCfg().on} mesi per le accensioni e ${manCfg().charge} per le ricariche (Menu → Impostazioni).</p>
+  openPage('Manutenzione',`
     <div class="chips" id="mlu"></div><label class="row" style="gap:10px;font-size:14px;margin:6px 0 8px"><input type="checkbox" id="mon" checked style="width:20px;height:20px"> Solo quelli da fare</label><div id="mpr"></div><div id="mls"></div>`,{mount(el){
     const draw=()=>{const all=manAll(),lus=[...new Set(all.map(t=>(t.u&&t.u.luogo)||t.d.luogo||'—'))].sort((a,b)=>(LUOGHI0.indexOf(b)>-1)-(LUOGHI0.indexOf(a)>-1)||a.localeCompare(b,'it'));
       if(luogo!=='tutti'&&!lus.includes(luogo))luogo='tutti';
@@ -2390,7 +2401,7 @@ function openPlanColl(d,u){
   openPage('Pianifica collaudo',`<p style="margin:0 0 6px;color:var(--mute)">${esc(d.nome)}${u?' · '+esc(esLab(d,u.id)):''}</p>
     <label class="f">Quando</label><input class="in" type="date" id="pcd" value="${esc(pl?pl.prossimo:addDays(today(),7))}">
     <div class="chips" style="margin-top:6px">${[['Domani',1],['Tra una settimana',7],['Tra un mese',30]].map(([l,n])=>`<button class="chip" data-pn="${n}">${l}</button>`).join('')}</div>
-    <p class="note">Il collaudo in programma compare nella scheda Oggi, negli interventi in programma e nel calendario.</p>
+    
     <div class="row" style="margin-top:12px"><button class="btn" id="pcs" style="flex:1">Salva</button>${pl?'<button class="btn dng" id="pcx">Annulla collaudo</button>':''}</div>`,{mount(el){
     el.addEventListener('click',e=>{const b=e.target.closest('[data-pn]');if(b)$('#pcd',el).value=addDays(today(),+b.dataset.pn)});
     $('#pcs',el).onclick=async()=>{const v=$('#pcd',el).value;if(!v)return toast('Scegli una data');
@@ -2580,7 +2591,7 @@ function openLab(tab='prog'){
       let h='';const lbx=$('#lb',el);if(lbx){lbx.classList.toggle('lab-rv',lbx._tab!==tab);lbx._tab=tab}
       if(tab==='prog'){h=`<button class="btn" data-lnew style="width:100%;margin:4px 0 6px">＋ Nuovo progetto</button>`;
         for(const s of PROJ_ST.slice(0,4)){const a=open.filter(x=>x.p.stato===s);if(a.length)h+=`<div class="sec-t">${PROJ_IC[s]} ${s} (${a.length})</div>`+a.map(projRow).join('')}
-        if(!open.length)h+=`<p class="note">Nessun progetto aperto. Un progetto raccoglie le fasi del restauro, i pezzi da comprare, il tempo, le guide e le foto prima/dopo; alla fine scrive tutto nel registro interventi. Si apre anche dalla scheda di un oggetto o da un collaudo con dei guasti.</p>`;
+        if(!open.length)h+=`<p class="note">Nessun progetto aperto.</p>`;
         const fin=ap.filter(x=>x.p.stato==='Finito').sort((a,b)=>String(b.p.fine).localeCompare(a.p.fine));
         if(fin.length){const mins=fin.reduce((s,x)=>s+(x.p.min||0),0),eu=fin.reduce((s,x)=>s+pzTot(x.p),0);h+=`<details class="more"><summary>Finiti (${fin.length}${mins?' · '+hm(mins):''}${eu?' · '+eur2(eu):''})</summary>${fin.map(projRow).join('')}</details>`}}
       if(tab==='coll'){
@@ -2592,7 +2603,7 @@ function openLab(tab='prog'){
         for(const s of ['Da comprare','Ordinato']){const a=sh.filter(x=>x.z.stato===s);if(!a.length)continue;
           h+=`<div class="sec-t">${s==='Ordinato'?'📦 Ordinati, in arrivo':'🛒 Da comprare'} (${a.length})</div>`+a.map(({d,p,z})=>{const q=encodeURIComponent(z.t+' '+(d.marca||'')+' '+(d.modello||d.nome||'')).replace(/%20/g,'+');
             return `<div class="pz shp"><span><b>${esc(z.t)}${+z.qta>1?' ×'+(+z.qta):''}</b><small>${esc(p.titolo)} · ${esc(d.nome)}${z.prezzo?' · '+eur2(z.prezzo):''}</small></span><a class="chip" href="https://www.ebay.it/sch/i.html?_nkw=${q}" target="_blank" rel="noopener" aria-label="Cerca su eBay">🔎</a><button class="btn sm sec" data-sz="${d.id}|${p.id}|${z.id}">${s==='Ordinato'?'📦 È arrivato':'✓ Ordinato'}</button></div>`}).join('')}
-        if(!sh.length)h+='<p class="note">La lista della spesa è vuota. I pezzi si aggiungono dai progetti di restauro (anche dalle guide iFixit) o qui sotto.</p>';
+        if(!sh.length)h+='<p class="note">La lista della spesa è vuota.</p>';
         if(tot)h+=`<p class="note" style="text-align:right"><b>Totale stimato: ${eur2(tot)}</b></p>`;
         if(sh.length)h+=`<button class="btn sm sec" data-sshare>📤 Condividi la lista</button>`;
         if(openP.length)h+=`<div class="sec-t">Aggiungi</div><select class="in" id="sap">${openP.map(({d,p})=>`<option value="${d.id}|${p.id}">${esc(p.titolo)} · ${esc(d.nome)}</option>`).join('')}</select><div class="pz" style="background:none;box-shadow:none;padding:6px 0"><input class="in" id="san" placeholder="Pezzo…" style="margin:0;flex:2"><input class="in" id="sav" inputmode="decimal" autocomplete="off" placeholder="€" style="margin:0;flex:1;max-width:84px"><button class="btn sm" data-sadd>＋</button></div>`}
@@ -2652,7 +2663,7 @@ function labStats(){
   const order=[...STATI,'Non indicato'];
   const tile=(a,b)=>`<div class="tile"><small>${a}</small><b>${b}</b></div>`;
   let h=`<div class="tiles">${tile('Progetti finiti',`${fin.length} di ${ap.length}`)}${tile('Tempo di lavoro',hm(mins))}${tile('Spesa in pezzi',eur2(pz))}${tile('Spesa nel registro',eur2(spInt))}${tile('Collaudi',`${cs.length}${cs.length?` · ${Math.round(okC/cs.length*100)}% ok`:''}`)}${tile('Durata media',dur.length?`${Math.round(dur.reduce((s,x)=>s+x,0)/dur.length)} giorni`:'—')}</div>`;
-  if(!ap.length&&!cs.length&&!ints.length)return h+'<p class="note">Le statistiche si riempiono con i progetti, i collaudi e gli interventi.</p>';
+  if(!ap.length&&!cs.length&&!ints.length)return h+'<p class="note">Ancora nessun progetto, collaudo o intervento.</p>';
   if(M.some(k=>mm.get(k).min))h+=`<div class="sec-t">Ore di lavoro per mese</div>`+barsHTML(trimLead(M.map(k=>[monLab(k),mm.get(k).min])),v=>v?hm(v):'');
   if(M.some(k=>mm.get(k).eur))h+=`<div class="sec-t">Spesa per mese (registro interventi)</div>`+barsHTML(trimLead(M.map(k=>[monLab(k),mm.get(k).eur])),v=>v?eur2(Math.round(v)):'','b2');
   if(M.some(k=>mm.get(k).coll))h+=`<div class="sec-t">Collaudi per mese</div>`+barsHTML(trimLead(M.map(k=>[monLab(k),mm.get(k).coll])),v=>v||'','b3');
@@ -2745,7 +2756,7 @@ function lgApply(el){if(!LG.on||!el.isConnected)return;const w=el.offsetWidth,h=
   if(el.matches('.page>header'))el.parentElement.style.setProperty('--phh',h+'px')}
 /* aggancia gli elementi di vetro dentro root (alla creazione delle pagine, dei dialoghi…) */
 const LG_SEL='#top .ibtn,#top .search,#hdr .mubtn,#dock,#fab,#bulk,#toast,.hb,.modal>div,.page>header>.ibtn';
-function lgScan(root=document){if(!LG.on)return;const els=[...(root.matches&&root.matches(LG_SEL)?[root]:[]),...root.querySelectorAll(LG_SEL)];
+function lgScan(root=document){clrScan(root);if(!LG.on)return;const els=[...(root.matches&&root.matches(LG_SEL)?[root]:[]),...root.querySelectorAll(LG_SEL)];
   if(!LG.ro)LG.ro=new ResizeObserver(es=>es.forEach(x=>lgApply(x.target)));
   for(const el of els){if(el.matches('#dock,#bulk,.search'))el.dataset.lgBlur='1';
     if(!LG.els.has(el)){LG.els.add(el);LG.ro.observe(el)}requestAnimationFrame(()=>lgApply(el))}
@@ -2822,7 +2833,7 @@ addEventListener('error',ev=>{if(ev.message)logErr('app',new AppErr('altro',ev.m
 let M3_LOST=0;
 addEventListener('unhandledrejection',ev=>{if(ev.reason==null&&Date.now()-M3_LOST<3000){ev.preventDefault();return}logErr('app',ev.reason||'promessa rifiutata')});
 function openErrLog(){const a=LS.get('rd_errlog',[]);
-  openPage('Registro errori',`<p class="note" style="margin-top:0">Gli ultimi errori di questo telefono, con i dettagli tecnici. Se qualcosa non va, copia il registro e mandamelo.</p>
+  openPage('Registro errori',`
     ${a.length?a.map(x=>`<details class="errl"><summary><b>${esc((ERR_INFO[x.kind]||ERR_INFO.altro)[0])} ${esc(x.title)}</b><small>${new Date(x.t).toLocaleString('it')} · ${esc(x.where)}</small></summary><pre>${esc(x.d)}</pre></details>`).join(''):'<p class="note">Nessun errore registrato ✓</p>'}
     ${a.length?'<div class="row" style="margin-top:14px;flex-wrap:wrap"><button class="btn" id="elc">Copia tutto</button><button class="btn sec" id="elx">Svuota</button></div>':''}`,{mount(el){
     const c=$('#elc',el);if(c)c.onclick=async()=>{try{await navigator.clipboard.writeText(a.map(x=>x.d).join('\n\n---\n\n'));toast('Registro copiato')}catch(_){toast('Copia non riuscita')}};
@@ -3054,7 +3065,7 @@ async function orProbe(onLine){const list=await orModels(true),order=orOrder(lis
     catch(e){if(OR_STOP.includes(e.kind))throw e;if(['minuto','giorno'].includes(e.kind))orCool(m,e);res.push([m,e.kind,e]);onLine(res)}}
   return {list,res,ok:''}}
 function openORSettings({replace=false,then}={}){const c=orCfg();
-  openPage('OpenRouter',`<p style="margin-top:0"><b>Servizio di riserva</b>: quando Gemini non risponde (limiti, quota a zero, errori di Google) la ricerca passa a OpenRouter, che offre modelli gratuiti di vari produttori. Funziona anche da solo, senza Gemini.</p>
+  openPage('OpenRouter',`
     <label class="f">Chiave API</label><input class="in" id="ork" type="password" value="${esc(c.key)}" placeholder="sk-or-v1-…" autocomplete="off">
     <label class="f">Modello</label><select class="in" id="orm"></select><small id="ori" style="display:block;color:var(--mute);margin:6px 4px 0"></small>
     <input class="in" id="orn" placeholder="…oppure scrivi il nome di un modello (es. deepseek/deepseek-chat-v3.1:free)" autocomplete="off" style="margin-top:8px">
@@ -3062,7 +3073,7 @@ function openORSettings({replace=false,then}={}){const c=orCfg();
     <div class="row" style="margin-top:12px;flex-wrap:wrap"><button class="btn" id="ors">Salva e prova</button>${c.key?'<button class="btn sec" id="orx">Scollega</button>':''}</div><div id="orb" style="margin-top:10px"></div>
     <p style="margin-bottom:2px"><b>Come ottenere la chiave</b> (gratis):</p>
     <ol style="padding-left:18px;margin:4px 0"><li>Crea un account su <a href="https://openrouter.ai" target="_blank" rel="noopener">openrouter.ai</a></li><li>Apri <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a> → <b>Create Key</b>, copiala e incollala qui.</li></ol>
-    <p class="note">🔒 La chiave resta solo su questo telefono. I modelli gratuiti hanno 20 richieste al minuto e 50 al giorno (1000 al giorno con almeno 10 $ di credito); senza ricerca web rispondono dalla loro memoria, quindi i dati vanno controllati. Alcuni fornitori gratuiti possono usare le richieste per addestrare i modelli: qui si inviano solo nomi e dati dei dispositivi.</p>`,{replace,mount(el){
+    `,{replace,mount(el){
     const box=$('#orb',el);
     const fill=()=>{const cur=orCfg().model,cc=LS.get('rd_or_models',null),L=cc?cc.list:[],tag=m=>{const cd=orCooling(m);return cd?' · '+(GEM_WHY[cd.kind]||cd.kind):m===orCfg().ok?' · ✓ funziona':''};
       $('#orm',el).innerHTML=`<option value="">Automatico (prova i gratuiti uno dopo l'altro)</option>`+(L.length?`<optgroup label="Gratuiti (${L.length})">${L.map(m=>`<option value="${esc(m)}" ${m===cur?'selected':''}>${esc(m)}${tag(m)}</option>`).join('')}</optgroup>`:'')+(cur&&!L.includes(cur)?`<option value="${esc(cur)}" selected>${esc(cur)}</option>`:'');
@@ -3085,7 +3096,7 @@ function openORSettings({replace=false,then}={}){const c=orCfg();
 }
 function openGemini({q='',ctx='',marca='',tipologia='',onResult,replace=false}={}){
   if(!aiOn())return openGemSettings({replace,then:()=>openGemini({q,ctx,marca,tipologia,onResult,replace:true})});
-  openPage(gemOn()?'Chiedi a Gemini':'Chiedi all\'IA',`<p style="margin-top:0">${gemOn()?'Gemini cerca sul web':'L\'intelligenza artificiale (OpenRouter) cerca'} e compila i campi della scheda. Utile per gli oggetti rari che EveryMac e Wikipedia non conoscono.${gemOn()&&orOn()?' Se Gemini non risponde, passa a OpenRouter.':''}</p>
+  openPage(gemOn()?'Chiedi a Gemini':'Chiedi all\'IA',`
     <label class="f">Oggetto (nome, modello o codice)</label><input class="in" id="gmq" value="${esc(q)}" placeholder="Es. Olivetti M24, Sony KV-1400, Psion Series 5mx" autocomplete="off">
     <div class="grid2"><div><label class="f">Marca (facoltativa)</label><input class="in" id="gmm" value="${esc(marca)}" list="dl_gm_m" autocomplete="off"></div><div><label class="f">Tipo (facoltativo)</label><input class="in" id="gmt" value="${esc(tipologia)}" list="dl_gm_t" autocomplete="off"></div></div>
     <datalist id="dl_gm_m">${MARCHE0.map(m=>`<option value="${esc(m)}">`).join('')}</datalist><datalist id="dl_gm_t">${TIPI.map(m=>`<option value="${esc(m)}">`).join('')}</datalist>
@@ -3101,7 +3112,7 @@ function openGemini({q='',ctx='',marca='',tipologia='',onResult,replace=false}={
         out.innerHTML=previewHTML(r)+notes.map(n=>`<p class="note" style="margin-top:6px">${n}</p>`).join('')
           +(r.sources.length?`<details class="more" style="margin-top:8px"><summary>Fonti consultate (${r.sources.length})</summary>${r.sources.map(s=>`<a class="res" href="${esc(s.uri)}" target="_blank" rel="noopener"><b>${esc(s.title)}</b></a>`).join('')}</details>`:'');
         const u=$('[data-use]',out);if(u)u.onclick=()=>onResult(r);morphSearch($('#gmb',el),{use:()=>onResult(r),again:run,inputs:[$('#gmq',el),$('#gmm',el),$('#gmt',el)]})}
-      catch(e){const k=toAppErr(e).kind,orE=toAppErr(e).via==='openrouter';errBox(out,e,orE?'OpenRouter':'Gemini',run,GEM_STOP.includes(k)||/gratis0|quota/.test(k)||orE?(orE?'or':'gem'):'');if(!orOn()&&gemOn()&&/gratis0|quota|minuto|giorno/.test(k))out.insertAdjacentHTML('beforeend','<p class="note">💡 Con OpenRouter come riserva, quando Gemini non risponde la ricerca passa a un modello gratuito di OpenRouter. <a href="#" data-ors>Collegalo</a>.</p>')}
+      catch(e){const k=toAppErr(e).kind,orE=toAppErr(e).via==='openrouter';errBox(out,e,orE?'OpenRouter':'Gemini',run,GEM_STOP.includes(k)||/gratis0|quota/.test(k)||orE?(orE?'or':'gem'):'');if(!orOn()&&gemOn()&&/gratis0|quota|minuto|giorno/.test(k))out.insertAdjacentHTML('beforeend','')}
       $('#gmb',el).disabled=false};
     $('#gmb',el).onclick=run;$('#gmq',el).onkeydown=e=>{if(e.key==='Enter')run()};
     el.addEventListener('click',e=>{if(e.target.closest('[data-gms]')){e.preventDefault();openGemSettings({})}if(e.target.closest('[data-ors]')){e.preventDefault();openORSettings({})}});
@@ -3117,14 +3128,14 @@ async function gemProbe(onLine){let list=[];try{list=await gemModels(true)}catch
     catch(e){if(GEM_STOP.includes(e.kind))throw e;if(['minuto','giorno','gratis0','quota'].includes(e.kind))gemCool(m,e);res.push([m,e.kind,e]);onLine(res)}}
   return {list,res,ok:''}}
 function openGemSettings({replace=false,then}={}){const c=gemCfg();
-  openPage('Gemini',`<p style="margin-top:0">Con una <b>chiave API di Gemini</b> l'app può chiedere a Gemini di cercare sul web i dati di un oggetto e compilare la scheda.</p>
+  openPage('Gemini',`
     <label class="f">Chiave API</label><input class="in" id="gk" type="password" value="${esc(c.key)}" placeholder="AIza…" autocomplete="off">
     <label class="f">Modello</label><select class="in" id="gmd"></select><small id="gmi" style="display:block;color:var(--mute);margin:6px 4px 0"></small>
     <input class="in" id="gmn" placeholder="…oppure scrivi il nome di un modello (es. gemini-3.6-flash)" autocomplete="off" style="margin-top:8px">
     <div class="row" style="margin-top:12px;flex-wrap:wrap"><button class="btn" id="gks">Salva e prova</button>${c.key?'<button class="btn sec" id="gkx">Scollega</button>':''}</div><div id="gkm" style="margin-top:10px"></div>
     <p style="margin-bottom:2px"><b>Come ottenere la chiave</b> (gratis, una volta sola):</p>
     <ol style="padding-left:18px;margin:4px 0"><li>Apri <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> con il tuo account Google</li><li><b>Create API key</b> (o «Crea chiave API»), copiala e incollala qui.</li></ol>
-    <p class="note">🔒 La chiave resta solo su questo telefono: non va su GitHub né negli altri telefoni. Google conta i limiti gratuiti modello per modello: quando uno è esaurito l'app passa da sola a un altro. Con il livello gratuito Google può usare le richieste per migliorare i suoi prodotti (qui si inviano solo nomi e dati dei dispositivi).</p>`,{replace,mount(el){
+    `,{replace,mount(el){
     const box=$('#gkm',el);
     const fill=()=>{const cur=gemCfg().model,cache=LS.get('rd_gem_models',null),found=cache&&cache.key===gemCfg().key.slice(-6)?cache.list:[],srt=a=>a.slice().sort((x,y)=>gemScore(y)-gemScore(x)||x.localeCompare(y)),tag=m=>{const cd=gemCooling(m);return cd?' · '+(GEM_WHY[cd.kind]||cd.kind):m===gemCfg().ok?' · ✓ funziona':''};
       const extra=GEM_PRESET.filter(m=>!found.includes(m)).concat(cur&&!found.includes(cur)&&!GEM_PRESET.includes(cur)?[cur]:[]);
@@ -3163,13 +3174,35 @@ function smartApply(id){const f=smartList().find(x=>x.id===id);if(!f)return;
   render();scrollTo({top:0,behavior:RM()?'auto':'smooth'})}
 function smartHTML(){const L=smartList(),cur=smartNorm(smartNow());return L.map(f=>`<button class="chip ${smartNorm(f)===cur?'on':''}" data-smart="${f.id}">★ ${esc(f.n)}</button>`).join('')}
 /* ===== scorrere tra le schede: l'ordine è quello dell'elenco (con ricerca e filtri) ===== */
+/* 2.32: carosello — le due schede scorrono affiancate; sul pannello a destra (schermi larghi) restano ritagliate dentro il pannello */
+function swSet(n,x){if(!n)return;const r=Math.round(x*10)/10;n.style.transform=r?`translate3d(${r}px,0,0)`:'';n.style.clipPath=r&&wide()?`inset(0 ${Math.max(0,r)}px 0 ${Math.max(0,-r)}px)`:''}
+/* la scheda vicina disegnata con lo stesso HTML della scheda vera, appoggiata accanto */
+function swPeek(el,id,k){const L=render.items||[],n=L[L.indexOf(id)+k];if(!n)return null;const h=openDetail(n,false,false,true,null,true);if(typeof h!=='string')return null;
+  const p=document.createElement('div');p.className='page det quiet no-anim sw-drag sw-peek';p.dataset.peek=n;p.setAttribute('aria-hidden','true');p.innerHTML=`<div class="body bare">${h}</div>`;el.after(p);swSet(p,k*el.offsetWidth);return p}
+/* molla smorzata criticamente (formula esatta, legata al tempo vero: stessa durata anche se lo schermo perde fotogrammi):
+   parte con la velocità del dito, non rimbalza oltre il bordo e chiude netta sull'ultimo pixel */
+function swSpring(x0,x1,v0,step,done){const w=Math.sqrt(640),A=x0-x1,B=(v0||0)*1000+w*A,t0=performance.now();
+  const f=now=>{const t=Math.max(0,(Math.max(now,t0)-t0)/1000),e=Math.exp(-w*t),x=x1+(A+B*t)*e,v=(B-w*(A+B*t))*e;
+    if((Math.abs(x-x1)<1&&Math.abs(v)<90)||t>1.2){step(x1);done&&done();return}step(x);requestAnimationFrame(f)};requestAnimationFrame(f)}
+/* all'oggetto vicino: scorrono insieme, poi la vicina diventa la scheda vera (resta sotto l'anteprima finché la foto è pronta) */
+function swGo(el,id,k,x0=0,v=0,pk=null){if(RM()||el._swBusy)return false;const L=render.items||[],n=L[L.indexOf(id)+k];if(!n)return false;pk=pk||swPeek(el,id,k);if(!pk)return false;
+  const w=el.offsetWidth;el._swBusy=true;el.classList.add('sw-drag');el.style.transition='none';$('.body',el).style.transform='';hap.tick(.6);if(Math.sign(v)!==-k)v=0;
+  swSpring(x0,-k*w,v,x=>{swSet(el,x);swSet(pk,x+k*w)},()=>{pk.classList.remove('sw-drag');swSet(pk,0);
+    const nw=openDetail(n,true,false,true,'snap');if(!nw){pk.remove();return}nw.classList.remove('pg-swap');nw.after(pk);
+    let gone=false;const drop=()=>{if(gone)return;gone=true;pk.remove()},im=nw.querySelector('.himg');
+    (im&&im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(()=>requestAnimationFrame(()=>requestAnimationFrame(drop)));setTimeout(drop,450)});
+  return true}
+/* rilasciato prima della soglia: tutto torna a posto con la stessa molla */
+function swBack(el,pk,k,x0,v){const b=$('.body',el),bx=parseFloat((b.style.transform.match(/-?[\d.]+/)||[0])[0])||0;el._swBusy=true;
+  swSpring(pk?x0:bx,0,v,x=>{if(pk){swSet(el,x);swSet(pk,x+k*el.offsetWidth)}else b.style.transform=x?`translate3d(${x}px,0,0)`:''},()=>{pk&&pk.remove();swSet(el,0);b.style.transform='';el.classList.remove('sw-drag');el.style.transition='';el._swBusy=false})}
 function detailStep(id,dir){const L=render.items||[],i=L.indexOf(id);if(i<0)return;const n=L[i+dir];
   if(!n){toast(dir>0?'Ultimo oggetto dell\'elenco':'Primo oggetto dell\'elenco',1600);buzz('warn');return}
+  const top=stack[stack.length-1];if(top&&top.dataset.did===id&&swGo(top,id,dir))return;
   hap.tick(.6);openDetail(n,true,false,true,dir>0?'next':'prev')}
 addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key)||e.target.closest('input,textarea,select'))return;const top=stack[stack.length-1];if(!top||!top.classList.contains('det')||!top.dataset.did)return;detailStep(top.dataset.did,e.key==='ArrowRight'?1:-1)});
 /* ===== 2.29: scorciatoie da tastiera e barra dei comandi ===== */
 const KEYS=[['Ctrl + K · /','Barra dei comandi: azioni e oggetti'],['J · K','Oggetto successivo / precedente (anche con la scheda aperta)'],['Invio','Apre l\'oggetto evidenziato · nella tabella modifica la cella'],['← →','Oggetto precedente / successivo nella scheda · nella tabella cambia cella'],['E','Modifica l\'oggetto aperto'],['N','Aggiungi un oggetto'],['1 · 2 · 3 · 4','Vista lista, griglia, linea del tempo, tabella'],['Esc','Chiude finestra, scheda o selezione'],['Ctrl + S','Salva il modulo aperto'],['?','Questo elenco']];
-function openKeys(){const m=document.createElement('div');m.className='modal keys';m.innerHTML=`<div><p><b>⌨︎ Scorciatoie da tastiera</b></p><div class="kl">${KEYS.map(([k,t])=>`<div><span>${k.split(' · ').map(x=>x.split(' + ').map(y=>`<kbd>${esc(y)}</kbd>`).join(' + ')).join(' <i>o</i> ')}</span><small>${esc(t)}</small></div>`).join('')}</div><p class="note">Con il mouse: tasto destro su un oggetto per il menu rapido, trascina foto, PDF o modelli 3D su una scheda per aggiungerli, o immagini sull'elenco per un nuovo oggetto.</p><div class="row" style="justify-content:flex-end"><button class="btn" data-n>Chiudi</button></div></div>`;
+function openKeys(){const m=document.createElement('div');m.className='modal keys';m.innerHTML=`<div><p><b>⌨︎ Scorciatoie da tastiera</b></p><div class="kl">${KEYS.map(([k,t])=>`<div><span>${k.split(' · ').map(x=>x.split(' + ').map(y=>`<kbd>${esc(y)}</kbd>`).join(' + ')).join(' <i>o</i> ')}</span><small>${esc(t)}</small></div>`).join('')}</div><div class="row" style="justify-content:flex-end"><button class="btn" data-n>Chiudi</button></div></div>`;
   m.onclick=e=>{if(e.target===m||e.target.matches('[data-n]'))m.remove()};document.body.append(m);lgScan(m)}
 const setLay=k=>{if(k==='table'&&!desk()){toast('La tabella è per gli schermi grandi',2000);return}goBase(()=>{S.layout=k;render();toast('Vista: '+LAYOUTS[k][1],1200)})};
 const PAL=()=>[['➕','Aggiungi un oggetto','nuovo',()=>openAdd()],['🏛️','Museo','scaffali sale',()=>openMuseum()],['⏳','Linea del tempo del museo','macchina del tempo anni',()=>openTimeMachine()],['📊','Statistiche','numeri valore grafici',()=>openStats()],
@@ -3180,8 +3213,8 @@ const PAL=()=>[['➕','Aggiungi un oggetto','nuovo',()=>openAdd()],['🏛️','M
   ['▤','Vista lista','elenco',()=>setLay('list')],['▦','Vista griglia','galleria',()=>setLay('grid')],['⏳','Vista linea del tempo','anni',()=>setLay('time')],['☷','Vista tabella','foglio colonne',()=>setLay('table')],
   ['⚙︎','Impostazioni','opzioni',()=>openSettings()],['✨','Novità','versione',()=>openNovita()],['⌨︎','Scorciatoie da tastiera','tasti aiuto',()=>openKeys()]];
 function openPalette(){if(document.querySelector('.modal.pal'))return;const m=document.createElement('div');m.className='modal pal';
-  m.innerHTML=`<div><input class="in" id="palq" placeholder="Cerca un oggetto o un comando (museo, aggiungi, tabella…)" autocomplete="off" spellcheck="false"><div class="pall" id="pall" role="listbox"></div><p class="note pal-h"><kbd>↑</kbd> <kbd>↓</kbd> per scegliere · <kbd>Invio</kbd> per aprire · <kbd>Esc</kbd> per chiudere</p></div>`;
-  document.body.append(m);const q=$('#palq',m),L=$('#pall',m),nrm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');let res=[],sel=0;
+  m.innerHTML=`<div><input class="in" id="palq" placeholder="Cerca un oggetto o un comando (museo, aggiungi, tabella…)" autocomplete="off" spellcheck="false"><div class="pall" id="pall" role="listbox"></div></div>`;
+  document.body.append(m);addClear($('#palq',m));const q=$('#palq',m),L=$('#pall',m),nrm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');let res=[],sel=0;
   const draw=()=>{const w=nrm(q.value).split(/\s+/).filter(Boolean),acts=PAL().filter(a=>!w.length||w.every(x=>nrm(a[1]+' '+a[2]).includes(x)));
     const objs=w.length?devices.filter(d=>w.every(x=>nrm(d._i).includes(x))).sort((a,b)=>(nrm(b.nome).startsWith(w[0])-nrm(a.nome).startsWith(w[0]))||(!!a.wish-!!b.wish)||String(a.nome).localeCompare(b.nome,'it')).slice(0,8):[];
     res=[...objs.map(d=>({ic:thOf(d)?`<img src="${thOf(d)}" alt="">`:icon(d),t:d.nome,s:[d.wish?'💭 wishlist':'',d.anno,sibTag(d),d.luogo&&'📍 '+d.luogo].filter(Boolean).join(' · '),go:()=>goBase(()=>openDetail(d.id))})),...acts.slice(0,w.length?6:30).map(a=>({ic:a[0],t:a[1],s:'Comando',go:a[3]}))];
@@ -3253,8 +3286,8 @@ function hovHide(){const h=document.getElementById('hovp');if(h)h.classList.remo
 /* ===== versioni precedenti: ogni sincronizzazione è un commit di collezione.json su GitHub ===== */
 const verKey=o=>stable(Object.fromEntries(Object.entries(o||{}).filter(([k])=>k[0]!=='_'&&!['fts','modificato','foto','thumb','scontorno','allegati','progetti','m3d','m3d2'].includes(k))));
 function openVersions(){
-  if(!ghOn())return openPage('Versioni precedenti','<p class="note" style="margin-top:0">Le versioni precedenti sono le sincronizzazioni salvate su GitHub: serve il <b>salvataggio automatico su GitHub</b> (Menu → Database su GitHub → token).</p>');
-  openPage('Versioni precedenti',`<p class="note" style="margin-top:0">Ogni sincronizzazione con GitHub conserva la collezione com'era in quel momento. Scegli una data per vedere cosa è cambiato da allora e recuperare oggetti eliminati o modificati per errore.</p><div id="vl">${loader('web','Leggo la cronologia…')}</div>`,{mount(el){
+  if(!ghOn())return openPage('Versioni precedenti','<p class="note" style="margin-top:0">Serve il salvataggio automatico su GitHub (Menu → Database su GitHub).</p>');
+  openPage('Versioni precedenti',`<div id="vl">${loader('web','Leggo la cronologia…')}</div>`,{mount(el){
     (async()=>{try{const cs=await gh('commits?path=collezione.json&per_page=50');
         $('#vl',el).innerHTML=cs.length?`<div class="log">${cs.map(c=>{const dt=new Date((c.commit&&(c.commit.committer||c.commit.author)||{}).date||0);return `<button class="li" data-ver="${esc(c.sha)}" data-when="${esc(dt.toISOString())}"><span class="ld">${dt.toLocaleDateString('it',{day:'numeric',month:'short'})}<br><small style="font-weight:500">${dt.toLocaleTimeString('it',{hour:'2-digit',minute:'2-digit'})}</small></span><span class="lb"><b>${esc(String((c.commit||{}).message||'').split('\n')[0].replace(/^RDDC:\s*/,'')||'Modifica')}</b><small>${esc(String(c.sha).slice(0,7))}</small></span></button>`}).join('')}</div>`:'<p class="note">Nessuna versione salvata.</p>'}
       catch(e){errBox($('#vl',el),e,'Versioni precedenti',()=>{history.back();setTimeout(openVersions,60)})}})();
@@ -3271,7 +3304,7 @@ function openVersion(sha,when){
         <div class="chips" style="margin-top:12px">${[['diff','Eliminati e modificati'],['eliminato','Solo eliminati'],['diverso','Solo modificati'],['tutti','Tutti']].map(([k,l])=>`<button class="chip ${flt===k?'on':''}" data-vf="${k}">${l}</button>`).join('')}</div>
         ${L.length?L.map(([o,k])=>`<div class="pz shp"><span><b>${esc(o.nome)}</b><small>${k==='eliminato'?'🗑 eliminato da allora':k==='diverso'?'✎ modificato da allora':'✓ uguale a oggi'}${o.luogo?' · 📍 '+esc(o.luogo):''}</small></span>${k!=='uguale'?`<button class="btn sm sec" data-vr="${esc(o.id)}">Ripristina</button>`:''}</div>`).join(''):'<p class="note">Niente da recuperare: da allora non è cambiato nulla.</p>'}
         ${nDel+nDif?`<button class="btn" data-vall style="width:100%;margin-top:12px">Ripristina tutti gli eliminati e i modificati (${nDel+nDif})</button>`:''}
-        <p class="note">Il ripristino riporta l'oggetto com'era in quella versione, foto comprese, e alla prossima sincronizzazione arriva anche sugli altri telefoni. Gli oggetti aggiunti dopo restano.</p>`};
+        `};
     const restore=async o=>{const c=JSON.parse(JSON.stringify(o));await localizePhotos(c,fetchPhoto);unmarkDeleted(c.id);c.modificato=Date.now();const i=devices.findIndex(x=>x.id===c.id);await saveDev(c);if(i<0&&!devices.includes(c))devices.push(c)};
     (async()=>{try{const cm=await gh(`git/commits/${sha}`),tr=await gh(`git/trees/${cm.tree.sha}?recursive=1`);tmap=new Map(tr.tree.filter(x=>x.type==='blob').map(x=>[x.path,x.sha]));
         if(!tmap.has('collezione.json'))throw new AppErr('altro','in questa versione non c\'è collezione.json');
@@ -3355,7 +3388,7 @@ const unitSel=d=>hasUnits(d)?(d.istanze.find(u=>u.id===USEL[d.id])||d.istanze[0]
 function unitTabs(d){if(d.wish||!hasUnits(d))return '';const s=unitSel(d);
   return `<div class="utabs" role="tablist" aria-label="Esemplari">${d.istanze.map((u,i)=>{const im=u.thumb||(u.foto||[])[0],lb=unitLab(u,i);return `<button class="utab ${u===s?'on':''}" data-ut="${u.id}" role="tab" aria-selected="${u===s}">${im?`<img src="${im}" alt="">`:''}<i class="sw" style="--c:${esc(colHex(u)||'transparent')}"></i><span><b>n. ${i+1}</b>${lb!=='n. '+(i+1)?' '+esc(lb):''}</span></button>`}).join('')}<button class="utab add" data-unit-add aria-label="Duplica l'esemplare scelto" title="Duplica l'esemplare scelto">⧉</button></div>`}
 function unitsHTML(d){if(d.wish)return '';
-  if(!hasUnits(d))return ['part'].includes(kindOf(d.tipologia))?'':`<div class="sec-t">Esemplari</div><p class="note" style="margin-bottom:8px">Hai un altro pezzo di questo modello? Duplicalo: resta una sola voce nell'elenco, la quantità si aggiorna da sola e ogni pezzo ha i suoi dati (colore, memoria, stato, batteria, acquisto, prezzo, valore e foto).</p><button class="btn sm sec" data-unit-add>⧉ Aggiungi un esemplare uguale</button>`;
+  if(!hasUnits(d))return ['part'].includes(kindOf(d.tipologia))?'':`<div class="sec-t">Esemplari</div><button class="btn sm sec" data-unit-add>⧉ Aggiungi un esemplare uguale</button>`;
   const u=unitSel(d),i=d.istanze.indexOf(u),sn=u.seriale?decodeSerial(u.seriale,d.anno):null,eur=v=>'€ '+(+v).toLocaleString('it'),va=u.collegato&&devices.find(x=>x.id===u.collegato);
   const rows=[['Colore',u.colore?`<span style="display:inline-flex;gap:7px;align-items:center"><i class="sw" style="--c:${esc(colHex(u)||'transparent')};width:16px;height:16px"></i>${esc(u.colore)}</span>`:''],['Memoria',esc(u.storage||'')],['Stato',esc(u.stato||'')],['Batteria',esc(u.batt_stato||'')],['Ultima accensione',u.man_on?fmtD(u.man_on):''],['Ultima carica',u.man_charge?fmtD(u.man_charge):''],['Acquistato',[u.acq_mese,u.acq_anno].filter(Boolean).join(' ')],['Pagato',u.acq_prezzo!==undefined&&u.acq_prezzo!==''?eur(u.acq_prezzo):''],['Valore',u.valore!==undefined&&u.valore!==''?eur(u.valore):''],['Numero di serie',u.seriale?esc(u.seriale)+(sn&&sn.quando?` <small style="color:var(--mute)">· ${esc(sn.quando)}</small>`:''):''],['Scatola / accessori',esc(u.scatola||'')],['Luogo',esc(u.luogo||'')],['Va con',va?`<a href="#" data-go="${va.id}">${esc(va.nome)}</a>`:''],['Estetica',esc(u.condizione||'')],['Note',esc(u.note||'')]].filter(r=>r[1]);
   return `<div class="sec-t">Esemplare n. ${i+1} di ${d.istanze.length}${u.etichetta?' · '+esc(u.etichetta):''}</div><p class="note" style="margin:0 0 6px">${esc(unitsSummary(d))}</p>${(u.foto||[]).length?`<div class="thumbs uthumbs">${u.foto.map((f,k)=>`<img src="${f}" alt="" data-uview="${k}">`).join('')}</div>`:''}${rows.length?`<div class="kv ukv">${rows.map(([a,b])=>`<div>${a}</div><div>${b}</div>`).join('')}</div>`:'<p class="note">Nessun dato per questo esemplare: tocca «Modifica esemplare».</p>'}
@@ -3388,9 +3421,9 @@ function unitPhotosBind(box,u,redraw){box.addEventListener('change',async e=>{co
   box.addEventListener('click',async e=>{const r=e.target.closest('[data-upr]');if(r){u.foto.splice(+r.dataset.upr,1);if(+r.dataset.upr===0)u.thumb=u.foto[0]?await shrink(u.foto[0],180,.75):'';if(!u.foto.length){delete u.foto;delete u.thumb}redraw();return}
     const c=e.target.closest('[data-upc]');if(c){u.foto.unshift(u.foto.splice(+c.dataset.upc,1)[0]);u.thumb=await shrink(u.foto[0],180,.75);redraw()}})}
 function openUnit(d,u,isNew){const w=JSON.parse(JSON.stringify(u)),i=isNew?(hasUnits(d)?d.istanze.length:1):d.istanze.indexOf(u);
-  const h=`<p style="margin:0 0 6px;color:var(--mute)">${esc(d.nome)} · esemplare n. ${i+1}</p>${isNew?'<p class="note" style="margin:0 0 8px">⧉ Ha già gli stessi dati dell\'esemplare di partenza: cambia solo quello che è diverso (numero di serie e foto vanno messi di nuovo).</p>':''}${unitLists()}<div id="ufb">${UNIT_FIELDS.map(([k,l,t,ph])=>`<div>${unitFieldHTML(k,l,t,w[k],ph)}</div>`).join('')}</div>
+  const h=`<p style="margin:0 0 6px;color:var(--mute)">${esc(d.nome)} · esemplare n. ${i+1}</p>${isNew?'':''}${unitLists()}<div id="ufb">${UNIT_FIELDS.map(([k,l,t,ph])=>`<div>${unitFieldHTML(k,l,t,w[k],ph)}</div>`).join('')}</div>
   <label class="f">Foto di questo esemplare</label><div id="upb"></div><div class="sn" id="usnd"></div>
-  <div class="row" style="margin-top:18px;flex-wrap:wrap"><button class="btn" id="u_ok" style="flex:1">Salva</button>${isNew?'':'<button class="btn sec" id="u_out">Separa</button><button class="btn dng" id="u_del">Elimina</button>'}</div>${isNew?'':'<p class="note">«Separa» lo trasforma in un oggetto a sé (con gli stessi dati del modello).</p>'}`;
+  <div class="row" style="margin-top:18px;flex-wrap:wrap"><button class="btn" id="u_ok" style="flex:1">Salva</button>${isNew?'':'<button class="btn sec" id="u_out">Separa</button><button class="btn dng" id="u_del">Elimina</button>'}</div>${isNew?'':''}`;
   openPage(isNew?'Nuovo esemplare':'Esemplare n. '+(i+1),h,{mount(el){
     const fb=$('#ufb',el),pb=$('#upb',el);unitBind(fb,w);const dp=()=>{pb.innerHTML=unitPhotosHTML(w)};dp();unitPhotosBind(pb,w,dp);
     const sd=()=>{$('#usnd',el).innerHTML=w.seriale?serialHTML({seriale:w.seriale,anno:d.anno}).replace(/^<div class="sn">|<\/div>$/g,''):''};sd();fb.addEventListener('input',e=>{if(e.target.dataset.uf==='seriale')sd()});
@@ -3423,7 +3456,7 @@ async function splitItem(d){
   render();goBase(()=>openAssign(list));
 }
 function openAssign(list){
-  const h=`<p style="margin-top:0">Ora ci sono ${list.length} «${esc(list[0].nome)}» separati. Indica a cosa appartiene ciascuno:</p>`+list.map((d,i)=>`<div class="res"><b>${esc(d.nome)} · n. ${i+1}</b><label class="f">Va con</label><select class="in" data-as="${d.id}">${devOpts(d.collegato)}</select><label class="f">Numero di serie (facoltativo, per riconoscerli)</label><input class="in" data-ser="${d.id}" value="${esc(d.seriale||'')}" autocomplete="off"></div>`).join('')+`<button class="btn" id="asv" style="width:100%;margin-top:12px">Salva</button><p class="note">Il luogo dell'accessorio diventa quello del computer a cui lo colleghi. Se l'altro computer non è ancora in collezione, aggiungilo e poi collega l'accessorio da «Modifica».</p>`;
+  const h=`<p style="margin-top:0">Ora ci sono ${list.length} «${esc(list[0].nome)}» separati. Indica a cosa appartiene ciascuno:</p>`+list.map((d,i)=>`<div class="res"><b>${esc(d.nome)} · n. ${i+1}</b><label class="f">Va con</label><select class="in" data-as="${d.id}">${devOpts(d.collegato)}</select><label class="f">Numero di serie (facoltativo, per riconoscerli)</label><input class="in" data-ser="${d.id}" value="${esc(d.seriale||'')}" autocomplete="off"></div>`).join('')+`<button class="btn" id="asv" style="width:100%;margin-top:12px">Salva</button>`;
   openPage('A cosa appartengono?',h,{mount(el){$('#asv',el).onclick=async()=>{
     for(const d of list){const v=$(`[data-as="${d.id}"]`,el).value,sr=$(`[data-ser="${d.id}"]`,el).value.trim(),o=devices.find(x=>x.id===v);
       if((d.collegato||'')!==v||(d.seriale||'')!==sr){d.collegato=v;d.seriale=sr;if(o&&o.luogo)setLuogo(d,o.luogo);await saveDev(d)}}
@@ -3433,7 +3466,7 @@ function openCopyAcc(d){
   const srcs=mainDevices().filter(x=>x.id!==d.id&&devices.some(a=>a.collegato===x.id&&!a.wish));
   if(!srcs.length){toast('Nessun altro dispositivo ha accessori collegati');return}
   let src=(srcs.find(x=>x.linea&&x.linea===d.linea)||srcs[0]).id;
-  openPage('Copia accessori',`<p style="margin-top:0">Per due computer con periferiche identiche: ogni periferica resta un oggetto a sé, collegato al suo computer.</p><label class="f">Prendi gli accessori di</label><select class="in" id="cas">${srcs.map(x=>`<option value="${x.id}" ${x.id===src?'selected':''}>${esc(x.nome)}</option>`).join('')}</select><div id="cal" style="margin-top:10px"></div><p class="note"><b>Prendine 1</b>: un accessorio segnato ×2 sull'altro computer, ma uno è di questo. <b>Copia</b>: questo computer ha il suo, identico. <b>Sposta</b>: era registrato sull'altro per errore.</p><button class="btn" id="cago" style="width:100%;margin-top:12px">Collega a «${esc(d.nome)}»</button>`,{mount(el){
+  openPage('Copia accessori',`<label class="f">Prendi gli accessori di</label><select class="in" id="cas">${srcs.map(x=>`<option value="${x.id}" ${x.id===src?'selected':''}>${esc(x.nome)}</option>`).join('')}</select><div id="cal" style="margin-top:10px"></div><button class="btn" id="cago" style="width:100%;margin-top:12px">Collega a «${esc(d.nome)}»</button>`,{mount(el){
     const draw=()=>{const accs=devices.filter(a=>a.collegato===src&&!a.wish);
       $('#cal',el).innerHTML=accs.map(a=>{const q=hasUnits(a)?a.istanze.length:+a.quantita||1;return `<div class="res"><b>${esc(a.nome)}${q>1?` <span class="qty">×${q}</span>`:''}</b><small>${esc([a.tipologia,a.modello].filter(Boolean).join(' · '))}</small><select class="in" data-ca="${a.id}" style="margin-top:6px">
         ${q>1?`<option value="take" selected>Prendine 1 dei ${q} (era suo)</option>`:''}<option value="copy" ${q>1?'':'selected'}>Copia (ne ha uno uguale)</option><option value="move">Sposta (era suo)</option><option value="skip">Non toccare</option></select></div>`}).join('')};
@@ -3615,7 +3648,7 @@ function valoreHTML(d){
 }
 /* 2.9: stima del valore con Gemini (vendite concluse e annunci) → con un tocco nello storico del valore */
 function openValEst(d,u){const T=u||d,E=u?unitView(d,u):d;
-  openPage('Stima del valore',`<p class="note" style="margin-top:0">Gemini cerca vendite concluse e annunci recenti di «${esc(d.nome)}» e propone una forbice, tenendo conto di stato ed estetica.</p>${gemOn()?'':'<div class="note">⚠️ Serve Gemini: Menu → «🤖 Collegamento IA».</div>'}<div id="veo"></div>`,{mount(el){
+  openPage('Stima del valore',`${gemOn()?'':'<div class="note">⚠️ Serve Gemini: Menu → «🤖 Collegamento IA».</div>'}<div id="veo"></div>`,{mount(el){
     const out=$('#veo',el);
     const run=async()=>{if(!gemOn()){out.innerHTML='<button class="btn" data-ve="set">Collega Gemini</button>';return}
       out.innerHTML=loader('web','Gemini cerca i prezzi…','di solito 10–30 secondi');
@@ -3625,7 +3658,7 @@ function openValEst(d,u){const T=u||d,E=u?unitView(d,u):d;
       out.innerHTML=`<div class="vest"><small>Valore tipico</small><b>€ ${r.tipico.toLocaleString('it')}</b><div class="vrange"><i style="left:${pos}%"></i></div><div class="vr2"><span>€ ${r.min.toLocaleString('it')}</span><span>€ ${r.max.toLocaleString('it')}</span></div>
         ${paid?`<small>${r.tipico>=paid?'▲':'▼'} rispetto ai € ${paid.toLocaleString('it')} pagati</small>`:''}</div>
         ${r.base?`<p class="note">${esc(r.base)}</p>`:''}${r.fattori.length?`<div class="sec-t">Cosa conta</div><ul class="vf">${r.fattori.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}
-        <p class="note" style="margin:6px 2px">Gemini (${esc(r.model)})${r.noSearch?' senza ricerca web: stima meno affidabile':''}${r.certezza?' · certezza '+esc(String(r.certezza)):''}. È un'indicazione, non una perizia.</p>
+        <p class="note" style="margin:6px 2px">Gemini (${esc(r.model)})${r.noSearch?' senza ricerca web: stima meno affidabile':''}${r.certezza?' · certezza '+esc(String(r.certezza)):''}.</p>
         ${r.sources.length?`<details class="more"><summary>Fonti consultate (${r.sources.length})</summary>${r.sources.map(x=>`<a class="res" href="${esc(x.uri)}" target="_blank" rel="noopener"><b>${esc(x.title)}</b></a>`).join('')}</details>`:''}
         <div class="row" style="margin-top:12px"><button class="btn sec again" data-ve="again" title="Ripeti la stima" aria-label="Ripeti la stima">↻</button><button class="btn" data-ve="add" style="flex:1">＋ Nello storico · € ${r.tipico.toLocaleString('it')}</button></div>`;
       out.onclick=async e=>{const b=e.target.closest('[data-ve]');if(!b)return;
@@ -3642,7 +3675,7 @@ function openValore(d,v,u){const T=u||d;
     <label class="f">Come l'hai stimato</label><select class="in" id="v_f">${F.map(o=>`<option ${o===x.fonte?'selected':''}>${o}</option>`).join('')}</select>
     <label class="f">Note (facoltative)</label><input class="in" id="v_n" value="${esc(x.note||'')}" placeholder="Es. 3 venduti tra 180 e 220 €, completo di scatola">
     <div class="row" style="margin-top:18px"><button class="btn" id="v_s" style="flex:1">Salva</button>${v?'<button class="btn dng" id="v_x">Elimina</button>':''}</div>
-    <p class="note">Ogni valutazione resta nello storico: il grafico mostra come cambia nel tempo. Il «valore stimato» dell'oggetto è sempre l'ultima in ordine di data.</p>`,{mount(el){
+    `,{mount(el){
     const fin=async m=>{T.valori.sort((a,b)=>String(a.data).localeCompare(b.data));const l=T.valori[T.valori.length-1];T.valore=l?String(l.valore):'';if(u)syncUnits(d);await saveDev(d);render();toast(m);goBase(()=>openDetail(d.id))};
     $('#v_s',el).onclick=async()=>{const val=parseFloat($('#v_v',el).value);if(isNaN(val)){toast('Inserisci il valore');return}
       seedVal(T,T);const o={data:$('#v_d',el).value||today(),valore:val,fonte:$('#v_f',el).value,note:$('#v_n',el).value.trim()};
@@ -3665,7 +3698,7 @@ function openLoan(d,u){const T=u||d;
     <div class="grid2"><div><label class="f">Dal</label><input class="in" type="date" id="l_d" value="${esc(p.dal||'')}"></div><div><label class="f">Rientro previsto</label><input class="in" type="date" id="l_r" value="${esc(p.al||'')}"></div></div>
     <label class="f">Note</label><textarea class="in" id="l_n" placeholder="Es. con alimentatore e tastiera; foto dello stato prima della consegna">${esc(p.note||'')}</textarea>
     <div class="row" style="margin-top:18px"><button class="btn" id="l_s" style="flex:1">Salva</button>${T.prestito?'<button class="btn sec" id="l_x">Annulla prestito</button>':''}</div>
-    <p class="note">Un promemoria compare in cima alla lista finché l'oggetto è fuori casa; se passa la data di rientro viene segnalato.</p>`,{mount(el){
+    `,{mount(el){
     let tipo=p.tipo;el.addEventListener('click',e=>{const b=e.target.closest('[data-lt]');if(!b)return;tipo=b.dataset.lt;el.querySelectorAll('[data-lt]').forEach(x=>x.classList.toggle('on',x===b));$('#l_al',el).textContent=tipo==='Esposizione'?'Dove (mostra, evento, museo)':'A chi'});
     $('#l_s',el).onclick=async()=>{T.prestito={tipo,a:$('#l_a',el).value.trim(),dal:$('#l_d',el).value||today(),al:$('#l_r',el).value,note:$('#l_n',el).value.trim()};await saveDev(d);render();toast(tipo==='Esposizione'?'In esposizione 🖼️':'Prestito registrato 📤');goBase(()=>openDetail(d.id))};
     const x=$('#l_x',el);if(x)x.onclick=async()=>{if(!await ask('Annullare il prestito senza registrarlo nello storico?','Annulla prestito'))return;delete T.prestito;await saveDev(d);render();goBase(()=>openDetail(d.id))};
@@ -4295,9 +4328,9 @@ function openForm(src,{fromLookup=false,focus=''}={}){
       updSw();if(u.foto&&u.foto.length){foto.splice(0,0,...u.foto.filter(x=>!foto.includes(x)));if(!thumb)thumb=u.thumb||'';drawPh()}units=[];uc=0};
     const udraw=()=>{const auto=!isPart()&&!isWish(),many=auto&&units.length>1;qw.classList.toggle('uhid',auto);HIDE.forEach(w=>w.classList.toggle('uhid',many));
       if(!auto){ub.innerHTML='';return}
-      if(!many){ub.innerHTML=`<div class="usub-h"><b>1 esemplare</b><small>La quantità la contano gli esemplari. Ne hai un altro uguale? Duplicalo: avrà gli stessi dati, da cambiare dove serve.</small></div><button type="button" class="btn sm sec" data-udup style="margin-top:10px">⧉ Aggiungi un esemplare uguale</button>`;return}
+      if(!many){ub.innerHTML=`<div class="usub-h"><b>1 esemplare</b></div><button type="button" class="btn sm sec" data-udup style="margin-top:10px">⧉ Aggiungi un esemplare uguale</button>`;return}
       uc=Math.max(0,Math.min(uc,units.length-1));const u=units[uc];
-      ub.innerHTML=`<div class="usub-h"><b>${units.length} esemplari</b><small>Ogni pezzo ha i suoi dati: tocca una scheda per passare all'altro</small></div><div class="utabs">${units.map((x,i)=>`<button type="button" class="utab ${i===uc?'on':''}" data-uct="${i}"><i class="sw" style="--c:${esc(colHex(x)||'transparent')}"></i><span><b>n. ${i+1}</b>${unitLab(x,i)!=='n. '+(i+1)?' '+esc(unitLab(x,i)):''}</span></button>`).join('')}<button type="button" class="utab add" data-udup aria-label="Duplica l'esemplare scelto" title="Duplica l'esemplare scelto">⧉</button></div>${unitLists()}<div class="ubody">${UNIT_FIELDS.map(([k,l,t,ph])=>`<div>${unitFieldHTML(k,l,t,u[k],ph)}</div>`).join('')}<label class="f">Foto di questo esemplare</label><div class="uphb"></div></div>
+      ub.innerHTML=`<div class="usub-h"><b>${units.length} esemplari</b></div><div class="utabs">${units.map((x,i)=>`<button type="button" class="utab ${i===uc?'on':''}" data-uct="${i}"><i class="sw" style="--c:${esc(colHex(x)||'transparent')}"></i><span><b>n. ${i+1}</b>${unitLab(x,i)!=='n. '+(i+1)?' '+esc(unitLab(x,i)):''}</span></button>`).join('')}<button type="button" class="utab add" data-udup aria-label="Duplica l'esemplare scelto" title="Duplica l'esemplare scelto">⧉</button></div>${unitLists()}<div class="ubody">${UNIT_FIELDS.map(([k,l,t,ph])=>`<div>${unitFieldHTML(k,l,t,u[k],ph)}</div>`).join('')}<label class="f">Foto di questo esemplare</label><div class="uphb"></div></div>
         <div class="ubtns"><button type="button" class="btn sm sec" data-udup>⧉ Duplica il n. ${uc+1}</button><button type="button" class="btn sm sec ukill" data-udel>Togli il n. ${uc+1}</button></div>`;
       const body=ub.querySelector('.ubody');unitBind(body,u);const pb=ub.querySelector('.uphb'),dp=()=>{pb.innerHTML=unitPhotosHTML(u)};dp();unitPhotosBind(pb,u,dp)};
     ub.addEventListener('click',async e=>{const t=e.target.closest('[data-uct]');if(t){uc=+t.dataset.uct;udraw();hap.tick(.3);return}
@@ -4440,7 +4473,7 @@ function labelFields(o){const f={};for(const [k] of LABEL_KEYS){let v=o[k];if(v=
 function pickPhoto(camera){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept='image/*';if(camera)i.capture='environment';i.onchange=()=>res(i.files[0]||null);i.oncancel=()=>res(null);i.click()})}
 async function readLabelFile(file,onStep){const u=await shrink(file,1600,.88),res=await labelRead(u,onStep);return {url:u,o:res.o,model:res.model}}
 function openLabel({onResult,replace=false}={}){
-  openPage('Dalla foto dell\'etichetta',`<p class="note" style="margin-top:0">Fotografa l'etichetta sotto l'oggetto (o la targhetta, o la scatola), ben illuminata e a fuoco: Gemini legge modello, EMC, numero di serie e riconosce l'oggetto.</p>
+  openPage('Dalla foto dell\'etichetta',`
   ${gemOn()?'':'<div class="note">⚠️ Serve Gemini: collegalo in Menu → «🤖 Collegamento IA». <button class="btn sm" data-lb="set">Collega</button></div>'}
   <div class="row" style="flex-wrap:wrap"><button class="btn" data-lb="cam" style="flex:1">📷 Scatta</button><button class="btn sec" data-lb="gal" style="flex:1">🖼️ Galleria</button></div><div id="lbo" style="margin-top:14px"></div>`,{replace,mount(el){
     const out=$('#lbo',el);
@@ -4451,7 +4484,7 @@ function openLabel({onResult,replace=false}={}){
       const f=labelFields(r.o),code=f.identifier||f.modello||(f.emc?'EMC '+f.emc:'')||f.ordine||'',extra=f;
       const keep=x=>({...x,fields:{...Object.fromEntries(Object.entries(extra).filter(([k])=>!['nome','tipologia','note'].includes(k))),...x.fields,...(extra.seriale?{seriale:extra.seriale}:{}),...(extra.ordine&&!x.fields.ordine?{ordine:extra.ordine}:{})}});
       out.innerHTML=`<img src="${prev}" alt="" class="lbimg"><div class="kv">${LABEL_KEYS.filter(([k])=>f[k]!=null||(k==='testo'&&r.o.testo)).map(([k,l])=>`<div>${l}</div><div>${esc(String(f[k]??r.o[k]))}</div>`).join('')}</div>
-        <p class="note" style="margin:8px 2px">Letta da Gemini (${esc(r.model||gemCfg().ok)})${r.o.certezza?` · certezza ${esc(String(r.o.certezza))}`:''}. Controlla il numero di serie: è il dato più facile da sbagliare.</p>
+        <p class="note" style="margin:8px 2px">Letta da Gemini (${esc(r.model||gemCfg().ok)})${r.o.certezza?` · certezza ${esc(String(r.o.certezza))}`:''}.</p>
         ${code?`<button class="btn" data-lb="look" style="width:100%">🔎 Cerca la scheda con «${esc(code)}»</button>`:''}
         <div class="row" style="margin-top:8px;flex-wrap:wrap"><button class="btn sec" data-lb="gem" style="flex:1">✨ Compila con Gemini</button><button class="btn sec" data-lb="only" style="flex:1">✍️ Solo questi dati</button></div>`;
       out.onclick=e=>{const b=e.target.closest('[data-lb]');if(!b)return;const a=b.dataset.lb;
@@ -4893,7 +4926,7 @@ function openStudio(d){let fmt='tel',bg=LS.get('rd_studio_bg','luce');
   const el=openPage('Foto da studio',`<div class="st-prev"><div class="st-img">${loader('box','Monto il set…')}</div></div>
     <div class="chips st-c" data-g="bg">${[['luce','☀︎ Chiaro'],['scuro','● Scuro'],['epoca','◐ Epoca']].map(([v,l])=>`<button class="chip ${bg===v?'on':''}" data-v="${v}">${l}</button>`).join('')}</div>
     <div class="chips st-c" data-g="fmt">${[['tel','📱 Sfondo del telefono'],['sq','⬜ Quadrata']].map(([v,l])=>`<button class="chip ${fmt===v?'on':''}" data-v="${v}">${l}</button>`).join('')}</div>
-    <button class="btn" data-st="share" style="width:100%;margin-top:10px">↗︎ Salva o condividi</button><p class="note">${d.scontorno?'':'Questo pezzo non ha lo scontorno: la foto va in cornice. Con lo scontorno (scheda → Da completare) l\'oggetto poggia sul pavimento del set. '}Su iPhone: salva l'immagine e da Foto scegli «Usa come sfondo».</p>`,{mount(el){
+    <button class="btn" data-st="share" style="width:100%;margin-top:10px">↗︎ Salva o condividi</button>`,{mount(el){
     const box=$('.st-img',el);let cur=null;
     const draw=async()=>{box.classList.add('busy');try{cur=await studioCanvas(d,{fmt,bg});const u=cur.toDataURL('image/jpeg',.9);box.innerHTML=`<img src="${u}" alt="" class="${fmt}">`;box.classList.remove('busy')}catch(e){box.innerHTML=`<p class="note">Non riesco a preparare la foto (${esc(toAppErr(e).message||'')})</p>`}};
     el.addEventListener('click',async e=>{const c=e.target.closest('.st-c [data-v]');if(c){const gp=c.closest('[data-g]').dataset.g;c.parentElement.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));if(gp==='bg'){bg=c.dataset.v;LS.set('rd_studio_bg',bg)}else fmt=c.dataset.v;hap.tick(.4);draw();return}
@@ -5032,7 +5065,7 @@ Rispondi SOLO con un oggetto JSON: {"eventi":[{"nome":"","inizio":"AAAA-MM-GG","
 function huntICS(e){const d=s=>s.replace(/-/g,''),end=d(addDays(e.fine||e.inizio,1)),esc2=s=>String(s||'').replace(/[,;\\]/g,m=>'\\'+m).replace(/\n/g,' ');
   return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//RDDC//Caccia//IT','BEGIN:VEVENT',`UID:${uid()}@rddc`,`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').slice(0,15)}Z`,`DTSTART;VALUE=DATE:${d(e.inizio)}`,`DTEND;VALUE=DATE:${end}`,`SUMMARY:${esc2(e.nome)}`,`LOCATION:${esc2([e.luogo,e.citta].filter(Boolean).join(', '))}`,`DESCRIPTION:${esc2([e.descrizione,e.perche,e.link].filter(Boolean).join(' · '))}`,'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY',`DESCRIPTION:${esc2(e.nome)}`,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
 function openHunt(){const c=LS.get('rd_hunt',null);
-  const el=openPage('Caccia del weekend',`<p class="note" style="margin-top:0">Fiere dell'elettronica, mostre-scambio retrò e mercatini vicino a te nelle prossime settimane: Gemini li cerca sul web e ti dice perché andarci, pensando alla tua wishlist.</p>
+  const el=openPage('Caccia del weekend',`
     <div class="row" style="gap:8px"><input class="in" id="hl" placeholder="Città o zona (es. Torino)" value="${esc(c&&c.loc||LS.get('rd_hunt_loc',''))}" style="flex:1"><button class="btn sec" data-hu="geo" aria-label="Usa la mia posizione">📍</button></div><button class="btn" data-hu="go" style="width:100%;margin-top:8px">🔎 Cerca</button><div id="ho" style="margin-top:14px"></div>`,{mount(el){
     const out=$('#ho',el),inp=$('#hl',el);let EV=[];
     const fmt=e=>{const a=new Date(e.inizio+'T12:00'),b=new Date(e.fine+'T12:00'),o={day:'numeric',month:'short'};return e.fine&&e.fine!==e.inizio?`${a.toLocaleDateString('it',o)} – ${b.toLocaleDateString('it',o)}`:a.toLocaleDateString('it',{weekday:'short',...o})};
@@ -5061,7 +5094,7 @@ Rispondi SOLO con JSON: {"interventi":[{"device_id":"","tipo":"","desc":"cosa è
     const stt=(Array.isArray(r.o.stato)?r.o.stato:[]).filter(x=>ok(x.device_id)&&STATI.includes(x.stato));
     if(!it.length&&!stt.length)throw new AppErr('vuoto','non ho capito a quale oggetto o lavoro si riferisce',{model:m});return {it,stt,dubbi:typeof r.o.dubbi==='string'?r.o.dubbi:'',model:m}})}
 function openDictate(pre){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  const el=openPage('Detta in laboratorio',`<p class="note" style="margin-top:0">Racconta cosa hai fatto, anche su più pezzi: «ho cambiato la batteria del PowerBook, pagata 25 euro, adesso funziona». Gemini scrive gli interventi; prima di salvare li controlli.</p>${pre?`<p style="margin:0 0 8px;color:var(--mute)">Pezzo: <b>${esc(pre.nome)}</b></p>`:''}
+  const el=openPage('Detta in laboratorio',`${pre?`<p style="margin:0 0 8px;color:var(--mute)">Pezzo: <b>${esc(pre.nome)}</b></p>`:''}
     <div class="dc-mic"><button class="dc-b" data-dc="mic" aria-label="Detta">🎙️</button><small>${SR?'Tocca e parla':'Usa il microfono della tastiera per dettare'}</small></div>
     <textarea class="in" id="dct" rows="4" placeholder="Oppure scrivi qui…"></textarea><button class="btn" data-dc="go" style="width:100%;margin-top:8px">✨ Scrivi gli interventi</button><div id="dco" style="margin-top:14px"></div>`,{mount(el){
     const ta=$('#dct',el),out=$('#dco',el),mic=$('.dc-b',el),lab=$('.dc-mic small',el);let rec=null,base='',R=null;
@@ -5110,7 +5143,7 @@ Rispondi SOLO con un oggetto JSON: {"nome":"titolo breve della linea","voci":[{"
     if(v.length<2)throw new AppErr('vuoto','nessun modello trovato',{model:m});const known=new Set(devices.map(d=>d.id));
     return {nome:String(r.o.nome||q).slice(0,60),nodes:v.slice(0,40).map(x=>({n:x.nome.trim().slice(0,80),y:parseInt(x.anno)||null,marca:typeof x.marca==='string'?x.marca:'',a:(Array.isArray(x.alias)?x.alias:[]).filter(a=>typeof a==='string').slice(0,6),ids:(Array.isArray(x.ids)?x.ids:[]).filter(i=>known.has(i))})),model:m}})}
 function openNewLine(prev){
-  openPage(prev?'Ritraccia la linea':'Nuova linea',`<p class="note" style="margin-top:0">Descrivi la linea che vuoi seguire: Gemini cerca i modelli che ne fanno parte, in ordine, e riconosce quelli che hai già. Per esempio «portatili convertibili anni 2000», «telefoni Nokia trasparenti», «Walkman a cassette Sony».</p>
+  openPage(prev?'Ritraccia la linea':'Nuova linea',`
     <textarea class="in" id="nlq" rows="3" placeholder="Es. portatili convertibili anni 2000">${esc(prev?prev.q:'')}</textarea><button class="btn" id="nlgo" style="width:100%;margin-top:10px">✨ Traccia con Gemini</button><div id="nlo" style="margin-top:12px"></div>`,{mount(el){
     const q=$('#nlq',el),out=$('#nlo',el),go=$('#nlgo',el);if(!prev)setTimeout(()=>q.focus(),300);
     go.onclick=async()=>{const t=q.value.trim();if(!t){q.focus();return}if(!gemOn()){out.innerHTML='<p class="note">Serve la chiave gratuita di Gemini.</p><button class="btn sec" data-gemset>✨ Collega Gemini</button>';out.querySelector('[data-gemset]').onclick=openGemSettings;return}
@@ -5118,7 +5151,7 @@ function openNewLine(prev){
       const l=Object.assign(prev||{id:uid()},{nome:r.nome,q:t,nodes:r.nodes});linesSave(l);hap.thud(.5);toast(`Linea «${l.nome}»: ${r.nodes.length} modelli, ${r.nodes.filter(n=>n.ids.length).length} li hai già`,4000);history.back()}}});
 }
 function openLines(){
-  const el=openPage('Linee e cosa manca',`<p class="note" style="margin-top:0">Le linee come linee della metro: le stazioni accese sono i pezzi che hai, quelle vuote quelli che mancano (tocca per metterli in wishlist). «Per scocca» conta una volta sola le varianti dello stesso computer. Fonte: The Apple Wiki; per le altre marche traccia una linea con Gemini.</p>
+  const el=openPage('Linee e cosa manca',`
     <div class="chips gpsel">${[['gen','Per scocca'],['models','Tutti i modelli']].map(([n,l])=>`<button class="chip ${LS.get('rd_gapmode','gen')===n?'on':''}" data-gm="${n}">${l}</button>`).join('')}</div>
     <button class="btn sec" data-nl style="width:100%;margin:0 0 14px">＋ Traccia una nuova linea con Gemini</button><div id="gpo">${loader('web','Carico l\'elenco dei modelli…')}</div>`,{mount(el){
     const out=$('#gpo',el);let T=[];
@@ -5127,7 +5160,7 @@ function openLines(){
         ${t.loose&&t.loose.length?`<p class="note">Della linea ma non abbinati a un modello preciso: ${t.loose.map(d=>`<a href="#" data-go="${d.id}">${esc(d.nome)}</a>`).join(', ')}. Aggiungi il Model ID o il codice modello per abbinarli.</p>`:''}</section>`};
     const draw=async()=>{const md=LS.get('rd_gapmode','gen');let base=[];try{base=await linesData(md)}catch(e){logErr('Linee · elenco dei modelli',e)}
       const C=linesLive().map(customTrunk);C.forEach(t=>t.have=t.nodes.filter(n=>n.own.length).length);T=[...C,...base];
-      if(!T.length){out.innerHTML='<p class="note">Nessuna linea riconosciuta nella collezione. Gli oggetti presi da EveryMac o The Apple Wiki (con Model ID o codice modello) vengono riconosciuti meglio; per le altre marche traccia una linea con Gemini.</p>';return}
+      if(!T.length){out.innerHTML='<p class="note">Nessuna linea riconosciuta nella collezione.</p>';return}
       out.innerHTML=(C.length?'<div class="sec-t">Le tue linee</div>':'')+T.map((t,i)=>(C.length&&i===C.length&&base.length?'<div class="sec-t">Linee Apple</div>':'')+trunkHTML(t,i)).join('');
       const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('tr-on');io.unobserve(x.target)}}),{threshold:.08});out.querySelectorAll('.tr').forEach(s=>io.observe(s))};
     el._refresh=draw;draw();
@@ -5642,9 +5675,9 @@ async function commonsSearch(q){
 }
 function openImageSearch(q,onPick){
   openPage('Cerca foto sul web',`<div class="row"><input class="in" id="iq" value="${esc(q)}"><button class="btn" id="ig">Cerca</button></div><div id="ir" style="margin-top:12px"></div>
-  <p class="note">Risultati da Wikimedia Commons (immagini libere). Per altre fonti: <a id="gl" target="_blank" rel="noopener" href="#">cerca su Google Immagini</a>, salva la foto e aggiungila dalla Galleria.</p>`,{mount(el){
+  `,{mount(el){
     const go=async()=>{
-      const v=$('#iq',el).value.trim();$('#gl',el).href='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(v);
+      const v=$('#iq',el).value.trim(),gl=$('#gl',el);if(gl)gl.href='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(v);
       $('#ir',el).innerHTML=spin('Cerco…');
       try{const r=await commonsSearch(v);$('#ir',el).innerHTML=r.length?`<div class="cgrid">${r.map((x,i)=>`<img src="${esc(x.thumb)}" data-i="${i}" alt="${esc(x.title)}" loading="lazy">`).join('')}</div>`:'Nessuna immagine trovata. Prova con meno parole (es. solo il modello).';el._r=r}
       catch(e){$('#ir',el).textContent='Ricerca non riuscita: '+e.message}
@@ -5654,7 +5687,7 @@ function openImageSearch(q,onPick){
   }});
 }
 async function openDescPicker(q,cb){
-  openPage('Descrizione da Wikipedia',`<div class="row"><input class="in" id="dq" value="${esc(q)}"><button class="btn" id="dg">Cerca</button></div><div id="dr" style="margin-top:12px"></div><p class="note">Testo introduttivo di Wikipedia (italiano, poi inglese). Puoi modificarlo dopo.</p>`,{mount(el){
+  openPage('Descrizione da Wikipedia',`<div class="row"><input class="in" id="dq" value="${esc(q)}"><button class="btn" id="dg">Cerca</button></div><div id="dr" style="margin-top:12px"></div>`,{mount(el){
     const out=$('#dr',el);let res=[];
     const go=async()=>{const v=$('#dq',el).value.trim();if(!v)return;out.innerHTML=spin('Cerco…');
       try{res=await wikiSearch(v,'it');res=res.concat(await wikiSearch(v,'en'));
@@ -6007,7 +6040,7 @@ function openLookup({prefill='',marca='Apple',tipologia='',onResult,replaceSelf,
       if(!looksLikeCode(q)){busy('Cerco il modello per nome…');
         let m=[];try{m=nameMatches(q,await awIndex(),10)}catch(e){}
         const acc=Object.entries(ACC_DB).filter(([,v])=>nameMatches(q,[[v[0]]]).length).slice(0,4);
-        if(m.length||acc.length){out.innerHTML='<b>Quale modello?</b>'+m.map((x,i)=>`<button class="res" data-nm="${i}"><b>${esc(x[0])}</b><small><i class="src">${esc(x[3])}</i> ${esc([x[1],x[2]].filter(Boolean).join(' · '))}</small></button>`).join('')+acc.map(([k,v])=>`<button class="res" data-na="${k}"><b>${esc(v[0])}</b><small><i class="src">Accessorio</i> ${k}${v[2]?' · '+v[2]:''}</small></button>`).join('')+`<button class="res" data-nw><b>🔎 Cerca «${esc(q)}» su Wikipedia</b></button><p class="note">Elenco dei modelli da The Apple Wiki: scegli e cerco i dati con il codice.</p>`;
+        if(m.length||acc.length){out.innerHTML='<b>Quale modello?</b>'+m.map((x,i)=>`<button class="res" data-nm="${i}"><b>${esc(x[0])}</b><small><i class="src">${esc(x[3])}</i> ${esc([x[1],x[2]].filter(Boolean).join(' · '))}</small></button>`).join('')+acc.map(([k,v])=>`<button class="res" data-na="${k}"><b>${esc(v[0])}</b><small><i class="src">Accessorio</i> ${k}${v[2]?' · '+v[2]:''}</small></button>`).join('')+`<button class="res" data-nw><b>🔎 Cerca «${esc(q)}» su Wikipedia</b></button>`;
           out.onclick=e=>{const a=e.target.closest('[data-nm]'),b=e.target.closest('[data-na]');
             if(a){const x=m[+a.dataset.nm];$('#lq',el).value=x[2]||x[1];go();return}
             if(b){$('#lb',el).value='acc';hint();$('#lq',el).value=b.dataset.na;go();return}
@@ -6017,7 +6050,7 @@ function openLookup({prefill='',marca='Apple',tipologia='',onResult,replaceSelf,
       try{
         const r=await emLookup(q);
         if(r.result)return preview(r.result);
-        if(r.names){out.innerHTML=`<p><b>EveryMac riconosce il codice</b> ma non dà il link alla scheda:</p>${r.names.map(n=>`<div class="note" style="margin:4px 0">${esc(n)}</div>`).join('')}<div class="row" style="flex-wrap:wrap;margin-top:8px"><a class="btn sec sm" target="_blank" rel="noopener" href="${esc(r.url)}">Apri su EveryMac ↗</a><button class="btn sm" id="lpp">📋 Incolla la scheda</button></div><p class="note">Suggerimento: cerca con il <b>Model Identifier</b> (es. PowerBook3,2), che porta dritto alla scheda.</p>`;$('#lpp',el).onclick=paste;return}
+        if(r.names){out.innerHTML=`<p><b>EveryMac riconosce il codice</b> ma non dà il link alla scheda:</p>${r.names.map(n=>`<div class="note" style="margin:4px 0">${esc(n)}</div>`).join('')}<div class="row" style="flex-wrap:wrap;margin-top:8px"><a class="btn sec sm" target="_blank" rel="noopener" href="${esc(r.url)}">Apri su EveryMac ↗</a><button class="btn sm" id="lpp">📋 Incolla la scheda</button></div>`;$('#lpp',el).onclick=paste;return}
         if(r.choices){
           out.innerHTML=`<b>${r.choices.length} modelli corrispondono – scegli:</b>`+r.choices.map((x,i)=>`<button class="res" data-c="${i}"><b>${esc(x.name)}</b></button>`).join('');
           out.onclick=async e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=r.choices[+b.dataset.c];busy('Carico le specifiche…');try{preview(finishEM(await viaProxy(c.href),c.href))}catch(err){out.innerHTML=`<p>Errore: ${esc(err.message)}</p><a class="btn sec sm" target="_blank" rel="noopener" href="${esc(c.href)}">Apri la pagina ↗</a> poi usa «Incolla la scheda».`}};
@@ -6063,7 +6096,7 @@ function statsPage(devices,wl){
   const tops=devices.filter(d=>+d.valore&&+d.acq_prezzo).map(d=>({d,g:+d.valore-+d.acq_prezzo})).sort((a,b)=>b.g-a.g).slice(0,5);
   const cs=collSeries();
   const VR=[[1,'1 anno'],[2,'2 anni'],[5,'5 anni'],[0,'Tutto']],vr=LS.get('rd_vrange',2);
-  const h2=`<div class="sec-t">Valore della collezione nel tempo</div>`+(cs.ok?`<div class="chips vrsel">${VR.map(([n,l])=>`<button class="chip ${vr===n?'on':''}" data-vr="${n}">${l}</button>`).join('')}</div><div class="chart" id="cvch"></div><details class="more" style="margin-top:4px"><summary>Tabella</summary><div class="kv">${cs.val.filter(p=>!p.virt).map(p=>`<div>${fmtD(new Date(p.t).toISOString())}</div><div>€ ${p.v.toLocaleString('it')}</div>`).join('')}</div></details>`:`<p class="note">Il grafico appare quando ci sono almeno due valutazioni (o un valore e un prezzo pagato). Aggiungile dalla sezione «Valore» delle schede.</p>`)
+  const h2=`<div class="sec-t">Valore della collezione nel tempo</div>`+(cs.ok?`<div class="chips vrsel">${VR.map(([n,l])=>`<button class="chip ${vr===n?'on':''}" data-vr="${n}">${l}</button>`).join('')}</div><div class="chart" id="cvch"></div><details class="more" style="margin-top:4px"><summary>Tabella</summary><div class="kv">${cs.val.filter(p=>!p.virt).map(p=>`<div>${fmtD(new Date(p.t).toISOString())}</div><div>€ ${p.v.toLocaleString('it')}</div>`).join('')}</div></details>`:`<p class="note">Servono almeno due valutazioni per il grafico.</p>`)
     +(tops.length?`<div class="sec-t">Rispetto al prezzo pagato</div><div class="log">${tops.map(({d,g})=>`<button class="li" data-go="${d.id}"><span class="lb"><b>${esc(d.nome)}</b><small>pagato € ${(+d.acq_prezzo).toLocaleString('it')} · ora € ${(+d.valore).toLocaleString('it')}</small></span><span class="ld" style="text-align:right;margin-left:auto">${g>=0?'▲':'▼'} € ${Math.abs(g).toLocaleString('it')}</span></button>`).join('')}</div>`:'');
   const sb=(title,key,valf,fmt)=>{const c=new Map();devices.flatMap(pieces).forEach(d=>{const k=key(d);if(k==null||k==='')return;c.set(k,(c.get(k)||0)+valf(d))});
     const a=[...c].filter(x=>x[1]).sort((x,y)=>String(x[0]).localeCompare(String(y[0]),'it',{numeric:true}));if(!a.length)return '';const mx=Math.max(...a.map(x=>x[1]),1);
@@ -6129,7 +6162,7 @@ async function museumImg(d){
 }
 function openCutout(d){
   const fotos=[...new Set([...(d.foto||[]),...(d.istanze||[]).flatMap(u=>u.foto||[])])];let sel=0,cur=d.scontorno||'',tol=14;
-  const h=`<p style="margin-top:0">Lo scontorno è l'immagine dell'oggetto senza sfondo usata negli <b>scaffali</b> e sul <b>piedistallo</b> del Museo.</p>
+  const h=`
   <div class="cut-prev" id="cpv"><span id="cpm" style="color:#6d5f4c">${fotos.length?spin('Preparo lo scontorno…'):'Nessuna foto: importa un\'immagine già scontornata.'}</span><img id="cpi" alt="" hidden></div>
   <div class="row" style="margin:8px 0 0;justify-content:space-between"><small style="color:var(--mute)" id="cps"></small><button class="btn sm sec" id="cbg" aria-pressed="false">🌙 Sfondo scuro</button></div>
   ${fotos.length>1?`<label class="f">Foto da usare</label><div class="chips">${fotos.map((f,i)=>`<button class="chip ${i?'':'on'}" data-ph="${i}" style="padding:2px"><img src="${f}" style="height:44px;border-radius:12px;display:block"></button>`).join('')}</div>`:''}
@@ -6137,7 +6170,7 @@ function openCutout(d){
   <div class="cut-src">${fotos.length?'<button class="btn sm sec" id="cauto">✂️ Rifai lo scontorno</button>':''}<button class="btn sm sec" id="cimp">📥 Importa un PNG già scontornato</button></div>
   <div class="cut-act">${d.scontorno?'<button class="btn dng" id="cdel">Rimuovi</button>':''}<button class="btn" id="cuse" disabled>💾 Salva come scontorno</button></div>
   <input type="file" id="cfile" accept="image/png,image/webp,image/*" hidden>
-  <p class="note">Lo scontorno automatico funziona bene con foto su <b>sfondo chiaro e uniforme</b> (come quelle di EveryMac). Per foto fatte in casa usa lo strumento del telefono: in <b>Google Foto</b> tieni premuto sull'oggetto → <i>Copia</i>/<i>Condividi</i> l'oggetto ritagliato, oppure su Samsung <b>Galleria → Estrai oggetto</b>; salvalo come immagine e poi «Importa PNG scontornato».</p>`;
+  `;
   openPage('Scontorno per il museo',h,{mount(el){
     const img=$('#cpi',el),msg=$('#cpm',el);
     const show=(u,txt)=>{cur=u;img.src=u;img.hidden=!u;msg.hidden=!!u;$('#cps',el).textContent=txt||'';$('#cuse',el).disabled=!u||u===d.scontorno};
@@ -6271,7 +6304,7 @@ async function openPlinth(list,start,auto,hero){
 function openCatalog(){
   const vis=pool().filter(d=>pass(d)),col=devices.filter(d=>!d.wish),wl=devices.filter(d=>d.wish);
   const ck=(id,l,on=true)=>`<label class="chip" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="${id}" ${on?'checked':''}>${l}</label>`;
-  const h=`<p>Crea un catalogo impaginato: nella finestra di stampa scegli <b>«Salva come PDF»</b>.</p>
+  const h=`
   <label class="f">Contenuto</label><select class="in" id="cw"><option value="col">Tutta la collezione (${col.length})</option><option value="vis">Solo quello che vedo ora: filtri e ricerca (${vis.length})</option><option value="wish">Wishlist (${wl.length})</option></select>
   <label class="f">Ordine e sezioni</label><select class="in" id="co"><option value="anno">Per anno, sezioni per decennio</option><option value="marca">Per marca</option><option value="luogo">Per luogo</option><option value="tipologia">Per tipologia</option><option value="nome">Per nome</option></select>
   <label class="f">Titolo</label><input class="in" id="ct" value="Collezione RDDC">
@@ -6343,7 +6376,7 @@ function openMenu(){
 function openSettings(){
   const h=`<div class="sec-t" style="margin-top:0">Aspetto</div>
   <label class="f">Tema</label><div class="chips" id="thc">${[['auto','📱 Automatico'],['light','☀️ Chiaro'],['dark','🌙 Scuro']].map(([v,l])=>`<button class="chip ${LS.get('rd_theme','auto')===v?'on':''}" data-m="theme" data-v="${v}">${l}</button>`).join('')}</div>
-  <label class="f">Vetro liquido</label><div class="chips">${(LG.supported()?[['full','💧 Completo'],['lite','Leggero'],['off','Spento']]:[['lite','💧 Simulato'],['off','Spento']]).map(([v,l])=>`<button class="chip ${(LG.mode()===v||(!LG.supported()&&v==='lite'&&LG.mode()!=='off'))?'on':''}" data-m="glass" data-v="${v}">${l}</button>`).join('')}</div>${LG.supported()?'':`<p class="note" style="margin:6px 0 0">${/iPhone|iPad|Macintosh/.test(navigator.userAgent)&&'ontouchend' in document?'Su iPhone e iPad ogni browser (anche Chrome) usa il motore di Safari, che non permette la rifrazione vera del vetro: qui l\'effetto è simulato con sfocatura e riflessi.':'Questo browser non permette la rifrazione vera del vetro (serve Chrome su Android o computer): l\'effetto è simulato.'}</p>`}
+  <label class="f">Vetro liquido</label><div class="chips">${(LG.supported()?[['full','💧 Completo'],['lite','Leggero'],['off','Spento']]:[['lite','💧 Simulato'],['off','Spento']]).map(([v,l])=>`<button class="chip ${(LG.mode()===v||(!LG.supported()&&v==='lite'&&LG.mode()!=='off'))?'on':''}" data-m="glass" data-v="${v}">${l}</button>`).join('')}</div>${LG.supported()?'':``}
   <label class="row" style="margin:10px 0;gap:10px;font-size:14px"><input type="checkbox" id="buzc" ${LS.get('rd_buzz',true)!==false?'checked':''} style="width:20px;height:20px"> Vibrazioni (scatti del piedistallo, gesti, salvataggi)</label>
   <div class="sec-t">Dati importati</div>
   <label class="row" style="margin:10px 0;gap:10px;font-size:14px"><input type="checkbox" id="trc" ${trOn()?'checked':''} style="width:20px;height:20px"> Dati importati in italiano: etichette, valori e descrizioni tradotti in automatico (una volta sola; per i testi nuovi si usa il traduttore del telefono o il servizio gratuito MyMemory)</label>
@@ -6351,7 +6384,7 @@ function openSettings(){
   <details class="note"><summary><b>🔌 Promemoria di manutenzione</b> · accensione ogni ${manCfg().on} mesi, ricarica ogni ${manCfg().charge}</summary>
   <div class="grid2"><div><small>Accensione ogni</small><select class="in" id="mfo">${[3,4,6,9,12].map(n=>`<option value="${n}" ${manCfg().on===n?'selected':''}>${n} mesi</option>`).join('')}</select></div><div><small>Ricarica ogni</small><select class="in" id="mfc">${[2,3,4,6,9,12].map(n=>`<option value="${n}" ${manCfg().charge===n?'selected':''}>${n} mesi</option>`).join('')}</select></div></div>
   <label class="row" style="gap:10px;font-size:14px;margin:8px 0"><input type="checkbox" id="mcal" ${manCfg().cal!==false?'checked':''} style="width:20px;height:20px"> Metti accensioni e ricariche nel calendario (calendario.ics)</label>
-  <div class="row" style="flex-wrap:wrap;gap:6px"><button class="btn sm sec" data-m="mans">Salva</button><button class="btn sm sec" data-m="notif">🔔 Notifiche sul telefono</button></div><p class="note" id="ntst" style="margin:6px 0">${manCfg().notif?(manCfg().bg?'Notifiche attive ✓':'Notifiche permesse; controlli in background non disponibili: usa il calendario.'):'Le notifiche dipendono dal telefono: il modo più affidabile è il calendario qui sotto.'}</p>
+  <div class="row" style="flex-wrap:wrap;gap:6px"><button class="btn sm sec" data-m="mans">Salva</button><button class="btn sm sec" data-m="notif">🔔 Notifiche sul telefono</button></div><p class="note" id="ntst" style="margin:6px 0">${manCfg().notif?(manCfg().bg?'Notifiche attive ✓':'Notifiche permesse; controlli in background non disponibili: usa il calendario.'):''}</p>
   <details class="note"><summary><b>📅 Promemoria in Google Calendar (consigliato)</b></summary><p>A ogni sincronizzazione con GitHub l'app aggiorna <b>calendario.ics</b> con le prossime accensioni e ricariche, gli interventi in programma, i rientri dei prestiti e le scadenze delle garanzie.</p>
   <ol style="padding-left:18px;margin:6px 0"><li>Copia l'indirizzo: <button class="btn sm sec" data-m="calcp">📋 Copia</button><br><small style="word-break:break-all">${esc(calUrl())}</small></li><li>Da un computer (o dal browser del telefono in versione desktop) apri <b>calendar.google.com</b> → ⚙️ Impostazioni → <b>Aggiungi calendario → Da URL</b> → incolla → Aggiungi.</li><li>Nelle impostazioni del nuovo calendario «RDDC – promemoria» imposta la notifica per gli <b>eventi di un giorno intero</b> (es. alle 9:00).</li></ol>
   <p>Google aggiorna i calendari sottoscritti da solo, di solito entro qualche ora. Il file è pubblico come collezione.json.</p></details>
@@ -6414,7 +6447,7 @@ function menuWire(el){
 const agoShort=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'adesso':m<60?m+' min fa':m<1440?Math.round(m/60)+' h fa':new Date(t).toLocaleDateString('it',{day:'numeric',month:'short'})};
 /* 2.7: impostazioni raggruppate */
 function openAILink(){
-  const body=()=>{const n=LS.get('rd_errlog',[]).length;return `<p class="note" style="margin-top:0">Gemini cerca sul web e compila le schede degli oggetti rari. Se non risponde, l'app prova da sola i modelli gratuiti di OpenRouter.</p>
+  const body=()=>{const n=LS.get('rd_errlog',[]).length;return `
   <button class="res" data-m="gem"><b>✨ Gemini</b><small>${gemOn()?`Collegato · modello ${esc(gemCfg().model||'automatico')}`:'Collega una chiave API gratuita'}</small></button>
   <button class="res" data-m="orset"><b>🛟 OpenRouter (riserva)</b><small>${orOn()?`Collegato · ${esc(orCfg().model||'modelli gratuiti automatici')}`:'Modelli gratuiti da usare quando Gemini non risponde'}</small></button>
   <button class="res" data-m="errlog"><b>🩺 Registro errori</b><small>${n?`${n} ${n===1?'errore registrato':'errori registrati'}: dettagli da copiare e mandare`:'Nessun errore registrato'}</small></button>`};
@@ -6627,13 +6660,22 @@ async function syncDB(manual){
 
 /* ============ avvio ============ */
 $('#q').value=S.q||'';
+/* 2.32: ✕ per svuotare i campi di ricerca (quella principale, delle pagine e della barra dei comandi) */
+function addClear(inp){if(!inp||inp._clr||!inp.parentNode)return;inp._clr=1;const w=document.createElement('span');w.className='qwrap';
+  for(const k of ['marginTop','marginBottom','marginLeft','marginRight'])if(inp.style[k]){w.style[k]=inp.style[k];inp.style[k]=''}
+  inp.before(w);w.append(inp);const b=document.createElement('button');b.type='button';b.className='qx';b.tabIndex=-1;b.setAttribute('aria-label','Cancella la ricerca');b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>';w.append(b);
+  const upd=()=>w.classList.toggle('has',!!inp.value);inp._clrUpd=upd;inp.addEventListener('input',upd);upd();
+  b.addEventListener('pointerdown',e=>e.preventDefault());
+  b.addEventListener('click',()=>{inp.value='';inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));upd();inp.focus();hap.tick(.3)})}
+function clrScan(root){if(root&&root.querySelectorAll)root.querySelectorAll('input[type="search"],input.in[placeholder^="Cerca"]').forEach(addClear)}
+addClear($('#q'));
 $('#q').addEventListener('input',e=>{S.q=e.target.value;render();clearTimeout(qRecent.t);qRecent.t=setTimeout(qRecent,1800)});
 /* 2.9: ultime ricerche suggerite nel campo (si ricordano quelle che trovano qualcosa) */
 function qRecent(){const q=($('#q').value||'').trim();if(q.length>=2&&(render.items||[]).length){LS.set('rd_qrec',[q,...LS.get('rd_qrec',[]).filter(x=>x.toLowerCase()!==q.toLowerCase()&&!q.toLowerCase().startsWith(x.toLowerCase()))].slice(0,8))}qRecentDL()}
 function qRecentDL(){const d=$('#dl_recenti');if(d)d.innerHTML=LS.get('rd_qrec',[]).map(x=>`<option value="${esc(x)}">`).join('')}
 qRecentDL();$('#q').addEventListener('change',qRecent);
 $('#seg').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b||b.dataset.view===S.view)return;S.view=b.dataset.view;render();scrollTo(0,0)});
-function openNovita(){openPage('Novità',`<p class="note" style="margin-top:0">Stai usando <b>RDDC ${APP_VER}</b>. Se dopo un aggiornamento vedi ancora il numero vecchio, chiudi e riapri l'app.</p>`+NOVITA.map(([v,dt,l])=>`<div class="sec-t">Versione ${v} · ${fmtD(dt)}</div><ul class="nov" style="margin:0;padding-left:20px">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join(''))}
+function openNovita(){openPage('Novità',``+NOVITA.map(([v,dt,l])=>`<div class="sec-t">Versione ${v} · ${fmtD(dt)}</div><ul class="nov" style="margin:0;padding-left:20px">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join(''))}
 $('#bVer').textContent=APP_VER;$('#bVer').onclick=openNovita;
 $('#smart').addEventListener('click',e=>{const b=e.target.closest('[data-smart]');if(b)smartApply(b.dataset.smart)});
 $('#bFil').onclick=openFilters;$('#bMenu').onclick=openMenu;$('#fab').onclick=openAdd;$('#fabLens').onclick=()=>{hap.tick(.6);openMarket()};
@@ -6713,12 +6755,12 @@ $('#bulk').addEventListener('click',async e=>{const b=e.target.closest('[data-b]
   if(a==='del'){if(!await ask(`Eliminare ${n} oggetti?`,'Elimina',true))return;for(const d of L){await DB.del(d.id);markDeleted(d.id)}devices=devices.filter(x=>!L.includes(x));SELM=null;render();dirty();if(history.state&&history.state.sel)history.back();
     toast(`Eliminati ${n} oggetti`,7000,{label:'ANNULLA',fn:async()=>{for(const d of L){unmarkDeleted(d.id);d.modificato=Date.now();stamp(d);idx(d);await DB.put(d);devices.push(d)}render();dirty();toast('Ripristinati')}});return}
   if(a==='luogo'){const ls=[...new Set([...LUOGHI0,...devices.map(d=>d.luogo).filter(Boolean)])];
-    openPage(`Luogo di ${n} oggetti`,`<div class="chips">${ls.map(l=>`<button class="chip" data-l="${esc(l)}">📍 ${esc(l)}</button>`).join('')}</div><label class="f">…oppure un altro luogo</label><div class="row"><input class="in" id="bl" autocomplete="off"><button class="btn" id="blok">Sposta</button></div><p class="note">Ogni spostamento resta nello storico dell'oggetto.</p>`,{mount(el){
+    openPage(`Luogo di ${n} oggetti`,`<div class="chips">${ls.map(l=>`<button class="chip" data-l="${esc(l)}">📍 ${esc(l)}</button>`).join('')}</div><label class="f">…oppure un altro luogo</label><div class="row"><input class="in" id="bl" autocomplete="off"><button class="btn" id="blok">Sposta</button></div>`,{mount(el){
       const go=async l=>{let k=0;for(const d of L)if(setLuogo(d,l)){await saveDev(d);k++}bulkDone(`${k} oggetti spostati a ${l||'nessun luogo'}`)};
       el.addEventListener('click',e=>{const c=e.target.closest('[data-l]');if(c)go(c.dataset.l)});$('#blok',el).onclick=()=>go($('#bl',el).value)}});return}
   if(a==='stato')return openPage(`Stato di ${n} oggetti`,`<div class="chips">${STATI.map(x=>`<button class="chip" data-st="${esc(x)}">${esc(x)}</button>`).join('')}</div>`,{mount(el){el.addEventListener('click',async e=>{const c=e.target.closest('[data-st]');if(!c)return;for(const d of L){d.stato=c.dataset.st;await saveDev(d)}bulkDone(`Stato «${c.dataset.st}» per ${n} oggetti`)})}});
   if(a==='rac'){const all=listOpts('raccolte'),has=[...new Set(L.flatMap(racOf))];
-    openPage(`Raccolte di ${n} oggetti`,`<div class="sec-t">Aggiungi a tutti</div><div class="chips">${all.map(t=>`<button class="chip" data-ra="${esc(t)}">＋ 🗂️ ${esc(t)}</button>`).join('')}</div><div class="row"><input class="in" id="nr" placeholder="Nuova raccolta (es. Portatili)" autocomplete="off"><button class="btn sm sec" id="nrb">＋</button></div><div id="rtg">${has.length?`<div class="sec-t">Togli a tutti</div><div class="chips">${has.map(t=>`<button class="chip" data-rr="${esc(t)}">✕ 🗂️ ${esc(t)}</button>`).join('')}</div>`:''}</div><div class="row" style="margin-top:18px"><button class="btn" style="flex:1" id="rgok">Fatto</button></div><p class="note">Un oggetto può stare in più raccolte: un PowerBook G4 può essere sia in «Apple» sia in «Portatili».</p>`,{mount(el){
+    openPage(`Raccolte di ${n} oggetti`,`<div class="sec-t">Aggiungi a tutti</div><div class="chips">${all.map(t=>`<button class="chip" data-ra="${esc(t)}">＋ 🗂️ ${esc(t)}</button>`).join('')}</div><div class="row"><input class="in" id="nr" placeholder="Nuova raccolta (es. Portatili)" autocomplete="off"><button class="btn sm sec" id="nrb">＋</button></div><div id="rtg">${has.length?`<div class="sec-t">Togli a tutti</div><div class="chips">${has.map(t=>`<button class="chip" data-rr="${esc(t)}">✕ 🗂️ ${esc(t)}</button>`).join('')}</div>`:''}</div><div class="row" style="margin-top:18px"><button class="btn" style="flex:1" id="rgok">Fatto</button></div>`,{mount(el){
       const add=async t=>{t=t.trim();if(!t)return;let k=0;for(const d of L){const r=racOf(d);if(!r.some(x=>x.toLowerCase()===t.toLowerCase())){d.raccolta=[...r,t];await saveDev(d);k++}}render();hap.tick(.5);toast(k?`🗂️ ${t}: aggiunta a ${k} ${k===1?'oggetto':'oggetti'}`:`Erano già tutti in «${t}»`)};
       el.addEventListener('click',async e=>{const x=e.target.closest('[data-ra]');if(x)return add(x.dataset.ra);const y=e.target.closest('[data-rr]');if(y){const t=y.dataset.rr;for(const d of L){const r=racOf(d);if(r.includes(t)){const z=r.filter(q=>q!==t);d.raccolta=z.length?z:'';await saveDev(d)}}y.remove();render();toast(`Tolti da «${t}»`)}});
       $('#nrb',el).onclick=()=>{add($('#nr',el).value);$('#nr',el).value=''};$('#rgok',el).onclick=()=>bulkDone('Raccolte aggiornate')}});return}
@@ -6738,7 +6780,7 @@ function openCompare(list){
   const head=`<div class="lab"></div>`+list.map(d=>`<div class="hd"><a href="#" data-go="${d.id}" style="color:inherit;text-decoration:none">${(d.foto&&d.foto[0])?`<img src="${d.foto[0]}" alt="">`:`<div style="font-size:34px">${icon(d)}</div>`}${esc(d.nome)}</a></div>`).join('');
   const cols=`grid-template-columns:minmax(80px,24%) repeat(${n},1fr)`;
   openPage('Confronto',`<label class="row" style="gap:10px;font-size:14px;margin:0 0 10px"><input type="checkbox" id="onlyd" style="width:20px;height:20px"> Mostra solo le differenze</label><div id="cmpb"></div>`,{mount(el){
-    const draw=()=>{const o=$('#onlyd',el).checked;$('#cmpb',el).innerHTML=`<div class="cmp" style="${cols}">${head+grid(rows,o)}</div>${specRows.length?`<div class="sec-t">Tutte le specifiche</div><div class="cmp" style="${cols}">${grid(specRows,o)}</div>`:''}<p class="note">Le righe evidenziate hanno valori diversi.</p>`};
+    const draw=()=>{const o=$('#onlyd',el).checked;$('#cmpb',el).innerHTML=`<div class="cmp" style="${cols}">${head+grid(rows,o)}</div>${specRows.length?`<div class="sec-t">Tutte le specifiche</div><div class="cmp" style="${cols}">${grid(specRows,o)}</div>`:''}`};
     draw();$('#onlyd',el).onchange=draw;el.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();openDetail(g.dataset.go)}});
   }});
 }
@@ -6753,7 +6795,7 @@ function openInventory(){
   const inv=LS.get('rd_inv',null),own=devices.filter(d=>!d.wish&&d.ruolo!=='In uso');
   const ls=[...new Set(own.map(d=>d.luogo||''))].sort((a,b)=>(LUOGHI0.indexOf(b)>-1)-(LUOGHI0.indexOf(a)>-1)||a.localeCompare(b,'it'));
   openPage('Inventario',`${inv?`<button class="res" data-ri><b>↻ Riprendi l'inventario di ${esc(inv.luogo||'senza luogo')}</b><small>iniziato il ${fmtD(inv.start)} · ${Object.keys(inv.st).length} controllati</small></button>`:''}
-    <p>Scegli il luogo da controllare: per ogni oggetto segni se c'è, se non lo trovi o se in realtà è altrove.</p>${ls.map(l=>`<button class="res" data-il="${esc(l)}"><b>📍 ${esc(l||'Senza luogo')}</b><small>${own.filter(d=>(d.luogo||'')===l).length} oggetti</small></button>`).join('')}`,{mount(el){
+    ${ls.map(l=>`<button class="res" data-il="${esc(l)}"><b>📍 ${esc(l||'Senza luogo')}</b><small>${own.filter(d=>(d.luogo||'')===l).length} oggetti</small></button>`).join('')}`,{mount(el){
     el.addEventListener('click',e=>{const r=e.target.closest('[data-ri]');if(r)return runInventory(inv);const b=e.target.closest('[data-il]');if(b)runInventory({luogo:b.dataset.il,start:today(),st:{}})})}});
 }
 function runInventory(inv){
