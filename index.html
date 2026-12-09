@@ -788,6 +788,11 @@ details.more>summary{color:var(--mute);padding:10px 4px}
 .lensb{position:fixed;right:18px;bottom:calc(84px + env(safe-area-inset-bottom));width:50px;height:50px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;z-index:6;color:var(--ink);background:var(--glass-hi);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6)}
 .lensb .ic{width:24px;height:24px;stroke-width:1.9}.lensb::after{content:'';position:absolute;inset:0;border-radius:50%;padding:2px;background:conic-gradient(from var(--mka),#ff6ec4,#ffaa50,#966eff,#5ac8ff,#ff6ec4);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:mk-spin 6s linear infinite;pointer-events:none}
 .lensb:active{transform:scale(.92)}body:has(#bulk:not([hidden])) #fabLens{display:none}@media (max-width:380px){.lensb{right:14px}}
+/* 2.35: tenendo premuto il tasto diventa «screenshot di un annuncio» */
+.lensb{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:transform .2s}.lensb .ic-shot{display:none}
+.lensb.press,.lensb.press:active{transform:scale(1.07);transition:transform .34s ease-out}.lensb.press::after{animation-duration:.8s}
+.lensb.held,.lensb.held:active{transform:scale(1.16);transition:transform .22s cubic-bezier(.3,1.7,.5,1)}.lensb.held::after{animation-duration:.5s;padding:3px}
+.lensb.held .ic-lens{display:none}.lensb.held .ic-shot{display:block}
 @property --mka{syntax:'<angle>';inherits:false;initial-value:0deg}@keyframes mk-spin{to{--mka:360deg}}
 .page.market{background:#000;color:#fff;animation:none}.mk{position:absolute;inset:0;overflow:hidden}
 .mk-st{position:absolute;inset:0;transform-origin:50% 0;transition:transform .65s cubic-bezier(.2,.85,.25,1),border-radius .5s cubic-bezier(.2,.85,.25,1),inset .5s cubic-bezier(.2,.85,.25,1);overflow:hidden;border-radius:0}
@@ -1192,7 +1197,7 @@ html.lgs #toast{-webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter
 <div id="list"></div>
 <div id="pane0"><div class="p0" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="5" width="11" height="8.5" rx="2"/><rect x="11.5" y="8" width="6.5" height="11" rx="1.8"/><circle cx="8" cy="16.5" r="3"/></svg><b>Scegli un oggetto</b><small>La scheda si apre qui accanto</small></div><div class="dash" id="dash"></div></div>
 <nav id="dock" aria-label="Sezioni"><div class="seg" id="seg"><button data-view="col">Collezione<i id="nC"></i></button><button data-view="wish">Wishlist<i id="nW"></i></button></div></nav>
-<button class="fab" id="fab" aria-label="Aggiungi"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="lensb" id="fabLens" aria-label="Mercatino: riconosci un oggetto" title="Mercatino"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9V6.5A2.5 2.5 0 0 1 6.5 4H9M15 4h2.5A2.5 2.5 0 0 1 20 6.5V9M20 15v2.5a2.5 2.5 0 0 1-2.5 2.5H15M9 20H6.5A2.5 2.5 0 0 1 4 17.5V15"/><circle cx="12" cy="12" r="3.3"/></svg></button>
+<button class="fab" id="fab" aria-label="Aggiungi"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="lensb" id="fabLens" aria-label="Mercatino: riconosci un oggetto; tieni premuto per lo screenshot di un annuncio" title="Mercatino · tieni premuto: screenshot di un annuncio"><svg class="ic ic-lens" viewBox="0 0 24 24"><path d="M4 9V6.5A2.5 2.5 0 0 1 6.5 4H9M15 4h2.5A2.5 2.5 0 0 1 20 6.5V9M20 15v2.5a2.5 2.5 0 0 1-2.5 2.5H15M9 20H6.5A2.5 2.5 0 0 1 4 17.5V15"/><circle cx="12" cy="12" r="3.3"/></svg><svg class="ic ic-shot" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9.3" cy="9.3" r="1.7"/><path d="M20 15.2l-4.6-4.6L5.8 20"/></svg></button><input type="file" id="lensShot" accept="image/*" hidden>
 <div id="bulk" hidden><button data-b="luogo">📍 Luogo</button><button data-b="stato">Stato</button><button data-b="tag"># Etichette</button><button data-b="rac">🗂️ Raccolte</button><button data-b="ver">✓ Verificati</button><button data-b="cmp">⇆ Confronta</button><button data-b="merge">⧉ Unisci come esemplari</button><button data-b="del" class="dng">🗑</button></div>
 <div id="toast"></div>
 <div id="print"></div>
@@ -1203,8 +1208,9 @@ html.lgs #toast{-webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* versione dell'app: a ogni modifica sale (1.1, 1.2…; 2.0 per i cambi grandi). Deve coincidere con V in sw.js */
-const APP_VER='2.34';
+const APP_VER='2.35';
 const NOVITA=[
+ ['2.35','2026-12-09',['🖼️ Tenendo premuto il tasto del Mercatino (il cerchio sopra il «+») l\'icona diventa un\'immagine: quando lasci scegli lo screenshot di un annuncio e parte subito «Conviene?». Al computer va bene anche il clic destro; il tocco breve apre la fotocamera come prima']],
  ['2.34','2026-12-09',['📚 Archivio interno dei telefoni: 3.107 modelli fino al 2016 di Nokia, Samsung, Motorola, LG, BlackBerry e Palm (più Sony Ericsson, HTC e Siemens), con anno, sigla, processore, memoria, display, sistema, reti, batteria, dimensioni, peso e le altre specifiche presi dalle schede di Wikipedia e tradotti','🔎 In «Cerca online con il codice» e in «Dati online» basta il nome o la sigla (Nokia 6630, N97 mini, GT-I9300, SGH-D900, KP500): compare subito l\'elenco dei modelli, l\'anteprima mostra la fonte e «Usa questi dati» compila il modulo; se il modello manca, un tocco cerca su Wikipedia','📴 L\'archivio si scarica la prima volta che serve e poi funziona anche senza rete']],
  ['2.33','2026-12-08',['🧭 «Conviene?», la guida all\'acquisto: da uno screenshot (o dal link, o dal testo) di un annuncio Gemini riconosce il modello, cerca le vendite concluse e dice se il prezzo è un affare, giusto o caro, con la forbice dei prezzi, il totale con la spedizione e quanto offrire; poi i difetti tipici del modello, cosa controllare (da spuntare al ritiro), le domande per il venditore da copiare in chat e i segnali buoni e cattivi visti nell\'annuncio','📦 Ti dice se ce l\'hai già (con quanti esemplari e quanto vale il tuo) o se è nella wishlist, con il budget rispettato o superato; con un tocco l\'annuncio finisce nel desiderio (con il giudizio e lo screenshot) o diventa un desiderio nuovo con modello, offerta come budget e cosa controllare','📱 Sul telefono: screenshot → Condividi → RDDC → «🧭 Conviene?», oppure dall\'icona (tieni premuto → «Conviene?»), dal menu, da «+» e dalla barra dei comandi; «📋 Incolla lo screenshot» legge gli appunti','🪟 Sul computer (Chrome o Edge): una finestra volante sempre in primo piano guarda lo schermo o la finestra che scegli e analizza l\'annuncio con un tocco, in versione compatta, con «Apri tutto in RDDC»; in alternativa «🖥️ Cattura lo schermo», oppure Win+Maiusc+S e poi Ctrl+V in RDDC','🕘 Le ultime analisi restano in «Recenti»']],
  ['2.32','2026-12-08',['↔️ Scorrere tra le schede è un carosello: trascinando di lato l\'oggetto vicino entra già affiancato (dietro non si vede più l\'elenco) e al rilascio scatta in posizione con una molla che parte dalla velocità del dito; all\'inizio e alla fine dell\'elenco si tira solo il contenuto. Anche con le frecce della tastiera','🖼️ Gli angoli arrotondati della foto in cima alla scheda restano tondi anche mentre si scorre','🧹 Via i riquadri che spiegavano le funzioni: restano solo gli stati, gli errori e i dati','✕ Nella ricerca (e negli altri campi «Cerca…») una ✕ svuota il testo con un tocco']],
@@ -2318,6 +2324,23 @@ function openBuy({shots=[],url='',text='',replace=false}={}){
         try{const f=await grabScreen(st);buyGo({blob:f})}finally{st.getTracks().forEach(t=>t.stop())}}});
     el._buyRec=()=>{const r=$('#brec',el);if(r)r.innerHTML=recHTML()}}});
 }
+/* 2.35: tasto del Mercatino — tocco: fotocamera; tenuto premuto (o clic destro): screenshot di un annuncio → «Conviene?».
+   Il selettore dei file si apre al rilascio (touchend / pointerup), l'unico momento in cui i browser lo permettono */
+function lensPress(){const b=$('#fabLens'),fi=$('#lensShot');if(!b||!fi)return;
+  let tm=0,t2=0,held=false,skip=0,pt='',x0=0,y0=0;
+  const reset=()=>{clearTimeout(tm);clearTimeout(t2);tm=t2=0;held=false;b.classList.remove('press','held')};
+  const shot=()=>{reset();hap.cancel();skip=Date.now();fi.value='';fi.click()};
+  b.addEventListener('pointerdown',e=>{pt=e.pointerType;if(e.button)return;reset();x0=e.clientX;y0=e.clientY;
+    t2=setTimeout(()=>{b.classList.add('press');hap.ramp(340,false)},140);
+    tm=setTimeout(()=>{tm=0;held=true;b.classList.remove('press');b.classList.add('held');hap.thud(.6)},480)});
+  b.addEventListener('pointermove',e=>{if((tm||held)&&Math.hypot(e.clientX-x0,e.clientY-y0)>16){reset();hap.cancel()}});
+  b.addEventListener('pointerup',()=>{if(held&&pt!=='touch')return shot();if(!held){reset();hap.cancel()}});
+  b.addEventListener('pointercancel',()=>{if(!held){reset();hap.cancel()}});
+  b.addEventListener('touchend',e=>{if(held){e.preventDefault();shot()}},{passive:false});
+  b.addEventListener('touchcancel',()=>reset());
+  b.addEventListener('contextmenu',e=>{e.preventDefault();if(pt!=='touch'&&!held)shot()});
+  b.onclick=()=>{if(Date.now()-skip<800)return;reset();hap.tick(.6);openMarket()};
+  fi.onchange=()=>{const f=fi.files[0];fi.value='';if(!f)return;if(!isImgFile(f))return toast('Serve un\'immagine: lo screenshot dell\'annuncio');buyGo({blob:f})}}
 /* risultato: pagina con l'analisi, poi in wishlist o già posseduto */
 function buyGo({blob=null,url='',text=''},{replace=false}={}){
   const e={id:uid(),t:Date.now(),url,text,th:'',r:null,_blob:blob};
@@ -6924,7 +6947,7 @@ $('#seg').addEventListener('click',e=>{const b=e.target.closest('[data-view]');i
 function openNovita(){openPage('Novità',``+NOVITA.map(([v,dt,l])=>`<div class="sec-t">Versione ${v} · ${fmtD(dt)}</div><ul class="nov" style="margin:0;padding-left:20px">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join(''))}
 $('#bVer').textContent=APP_VER;$('#bVer').onclick=openNovita;
 $('#smart').addEventListener('click',e=>{const b=e.target.closest('[data-smart]');if(b)smartApply(b.dataset.smart)});
-$('#bFil').onclick=openFilters;$('#bMenu').onclick=openMenu;$('#fab').onclick=openAdd;$('#fabLens').onclick=()=>{hap.tick(.6);openMarket()};
+$('#bFil').onclick=openFilters;$('#bMenu').onclick=openMenu;$('#fab').onclick=openAdd;lensPress();
 /* pressione lunga su un elemento della lista → anteprima (stile 3D Touch) */
 let lp=null,lpSwallow=0;
 $('#list').addEventListener('pointerdown',e=>{const c=e.target.closest('[data-id]');if(!c||e.button>0||SELM)return;
