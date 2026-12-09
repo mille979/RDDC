@@ -5,7 +5,7 @@ const http = require('http'), fs = require('fs'), path = require('path'), crypto
 const { chromium } = require('playwright');
 
 const ROOT = path.join(__dirname, '..');
-const SERVE = new Set(['index.html', 'sw.js', 'manifest.webmanifest', 'traduzioni.json', 'icon.svg', 'icon-192.png', 'icon-512.png']);
+const SERVE = new Set(['index.html', 'sw.js', 'manifest.webmanifest', 'traduzioni.json', 'telefoni.json', 'icon.svg', 'icon-192.png', 'icon-512.png']);
 const TYPES = { html: 'text/html', js: 'application/javascript', json: 'application/json', webmanifest: 'application/manifest+json', svg: 'image/svg+xml', png: 'image/png' };
 const server = http.createServer((req, res) => {
   const f = decodeURIComponent(new URL(req.url, 'http://x').pathname.slice(1)) || 'index.html';
@@ -1770,6 +1770,39 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
     await P.click('[data-bm="stop"]'); await P.waitForSelector('[data-bm="share"]');
     ok(true, 'smette di guardare lo schermo');
     await D.context().close();
+  });
+
+  await test('2.34: archivio interno dei telefoni — ricerca per nome e per sigla, scheda compilata, file dell\'archivio', async () => {
+    const U = await phone('T234');
+    const FIX = [
+      { nome: 'Nokia 6630', marca: 'Nokia', tipologia: 'Smartphone', linea: 'Nseries', anno: 2004, intro: 'novembre 2004', modello: '6630', identifier: 'RM-1', cpu: 'ARM9 220 MHz', ram: '10 MB', display: '2,1 pollici, 176 x 208 pixel, 65.536 colori', os_orig: 'Symbian OS 8.0a, S60 2nd Edition', connettivita: 'GSM / UMTS / EDGE, Bluetooth 1.2', batteria: 'BL-5C, ioni di litio 900 mAh', dimensioni: '110 x 60 x 21 mm', peso: '127 g', sp: [['Forma', 'a barra (candybar)'], ['Fotocamera', '1,3 MP']], img: 'commons/thumb/x/xx/Nokia_6630.jpg/220px-Nokia_6630.jpg', src: 'Nokia 6630' },
+      { nome: 'Nokia 6600', marca: 'Nokia', tipologia: 'Smartphone', anno: 2003, modello: '6600', identifier: 'NHL-10', src: 'Nokia 6600' },
+      { nome: 'Samsung Galaxy S III', marca: 'Samsung', tipologia: 'Smartphone', anno: 2012, modello: 'GT-I9300', alias: 'Samsung Galaxy S3 ; GT-I9305', os_orig: 'Android 4.0.4 Ice Cream Sandwich', src: 'Samsung Galaxy S III' },
+      { nome: 'Samsung SGH-D900 (Ultra Edition)', marca: 'Samsung', tipologia: 'Smartphone', modello: 'SGH-D900', sp: [['Forma', 'a scorrimento (slider)']], src: 'de:Liste der Samsung-Mobiltelefone#' }];
+    await U.context().route('**/telefoni.json', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(FIX) }));
+    await U.context().route(/wikipedia\.org/, r => r.abort());
+    await U.evaluate(() => { document.querySelectorAll('.modal').forEach(m => m.remove()); openAdd(); }); await U.click('[data-a="look"]'); await U.waitForSelector('#lq');
+    await U.fill('#lq', 'Nokia 66'); await U.click('#lg'); await U.waitForSelector('#lo [data-tl]');
+    eq(await U.evaluate(() => [$('#lb').value, [...document.querySelectorAll('#lo [data-tl] b')].map(b => b.textContent), !!document.querySelector('#lo [data-tw]')]), ['altro', ['Nokia 6600', 'Nokia 6630'], true], 'con «Nokia…» passa da solo ad «Altra marca» e cerca nell\'archivio, con Wikipedia come alternativa');
+    await U.fill('#lq', 'gt-i9300'); await U.click('#lg'); await U.waitForSelector('#lo [data-tl]');
+    eq(await U.evaluate(() => [...document.querySelectorAll('#lo [data-tl] b')].map(b => b.textContent)), ['Samsung Galaxy S III'], 'la sigla esatta trova il modello');
+    await U.fill('#lq', 'galaxy s3'); await U.click('#lg'); await U.waitForSelector('#lo [data-tl]');
+    eq(await U.evaluate(() => document.querySelector('#lo [data-tl] b').textContent), 'Samsung Galaxy S III', 'anche con il nome alternativo');
+    await U.fill('#lq', 'SGH D900'); await U.click('#lg'); await U.waitForSelector('#lo [data-tl]');
+    eq(await U.evaluate(() => document.querySelector('#lo [data-tl] b').textContent), 'Samsung SGH-D900 (Ultra Edition)', 'sigla scritta senza trattino');
+    await U.fill('#lq', 'nokia 6630'); await U.click('#lg'); await U.waitForSelector('#lo [data-tl]'); await U.click('#lo [data-tl]'); await U.waitForSelector('#lo [data-use]');
+    ok(await U.evaluate(() => { const t = $('#lo').textContent; return /Nokia 6630/.test(t) && /2004/.test(t) && /RM-1/.test(t) && /Archivio interno · Wikipedia/.test(t) && /2 specifiche/.test(t); }), 'anteprima con i dati dell\'archivio e la fonte');
+    await U.click('#lo [data-use]'); await U.waitForSelector('#f [name=nome]');
+    eq(await U.evaluate(() => ['nome', 'marca', 'modello', 'identifier', 'anno', 'cpu', 'dimensioni', 'peso', 'os_orig'].map(k => (document.querySelector(`#f [name=${k}]`) || {}).value)), ['Nokia 6630', 'Nokia', '6630', 'RM-1', '2004', 'ARM9 220 MHz', '110 x 60 x 21 mm', '127 g', 'Symbian OS 8.0a, S60 2nd Edition'], 'modulo compilato');
+    ok(await U.evaluate(() => /Forma: a barra \(candybar\)\nFotocamera: 1,3 MP/.test(document.querySelector('#f [name=_specs]').value)), 'forma e fotocamera tra le altre specifiche');
+    eq(await U.evaluate(() => telResult({ nome: 'X', src: 'de:Liste der Samsung-Mobiltelefone#' }).fonte), 'https://de.wikipedia.org/wiki/Liste_der_Samsung-Mobiltelefone', 'fonte nella Wikipedia giusta');
+    await U.context().unroute('**/telefoni.json');
+    // il file vero dell'archivio
+    const R = await U.evaluate(async () => { const L = await (await fetch('telefoni.json', { cache: 'no-store' })).json(), by = {}; L.forEach(r => by[r.marca] = (by[r.marca] || 0) + 1);
+      const n3310 = L.find(r => r.nome === 'Nokia 3310');
+      return { n: L.length, ok: L.every(r => r.nome && r.marca && r.src && (!r.anno || (r.anno >= 1980 && r.anno <= 2016))), brands: ['Nokia', 'Samsung', 'Motorola', 'LG', 'BlackBerry', 'Palm'].map(b => (by[b] || 0) > 20), n3310: !!(n3310 && n3310.anno === 2000 && /mm$/.test(n3310.dimensioni || '')) }; });
+    eq([R.n > 2000, R.ok, R.brands, R.n3310], [true, true, [true, true, true, true, true, true], true], 'archivio: oltre 2000 modelli fino al 2016, tutte le sei marche, Nokia 3310 con anno e misure');
+    await U.context().close();
   });
 
   await test('2.7: vetro liquido simulato su iPhone (anche con Chrome)', async () => {
