@@ -1805,6 +1805,46 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
     await U.context().close();
   });
 
+  await test('2.35: tenendo premuto il tasto del Mercatino si sceglie lo screenshot di un annuncio per «Conviene?»', async () => {
+    const res = { marca: 'Nokia', nome: 'Nokia 6630', modello: '6630', anno: 2004, titolo: 'Nokia 6630 funzionante', prezzo: '30', spedizione: 0, sito: 'Subito', min: 20, tipico: 35, max: 60, base: '8 venduti', giudizio: 'buono', motivo: 'Nella media bassa.', offerta: 26, problemi: [], controlli: [], domande: [], rossi: [], verdi: [], sapere: [] };
+    const U = await phone('T235', { hasTouch: true, isMobile: true }), calls = [];
+    await U.context().route('https://generativelanguage.googleapis.com/**', r => {
+      const q = r.request(), H = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'content-type': 'application/json' };
+      if (q.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: H });
+      if (new URL(q.url()).pathname.endsWith('/models')) return r.fulfill({ status: 200, headers: H, body: JSON.stringify({ models: [{ name: 'models/gemini-3.5-flash', supportedGenerationMethods: ['generateContent'] }] }) });
+      calls.push(JSON.parse(q.postData()));
+      return r.fulfill({ status: 200, headers: H, body: JSON.stringify({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: JSON.stringify(res) }] } }] }) });
+    });
+    const png = Buffer.from((await U.evaluate(() => { const c = document.createElement('canvas'); c.width = 720; c.height = 1280; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 720, 1280); g.fillStyle = '#000'; g.font = '48px sans-serif'; g.fillText('Nokia 6630 30 €', 40, 300); return c.toDataURL('image/png'); })).split(',')[1], 'base64');
+    const c = await U.evaluate(() => { document.querySelectorAll('.modal').forEach(m => m.remove()); LS.set('rd_gem', { key: 'AIzaTEST' }); const r = document.querySelector('#fabLens').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+    const s = await U.context().newCDPSession(U), touch = async ms => { await s.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: c.x, y: c.y }] }); await U.waitForTimeout(ms); };
+    const lift = () => s.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    // tocco breve: il Mercatino come prima
+    await touch(70); await lift(); await U.waitForSelector('.page.market');
+    await U.evaluate(() => goBase()); await U.waitForTimeout(500);
+    // tenuto premuto: il tasto cambia icona, al rilascio si sceglie l'immagine e parte «Conviene?»
+    const fc = U.waitForEvent('filechooser', { timeout: 5000 });
+    await touch(650);
+    eq(await U.evaluate(() => { const b = document.querySelector('#fabLens'); return [b.classList.contains('held'), getComputedStyle(b.querySelector('.ic-shot')).display !== 'none', getComputedStyle(b.querySelector('.ic-lens')).display]; }), [true, true, 'none'], 'tenuto premuto il tasto mostra l\'icona dello screenshot');
+    await lift(); const ch = await fc;
+    eq([await ch.isMultiple(), await U.evaluate(() => document.querySelector('#lensShot').accept)], [false, 'image/*'], 'al rilascio si apre la scelta di un\'immagine');
+    await ch.setFiles({ name: 'annuncio.png', mimeType: 'image/png', buffer: png });
+    await U.waitForSelector('.buyv', { timeout: 10000 });
+    const parts = calls[0].contents[0].parts;
+    eq([await U.evaluate(() => [stack.length, stack[0].classList.contains('buyp'), !document.querySelector('.page.market'), /Nokia 6630/.test(stack[0].textContent), document.querySelector('#fabLens').className]), !!(parts[0].inline_data && parts[0].inline_data.data.length > 1000)],
+      [[1, true, true, true, 'lensb'], true], 'lo screenshot va a Gemini e si apre il giudizio, senza aprire il Mercatino');
+    // trascinando via il dito non succede niente; col mouse: tenuto premuto o clic destro
+    await U.evaluate(() => goBase()); await U.waitForTimeout(400);
+    let picked = 0; const onFc = () => picked++; U.on('filechooser', onFc);
+    await touch(600); await s.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: c.x - 70, y: c.y - 70 }] }); await lift(); await U.waitForTimeout(700);
+    eq([picked, await U.evaluate(() => [stack.length, document.querySelector('#fabLens').className])], [0, [0, 'lensb']], 'trascinando via il dito non si apre niente');
+    await U.mouse.click(c.x, c.y, { button: 'right' }); await U.waitForTimeout(500);
+    await U.mouse.move(c.x, c.y); await U.mouse.down(); await U.waitForTimeout(650); await U.mouse.up(); await U.waitForTimeout(500);
+    U.off('filechooser', onFc);
+    eq([picked, await U.evaluate(() => stack.length)], [2, 0], 'col mouse: clic destro o tenuto premuto aprono la scelta dello screenshot');
+    await U.context().close();
+  });
+
   await test('2.7: vetro liquido simulato su iPhone (anche con Chrome)', async () => {
     const U = await phone('U5', { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/140.0 Mobile/15E148 Safari/604.1' });
     eq(await U.evaluate(() => [LG.supported(), document.documentElement.classList.contains('lg'), document.documentElement.classList.contains('lgs')]), [false, false, true], 'simulato al posto della rifrazione');
