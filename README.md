@@ -82,7 +82,7 @@ Menu → «🔌 Manutenzione» (o dalla scheda **Oggi**): luogo per luogo, segni
 ## Laboratorio: collaudi, progetti di restauro, lista della spesa
 Menu → «🛠️ Laboratorio» (o dalla scheda **Oggi**, o dalla sezione «Laboratorio» di ogni scheda).
 - **Collaudo** 🧪: una lista di prove adatta al tipo di oggetto (portatile/fisso, server, CRT, console portatile o da tavolo, telefono, accessorio, ricambio). Per ogni voce ✓ funziona, ✗ non funziona (con «cosa non va») o – non applicabile; alcune voci hanno una misura (cicli e capacità della batteria, ore del disco, temperature…). Le voci aggiunte a mano restano per i collaudi successivi dello stesso tipo.
-  - Stato e batteria si aggiornano da soli (vedi «Azioni collegate»). Con dei guasti chiede se aprire un **progetto di restauro** con una fase per ogni guasto (o aggiungerli al progetto già aperto).
+  - Stato e batteria si aggiornano da soli (vedi «Azioni collegate»). Con dei guasti (o la batteria da cambiare) chiede se aprire un **progetto di restauro** con una fase per ogni guasto (o aggiungerli al progetto già aperto).
   - «Si accende» ✓ conta come accensione per il giro di manutenzione, ✗ finisce nel suo storico. Funziona anche per il singolo esemplare.
   - **📅 Pianifica collaudo**: compare in Oggi, negli interventi in programma e nel calendario; quando lo fai, viene registrato con l'esito.
 - **Progetto di restauro** 🛠️: parte da un modello (revisione completa, batteria e pulizia del portatile, upgrade RAM/SSD, revisione CRT, console portatile, retrobright, riparazione, libero) e ha:

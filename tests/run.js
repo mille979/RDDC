@@ -316,7 +316,8 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
     await p.click('.crow[data-ci="8"] [data-ce="na"]'); await p.click('[data-call]');
     await p.click('#csv'); await p.click('.modal [data-y]'); await p.waitForTimeout(400);
     const r = await p.evaluate(() => { const d = devices.find(x => x.id === 'lt'), c = d.collaudi[0], pr = d.progetti[0]; return [c.esito, c.r.filter(x => x.e === 'ko').map(x => x.t + ':' + x.m), d.stato, d.man_on === today(), pr.fasi.map(f => f.t), !!document.querySelector('#ptt')]; });
-    eq(r, ['ko', ['Batteria:non tiene la carica'], 'Da riparare', true, ['Riparare: Batteria (non tiene la carica)', 'Collaudo finale'], true], 'collaudo, stato e progetto');
+    eq(r, ['ko', ['Batteria:non tiene la carica'], 'Funzionante', true, ['Riparare: Batteria (non tiene la carica)', 'Collaudo finale'], true], 'collaudo, stato e progetto');
+    eq(await p.evaluate(() => devices.find(x => x.id === 'lt').batt_stato), 'Tampona ma non regge', '2.36: la batteria va nel suo campo');
     ok(await p.evaluate(() => /1 ✗ \(Batteria: non tiene la carica\)/.test(collSum(devices.find(x => x.id === 'lt').collaudi[0]))), 'riassunto del collaudo');
   });
 
@@ -347,7 +348,7 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
     await p.evaluate(async () => { await saveDev({ id: 'lc', nome: 'Trinitron KV-21', tipologia: 'Televisore CRT', stato: 'Da riparare', creato: Date.now() }); render(); });
     await p.evaluate(() => openPlanColl(devices.find(d => d.id === 'lc'), null)); await p.click('[data-pn="1"]'); await p.click('#pcs'); await p.waitForTimeout(300);
     ok(await p.evaluate(() => dueList().some(x => x.d.id === 'lc' && x.i.coll) && /Collaudo/.test(buildICS())), 'collaudo in programma');
-    await p.evaluate(() => openCollaudo(devices.find(d => d.id === 'lc'), null)); await p.click('[data-call]'); await p.click('#csv'); await p.click('.modal [data-y]'); await p.waitForTimeout(300);
+    await p.evaluate(() => openCollaudo(devices.find(d => d.id === 'lc'), null)); await p.click('[data-call]'); await p.click('#csv'); await p.waitForTimeout(300);
     eq(await p.evaluate(() => { const d = devices.find(x => x.id === 'lc'); return [d.stato, d.collaudi[0].esito, d.interventi[0].fatto, /^Collaudo: 7 ✓/.test(d.interventi[0].desc), collKind(d)]; }), ['Funzionante', 'ok', true, true, 'tv'], 'collaudo ok');
     await p.evaluate(() => goBase()); await p.waitForTimeout(300);
     await p.context().route('https://www.ifixit.com/api/2.0/search/**', r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ results: [{ guideid: 7, title: 'Trinitron Capacitor Replacement', subject: 'Capacitors', category: 'Sony Trinitron' }] }) }));
@@ -1846,7 +1847,7 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
   });
 
   await test('2.36: collaudo, progetti, interventi e ricambi aggiornano stato e batteria; giro, wishlist, inventario e accessori collegati', async () => {
-    const U = await phone('T236');
+    const U = await phone('T236'); await U.waitForTimeout(1000);
     const clean = () => U.evaluate(() => { document.querySelectorAll('.modal').forEach(m => m.remove()); while (stack.length) stack.pop().remove(); toastHide(true); });
     const get = id => U.evaluate(id => JSON.parse(JSON.stringify(devices.find(x => x.id === id))), id);
     await seed(U, [
@@ -1868,9 +1869,11 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
       for (const [t, e, m] of marks) await U.evaluate(([t, e, m]) => { const pg = stack[stack.length - 1], r = [...pg.querySelectorAll('.crow')].find(x => x.querySelector('span').firstChild.textContent === t); r.querySelector(`[data-ce="${e}"]`).click(); if (m) { const i = pg.querySelector(`[data-cm="${r.dataset.ci}"]`); i.value = m; i.dispatchEvent(new Event('input', { bubbles: true })); } }, [t, e, m || '']);
       if (opts.all) await U.evaluate(() => stack[stack.length - 1].querySelector('[data-call]').click());
       await U.evaluate(() => stack[stack.length - 1].querySelector('#csv').click()); await U.waitForTimeout(400);
+      if (!opts.look) await U.evaluate(() => { const n = document.querySelector('.modal [data-n]'); if (n) n.click(); }), await U.waitForTimeout(300);
     };
-    await coll('pb', [['Si accende', 'ok'], ['Avvia il sistema operativo', 'ok'], ['Batteria', 'ko', 'morta']]);
-    eq(await U.evaluate(() => document.querySelectorAll('.modal').length), 0, 'nessuna domanda: la sola batteria non è un guasto da progetto');
+    await coll('pb', [['Si accende', 'ok'], ['Avvia il sistema operativo', 'ok'], ['Batteria', 'ko', 'morta']], { look: true });
+    ok(/1 problema: Batteria\. Apro un progetto/.test(await U.evaluate(() => document.querySelector('.modal').innerText)), 'propone il progetto per la batteria');
+    await U.evaluate(() => document.querySelector('.modal [data-n]').click()); await U.waitForTimeout(300);
     let d = await get('pb');
     eq([d.stato, d.batt_stato], ['Funzionante', 'Morta'], 'stato e batteria dal collaudo');
     eq(await U.evaluate(() => manState({ d: devices.find(x => x.id === 'pb'), u: null }).rech), false, 'fuori dal giro di ricarica');
@@ -1883,7 +1886,7 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
     await coll('pb', [], { prev: d.collaudi[0].id });
     d = await get('pb'); eq([d.stato, d.batt_stato], ['Funzionante', 'Morta'], 'collaudo riaperto e salvato');
     // un guasto vero: «Da riparare» anche senza aprire il progetto; capacità in % → batteria
-    await coll('pb', [['Si accende', 'ok'], ['Tastiera', 'ko', 'tasti morti'], ['Batteria', 'ok', '78%']]);
+    await coll('pb', [['Si accende', 'ok'], ['Tastiera', 'ko', 'tasti morti'], ['Batteria', 'ok', '78%']], { look: true });
     ok(/1 problema: Tastiera\. Apro un progetto/.test(await U.evaluate(() => document.querySelector('.modal').innerText)), 'domanda sul progetto');
     await U.evaluate(() => document.querySelector('.modal [data-n]').click()); await U.waitForTimeout(300);
     d = await get('pb'); eq([d.stato, d.batt_stato, (d.progetti || []).length], ['Da riparare', 'Regge', 0], 'guasto senza progetto');

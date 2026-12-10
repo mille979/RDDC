@@ -2613,7 +2613,7 @@ const isTampTxt=s=>/pram|bios|tampon|cmos|cr ?2032|rtc/i.test(s||'');
 /* cosa dice la voce «Batteria» del collaudo (✓/✗ e la misura: capacità %, «non regge», «assente»…) */
 function battFromColl(r,cur){const s=String(r.m||'').toLowerCase(),m=s.match(/(\d{1,3})\s*%/)||(/%/.test(r.h||'')&&s.match(/^\s*(\d{1,3})\s*$/)),p=m?Math.min(100,+m[1]):null;
   if(r.e==='ko'){if(/assente|manca|senza|non c.?è|rimoss/.test(s))return 'Assente';if(p!=null)return p===0?'Morta':'Tampona ma non regge';
-    return /gonfi|mort|non carica|non si carica/.test(s)?'Morta':/regge|tampon|poco|dura|scarica|minut|cala|ore\b/.test(s)?'Tampona ma non regge':'Morta'}
+    return /gonfi|mort|non carica|non si carica/.test(s)?'Morta':/regge|tiene|tampon|poco|dura|scarica|minut|cala|ore\b/.test(s)?'Tampona ma non regge':'Morta'}
   if(r.e==='ok'){if(p!=null)return p>=85?'Buona':'Regge';return !cur?'Buona':cur==='Tampona ma non regge'?'Regge':BATT_NOCH.includes(cur)?'Buona':null}
   return null}
 const COLL_PWR=/^(si accende|funziona)/i,COLL_BATT=/^batteria/i,COLL_LOCK=/^blocco attivazione/i;
@@ -2680,8 +2680,9 @@ function openCollaudo(d,u,prev){
       /* 2.36: l'ultimo collaudo (anche parziale, anche corretto dopo) porta stato e batteria nella scheda */
       const mine=d.collaudi.filter(z=>(z.es||'')===(c.es||'')).sort((a,b)=>String(a.data).localeCompare(String(b.data))),fx=mine[mine.length-1]===c?collFx(d,unit,c):fxNew();
       let proj=null;const flt=collFaults(c);
-      if(!prev&&flt.length){const open=(d.progetti||[]).find(p=>p.stato!=='Finito'&&(!p.es||!unit||p.es===unit.id)),bk=kos.filter(k=>COLL_BATT.test(k.t)),pk=[...flt,...bk];
-        if(await ask(`${flt.length} ${flt.length===1?'problema':'problemi'}: ${flt.map(k=>k.t).join(', ')}. ${open?`Aggiungo i guasti al progetto «${open.titolo}»`:'Apro un progetto di restauro con i guasti'}?`,open?'Sì, aggiungi':'Sì, apri progetto')){
+      const pk=[...flt,...kos.filter(k=>COLL_BATT.test(k.t))];
+      if(!prev&&pk.length){const open=(d.progetti||[]).find(p=>p.stato!=='Finito'&&(!p.es||!unit||p.es===unit.id));
+        if(await ask(`${pk.length} ${pk.length===1?'problema':'problemi'}: ${pk.map(k=>k.t).join(', ')}. ${open?`Aggiungo i guasti al progetto «${open.titolo}»`:'Apro un progetto di restauro con i guasti'}?`,open?'Sì, aggiungi':'Sì, apri progetto')){
           const fasi=pk.map(k=>({id:uid(),t:'Riparare: '+k.t+(k.m?' ('+k.m+')':''),ok:false}));
           if(open){open.fasi=[...(open.fasi||[]).filter(f=>!/^collaudo finale$/i.test(f.t)),...fasi,{id:uid(),t:'Collaudo finale',ok:false}];proj=open}
           else proj=newProject(d,{titolo:'Riparazione: '+pk.map(k=>k.t).slice(0,3).join(', ').toLowerCase(),tipo:'Riparazione',fasi:[...fasi.map(f=>f.t),'Collaudo finale'],es:unit&&unit.id})}}
