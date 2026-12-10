@@ -72,17 +72,18 @@ Le anteprime passano da servizi gratuiti di lettura delle pagine (r.jina.ai, con
 **Da screenshot** (per Subito, eBay, Marketplace o qualunque sito): fai uno **screenshot lungo** dell'annuncio e condividilo con RDDC («🏷️ È lo screenshot di un annuncio»), oppure scegli «📷 Leggi i dati da uno screenshot» nella pagina dell'annuncio. Il testo viene letto **sul telefono** (OCR in italiano; la prima volta si scaricano circa 5 MB, poi resta in memoria) e l'app ricava titolo, prezzo, descrizione, condizione e luogo, tutti da controllare prima di salvare. La parte alta dello screenshot può diventare la foto del desiderio e lo screenshot intero resta tra gli allegati (utile quando l'annuncio sparisce). Se condividi link e screenshot insieme, il link resta collegato.
 
 ## Manutenzione: giro di accensioni e ricariche
-Menu → «🔌 Manutenzione» (o dalla scheda **Oggi**): luogo per luogo, segni ⚡ acceso, 🔋 caricato o ✗ non si accende (che segna «Da riparare» e scrive nel registro interventi). Ogni oggetto, o ogni singolo esemplare, ricorda **ultima accensione** e **ultima carica**, con lo storico.
+Menu → «🔌 Manutenzione» (o dalla scheda **Oggi**): luogo per luogo, segni ⚡ acceso, 🔋 caricato o ✗ (batteria che non regge, batteria morta, oppure non si accende: segna «Da riparare» e scrive nel registro interventi). Ogni oggetto, o ogni singolo esemplare, ricorda **ultima accensione** e **ultima carica**, con lo storico.
 - Promemoria ogni **6 mesi**, già impostati nel modulo di ogni oggetto (modificabili in Impostazioni; per un oggetto anche 3/12 mesi o «Mai»)
 - **Batteria**: ricaricabile, tampone PRAM/BIOS (con l'avviso di controllare che non perda) o nessuna; **stato della batteria**: nuova, buona, regge, tampona ma non regge, morta, assente. La ricarica viene chiesta solo per le batterie ricaricabili non morte né assenti; i fissi fanno solo il giro di accensione
-- Fuori dal giro: oggetti «In uso», «Ricambi», tutti gli accessori (caricabatterie compresi) e wishlist
+- Fuori dal giro: oggetti «In uso», «Ricambi», «Non funzionante», «Per ricambi», in prestito o in esposizione (nella scheda c'è il motivo), tutti gli accessori (caricabatterie compresi) e wishlist
+- Lo stato della batteria si aggiorna anche da collaudi, interventi, progetti e ricambi montati (vedi «Azioni collegate» qui sotto)
 - **Notifiche**: «🔔 Notifiche sul telefono» in Impostazioni, se il telefono permette i controlli in background; il modo più affidabile è **Google Calendar**: a ogni sincronizzazione l'app aggiorna `calendario.ics` (accensioni, ricariche, interventi, rientri dei prestiti, scadenze delle garanzie) da aggiungere una volta sola in Google Calendar → «Da URL»
 
 ## Laboratorio: collaudi, progetti di restauro, lista della spesa
 Menu → «🛠️ Laboratorio» (o dalla scheda **Oggi**, o dalla sezione «Laboratorio» di ogni scheda).
 - **Collaudo** 🧪: una lista di prove adatta al tipo di oggetto (portatile/fisso, server, CRT, console portatile o da tavolo, telefono, accessorio, ricambio). Per ogni voce ✓ funziona, ✗ non funziona (con «cosa non va») o – non applicabile; alcune voci hanno una misura (cicli e capacità della batteria, ore del disco, temperature…). Le voci aggiunte a mano restano per i collaudi successivi dello stesso tipo.
-  - Tutto ok → propone «Funzionante». Con dei guasti → segna «Da riparare» e apre un **progetto di restauro** con una fase per ogni guasto (o li aggiunge al progetto già aperto).
-  - Se «Si accende» è ok, conta anche come accensione per il giro di manutenzione. Funziona anche per il singolo esemplare.
+  - Stato e batteria si aggiornano da soli (vedi «Azioni collegate»). Con dei guasti chiede se aprire un **progetto di restauro** con una fase per ogni guasto (o aggiungerli al progetto già aperto).
+  - «Si accende» ✓ conta come accensione per il giro di manutenzione, ✗ finisce nel suo storico. Funziona anche per il singolo esemplare.
   - **📅 Pianifica collaudo**: compare in Oggi, negli interventi in programma e nel calendario; quando lo fai, viene registrato con l'esito.
 - **Progetto di restauro** 🛠️: parte da un modello (revisione completa, batteria e pulizia del portatile, upgrade RAM/SSD, revisione CRT, console portatile, retrobright, riparazione, libero) e ha:
   - stato (da iniziare, in corso, in attesa pezzi, in pausa, finito), fasi da spuntare e riordinare, scadenza facoltativa (va nel calendario);
@@ -95,6 +96,18 @@ Menu → «🛠️ Laboratorio» (o dalla scheda **Oggi**, o dalla sezione «Lab
 - **📊 Statistiche** (quarta scheda del Laboratorio): progetti finiti, tempo di lavoro, spesa in pezzi e nel registro, collaudi e percentuale di esiti ok, durata media dei progetti; ore di lavoro, spesa, collaudi e progetti finiti mese per mese; progetti per tipo; guasti più frequenti nei collaudi; gli oggetti che hanno chiesto più lavoro; stato della collezione.
 - **Esportazioni CSV** (per Excel / Fogli, separatore «;»): progetti di restauro, pezzi e lista della spesa, collaudi, registro interventi, sessioni di lavoro. Anche da Menu → «🛠️ Esporta il laboratorio (CSV)».
 - Filtro «Laboratorio» (in restauro, da collaudare, collaudato, mai collaudato) ed etichetta sulle schede con un progetto aperto. Le foto prima/dopo si sincronizzano su GitHub come le altre foto.
+
+## Azioni collegate (2.36)
+Collaudi, interventi, progetti e ricambi aggiornano da soli i dati della scheda (o dell'esemplare). Dopo ogni azione un avviso elenca cosa è cambiato, con **ANNULLA** che rimette tutto com'era.
+- **Collaudo** (l'ultimo dell'oggetto o dell'esemplare, anche riaperto e salvato di nuovo):
+  - nessun guasto e tutto provato, oppure «Si accende» ✓ → «Funzionante»; un guasto → «Da riparare» (anche se non apri il progetto). «Per ricambi» e «Non funzionante» restano come sono;
+  - la voce **Batteria** non è un guasto ma va nello stato della batteria: ✗ → morta (o «assente», o «tampona ma non regge» se scrivi «non regge», «dura poco», «pochi minuti»…); la capacità in % → buona (dall'85%) o regge; ✓ dopo una batteria morta → buona. Morta, assente o che non regge esce dal giro di ricarica e lo storico della manutenzione lo registra;
+  - telefoni: «Blocco attivazione assente» ✗ → «Blocco iCloud»; lo stato «Blocco iCloud» resta finché questa voce non è ✓.
+- **Progetto concluso**: se ha cambiato la batteria (tipo «Batteria», una fase o un pezzo con «batteria») la batteria diventa nuova e carica; un oggetto «Da riparare» o «Non funzionante» diventa «Da testare» (non per retrobright e pulizia), pronto per il collaudo finale.
+- **Intervento** (anche dettato): «Batteria» → batteria nuova (per i fissi con la tampone, «Batteria PRAM / BIOS»); «Riparazione», «Sostituzione condensatori», «Sostituzione disco / SSD» o uno scambio in cui l'oggetto riceve un pezzo → da «Da riparare» a «Da testare».
+- **Ricambio montato** («Monta su…»): una batteria rende nuova quella dell'oggetto; un pezzo sostituito su un oggetto guasto lo rende «Da testare».
+- **Spostamenti**: cambiando il luogo di un oggetto (scheda, tabella, più oggetti insieme, inventario, menu rapido) i suoi accessori «Va con» che stavano nello stesso posto lo seguono. Un oggetto ritrovato o spostato nell'inventario perde l'etichetta #Da cercare.
+- **Wishlist → «✅ Preso!»**: con un solo annuncio, le sue etichette passano nella scheda (da testare / funzionante / schermo con difetti → stato; batteria da cambiare; con scatola e caricabatterie → scatola; graffi e ammaccature → condizione). Senza indicazioni l'oggetto arriva «Da testare» e compare tra quelli da collaudare.
 
 ## Oggi
 In cima alla collezione, la scheda **☀︎ Oggi** riassume cosa c'è da fare: oggetti da accendere o ricaricare, progetti aperti (e cronometro acceso), oggetti da collaudare, pezzi da comprare o in arrivo, interventi e collaudi in programma, oggetti fuori casa, garanzie in scadenza, annunci con prezzo sceso.

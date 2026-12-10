@@ -1845,6 +1845,96 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
     await U.context().close();
   });
 
+  await test('2.36: collaudo, progetti, interventi e ricambi aggiornano stato e batteria; giro, wishlist, inventario e accessori collegati', async () => {
+    const U = await phone('T236');
+    const clean = () => U.evaluate(() => { document.querySelectorAll('.modal').forEach(m => m.remove()); while (stack.length) stack.pop().remove(); toastHide(true); });
+    const get = id => U.evaluate(id => JSON.parse(JSON.stringify(devices.find(x => x.id === id))), id);
+    await seed(U, [
+      { id: 'pb', nome: 'PowerBook G4 12"', marca: 'Apple', tipologia: 'Portatile', stato: 'Da testare', man_batt: 'Ricaricabile (da tenere carica)', luogo: 'Studio' },
+      { id: 'pbal', nome: 'Alimentatore PowerBook', tipologia: 'Accessorio', collegato: 'pb', luogo: 'Studio' },
+      { id: 'pbx', nome: 'Borsa PowerBook', tipologia: 'Accessorio', collegato: 'pb', luogo: 'Cantina' },
+      { id: 'ip', nome: 'iPhone 4', marca: 'Apple', tipologia: 'Smartphone', stato: 'Blocco iCloud' },
+      { id: 'gb', nome: 'Game Boy Color', tipologia: 'Console portatile', istanze: [{ id: 'g1', stato: 'Funzionante', batt_stato: 'Buona' }, { id: 'g2', stato: 'Da testare' }] },
+      { id: 'nf', nome: 'Macintosh SE', tipologia: 'Desktop', stato: 'Non funzionante' },
+      { id: 'pr', nome: 'Power Mac G4', tipologia: 'Desktop', stato: 'Funzionante', prestito: { tipo: 'Esposizione', a: 'Museo', dal: '2026-12-01' } },
+      { id: 'bt', nome: 'Batteria PowerBook G4 12"', tipologia: 'Ricambio', part_cat: 'Batteria', compat: ['pb'], quantita: 1 },
+      { id: 'cr', nome: 'Mac da cercare', tipologia: 'Desktop', stato: 'Funzionante', luogo: 'Cantina', tags: ['Da cercare'] },
+    ]);
+    // il caso del portatile: «Da testare», collaudo con qualche voce non provata e la batteria morta
+    const coll = async (id, marks, opts = {}) => {
+      await clean();
+      await U.evaluate(([id, es, prev]) => { const d = devices.find(x => x.id === id); openCollaudo(d, es ? d.istanze.find(u => u.id === es) : null, prev ? d.collaudi.find(c => c.id === prev) : undefined); }, [id, opts.es || null, opts.prev || null]);
+      await U.waitForTimeout(250);
+      for (const [t, e, m] of marks) await U.evaluate(([t, e, m]) => { const pg = stack[stack.length - 1], r = [...pg.querySelectorAll('.crow')].find(x => x.querySelector('span').firstChild.textContent === t); r.querySelector(`[data-ce="${e}"]`).click(); if (m) { const i = pg.querySelector(`[data-cm="${r.dataset.ci}"]`); i.value = m; i.dispatchEvent(new Event('input', { bubbles: true })); } }, [t, e, m || '']);
+      if (opts.all) await U.evaluate(() => stack[stack.length - 1].querySelector('[data-call]').click());
+      await U.evaluate(() => stack[stack.length - 1].querySelector('#csv').click()); await U.waitForTimeout(400);
+    };
+    await coll('pb', [['Si accende', 'ok'], ['Avvia il sistema operativo', 'ok'], ['Batteria', 'ko', 'morta']]);
+    eq(await U.evaluate(() => document.querySelectorAll('.modal').length), 0, 'nessuna domanda: la sola batteria non è un guasto da progetto');
+    let d = await get('pb');
+    eq([d.stato, d.batt_stato], ['Funzionante', 'Morta'], 'stato e batteria dal collaudo');
+    eq(await U.evaluate(() => manState({ d: devices.find(x => x.id === 'pb'), u: null }).rech), false, 'fuori dal giro di ricarica');
+    eq(d.manutenzioni.map(m => m.tipo), ['on', 'batt'], 'accensione e batteria nello storico');
+    const t1 = await U.evaluate(() => document.querySelector('#toast').innerText);
+    ok(/stato «Funzionante»/.test(t1) && /batteria morta: fuori dal giro di ricarica/.test(t1) && /ANNULLA/.test(t1), 'avviso con le modifiche: ' + t1);
+    await U.evaluate(() => document.querySelector('#toast button').click()); await U.waitForTimeout(300);
+    d = await get('pb'); eq([d.stato, d.batt_stato || '', d.manutenzioni.map(m => m.tipo)], ['Da testare', '', ['on']], 'ANNULLA rimette stato e batteria');
+    // risalvare l'ultimo collaudo (già fatto prima della 2.36) porta le modifiche
+    await coll('pb', [], { prev: d.collaudi[0].id });
+    d = await get('pb'); eq([d.stato, d.batt_stato], ['Funzionante', 'Morta'], 'collaudo riaperto e salvato');
+    // un guasto vero: «Da riparare» anche senza aprire il progetto; capacità in % → batteria
+    await coll('pb', [['Si accende', 'ok'], ['Tastiera', 'ko', 'tasti morti'], ['Batteria', 'ok', '78%']]);
+    ok(/1 problema: Tastiera\. Apro un progetto/.test(await U.evaluate(() => document.querySelector('.modal').innerText)), 'domanda sul progetto');
+    await U.evaluate(() => document.querySelector('.modal [data-n]').click()); await U.waitForTimeout(300);
+    d = await get('pb'); eq([d.stato, d.batt_stato, (d.progetti || []).length], ['Da riparare', 'Regge', 0], 'guasto senza progetto');
+    eq(await U.evaluate(() => manState({ d: devices.find(x => x.id === 'pb'), u: null }).rech), true, 'batteria che regge: torna nel giro');
+    // progetto concluso con la batteria nuova → «Da testare», batteria nuova e carica; il collaudo finale lo rende funzionante
+    await clean();
+    await U.evaluate(async () => { const d = devices.find(x => x.id === 'pb'); d.batt_stato = 'Morta'; const p = newProject(d, { titolo: 'Batteria e tastiera', tipo: 'Riparazione', fasi: ['Sostituzione della batteria', 'Tastiera', 'Collaudo finale'] }); p.fasi[0].ok = p.fasi[1].ok = true; await saveDev(d); openProject(d, p.id); });
+    await U.waitForTimeout(250); await U.evaluate(() => stack[stack.length - 1].querySelector('[data-pend]').click()); await U.waitForSelector('.modal [data-y]'); await U.evaluate(() => document.querySelector('.modal [data-y]').click());
+    await U.waitForFunction(() => /collaudo finale/.test((document.querySelector('.modal') || {}).innerText || ''));
+    d = await get('pb'); eq([d.stato, d.batt_stato, d.man_charge === d.manutenzioni.at(-1).data], ['Da testare', 'Nuova', true], 'progetto concluso');
+    ok(/Progetto concluso 🎉 · batteria nuova: torna nel giro di ricarica · stato «Da testare»/.test(await U.evaluate(() => document.querySelector('#toast').innerText)), 'avviso del progetto');
+    await U.evaluate(() => document.querySelector('.modal [data-y]').click()); await U.waitForTimeout(300);
+    await U.evaluate(() => { stack[stack.length - 1].querySelector('[data-call]').click(); stack[stack.length - 1].querySelector('#csv').click(); }); await U.waitForTimeout(400);
+    eq((await get('pb')).stato, 'Funzionante', 'collaudo finale');
+    // intervento «Batteria» (anche dettato) e «Riparazione»
+    await clean(); await U.evaluate(async () => { const d = devices.find(x => x.id === 'pb'); d.stato = 'Da riparare'; d.batt_stato = 'Assente'; await saveDev(d); openIntervento(d); });
+    await U.waitForTimeout(250); await U.evaluate(() => { const pg = stack[stack.length - 1]; pg.querySelector('#i_tipo').value = 'Riparazione'; pg.querySelector('#i_save').click(); }); await U.waitForTimeout(400);
+    eq((await get('pb')).stato, 'Da testare', 'riparazione registrata');
+    await clean(); await U.evaluate(() => openIntervento(devices.find(x => x.id === 'pb')));
+    await U.waitForTimeout(250); await U.evaluate(() => { const pg = stack[stack.length - 1]; pg.querySelector('#i_tipo').value = 'Batteria'; pg.querySelector('#i_save').click(); }); await U.waitForTimeout(400);
+    eq((await get('pb')).batt_stato, 'Nuova', 'batteria cambiata con un intervento');
+    // ricambio batteria montato dal magazzino
+    await clean(); await U.evaluate(async () => { const d = devices.find(x => x.id === 'pb'); d.batt_stato = 'Morta'; d.stato = 'Da riparare'; await saveDev(d); openMount(devices.find(x => x.id === 'bt')); });
+    await U.waitForTimeout(250); await U.evaluate(() => stack[stack.length - 1].querySelector('[data-m2="pb"]').click()); await U.waitForSelector('.modal [data-y]'); await U.evaluate(() => document.querySelector('.modal [data-y]').click()); await U.waitForTimeout(500);
+    d = await get('pb'); eq([d.batt_stato, d.stato, (await get('bt')).montato_su], ['Nuova', 'Da testare', 'pb'], 'batteria montata');
+    // esemplari: il collaudo tocca solo il suo
+    await coll('gb', [['Si accende', 'ok'], ['Batteria', 'ko', 'dura pochi minuti']], { es: 'g2' });
+    d = await get('gb'); eq(d.istanze.map(u => [u.stato, u.batt_stato]), [['Funzionante', 'Buona'], ['Funzionante', 'Tampona ma non regge']], 'esemplare n. 2');
+    // blocco iCloud: resta finché la voce del blocco non è ✓
+    await coll('ip', [['Blocco attivazione assente', 'na']], { all: true });
+    eq((await get('ip')).stato, 'Blocco iCloud', 'blocco ancora attivo');
+    await coll('ip', [['Blocco attivazione assente', 'ok']], { all: true });
+    eq((await get('ip')).stato, 'Funzionante', 'sbloccato e funzionante');
+    // giro di manutenzione: fuori chi non funziona o è fuori casa
+    eq(await U.evaluate(() => ['nf', 'pr', 'pb'].map(id => manTargets(devices.find(x => x.id === id)).length)), [0, 0, 1], 'giro');
+    await clean(); await U.evaluate(() => openDetail('pr')); await U.waitForTimeout(300);
+    ok(/Fuori dal giro: in esposizione/.test(await U.evaluate(() => stack[stack.length - 1].innerText)), 'motivo nella scheda');
+    // accessori «Va con»: seguono l'oggetto se stavano con lui
+    await clean(); await U.evaluate(() => openForm(devices.find(x => x.id === 'pb'))); await U.waitForTimeout(300);
+    await U.evaluate(() => { const f = document.querySelector('#f'); f.luogo.value = 'Vetrina'; document.querySelector('[data-save]').click(); }); await U.waitForTimeout(800);
+    eq([(await get('pb')).luogo, (await get('pbal')).luogo, (await get('pbx')).luogo], ['Vetrina', 'Vetrina', 'Cantina'], 'accessori collegati');
+    ok(/1 accessorio spostato con lui/.test(await U.evaluate(() => document.querySelector('#toast').innerText)), 'avviso accessori');
+    // inventario: ritrovato → via #Da cercare
+    eq(await U.evaluate(() => { const d = devices.find(x => x.id === 'cr'); return [foundTag(d), d.tags]; }), [true, []], 'etichetta tolta');
+    // wishlist «Preso!»: le etichette dell'annuncio passano nella scheda
+    await clean(); await U.evaluate(async () => { await saveDev({ id: 'w1', nome: 'iBook G3', tipologia: 'Portatile', wish: true, creato: Date.now(), annunci: [{ id: 'a1', sito: 'Subito', prezzo: '60', etichette: ['Da testare', 'Batteria da cambiare', 'Con scatola', 'Graffi'] }] }); render(); openDetail('w1'); });
+    await U.waitForTimeout(300); await U.evaluate(() => document.querySelector('.page.det [data-got]').click()); await U.waitForSelector('.modal [data-y]'); await U.evaluate(() => document.querySelector('.modal [data-y]').click()); await U.waitForTimeout(800);
+    d = await get('w1'); eq([d.wish, d.stato, d.batt_stato, d.scatola, d.condizione, d.acq_prezzo], [false, 'Da testare', 'Tampona ma non regge', 'Parziale', 'Graffi', '60'], 'oggetto preso');
+    await U.close();
+  });
+
   await test('2.7: vetro liquido simulato su iPhone (anche con Chrome)', async () => {
     const U = await phone('U5', { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/140.0 Mobile/15E148 Safari/604.1' });
     eq(await U.evaluate(() => [LG.supported(), document.documentElement.classList.contains('lg'), document.documentElement.classList.contains('lgs')]), [false, false, true], 'simulato al posto della rifrazione');

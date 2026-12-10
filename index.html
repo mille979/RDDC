@@ -1208,8 +1208,9 @@ html.lgs #toast{-webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* versione dell'app: a ogni modifica sale (1.1, 1.2…; 2.0 per i cambi grandi). Deve coincidere con V in sw.js */
-const APP_VER='2.35';
+const APP_VER='2.36';
 const NOVITA=[
+ ['2.36','2026-12-10',['🔗 Le azioni ora si parlano: il collaudo aggiorna da solo lo stato (anche se qualche voce non è provata: niente guasti e «Si accende» ok → «Funzionante»; un guasto → «Da riparare», anche se non apri il progetto) e la batteria (✗ → morta, assente o «tampona ma non regge» secondo cosa scrivi; la capacità in % → buona o regge). Una batteria morta esce dal giro di ricarica. Un avviso elenca cosa è cambiato, con ANNULLA','🔋 Batteria nuova (e carica) quando concludi un progetto che l\'ha cambiata, registri l\'intervento «Batteria» (anche dettato) o monti una batteria dal magazzino; un oggetto «Da riparare» diventa «Da testare» dopo una riparazione, un progetto concluso o un pezzo sostituito, così il collaudo finale lo porta a «Funzionante»','📱 Nel collaudo dei telefoni c\'è la voce «Blocco attivazione assente»: ✗ segna «Blocco iCloud», e lo stato «Blocco iCloud» resta finché questa voce non è ✓. Il «Si accende» ✗ del collaudo finisce anche nello storico della manutenzione','🔌 Giro di manutenzione: fuori anche gli oggetti «Non funzionante», «Per ricambi», in prestito o in esposizione (la scheda dice perché)','📍 Spostando un oggetto (scheda, tabella, più oggetti insieme, inventario) i suoi accessori «Va con» che stavano nello stesso posto si spostano con lui; ritrovato nell\'inventario perde #Da cercare; «✅ Preso!» dalla wishlist porta nella scheda le etichette dell\'annuncio (da testare/funzionante, batteria da cambiare, scatola, graffi) e senza indicazioni lo segna «Da testare»']],
  ['2.35','2026-12-09',['🖼️ Tenendo premuto il tasto del Mercatino (il cerchio sopra il «+») l\'icona diventa un\'immagine: quando lasci scegli lo screenshot di un annuncio e parte subito «Conviene?». Al computer va bene anche il clic destro; il tocco breve apre la fotocamera come prima']],
  ['2.34','2026-12-09',['📚 Archivio interno dei telefoni: 3.107 modelli fino al 2016 di Nokia, Samsung, Motorola, LG, BlackBerry e Palm (più Sony Ericsson, HTC e Siemens), con anno, sigla, processore, memoria, display, sistema, reti, batteria, dimensioni, peso e le altre specifiche presi dalle schede di Wikipedia e tradotti','🔎 In «Cerca online con il codice» e in «Dati online» basta il nome o la sigla (Nokia 6630, N97 mini, GT-I9300, SGH-D900, KP500): compare subito l\'elenco dei modelli, l\'anteprima mostra la fonte e «Usa questi dati» compila il modulo; se il modello manca, un tocco cerca su Wikipedia','📴 L\'archivio si scarica la prima volta che serve e poi funziona anche senza rete']],
  ['2.33','2026-12-08',['🧭 «Conviene?», la guida all\'acquisto: da uno screenshot (o dal link, o dal testo) di un annuncio Gemini riconosce il modello, cerca le vendite concluse e dice se il prezzo è un affare, giusto o caro, con la forbice dei prezzi, il totale con la spedizione e quanto offrire; poi i difetti tipici del modello, cosa controllare (da spuntare al ritiro), le domande per il venditore da copiare in chat e i segnali buoni e cattivi visti nell\'annuncio','📦 Ti dice se ce l\'hai già (con quanti esemplari e quanto vale il tuo) o se è nella wishlist, con il budget rispettato o superato; con un tocco l\'annuncio finisce nel desiderio (con il giudizio e lo screenshot) o diventa un desiderio nuovo con modello, offerta come budget e cosa controllare','📱 Sul telefono: screenshot → Condividi → RDDC → «🧭 Conviene?», oppure dall\'icona (tieni premuto → «Conviene?»), dal menu, da «+» e dalla barra dei comandi; «📋 Incolla lo screenshot» legge gli appunti','🪟 Sul computer (Chrome o Edge): una finestra volante sempre in primo piano guarda lo schermo o la finestra che scegli e analizza l\'annuncio con un tocco, in versione compatta, con «Apri tutto in RDDC»; in alternativa «🖥️ Cattura lo schermo», oppure Win+Maiusc+S e poi Ctrl+V in RDDC','🕘 Le ultime analisi restano in «Recenti»']],
@@ -1607,7 +1608,7 @@ function tEdit(td){const tr=td.closest('tr'),d=devices.find(x=>x.id===tr.dataset
   else{inp=document.createElement('input');inp.type=col[2]==='number'?'number':'text';if(col[2]==='number')inp.step='any';inp.value=v;if(k==='luogo')inp.setAttribute('list','dl_tluo')}
   inp.className='tin';td.classList.add('editing');td.textContent='';td.append(inp);inp.focus();if(inp.select)inp.select();TF={id:d.id,k};
   let done=false;const fin=async ok=>{if(done)return;done=true;if(ok){let nv=String(inp.value).trim();if(k==='anno'||k==='acq_anno')nv=nv?parseInt(nv,10)||'':'';
-      if(String(nv)!==String(v)){if(k==='luogo')setLuogo(d,nv);else d[k]=nv;await saveDev(d);hap.tick(.4)}}render();const c=document.querySelector(`.tbl tr[data-id="${d.id}"] td[data-k="${k}"]`);if(c)tFocus(c)};
+      if(String(nv)!==String(v)){const da=d.luogo;if(k==='luogo')setLuogo(d,nv);else d[k]=nv;await saveDev(d);if(k==='luogo'){const n=await accFollow(d,da);if(n)toast(accMsg(n).slice(3))}hap.tick(.4)}}render();const c=document.querySelector(`.tbl tr[data-id="${d.id}"] td[data-k="${k}"]`);if(c)tFocus(c)};
   inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fin(true)}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();fin(false)}else if(e.key==='Tab'){e.preventDefault();fin(true).then(()=>{const c=document.querySelector('.tbl td.tf');const nx=c&&(e.shiftKey?c.previousElementSibling:c.nextElementSibling);if(nx&&nx.classList.contains('ed'))tEdit(nx)})}});
   inp.addEventListener('blur',()=>fin(true));if(col[2]==='select')inp.addEventListener('change',()=>fin(true))}
 let tLast=null;
@@ -1972,9 +1973,15 @@ function openDetail(id,replace,morph,quiet,dir,peek){
         const o=Object.assign({},d,{wish:false,acq_anno:d.acq_anno||new Date().getFullYear(),modificato:Date.now()});
         if(o.w_note)o.note=[o.note,o.w_note].filter(Boolean).join('\n');
         if(o.annunci&&o.annunci.length===1&&!o.acq_prezzo&&annTot(o.annunci[0])!=null)o.acq_prezzo=String(annTot(o.annunci[0]));
+        /* 2.36: le etichette dell'annuncio passano nella scheda; senza indicazioni un oggetto appena preso è «Da testare» */
+        const et=o.annunci&&o.annunci.length===1?o.annunci[0].etichette||[]:[],has=t=>et.includes(t),got=[];
+        if(!o.stato){o.stato=has('Da testare')?'Da testare':has('Schermo con difetti')?'Da riparare':has('Funzionante')?'Funzionante':'Da testare';got.push('stato «'+o.stato+'»')}
+        if(has('Batteria da cambiare')&&!o.batt_stato){o.batt_stato='Tampona ma non regge';got.push('batteria da cambiare')}
+        if((has('Con scatola')||has('Caricabatterie incluso'))&&!o.scatola){o.scatola=has('Con scatola')&&has('Caricabatterie incluso')?'Sì':'Parziale';got.push('scatola / accessori')}
+        if((has('Graffi')||has('Ammaccature')||has('Schermo con difetti'))&&!o.condizione){o.condizione=['Graffi','Ammaccature','Schermo con difetti'].filter(has).join(', ');got.push('condizione')}
         if(o.annunci&&o.annunci.length)o.note=[o.note,'Annunci seguiti: '+o.annunci.map(a=>[a.sito,a.config,a.prezzo?'€ '+a.prezzo:'',+a.spedizione>0?'spedizione € '+a.spedizione:a.spedizione==='0'?'spedizione gratis':'',(a.etichette||[]).join(', '),a.note,a.url].filter(Boolean).join(' · ')).join('; ')].filter(Boolean).join('\n');
         ['w_priorita','w_budget','w_link','w_note','annunci'].forEach(k=>delete o[k]);
-        stamp(o);idx(o);await DB.put(o);devices[devices.findIndex(x=>x.id===o.id)]=o;dirty();S.view='col';render();toast('Spostato in collezione 🎉');goBase(()=>openForm(o));return}
+        stamp(o);idx(o);await DB.put(o);devices[devices.findIndex(x=>x.id===o.id)]=o;dirty();S.view='col';render();toast('Spostato in collezione 🎉'+(got.length?' · '+got.join(' · '):''),4000);goBase(()=>openForm(o));return}
       if(t.closest('[data-dup]')&&kindOf(d.tipologia)==='acc'){const c=JSON.parse(JSON.stringify(d));c.id=uid();delete c.creato;delete c.modificato;c.seriale='';c.interventi=[];c.quantita=1;openForm(c);toast('Copia pronta: scegli «Va con» e salva',3500);return}
       if(t.closest('[data-dup]')){const c=JSON.parse(JSON.stringify(d));c.id=uid();c.creato=c.modificato=Date.now();c.seriale='';c.nome+=' (copia)';stamp(c);idx(c);await DB.put(c);devices.push(c);dirty();render();toast('Duplicato');goBase(()=>openDetail(c.id))}
       if(t.closest('[data-del]')&&await ask(`Eliminare "${d.nome}"?`,'Elimina',true)){await DB.del(d.id);markDeleted(d.id);devices=devices.filter(x=>x.id!==d.id);render();goBase();dirty();
@@ -2029,7 +2036,7 @@ function openIntervento(d,it,pre={}){
   openPage(it?'Intervento':'Nuovo intervento',h,{mount(el){
     el.addEventListener('click',e=>{const p=e.target.closest('[data-plus]');if(p)$('#i_pross',el).value=addDays($('#i_data',el).value||today(),+p.dataset.plus);const g=e.target.closest('[data-go]');if(g){e.preventDefault();openDetail(g.dataset.go)}});
     $('#i_swc',el).addEventListener('change',()=>{const t=$('#i_tipo',el);if($('#i_swc',el).value&&!t.value.trim())t.value='Scambio di pezzi'});
-    const done=async msg=>{await saveDev(d);render();toast(msg);goBase(()=>openDetail(d.id))};
+    const done=async(msg,fx)=>{await saveDev(d);render();fx?fxShow(fx,msg):toast(msg);goBase(()=>openDetail(d.id))};
     $('#i_save',el).onclick=async()=>{
       const o={data:$('#i_data',el).value||today(),tipo:$('#i_tipo',el).value.trim(),desc:$('#i_desc',el).value.trim(),costo:$('#i_costo',el).value.trim(),prossimo:$('#i_pross',el).value};
       const es=$('#i_es',el)?$('#i_es',el).value:'';
@@ -2045,7 +2052,7 @@ function openIntervento(d,it,pre={}){
       if(other){const lk=o.scambio.link,po={data:o.data,tipo:'Scambio di pezzi',desc:swapDesc(gv,rv,meName),scambio:{con:d.id,...(es?{ces:es}:{}),riceve:gv,da:rv,link:lk}};other.interventi=other.interventi||[];
         const tw=other.interventi.find(x=>x!==me&&x.scambio&&x.scambio.link===lk);if(tw){Object.assign(tw,po);if(ces)tw.es=ces;else delete tw.es}else other.interventi.push(Object.assign({id:uid(),costo:''},po,ces?{es:ces}:{}));if(other!==d)await saveDev(other)}
       if(pre.from){const f=d.interventi.find(x=>x.id===pre.from);if(f)f.fatto=true}
-      await done('Intervento salvato');
+      await done('Intervento salvato',it?null:intFx(d,me,es));
     };
     if(it)$('#i_del',el).onclick=async()=>{const pv=it.scambio&&devices.find(x=>x.id===it.scambio.con);if(!await ask(pv?`Eliminare questo intervento? Tolgo anche la voce dello scambio ${pv===d?'dell\'altro esemplare':'in «'+pv.nome+'»'}.`:'Eliminare questo intervento?','Elimina',true))return;
       d.interventi=d.interventi.filter(x=>x!==it);if(pv&&pv.interventi){pv.interventi=pv.interventi.filter(x=>!(x.scambio&&x.scambio.link===it.scambio.link));if(pv!==d)await saveDev(pv)}await done('Intervento eliminato')};
@@ -2428,11 +2435,12 @@ const addMonths=(s,n)=>{const d=new Date(s+'T12:00');d.setMonth(d.getMonth()+n);
 const agoTxt=s=>{if(!s)return 'mai registrata';const days=Math.round((Date.parse(today())-Date.parse(s))/864e5);return days<=0?'oggi':days===1?'ieri':days<60?days+' giorni fa':Math.round(days/30.4)+' mesi fa'};
 const battGuess=d=>['acc','part'].includes(kindOf(d.tipologia))?'':/portatil|smartphone|tablet|lettore musicale|palmare/i.test(d.tipologia||'')||/powerbook|ibook|macbook|iphone|ipad|ipod|psp|vita|game ?boy|gba|nintendo ds|3ds|switch|newton/i.test(d.nome||'')?'Ricaricabile (da tenere carica)':'';
 const manBatt=d=>d.man_batt||battGuess(d);
+/* 2.36: fuori dal giro anche chi non funziona, è per ricambi o è fuori casa (prestito, esposizione) */
+const MAN_OUT=['Non funzionante','Per ricambi'],manOff=x=>MAN_OUT.includes(x.stato)||!!x.prestito;
+const manEligible=d=>!(d.wish||['In uso','Ricambi'].includes(d.ruolo)||d.man_freq==='Mai (non serve)'||['part','acc'].includes(kindOf(d.tipologia)))&&(['pc','tv'].includes(kindOf(d.tipologia))||/^Ricaricabile/.test(manBatt(d)));
 function manTargets(d){
-  if(d.wish||['In uso','Ricambi'].includes(d.ruolo)||d.man_freq==='Mai (non serve)'||['part','acc'].includes(kindOf(d.tipologia)))return [];
-  const kd=kindOf(d.tipologia),rech=/^Ricaricabile/.test(manBatt(d));
-  if(!(kd==='pc'||kd==='tv'||rech))return [];
-  return hasUnits(d)?d.istanze.map((u,i)=>({d,u,i})):[{d,u:null,i:-1}];
+  if(!manEligible(d))return [];
+  return hasUnits(d)?d.istanze.map((u,i)=>({d,u,i})).filter(t=>!manOff(t.u)):manOff(d)?[]:[{d,u:null,i:-1}];
 }
 /* la ricarica serve solo a una batteria ricaricabile ancora viva: «morta» o «assente» (e i fissi) restano fuori */
 function manState(t){const x=t.u||t.d,c=manCfg(),fr=+t.d.man_freq||c.on,frc=+t.d.man_freq||c.charge,bs=x.batt_stato||t.d.batt_stato||'';
@@ -2444,15 +2452,15 @@ const manDue=()=>manAll().filter(t=>t.st.dueOn||t.st.dueCh);
 function manLog(d,u,tipo){const x=u||d;if(tipo!=='charge')x.man_on=today();if(tipo==='charge'||tipo==='both')x.man_charge=today();if(tipo==='both')x.man_on=today();
   (d.manutenzioni=d.manutenzioni||[]).push(Object.assign({data:today(),tipo},u?{es:u.id}:{}))}
 const unitName=t=>t.d.nome+(t.u?` · n. ${t.i+1}${t.u.etichetta?' ('+t.u.etichetta+')':''}`:'');
-function manHTML(d,u){if(['part','acc'].includes(kindOf(d.tipologia)))return '';const ts=manTargets(d).filter(t=>!u||t.u===u),bst=(u||d).batt_stato;if(!ts.length&&!manBatt(d)&&!bst)return '';
+function manHTML(d,u){if(['part','acc'].includes(kindOf(d.tipologia)))return '';const ts=manTargets(d).filter(t=>!u||t.u===u),bst=(u||d).batt_stato;if(!ts.length&&!manBatt(d)&&!bst&&!(manEligible(d)&&manOff(u||d)))return '';
   const rows=ts.map(t=>{const st=manState(t),x=t.u||t.d;return `<div class="mrow" data-mt="${t.u?t.u.id:''}"><div class="mi"><b>${t.u?`Esemplare n. ${t.i+1}${t.u.etichetta?' · '+esc(t.u.etichetta):''}`:'Ultima accensione'}</b>
     <small>${t.u?'acceso '+agoTxt(x.man_on):agoTxt(x.man_on)}${st.nextOn?` · prossima ${st.dueOn?'<b class="late">da fare</b>':fmtD(st.nextOn)}`:''}</small>
     ${st.rech?`<small>🔋 carica: ${agoTxt(x.man_charge)}${st.nextCh?` · prossima ${st.dueCh?'<b class="late">da fare</b>':fmtD(st.nextCh)}`:''}</small>`:st.bs?`<small>🔋 batteria ${esc(st.bs.toLowerCase())}: niente ricariche</small>`:''}</div>
     <button class="btn sm ${st.doneOn?'':'sec'}" data-mon="${t.u?t.u.id:''}">${st.doneOn?'✓ ':''}⚡ Acceso</button>${st.rech?`<button class="btn sm ${st.doneCh?'':'sec'}" data-mch="${t.u?t.u.id:''}">${st.doneCh?'✓ ':''}🔋 Carico</button>`:''}</div>`}).join('');
   const hall=(d.manutenzioni||[]).filter(m=>ofUnit(m,d,u)),hist=hall.slice(-8).reverse();
   return `<div class="sec-t">Manutenzione</div>${manBatt(d)?`<p class="note" style="margin:0 0 6px">Batteria: ${esc(manBatt(d))}${bst?' · stato: '+esc(bst):''}${/^Tampone/.test(manBatt(d))?' · ⚠️ le batterie tampone col tempo possono perdere: controllala o rimuovila':''}</p>`:''}
-    ${rows||'<p class="note">Fuori dal giro (ruolo, tipo o impostazione «Mai»).</p>'}
-    ${hist.length?`<details class="more"><summary>Storico (${hall.length})</summary><div class="log">${hist.map(m=>`<div class="li"><span class="ld">${fmtD(m.data)}</span><span class="lb"><b>${({on:'⚡ Acceso',charge:'🔋 Caricato',both:'⚡🔋 Acceso e caricato',ko:'✗ Non si accende',batt:'🪫 Batteria: '+String(m.bs||'').toLowerCase()})[m.tipo]||m.tipo}</b>${m.es&&hasUnits(d)?`<small>esemplare n. ${d.istanze.findIndex(u=>u.id===m.es)+1}</small>`:''}</span></div>`).join('')}</div></details>`:''}`}
+    ${rows||`<p class="note">Fuori dal giro: ${(()=>{const x=u||d;return x.prestito?(x.prestito.tipo==='Esposizione'?'in esposizione':'in prestito'):MAN_OUT.includes(x.stato)?'stato «'+esc(x.stato)+'»':'ruolo, tipo o impostazione «Mai»'})()}.</p>`}
+    ${hist.length?`<details class="more"><summary>Storico (${hall.length})</summary><div class="log">${hist.map(m=>`<div class="li"><span class="ld">${fmtD(m.data)}</span><span class="lb"><b>${({on:'⚡ Acceso',charge:'🔋 Caricato',both:'⚡🔋 Acceso e caricato',ko:'✗ Non si accende',batt:(BATT_NOCH.includes(m.bs)?'🪫':'🔋')+' Batteria: '+String(m.bs||'').toLowerCase()})[m.tipo]||m.tipo}</b>${m.es&&hasUnits(d)?`<small>esemplare n. ${d.istanze.findIndex(u=>u.id===m.es)+1}</small>`:''}</span></div>`).join('')}</div></details>`:''}`}
 function manBadge(d){const ts=manTargets(d);if(!ts.length)return '';const st=ts.map(manState),on=st.some(x=>x.dueOn),ch=st.some(x=>x.dueCh);
   return on||ch?`<span class="mb">${on?'⚡ da accendere':''}${on&&ch?' · ':''}${ch?'🔋 da caricare':''}</span>`:''}
 function openMaintenance(){
@@ -2575,13 +2583,64 @@ const COLL_T={
  tv:['Si accende','Immagine (luminosità, colori)','Geometria e convergenza','Audio','Telecomando','Ingressi (antenna, SCART, RCA)','Nessun fischio o odore di bruciato'],
  hand:['Si accende','Schermo|pixel morti','Tasti e levette','Audio e cuffie','Slot cartuccia / UMD / scheda','Batteria|durata','Ricarica','Wi-Fi'],
  console:['Si accende','Video (uscita)','Audio','Controller','Lettore / slot cartuccia','Salvataggi / memory card','Ventole e rumori'],
- phone:['Si accende','Schermo e touch','Tasti','Audio, microfono, vivavoce','Fotocamere','Rete, Wi-Fi, Bluetooth','Batteria|capacità %','Ricarica'],
+ phone:['Si accende','Schermo e touch','Tasti','Audio, microfono, vivavoce','Fotocamere','Rete, Wi-Fi, Bluetooth','Blocco attivazione assente|account iCloud o Google','Batteria|capacità %','Ricarica'],
  acc:['Funziona','Cavo / connettore integro','Nessun surriscaldamento'],
  part:['Funziona (provato)|su quale computer','Nessun danno visibile']};
 const COLL_E={ok:'✓',ko:'✗',na:'–'};
 const collSum=c=>{const r=c.r||[],n=e=>r.filter(x=>x.e===e).length,ko=r.filter(x=>x.e==='ko');return [n('ok')+' ✓',ko.length?ko.length+' ✗ ('+ko.map(x=>x.t+(x.m?': '+x.m:'')).join(', ')+')':'',n('na')?n('na')+' non applicabili':'',r.filter(x=>!x.e).length?r.filter(x=>!x.e).length+' non provati':''].filter(Boolean).join(' · ')};
 const esLab=(d,id)=>{if(!id||!hasUnits(d))return '';const i=d.istanze.findIndex(u=>u.id===id);return i<0?'':`esemplare n. ${i+1}${d.istanze[i].etichetta?' ('+d.istanze[i].etichetta+')':''}`};
 const collPlan=(d,u)=>(d.interventi||[]).find(i=>i.coll&&!i.fatto&&(!u||!i.es||i.es===u.id));
+/* 2.36: azioni collegate. Collaudo, interventi, progetti conclusi e ricambi montati aggiornano da soli stato e batteria
+   (e quindi il giro di ricarica); l'avviso elenca cosa è cambiato, con ANNULLA che rimette tutto com'era */
+function fxNew(){const ch=[],labs=[],devs=new Set(),lab=l=>{if(l&&!labs.includes(l))labs.push(l)};
+  return {labs,devs,
+    set(d,x,k,v,l){if((x[k]||'')===(v||''))return false;ch.push({x,k,had:Object.prototype.hasOwnProperty.call(x,k),old:x[k]});if(v==='')delete x[k];else x[k]=v;devs.add(d);lab(l);return true},
+    log(d,arr,e,l){(d[arr]=d[arr]||[]).push(e);ch.push({arr:d[arr],e});devs.add(d);lab(l)},
+    undo(){for(const c of ch.splice(0).reverse()){if(c.arr){const i=c.arr.indexOf(c.e);if(i>-1)c.arr.splice(i,1)}else if(c.had)c.x[c.k]=c.old;else delete c.x[c.k]}}}}
+function fxShow(fx,pre){if(!fx.labs.length){if(pre)toast(pre);return}
+  toast((pre?pre+' · ':'')+fx.labs.join(' · '),7000,{label:'ANNULLA',fn:async()=>{fx.undo();for(const d of fx.devs)await saveDev(d);render();toast('Modifiche annullate')}})}
+/* su chi agisce: l'esemplare indicato, tutti gli esemplari, o l'oggetto */
+const fxTargets=(d,es)=>{if(!hasUnits(d))return [d];const u=es&&d.istanze.find(x=>x.id===es);return u?[u]:d.istanze};
+const FX_FIX=['Da riparare','Non funzionante'];
+function fxStato(fx,d,x,v){const cur=x.stato||'';if(cur===v||cur==='Per ricambi')return;fx.set(d,x,'stato',v,'stato «'+v+'»')}
+/* la batteria cambia stato: morta, assente o che non regge esce dal giro di ricarica; una nuova (carica) ci rientra */
+function fxBatt(fx,d,x,bs){const unit=x!==d?x:null,cur=x.batt_stato||(unit&&d.batt_stato)||'';if(cur===bs)return;
+  const rech=/^Ricaricabile/.test(manBatt(d)),out=BATT_NOCH.includes(bs),was=!BATT_NOCH.includes(cur);
+  fx.set(d,x,'batt_stato',bs,'batteria '+bs.toLowerCase()+(rech&&manTargets(d).length?(out&&was?': fuori dal giro di ricarica':!out&&!was?': torna nel giro di ricarica':''):''));
+  if(bs==='Nuova'&&rech)fx.set(d,x,'man_charge',today());
+  fx.log(d,'manutenzioni',Object.assign({data:today(),tipo:'batt',bs},unit?{es:unit.id}:{}))}
+const isTampTxt=s=>/pram|bios|tampon|cmos|cr ?2032|rtc/i.test(s||'');
+/* cosa dice la voce «Batteria» del collaudo (✓/✗ e la misura: capacità %, «non regge», «assente»…) */
+function battFromColl(r,cur){const s=String(r.m||'').toLowerCase(),m=s.match(/(\d{1,3})\s*%/)||(/%/.test(r.h||'')&&s.match(/^\s*(\d{1,3})\s*$/)),p=m?Math.min(100,+m[1]):null;
+  if(r.e==='ko'){if(/assente|manca|senza|non c.?è|rimoss/.test(s))return 'Assente';if(p!=null)return p===0?'Morta':'Tampona ma non regge';
+    return /gonfi|mort|non carica|non si carica/.test(s)?'Morta':/regge|tampon|poco|dura|scarica|minut|cala|ore\b/.test(s)?'Tampona ma non regge':'Morta'}
+  if(r.e==='ok'){if(p!=null)return p>=85?'Buona':'Regge';return !cur?'Buona':cur==='Tampona ma non regge'?'Regge':BATT_NOCH.includes(cur)?'Buona':null}
+  return null}
+const COLL_PWR=/^(si accende|funziona)/i,COLL_BATT=/^batteria/i,COLL_LOCK=/^blocco attivazione/i;
+/* guasti veri del collaudo: la batteria e il blocco dell'account hanno un campo loro e non rendono l'oggetto «da riparare» */
+const collFaults=c=>(c.r||[]).filter(v=>v.e==='ko'&&!COLL_BATT.test(v.t)&&!COLL_LOCK.test(v.t));
+function collFx(d,unit,c){const fx=fxNew(),x=unit||d,r=c.r||[],pwr=r.find(v=>COLL_PWR.test(v.t)),bat=r.find(v=>COLL_BATT.test(v.t)),lock=r.find(v=>COLL_LOCK.test(v.t)),faults=collFaults(c);
+  if(lock&&lock.e==='ko')fxStato(fx,d,x,'Blocco iCloud');
+  else{const locked=x.stato==='Blocco iCloud'&&!(lock&&lock.e==='ok');
+    if(faults.length){if(!locked&&x.stato!=='Non funzionante')fxStato(fx,d,x,'Da riparare')}
+    else if(!locked&&(r.every(v=>v.e||v===bat||v===lock)||(pwr&&pwr.e==='ok')))fxStato(fx,d,x,'Funzionante')}
+  if(bat&&bat.e){const bs=battFromColl(bat,x.batt_stato||(unit&&d.batt_stato)||'');if(bs)fxBatt(fx,d,x,bs)}
+  return fx}
+/* un intervento registrato (a mano o dettato): batteria cambiata, riparazione fatta */
+const INT_FIX=['Riparazione','Sostituzione condensatori','Sostituzione disco / SSD'];
+function intFx(d,o,es,fx=fxNew()){const t=String(o.tipo||'').trim().toLowerCase(),tamp=/^Tampone/.test(manBatt(d));
+  const bMain=t==='batteria',bTamp=t==='batteria pram / bios';
+  const fix=INT_FIX.some(x=>x.toLowerCase()===t)||(t==='scambio di pezzi'&&o.scambio&&o.scambio.riceve);
+  for(const x of fxTargets(d,es)){if((bMain&&!tamp)||(bTamp&&tamp)||(bMain&&tamp&&!isTampTxt(o.desc)&&!/^Ricaricabile/.test(manBatt(d))))fxBatt(fx,d,x,'Nuova');
+    if(fix&&FX_FIX.includes(x.stato))fxStato(fx,d,x,'Da testare')}
+  return fx}
+/* progetto concluso: se era un guasto ora è da collaudare; se ha cambiato la batteria è nuova */
+function projFx(d,p){const fx=fxNew(),tamp=/^Tampone/.test(manBatt(d));
+  const did=[...(p.fasi||[]).filter(f=>f.ok).map(f=>f.t),...(p.pezzi||[]).filter(z=>['Arrivato','Montato'].includes(z.stato)).map(z=>z.t)];
+  const bMain=p.tipo==='Batteria'||did.some(s=>/batteri/i.test(s)&&!isTampTxt(s)),bTamp=p.tipo==='Batteria PRAM / BIOS'||did.some(s=>/batteri/i.test(s)&&isTampTxt(s));
+  for(const x of fxTargets(d,p.es)){if(tamp?(bTamp||bMain):bMain)fxBatt(fx,d,x,'Nuova');
+    if(!['Retrobright','Pulizia'].includes(p.tipo)&&FX_FIX.includes(x.stato))fxStato(fx,d,x,'Da testare')}
+  return fx}
 function openCollaudo(d,u,prev){
   const ck=collKind(d),extra=LS.get('rd_coll_x',{})[ck]||[];
   let unit=prev?(prev.es&&hasUnits(d)?d.istanze.find(x=>x.id===prev.es):null):(u||null);
@@ -2616,18 +2675,17 @@ function openCollaudo(d,u,prev){
       if(unit)c.es=unit.id;
       const kos=c.r.filter(x=>x.e==='ko');c.esito=kos.length?'ko':c.r.some(x=>!x.e)?'parz':'ok';
       d.collaudi=(d.collaudi||[]).filter(x=>x.id!==c.id);d.collaudi.push(c);
-      if(!prev){const acc=c.r.find(x=>/^(si accende|funziona)/i.test(x.t));if(acc&&acc.e==='ok'&&(unit||d).man_on!==today()&&manTargets(d).length)manLog(d,unit,'on');
+      if(!prev){const acc=c.r.find(x=>COLL_PWR.test(x.t));if(acc&&manTargets(d).length&&((acc.e==='ok'&&(unit||d).man_on!==today())||acc.e==='ko'))manLog(d,unit,acc.e==='ok'?'on':'ko');
         const pl=collPlan(d,unit);if(pl){pl.fatto=true;pl.data=today();pl.desc='Collaudo: '+collSum(c)}}
-      const x=unit||d,nm=d.nome+(unit?' · '+esLab(d,unit.id):'');
-      if(!prev&&c.esito==='ok'&&x.stato!=='Funzionante'&&await ask(`Tutto funziona. Segno «${nm}» come «Funzionante»?`,'Sì, funzionante'))x.stato='Funzionante';
-      let proj=null;
-      if(!prev&&kos.length){const open=(d.progetti||[]).find(p=>p.stato!=='Finito'&&(!p.es||!unit||p.es===unit.id));
-        if(await ask(`${kos.length} ${kos.length===1?'problema':'problemi'}: ${kos.map(k=>k.t).join(', ')}. Segno «Da riparare» e ${open?`aggiungo i guasti al progetto «${open.titolo}»`:'apro un progetto di restauro con i guasti'}?`,open?'Sì, aggiungi':'Sì, apri progetto')){
-          if(!['Non funzionante','Per ricambi'].includes(x.stato))x.stato='Da riparare';
-          const fasi=kos.map(k=>({id:uid(),t:'Riparare: '+k.t+(k.m?' ('+k.m+')':''),ok:false}));
+      /* 2.36: l'ultimo collaudo (anche parziale, anche corretto dopo) porta stato e batteria nella scheda */
+      const mine=d.collaudi.filter(z=>(z.es||'')===(c.es||'')).sort((a,b)=>String(a.data).localeCompare(String(b.data))),fx=mine[mine.length-1]===c?collFx(d,unit,c):fxNew();
+      let proj=null;const flt=collFaults(c);
+      if(!prev&&flt.length){const open=(d.progetti||[]).find(p=>p.stato!=='Finito'&&(!p.es||!unit||p.es===unit.id)),bk=kos.filter(k=>COLL_BATT.test(k.t)),pk=[...flt,...bk];
+        if(await ask(`${flt.length} ${flt.length===1?'problema':'problemi'}: ${flt.map(k=>k.t).join(', ')}. ${open?`Aggiungo i guasti al progetto «${open.titolo}»`:'Apro un progetto di restauro con i guasti'}?`,open?'Sì, aggiungi':'Sì, apri progetto')){
+          const fasi=pk.map(k=>({id:uid(),t:'Riparare: '+k.t+(k.m?' ('+k.m+')':''),ok:false}));
           if(open){open.fasi=[...(open.fasi||[]).filter(f=>!/^collaudo finale$/i.test(f.t)),...fasi,{id:uid(),t:'Collaudo finale',ok:false}];proj=open}
-          else proj=newProject(d,{titolo:'Riparazione: '+kos.map(k=>k.t).slice(0,3).join(', ').toLowerCase(),tipo:'Riparazione',fasi:[...fasi.map(f=>f.t),'Collaudo finale'],es:unit&&unit.id})}}
-      syncUnits(d);await saveDev(d);render();toast(prev?'Collaudo aggiornato':'Collaudo salvato 🧪');
+          else proj=newProject(d,{titolo:'Riparazione: '+pk.map(k=>k.t).slice(0,3).join(', ').toLowerCase(),tipo:'Riparazione',fasi:[...fasi.map(f=>f.t),'Collaudo finale'],es:unit&&unit.id})}}
+      syncUnits(d);await saveDev(d);render();fxShow(fx,prev?'Collaudo aggiornato':'Collaudo salvato 🧪');
       if(proj)return openProject(d,proj.id,true);
       history.back()};
   }});
@@ -2807,9 +2865,10 @@ async function endProject(d,p,redraw){
   (p.pezzi||[]).forEach(z=>{if(z.stato==='Arrivato'||toMount.includes(z))z.stato='Montato'});
   const done=(p.fasi||[]).filter(f=>f.ok).map(f=>f.t),tot=pzTot(p);
   (d.interventi=d.interventi||[]).push({id:uid(),data:today(),tipo:p.tipo||'Riparazione',desc:[p.titolo+(p.es?' ('+esLab(d,p.es)+')':''),done.length?'fatto: '+done.join(', '):'',(p.pezzi||[]).length?'pezzi: '+p.pezzi.map(z=>z.t).join(', '):'',p.min?hm(p.min)+' di lavoro':''].filter(Boolean).join(' · '),costo:tot?String(Math.round(tot*100)/100):'',proj:p.id});
+  const fx=projFx(d,p);
   await saveDev(d);
   if((p.dopo||[]).length&&await ask(`Aggiungo ${p.dopo.length===1?'la foto':'le '+p.dopo.length+' foto'} «dopo» alla galleria di «${d.nome}»?`,'Aggiungi')){d.foto=[...(d.foto||[]),...p.dopo.filter(f=>!(d.foto||[]).includes(f))];if(!d.thumb&&d.foto.length)d.thumb=await shrink(d.foto[0],180,.75);await saveDev(d)}
-  render();toast('Progetto concluso 🎉 e scritto nel registro interventi',3200);
+  render();if(fx.labs.length)fxShow(fx,'Progetto concluso 🎉');else toast('Progetto concluso 🎉 e scritto nel registro interventi',3200);
   if(await ask('Fai subito il collaudo finale?','🧪 Collaudo'))return openCollaudo(d,p.es&&hasUnits(d)?d.istanze.find(u=>u.id===p.es):null);
   redraw&&redraw()}
 /* ---- elenchi del laboratorio ---- */
@@ -4445,10 +4504,14 @@ function openMount(p){
     draw();$('#mq',el).oninput=draw;
     el.addEventListener('click',async e=>{const b=e.target.closest('[data-m2]');if(!b)return;const m=devices.find(x=>x.id===b.dataset.m2);
       if(!await ask(`Montare «${p.nome}» su «${m.nome}»?`,'Monta'))return;
-      (m.interventi=m.interventi||[]).push({id:uid(),data:today(),tipo:/RAM|Disco|Scheda di esp/.test(p.part_cat||'')?'Upgrade':'Sostituzione',desc:`Montato: ${p.nome}${p.part_spec?' ('+p.part_spec+')':''}`});
+      const up=/RAM|Disco|Scheda di esp/.test(p.part_cat||''),mu=unitSel(m),fx=fxNew(),pt=[p.nome,p.part_spec].join(' ');
+      (m.interventi=m.interventi||[]).push(Object.assign({id:uid(),data:today(),tipo:up?'Upgrade':'Sostituzione',desc:`Montato: ${p.nome}${p.part_spec?' ('+p.part_spec+')':''}`},mu?{es:mu.id}:{}));
+      /* 2.36: una batteria montata è nuova (e carica); un pezzo sostituito su un oggetto guasto lo rende da collaudare */
+      const x=mu||m;if(p.part_cat==='Batteria'||/batteri/i.test(pt)){if(!(isTampTxt(pt)&&/^Ricaricabile/.test(manBatt(m))))fxBatt(fx,m,x,'Nuova')}
+      if(!up&&FX_FIX.includes(x.stato))fxStato(fx,m,x,'Da testare');
       await saveDev(m);
       if(+p.quantita>1){p.quantita=+p.quantita-1;await saveDev(p)}else{p.montato_su=m.id;p.montato_il=today();await saveDev(p)}
-      render();toast('Montato 🔧 e registrato negli interventi');goBase(()=>openDetail(m.id))});
+      render();fxShow(fx,'Montato 🔧 e registrato negli interventi');goBase(()=>openDetail(m.id))});
   }});
 }
 function openViewer(foto,i,{onCover}={}){
@@ -4670,7 +4733,8 @@ function openForm(src,{fromLookup=false,focus=''}={}){
         else if(dup&&isNew&&!await ask(`Esiste già «${dup.nome}»${linkedTo(dup)?' collegato a «'+linkedTo(dup).nome+'»':''}, senza differenze di numero di serie. Se è un altro esemplare, collegalo al suo dispositivo o indica il numero di serie; se sono pezzi identici e intercambiabili puoi anche usare «Quantità». Salvare comunque?`,'Salva'))return;
         stamp(o);idx(o);await DB.put(o);
         const i=devices.findIndex(x=>x.id===o.id);i<0?devices.push(o):devices[i]=o;
-        dirty();render();await savedMorph(el);goBase(()=>openDetail(o.id));toast('Salvato');setTimeout(autoTranslate,1200);
+        const nAcc=!isNew&&!o.wish?await accFollow(o,d.luogo):0;
+        dirty();render();await savedMorph(el);goBase(()=>openDetail(o.id));toast('Salvato'+accMsg(nAcc));setTimeout(autoTranslate,1200);
       }
     });
   }});
@@ -5345,9 +5409,9 @@ function openDictate(pre){const SR=window.SpeechRecognition||window.webkitSpeech
         out.innerHTML=loader('web','Gemini scrive gli interventi…');try{R=await dictParse(t,pre)}catch(er){errBox(out,er,'Gemini',()=>b.click(),'gem');return}
         const dn=id=>(devices.find(d=>d.id===id)||{}).nome||'?';
         out.innerHTML=`${R.it.map((x,i)=>`<label class="dc-r"><input type="checkbox" checked data-ci="${i}"><span><b>🔧 ${esc(x.tipo||'Intervento')} · ${esc(dn(x.device_id))}</b><small>${esc([x.desc,x.costo?`€ ${x.costo}`:'',x.data&&x.data!==today()?fmtD(x.data):''].filter(Boolean).join(' · '))}</small></span></label>`).join('')}${R.stt.map((x,i)=>`<label class="dc-r"><input type="checkbox" checked data-cs="${i}"><span><b>🏷️ ${esc(dn(x.device_id))} → ${esc(x.stato)}</b><small>Cambio di stato</small></span></label>`).join('')}${R.dubbi?`<p class="note">🤔 ${esc(R.dubbi)}</p>`:''}<button class="btn" data-dc="save" style="width:100%;margin-top:8px">Salva</button>`;hap.tick(.5)}
-      if(a==='save'&&R){const ch=new Set();out.querySelectorAll('[data-ci]').forEach(c=>{if(!c.checked)return;const x=R.it[+c.dataset.ci],d=devices.find(z=>z.id===x.device_id);if(!d)return;d.interventi=d.interventi||[];d.interventi.push({id:uid(),data:/^\d{4}-\d{2}-\d{2}$/.test(x.data||'')?x.data:today(),tipo:String(x.tipo||'').slice(0,60),desc:String(x.desc||'').slice(0,500),costo:x.costo!=null&&isFinite(+x.costo)?String(+x.costo):'',prossimo:'',dettato:true});ch.add(d)});
+      if(a==='save'&&R){const ch=new Set(),dfx=fxNew();out.querySelectorAll('[data-ci]').forEach(c=>{if(!c.checked)return;const x=R.it[+c.dataset.ci],d=devices.find(z=>z.id===x.device_id);if(!d)return;d.interventi=d.interventi||[];const ni={id:uid(),data:/^\d{4}-\d{2}-\d{2}$/.test(x.data||'')?x.data:today(),tipo:String(x.tipo||'').slice(0,60),desc:String(x.desc||'').slice(0,500),costo:x.costo!=null&&isFinite(+x.costo)?String(+x.costo):'',prossimo:'',dettato:true};d.interventi.push(ni);intFx(d,ni,unitSel(d)&&unitSel(d).id,dfx);ch.add(d)});
         out.querySelectorAll('[data-cs]').forEach(c=>{if(!c.checked)return;const x=R.stt[+c.dataset.cs],d=devices.find(z=>z.id===x.device_id);if(d){d.stato=x.stato;ch.add(d)}});
-        for(const d of ch)await saveDev(d);render();hap.thud(.5);toast(ch.size?`Salvato in ${ch.size} ${ch.size===1?'scheda':'schede'} ✔︎`:'Niente da salvare',3000);if(ch.size){ta.value='';out.innerHTML='';R=null}}})}});
+        for(const d of ch)await saveDev(d);render();hap.thud(.5);if(dfx.labs.length)fxShow(dfx,`Salvato in ${ch.size} ${ch.size===1?'scheda':'schede'} ✔︎`);else toast(ch.size?`Salvato in ${ch.size} ${ch.size===1?'scheda':'schede'} ✔︎`:'Niente da salvare',3000);if(ch.size){ta.value='';out.innerHTML='';R=null}}})}});
   return el}
 /* ===== 2.19: Linee — «Cosa manca» e l'albero di famiglia in una pagina sola, più le linee tracciate con Gemini ===== */
 const TREE=[['Portatili pro',['PowerBook','PowerBook G3','PowerBook G4','MacBook Pro']],['Portatili per tutti',['iBook','MacBook']],['MacBook Air',['MacBook Air']],['iMac',['iMac']],['Desktop pro',['Power Mac G4','Power Mac G5','Mac Pro']],['Mac mini',['Mac mini']]];
@@ -7015,6 +7079,12 @@ function startSel(id){if(SELM)return;SELM=new Set(id?[id]:[]);history.pushState(
 function endSel(){if(!SELM)return;SELM=null;render();if(history.state&&history.state.sel)history.back()}
 addEventListener('popstate',()=>{if(SELM&&!(history.state&&history.state.sel)&&!stack.length){SELM=null;render()}});
 function setLuogo(d,nuovo){nuovo=(nuovo||'').trim();if((d.luogo||'')===nuovo)return false;(d.spostamenti=d.spostamenti||[]).push({data:today(),da:d.luogo||'',a:nuovo});d.luogo=nuovo;return true}
+/* 2.36: gli accessori «Va con» che stavano nello stesso posto si spostano con l'oggetto */
+async function accFollow(d,da){const a=d.luogo||'';da=da||'';if(da===a)return 0;let n=0;
+  for(const x of devices.filter(x=>x.collegato===d.id&&!x.wish&&!hasUnits(x)&&(x.luogo||'')===da))if(setLuogo(x,a)){await saveDev(x);n++}return n}
+const accMsg=n=>n?` · ${n===1?'1 accessorio spostato':n+' accessori spostati'} con lui`:'';
+/* 2.36: ritrovato (inventario, spostamento): via l'etichetta #Da cercare */
+function foundTag(d){if(!(d.tags||[]).includes('Da cercare'))return false;d.tags=d.tags.filter(t=>t!=='Da cercare');return true}
 const selected=()=>[...(SELM||[])].map(id=>devices.find(x=>x.id===id)).filter(Boolean);
 async function bulkDone(msg){SELM=null;render();toast(msg,3500);goBase(()=>{render();if(history.state&&history.state.sel)history.back()})}
 $('#bulk').addEventListener('click',async e=>{const b=e.target.closest('[data-b]');if(!b||b.disabled)return;const L=selected(),n=L.length,a=b.dataset.b;
@@ -7025,7 +7095,7 @@ $('#bulk').addEventListener('click',async e=>{const b=e.target.closest('[data-b]
     toast(`Eliminati ${n} oggetti`,7000,{label:'ANNULLA',fn:async()=>{for(const d of L){unmarkDeleted(d.id);d.modificato=Date.now();stamp(d);idx(d);await DB.put(d);devices.push(d)}render();dirty();toast('Ripristinati')}});return}
   if(a==='luogo'){const ls=[...new Set([...LUOGHI0,...devices.map(d=>d.luogo).filter(Boolean)])];
     openPage(`Luogo di ${n} oggetti`,`<div class="chips">${ls.map(l=>`<button class="chip" data-l="${esc(l)}">📍 ${esc(l)}</button>`).join('')}</div><label class="f">…oppure un altro luogo</label><div class="row"><input class="in" id="bl" autocomplete="off"><button class="btn" id="blok">Sposta</button></div>`,{mount(el){
-      const go=async l=>{let k=0;for(const d of L)if(setLuogo(d,l)){await saveDev(d);k++}bulkDone(`${k} oggetti spostati a ${l||'nessun luogo'}`)};
+      const go=async l=>{let k=0,n=0;for(const d of L){const da=d.luogo;if(setLuogo(d,l)){await saveDev(d);k++;n+=await accFollow(d,da)}}bulkDone(`${k} oggetti spostati a ${l||'nessun luogo'}${accMsg(n).replace(' con lui','')}`)};
       el.addEventListener('click',e=>{const c=e.target.closest('[data-l]');if(c)go(c.dataset.l)});$('#blok',el).onclick=()=>go($('#bl',el).value)}});return}
   if(a==='stato')return openPage(`Stato di ${n} oggetti`,`<div class="chips">${STATI.map(x=>`<button class="chip" data-st="${esc(x)}">${esc(x)}</button>`).join('')}</div>`,{mount(el){el.addEventListener('click',async e=>{const c=e.target.closest('[data-st]');if(!c)return;for(const d of L){d.stato=c.dataset.st;await saveDev(d)}bulkDone(`Stato «${c.dataset.st}» per ${n} oggetti`)})}});
   if(a==='rac'){const all=listOpts('raccolte'),has=[...new Set(L.flatMap(racOf))];
@@ -7076,9 +7146,9 @@ function runInventory(inv){
       $('#ivl',el).innerHTML=items.filter(d=>!only||!inv.st[d.id]).map(d=>`<div class="inv ${inv.st[d.id]||''}" data-ivd="${d.id}"><div class="th">${thOf(d)?`<img src="${thOf(d)}" alt="">`:icon(d)}</div><div class="ii"><b>${esc(d.nome)}</b><small>${esc([d.tipologia,inv.st[d.id]==='mv'?'→ '+d.luogo:'',d.verificato?'verificato il '+fmtD(d.verificato):'mai verificato'].filter(Boolean).join(' · '))}</small></div><button data-iv="ok" aria-label="C'è">✓</button><button data-iv="no" aria-label="Non trovato">✗</button><button data-iv="mv" aria-label="È altrove">↪︎</button></div>`).join('')||'<p class="note">Tutto controllato ✓</p>'};
     draw();$('#ivt',el).onchange=draw;
     el.addEventListener('click',async e=>{const b=e.target.closest('[data-iv]');if(!b)return;const d=devices.find(x=>x.id===b.closest('[data-ivd]').dataset.ivd),a=b.dataset.iv;
-      if(a==='ok'){inv.st[d.id]='ok';d.verificato=today();await saveDev(d)}
+      if(a==='ok'){inv.st[d.id]='ok';d.verificato=today();if(foundTag(d))toast(`«${d.nome}» ritrovato: tolta #Da cercare`);await saveDev(d)}
       if(a==='no')inv.st[d.id]=inv.st[d.id]==='no'?undefined:'no';
-      if(a==='mv'){const ls=[...new Set([...LUOGHI0,...devices.map(x=>x.luogo).filter(Boolean)])].filter(l=>l!==inv.luogo);const l=await chooseLuogo(ls);if(l==null)return;setLuogo(d,l);d.verificato=today();inv.st[d.id]='mv';await saveDev(d)}
+      if(a==='mv'){const ls=[...new Set([...LUOGHI0,...devices.map(x=>x.luogo).filter(Boolean)])].filter(l=>l!==inv.luogo);const l=await chooseLuogo(ls);if(l==null)return;const da=d.luogo;setLuogo(d,l);d.verificato=today();foundTag(d);inv.st[d.id]='mv';await saveDev(d);const n=await accFollow(d,da);if(n)toast(accMsg(n).slice(3))}
       Object.keys(inv.st).forEach(k=>inv.st[k]===undefined&&delete inv.st[k]);LS.set('rd_inv',inv);render();draw()});
     $('#ivend',el).onclick=()=>{const miss=items.filter(d=>inv.st[d.id]==='no'),todo=items.filter(d=>!inv.st[d.id]);
       openPage('Riepilogo inventario',`<div class="kv"><div>Presenti</div><div>${items.filter(d=>inv.st[d.id]==='ok').length}</div><div>Spostati altrove</div><div>${items.filter(d=>inv.st[d.id]==='mv').length}</div><div>Non trovati</div><div>${miss.length}</div><div>Non controllati</div><div>${todo.length}</div></div>
@@ -7136,7 +7206,7 @@ function openPeek(id,src){
     const a=b.dataset.pk;if(a==='open')return morph();await close();
     if(a==='sel')startSel(d.id);
     if(a==='on'||a==='ch'){manLog(d,null,a==='on'?'on':'charge');await saveDev(d);render();buzz('ok');toast(`${a==='on'?'⚡ Acceso':'🔋 Caricato'} oggi: «${d.nome}»`)}
-    if(a==='mv'){const ls=[...new Set([...LUOGHI0,...devices.map(x=>x.luogo).filter(Boolean)])].filter(l=>l!==d.luogo);const l=await chooseLuogo(ls);if(l!=null&&setLuogo(d,l)){await saveDev(d);render();buzz('ok');toast(`📍 «${d.nome}» → ${l}`)}}
+    if(a==='mv'){const ls=[...new Set([...LUOGHI0,...devices.map(x=>x.luogo).filter(Boolean)])].filter(l=>l!==d.luogo);const l=await chooseLuogo(ls),da=d.luogo;if(l!=null&&setLuogo(d,l)){foundTag(d);await saveDev(d);const n=await accFollow(d,da);render();buzz('ok');toast(`📍 «${d.nome}» → ${l}${accMsg(n)}`)}}
     if(a==='int')openIntervento(d);
     if(a==='edit')openForm(d);
     if(a==='mu')vt('vt-pl',()=>openPlinth([d],0,false));
