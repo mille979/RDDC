@@ -1938,6 +1938,50 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
     await U.close();
   });
 
+  await test('2.37: Statistiche e curiosità: menu raggruppato, grafico a barre per oggetto, primati e curiosità (oltre 200 sulla collezione vera)', async () => {
+    const U = await phone('T237'); await U.waitForTimeout(1000);
+    const top = f => U.evaluate(f => new Function('t', 'return (' + f + ')(t)')(stack[stack.length - 1]), String(f));
+    await seed(U, JSON.parse(fs.readFileSync(path.join(ROOT, 'collezione.json'))).devices);
+    await U.evaluate(() => openMenu()); await U.waitForTimeout(300);
+    eq(await U.evaluate(() => ['insights', 'stats', 'wrap', 'gaps', 'duel', 'grow', 'guess'].map(k => !!document.querySelector(`.page [data-m="${k}"]`))), [true, false, false, false, false, false, false], 'nel menu una sola voce al posto di statistiche, Wrapped, linee, sfida, crescita e gioco');
+    await U.click('[data-m="insights"]'); await U.waitForTimeout(500);
+    eq(await top(t => t.querySelector('h2').textContent), 'Statistiche e curiosità', 'si apre la pagina');
+    eq(await top(t => [...t.querySelectorAll('.sec-t')].map(x => x.textContent)), ['Primati e curiosità', 'Grafici', 'Altre statistiche'], 'tre sezioni');
+    const n = await U.evaluate(() => funCards().length);
+    ok(n >= 200 && n <= 400, `schede di primati e curiosità sulla collezione: ${n}`);
+    ok(await U.evaluate(() => FUN_FACTS.length >= 150), 'curiosità scritte a mano');
+    eq(await top(t => [t.querySelectorAll('.fdeck .fcard').length, /\d+$/.exec(t.querySelector('[data-ins="all"]').textContent)[0]]), [14, String(n)], 'una manciata di schede a caso e il totale');
+    ok(await U.evaluate(() => { const C = funCards(); return new Set(C.map(c => c.k)).size >= 5 && C.filter(c => c.k === 'fact').every(c => c.d && !c.d.wish) && C.every(c => c.t && c.x && !/undefined|NaN|null/.test(c.t + c.x)); }), 'tipi diversi, curiosità legate a un tuo pezzo, nessun testo rotto');
+    const before = await top(t => t.querySelector('.fdeck').textContent);
+    await U.click('[data-ins="shuffle"]'); await U.waitForTimeout(200);
+    ok(await top(t => t.querySelector('.fdeck').textContent) !== before, 'Mescola cambia le schede');
+    // grafico della RAM: barre in ordine, la più lunga al 100%, lunghezze in proporzione
+    const ram = await top(t => [...t.querySelectorAll('.stb-r')].map(r => [r.dataset.go, parseFloat(r.style.getPropertyValue('--w'))]));
+    const vals = await U.evaluate(ids => ids.map(id => ST_MET[0][3](devices.find(d => d.id === id))), ram.map(r => r[0]));
+    ok(ram.length > 20 && ram[0][1] === 100, 'barre della RAM per ogni oggetto, la prima piena');
+    ok(vals.every((v, i) => !i || v <= vals[i - 1]), 'dalla più grande alla più piccola');
+    ok(ram.every(([, w], i) => Math.abs(w - Math.max(.6, vals[i] / vals[0] * 100)) < .01), 'lunghezza in proporzione alla RAM');
+    eq(await top(t => [t.querySelector('.stb-r .stb-v').textContent, t.querySelectorAll('.stk > div').length]), [await U.evaluate(v => fmRam(v), vals[0]), 3], 'valore in cima alla barra e i tre riquadri');
+    await U.click('[data-stm="kg"]'); await U.waitForTimeout(200);
+    ok(await top(t => t.querySelector('[data-stm="kg"]').classList.contains('on') && /kg|g$/.test(t.querySelector('.stb-r .stb-v').textContent)), 'si cambia misura: il peso');
+    eq(await U.evaluate(() => [stKg({ peso: '4.8 oz. (135 g)' }), Math.round(stKg({ peso: '1.74 ounces' }) * 1000), stKg({ peso: '1,27&nbsp;kg (2.8 lb)' }), Math.round(stKg({ peso: '0.98 lbs.' }) * 1000)]), [.135, 49, 1.27, 445], 'pesi in grammi, chili, once e libbre');
+    eq(await U.evaluate(() => [ST_MET[4][3]({ display: 'TFT a 65.144 colori, 2,1 pollici, 176 x 208 pixel' }), ST_MET[2][3]({ cpu: 'VIA C7-M ULV (1.0, 1.2 and 1.6&nbsp;GHz)' })]), [2.1, 1600], 'virgole e spazi speciali nei dati importati');
+    eq(await U.evaluate(() => LS.get('rd_stmet')), 'kg', 'la misura scelta resta');
+    await U.evaluate(() => stack[stack.length - 1].querySelector('.stb-r').dispatchEvent(new MouseEvent('click', { bubbles: true }))); await U.waitForTimeout(400);
+    ok(await top(t => t.classList.contains('det')), 'tocco su una barra: si apre la scheda');
+    await U.evaluate(() => history.back()); await U.waitForTimeout(400);
+    await U.click('[data-ins="all"]'); await U.waitForTimeout(400);
+    eq(await top(t => [t.querySelector('h2').textContent, t.querySelectorAll('#fal .fcard').length]), ['Primati e curiosità', n], 'tutte le curiosità in un elenco');
+    await U.click('[data-fk="rec"]'); await U.waitForTimeout(200);
+    ok(await top(t => { const c = [...t.querySelectorAll('#fal .fcard')]; return c.length > 10 && c.every(x => x.classList.contains('k-rec')); }), 'filtro per tipo: solo i primati');
+    await U.evaluate(() => stack[stack.length - 1].querySelector('#fal .fdev').click()); await U.waitForTimeout(400);
+    ok(await top(t => t.classList.contains('det')), 'dalla curiosità si apre il pezzo');
+    await U.evaluate(() => { history.back(); }); await U.waitForTimeout(300); await U.evaluate(() => { history.back(); }); await U.waitForTimeout(400);
+    await U.click('[data-ins="stats"]'); await U.waitForTimeout(400);
+    ok(await top(t => /Statistiche/.test(t.querySelector('h2').textContent) && t.querySelector('h2').textContent !== 'Statistiche e curiosità'), 'da qui si aprono le altre statistiche');
+    await U.context().close();
+  });
+
   await test('2.7: vetro liquido simulato su iPhone (anche con Chrome)', async () => {
     const U = await phone('U5', { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/140.0 Mobile/15E148 Safari/604.1' });
     eq(await U.evaluate(() => [LG.supported(), document.documentElement.classList.contains('lg'), document.documentElement.classList.contains('lgs')]), [false, false, true], 'simulato al posto della rifrazione');
