@@ -31,9 +31,9 @@
   --glass:rgba(54,41,26,.5);--glass-hi:rgba(42,32,19,.74);--spec:rgba(255,240,220,.13);--spec2:rgba(255,240,220,.34);--lens:rgba(255,240,215,.15);
   --rim:inset 0 1px 0 rgba(255,240,215,.17),inset 0 0 0 1px rgba(255,240,215,.07);--drop:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.42);
   --wall:radial-gradient(60% 45% at 12% 6%,rgba(255,165,50,.20),transparent 70%),radial-gradient(55% 40% at 96% 26%,rgba(200,85,45,.16),transparent 70%),radial-gradient(60% 45% at 78% 92%,rgba(80,170,145,.13),transparent 70%),radial-gradient(50% 40% at 4% 75%,rgba(255,190,100,.10),transparent 70%),linear-gradient(180deg,#15100a,#0b0805)}
-:root{color-scheme:light;--c1:#c27a0e;--c2:#2f6fb0}
-:root[data-theme=dark]{--c1:#c98420;--c2:#4f8bd0}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--c1:#c98420;--c2:#4f8bd0}}
+:root{color-scheme:light;--c1:#c27a0e;--c2:#2f6fb0;--bar:#b8720b}
+:root[data-theme=dark]{--c1:#c98420;--c2:#4f8bd0;--bar:#c98420}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--c1:#c98420;--c2:#4f8bd0;--bar:#c98420}}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -178,6 +178,31 @@ textarea.in{min-height:70px;resize:vertical}
 .bar.b2 div{background:var(--acc2)}.bar.b3 div{background:color-mix(in srgb,var(--acc2) 55%,var(--acc))}.bar.b4 div{background:var(--dng)}
 .bar span:first-child{width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .note{background:var(--chip);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--mute);margin:10px 0}
+/* 2.37 statistiche e curiosità */
+.fdeck{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;margin:0 -2px;scrollbar-width:none;overscroll-behavior-x:contain}.fdeck::-webkit-scrollbar{display:none}
+.fdeck .fcard{flex:0 0 min(78%,300px);scroll-snap-align:start;margin:0}
+.fcard{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 15px 13px;margin:10px 0;box-shadow:var(--shadow);min-height:190px}
+.fcard .fk{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.fcard .fic{position:absolute;top:10px;right:13px;font-size:28px;line-height:1}
+.fcard b{font-size:17px;line-height:1.25;padding-right:34px}
+.fcard p{margin:0;font-size:14.5px;line-height:1.45;flex:1}
+.fdev{display:flex;align-items:center;gap:8px;align-self:flex-start;max-width:100%;background:var(--chip);border:0;border-radius:999px;padding:4px 12px 4px 4px;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.fdev img,.fdev>span:first-child{width:26px;height:26px;border-radius:50%;object-fit:cover;display:grid;place-items:center;flex:none;background:var(--field);font-size:15px}
+.fdev span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#fal .fcard{min-height:0}
+.stk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px}
+.stk div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 10px;min-width:0}
+.stk b{display:block;font-size:19px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.stk small{display:block;color:var(--mute);font-size:12px;line-height:1.25}
+.stb{display:flex;flex-direction:column;gap:2px}
+.stb-r{display:grid;grid-template-columns:30px minmax(0,1fr) auto;grid-template-rows:auto 10px;column-gap:9px;row-gap:3px;align-items:center;width:100%;background:none;border:0;border-radius:10px;padding:5px 4px;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.stb-r:hover{background:var(--chip)}.stb-r:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.stb-t{grid-row:1/3;width:30px;height:30px;border-radius:8px;overflow:hidden;display:grid;place-items:center;background:var(--chip);font-size:16px}.stb-t img{width:100%;height:100%;object-fit:cover}
+.stb-n{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stb-v{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stb-r i{grid-column:2/4;height:10px;width:var(--w);background:var(--bar);border-radius:0 4px 4px 0;animation:bar-grow .7s cubic-bezier(.2,.8,.2,1) both}
+.sttip{position:fixed;z-index:60;pointer-events:none;background:var(--glass-hi,var(--card));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:12px;padding:7px 10px;max-width:260px;color:var(--ink)}
+.sttip b{display:block;font-size:15px;font-variant-numeric:tabular-nums}.sttip small{display:block;color:var(--mute);font-size:12px}
+@media (prefers-reduced-motion:reduce){.stb-r i{animation:none}}
 .note b{color:var(--ink)}
 #toast button{border:0;background:none;color:var(--acc);font-weight:750;margin-left:12px;padding:2px 4px}
 #toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#241a0c;color:#fff3df;padding:10px 16px;border-radius:20px;z-index:99;font-size:14px;max-width:88vw;display:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}
@@ -1208,8 +1233,9 @@ html.lgs #toast{-webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* versione dell'app: a ogni modifica sale (1.1, 1.2…; 2.0 per i cambi grandi). Deve coincidere con V in sw.js */
-const APP_VER='2.36';
+const APP_VER='2.37';
 const NOVITA=[
+ ['2.37','2026-12-10',['📊 Statistiche e curiosità (Menu, o Ctrl + K): una sola voce raccoglie tutto quello che è numeri e giochi. Numeri e valore, Wrapped, La collezione che cresce, Linee e cosa manca, Linea del tempo, Sfida, Indovina l\'anno e le statistiche del laboratorio ora stanno qui','🏆 Primati e curiosità: più di 300 schede sui tuoi pezzi, che si scorrono a caso (🎲 Mescola) o tutte insieme, filtrate per tipo. Il più vecchio e il più leggero, il processore più veloce, la spesa più grande e lo sconto più forte; curiosità sui modelli che hai (dall\'iMac G3 al Nokia N8, dalla PSP all\'iPhone Xs); cosa succedeva nel mondo l\'anno in cui uscivano; compleanni tondi; confronti tra i pezzi e con l\'Apollo 11, il Game Boy e i floppy. Tocca il pezzo per aprirne la scheda','📶 Grafici a barre per oggetto: RAM, memoria, processore, peso, schermo, età e valore, dal più grande al più piccolo, con il totale (esemplari compresi) e la media. Sul computer passando sopra una barra vedi il dato originale della scheda; toccandola apri il pezzo']],
  ['2.36','2026-12-10',['🔗 Le azioni ora si parlano: il collaudo aggiorna da solo lo stato (anche se qualche voce non è provata: niente guasti e «Si accende» ok → «Funzionante»; un guasto → «Da riparare», anche se non apri il progetto) e la batteria (✗ → morta, assente o «tampona ma non regge» secondo cosa scrivi; la capacità in % → buona o regge). Una batteria morta esce dal giro di ricarica. Un avviso elenca cosa è cambiato, con ANNULLA','🔋 Batteria nuova (e carica) quando concludi un progetto che l\'ha cambiata, registri l\'intervento «Batteria» (anche dettato) o monti una batteria dal magazzino; un oggetto «Da riparare» diventa «Da testare» dopo una riparazione, un progetto concluso o un pezzo sostituito, così il collaudo finale lo porta a «Funzionante»','📱 Nel collaudo dei telefoni c\'è la voce «Blocco attivazione assente»: ✗ segna «Blocco iCloud», e lo stato «Blocco iCloud» resta finché questa voce non è ✓. Il «Si accende» ✗ del collaudo finisce anche nello storico della manutenzione','🔌 Giro di manutenzione: fuori anche gli oggetti «Non funzionante», «Per ricambi», in prestito o in esposizione (la scheda dice perché)','📍 Spostando un oggetto (scheda, tabella, più oggetti insieme, inventario) i suoi accessori «Va con» che stavano nello stesso posto si spostano con lui; ritrovato nell\'inventario perde #Da cercare; «✅ Preso!» dalla wishlist porta nella scheda le etichette dell\'annuncio (da testare/funzionante, batteria da cambiare, scatola, graffi) e senza indicazioni lo segna «Da testare»']],
  ['2.35','2026-12-09',['🖼️ Tenendo premuto il tasto del Mercatino (il cerchio sopra il «+») l\'icona diventa un\'immagine: quando lasci scegli lo screenshot di un annuncio e parte subito «Conviene?». Al computer va bene anche il clic destro; il tocco breve apre la fotocamera come prima']],
  ['2.34','2026-12-09',['📚 Archivio interno dei telefoni: 3.107 modelli fino al 2016 di Nokia, Samsung, Motorola, LG, BlackBerry e Palm (più Sony Ericsson, HTC e Siemens), con anno, sigla, processore, memoria, display, sistema, reti, batteria, dimensioni, peso e le altre specifiche presi dalle schede di Wikipedia e tradotti','🔎 In «Cerca online con il codice» e in «Dati online» basta il nome o la sigla (Nokia 6630, N97 mini, GT-I9300, SGH-D900, KP500): compare subito l\'elenco dei modelli, l\'anteprima mostra la fonte e «Usa questi dati» compila il modulo; se il modello manca, un tocco cerca su Wikipedia','📴 L\'archivio si scarica la prima volta che serve e poi funziona anche senza rete']],
@@ -3501,7 +3527,7 @@ const KEYS=[['Ctrl + K · /','Barra dei comandi: azioni e oggetti'],['J · K','O
 function openKeys(){const m=document.createElement('div');m.className='modal keys';m.innerHTML=`<div><p><b>⌨︎ Scorciatoie da tastiera</b></p><div class="kl">${KEYS.map(([k,t])=>`<div><span>${k.split(' · ').map(x=>x.split(' + ').map(y=>`<kbd>${esc(y)}</kbd>`).join(' + ')).join(' <i>o</i> ')}</span><small>${esc(t)}</small></div>`).join('')}</div><div class="row" style="justify-content:flex-end"><button class="btn" data-n>Chiudi</button></div></div>`;
   m.onclick=e=>{if(e.target===m||e.target.matches('[data-n]'))m.remove()};document.body.append(m);lgScan(m)}
 const setLay=k=>{if(k==='table'&&!desk()){toast('La tabella è per gli schermi grandi',2000);return}goBase(()=>{S.layout=k;render();toast('Vista: '+LAYOUTS[k][1],1200)})};
-const PAL=()=>[['➕','Aggiungi un oggetto','nuovo',()=>openAdd()],['🏛️','Museo','scaffali sale',()=>openMuseum()],['⏳','Linea del tempo del museo','macchina del tempo anni',()=>openTimeMachine()],['📊','Statistiche','numeri valore grafici',()=>openStats()],
+const PAL=()=>[['➕','Aggiungi un oggetto','nuovo',()=>openAdd()],['🏛️','Museo','scaffali sale',()=>openMuseum()],['⏳','Linea del tempo del museo','macchina del tempo anni',()=>openTimeMachine()],['📊','Statistiche e curiosità','numeri grafici primati curiosità ram',()=>openInsights()],['💶','Numeri e valore','statistiche speso valore',()=>openStats()],
   ['🛠️','Laboratorio','progetti collaudi lista della spesa',()=>openLab('prog')],['⚡','Giro di manutenzione','accendere ricaricare batterie',()=>openMaintenance()],['🔍','Mercatino','fotocamera riconosci',()=>openMarket()],['🌳','Linee e cosa manca','albero famiglia',()=>openLines()],
   ['🎁','RDDC Wrapped','anno riassunto',()=>openWrapped()],['📈','La collezione che cresce','crescita replay',()=>openGrowth()],['🥊','Sfida','duello confronto',()=>openDuel()],['🎲','Indovina l\'anno','gioco',()=>openGuess()],
   ['🧭','Conviene? Guida all\'acquisto','annuncio prezzo mercatino screenshot schermo comprare',()=>openBuy()],['🏷️','Caccia del weekend','annunci cerca',()=>openHunt()],['🎙️','Detta un intervento','dettatura voce',()=>openDictate()],['📦','Inventario per luogo','controlla luoghi',()=>openInventory()],['☁️','Sincronizza ora','github aggiorna',()=>ghOn()?ghSync(true):syncDB(true)],
@@ -6447,6 +6473,370 @@ function statsPage(devices,wl){
     el.addEventListener('click',e=>{const vb=e.target.closest('[data-vr]');if(vb){LS.set('rd_vrange',+vb.dataset.vr);el.querySelectorAll('[data-vr]').forEach(b=>b.classList.toggle('on',b===vb));draw();return}if(e.target.closest('[data-labst]'))return openLab('stat');const g=e.target.closest('[data-go]');if(g)openDetail(g.dataset.go)})}});
 }
 
+/* ============ 2.37: Statistiche e curiosità ============ */
+/* misure dei pezzi (dalle schede: RAM in MB, memoria in GB, processore in MHz, peso in kg, schermo in pollici…) */
+const stKg=d=>{const s=String(d.peso||'').replace(/&nbsp;/g,' ');return duNum(s,/(\d+(?:[.,]\d+)?)\s*kg/i)??duNum(s,/(\d+(?:[.,]\d+)?)\s*(?:g|gr|grammi)\b/i,1/1000)??duNum(s,/(\d+(?:[.,]\d+)?)\s*(?:lb|lbs|pounds?)\b/i,.4536)??duNum(s,/(\d+(?:[.,]\d+)?)\s*(?:oz|ounces?)\b/i,.02835)};
+const stPx=d=>{const m=String(d.display||'').match(/(\d{3,4})\s*[x×]\s*(\d{3,4})/);return m?+m[1]*+m[2]/1e6:null};
+const stUsd=d=>{const s=String(d.prezzo||'');const m=s.replace(/\./g,'').match(/(\d{2,5})(?:[,.]\d+)?/);return m&&/\$|usd|eur|€/i.test(s)?+m[1]:null};
+const stHrs=d=>duNum(d.batteria,/(\d+(?:\.\d+)?)\s*(?:hours?|ore)\b/i);
+const stQty=d=>hasUnits(d)?d.istanze.length:Math.max(1,parseInt(d.quantita,10)||1);
+const stCl=d=>Object.assign({},d,...['cpu','ram','storage','display','tv_pollici'].map(k=>({[k]:String(d[k]||'').replace(/&nbsp;/g,' ').replace(/\{\{[^|}]*\|?/g,' ').replace(/(\d),(\d)/g,'$1.$2')})));
+const stDuel=n=>{const f=DUEL_CAT.find(c=>c[1]===n)[2];return d=>f(stCl(d))};
+const nfIt=(v,dec=1)=>(+v).toLocaleString('it',{maximumFractionDigits:dec});
+const pctIt=n=>(/^(1|8|11|8\d)$/.test(String(n))?'l\u2019':'il ')+n+'%';
+const fmRam=v=>v>=1024?`${nfIt(v/1024)} GB`:v>=1?`${Math.round(v)} MB`:`${Math.round(v*1024)} KB`;
+const fmSto=v=>v>=1000?`${nfIt(v/1000)} TB`:v>=1?`${Math.round(v)} GB`:`${Math.round(v*1000)} MB`;
+const fmCpu=v=>v>=1000?`${nfIt(v/1000,2)} GHz`:`${nfIt(v)} MHz`;
+const fmKg=v=>v<1?`${Math.round(v*1000)} g`:`${nfIt(v,2)} kg`;
+/* [chiave, icona, nome, valore, formato, dato originale] */
+const ST_MET=[
+  ['ram','🧠','RAM',d=>stDuel('RAM')(d),fmRam,d=>d.ram],
+  ['sto','💾','Memoria',d=>stDuel('Archiviazione')(d),fmSto,d=>d.storage],
+  ['cpu','⚡','Processore',d=>stDuel('Processore')(d),fmCpu,d=>d.cpu],
+  ['kg','🪶','Peso',stKg,fmKg,d=>d.peso],
+  ['scr','🖥️','Schermo',d=>stDuel('Schermo')(d),v=>`${nfIt(v)}″`,d=>d.display||d.tv_pollici],
+  ['age','📅','Età',d=>{const y=parseInt(d.anno);return y>1900?new Date().getFullYear()-y:null},v=>`${v} ${v===1?'anno':'anni'}`,d=>d.anno?'uscito nel '+d.anno:''],
+  ['val','💶','Valore',d=>wrNum(d.valore)||null,v=>wrEur(v),d=>d.valore?'stima '+wrEur(wrNum(d.valore)):'']];
+const stMain=()=>devices.filter(d=>!d.wish&&!['acc','part'].includes(kindOf(d.tipologia)));
+const stVals=(k,list=stMain())=>{const m=ST_MET.find(x=>x[0]===k);return list.map(d=>({d,v:m[3](d)})).filter(o=>o.v!=null&&isFinite(o.v)&&o.v>0)};
+function stChartHTML(k){const m=ST_MET.find(x=>x[0]===k),L=stMain(),a=stVals(k,L).sort((x,y)=>y.v-x.v);if(!a.length)return '<p class="note">Nessun dato.</p>';
+  const mx=a[0].v,tot=a.reduce((s,o)=>s+o.v*stQty(o.d),0),avg=a.reduce((s,o)=>s+o.v,0)/a.length,sumOk=['ram','sto','kg','val'].includes(k);
+  const tiles=[sumOk?[m[4](tot),'in tutto, con gli esemplari']:[m[4](a[0].v),'il massimo'],[m[4](avg),'in media'],[a.length,a.length===1?'oggetto con il dato':'oggetti con il dato']];
+  return `<div class="stk">${tiles.map(([v,l])=>`<div><b>${esc(String(v))}</b><small>${esc(l)}</small></div>`).join('')}</div>
+    <div class="stb" role="list" aria-label="${esc(m[2])} di ogni oggetto, dal più grande">${a.map(({d,v})=>{const t=thOf(d);return `<button class="stb-r" role="listitem" data-go="${d.id}" data-tv="${esc(m[4](v))}" data-tr="${esc(String(m[5](d)||'').replace(/\{\{[^}]*\}\}|&nbsp;/g,' ').slice(0,90))}" style="--w:${Math.max(.6,v/mx*100)}%"><span class="stb-t">${t?`<img src="${t}" alt="">`:icon(d)}</span><span class="stb-n">${esc(d.nome)}</span><span class="stb-v">${esc(m[4](v))}</span><i></i></button>`}).join('')}</div>
+    ${L.length>a.length?`<p class="note" style="margin-top:6px">${L.length-a.length} senza il dato nella scheda</p>`:''}`}
+
+/* ---- primati e curiosità ---- */
+const FUN_K={rec:'Primato',fact:'Curiosità',cmp:'Confronto',num:'In numeri',year:'Quell\u2019anno',anni:'Anniversario'};
+/* curiosità scritte a mano: r sul nome (con la marca), c sul processore, o sul sistema, k sulla tipologia, y sull'anno */
+const FUN_FACTS=[
+ // --- iMac G3, mouse e tastiera USB ---
+ {r:/iMac G3|iMac.*(Bondi|Fruit|Blueberry|Tangerine|Strawberry|Grape|Lime|\bDV\b)/i,ic:'🍬',t:`La «i» di iMac`,x:`Presentando l'iMac nel 1998, Steve Jobs spiegò che la «i» stava per internet, ma anche per individuale, istruire, informare e ispirare.`},
+ {r:/iMac G3|iMac.*(Bondi|Fruit)/i,ic:'💾',t:`Addio floppy`,x:`L'iMac G3 fu il primo Mac senza lettore di floppy: Apple puntò tutto su CD e USB, allora quasi sconosciuta. Molti produttori iniziarono a fare periferiche USB proprio per lui.`},
+ {r:/iMac G3|iMac.*(Bondi|Fruit)/i,ic:'🌊',t:`Il blu di una spiaggia`,x:`Il primo iMac era «Bondi Blue», come il mare di Bondi Beach, a Sydney.`},
+ {r:/iMac G3|iMac.*(Fruit|Blueberry|Tangerine|Strawberry|Grape|Lime)/i,ic:'🍇',t:`Cinque gusti`,x:`Nel gennaio 1999 arrivarono gli iMac «alla frutta»: Blueberry, Strawberry, Tangerine, Grape e Lime.`},
+ {r:/iMac G3|iMac.*(Bondi|Fruit)/i,ic:'👜',t:`Con la maniglia`,x:`L'iMac G3 ha una maniglia sul retro: Apple voleva un computer da spostare e da toccare, non da nascondere sotto la scrivania.`},
+ {r:/iMac G3|iMac.*(Bondi|Fruit)/i,ic:'✏️',t:`La firma di Ive`,x:`Il design dell'iMac G3 è del gruppo di Jonathan Ive: il primo grande successo della coppia Jobs–Ive, che poi firmò iPod, iPhone e iPad.`},
+ {r:/iMac G3|iMac.*(Bondi|Fruit)/i,ic:'🫧',t:`Tutto trasparente`,x:`Dopo l'iMac G3 la plastica colorata e traslucida diventò una moda: a fine anni '90 comparvero telefoni, ferri da stiro e mille altri oggetti «alla iMac».`},
+ {r:/USB Mouse/i,ic:'🏒',t:`Il disco da hockey`,x:`Il mouse rotondo dell'iMac era soprannominato «hockey puck»: essendo un cerchio, non si capiva da che parte tenerlo. Nelle versioni successive Apple aggiunse una piccola tacca sul tasto.`},
+ {r:/USB Mouse|USB Keyboard/i,ic:'🎨',t:`Abbinati all'iMac`,x:`Mouse e tastiera USB del 1998 avevano gli stessi colori traslucidi dell'iMac a cui erano abbinati.`},
+ {r:/USB Keyboard/i,ic:'⌨️',t:`Due porte in più`,x:`La tastiera USB dell'iMac ha due porte USB sui lati: il mouse si collega alla tastiera, non al computer.`},
+ {r:/Pro Mouse/i,ic:'🖱️',t:`Tutto è un tasto`,x:`L'Apple Pro Mouse del 2000 non ha un tasto visibile: si preme tutto il guscio. Ed era ottico: niente più pallina da pulire.`},
+ // --- Power Mac G4, iBook, PowerBook ---
+ {r:/Power ?Mac(intosh)? G4/i,ic:'🛡️',t:`Un «supercomputer» da scrivania`,x:`Il Power Mac G4 superava il miliardo di operazioni in virgola mobile al secondo: per le regole americane dell'epoca era un supercomputer, con limiti all'esportazione come per le armi. Apple ci fece uno spot con i carri armati.`},
+ {r:/Power ?Mac(intosh)? G4/i,ic:'🚪',t:`Lo sportello`,x:`Il case del Power Mac G4 si apre tirando una maniglia: il fianco scende come uno sportello e la scheda madre è lì, a portata di mano.`},
+ {r:/Power ?Mac(intosh)? G4/i,ic:'🏎️',t:`Velocity Engine`,x:`Il G4 aveva AltiVec, che Apple chiamava «Velocity Engine»: fa la stessa operazione su più dati insieme, ideale per foto, video e audio.`},
+ {r:/Power ?Mac(intosh)? G4.*AGP/i,ic:'🪚',t:`Dente di sega`,x:`Il nome in codice del Power Mac G4 AGP era «Sawtooth», dente di sega.`},
+ {r:/iBook G3|iBook.*Clamshell/i,ic:'🚽',t:`Il «sedile del water»`,x:`Per la sua forma l'iBook G3 si guadagnò il soprannome di «toilet seat». In compenso la maniglia integrata era comodissima.`},
+ {r:/iBook G3|iBook.*Clamshell/i,ic:'📶',t:`Senza fili, nel 1999`,x:`L'iBook fu il primo portatile popolare pensato per il Wi-Fi (AirPort). Alla presentazione Phil Schiller lo dimostrò saltando giù da una piattaforma con l'iBook in mano, mentre il collegamento restava attivo.`},
+ {r:/iBook G3|iBook.*Clamshell/i,ic:'🍊',t:`Mandarino e mirtillo`,x:`I primi iBook erano Blueberry e Tangerine; poi arrivarono Graphite, Indigo e Key Lime.`},
+ {r:/iBook G4/i,ic:'🔚',t:`L'ultimo iBook`,x:`L'iBook G4 fu l'ultimo iBook: nel 2006 Apple lo sostituì con il MacBook, già con processore Intel.`},
+ {r:/iBook G4.*2005/i,ic:'✌️',t:`Due dita`,x:`L'iBook G4 di metà 2005 portò lo scorrimento con due dita sul trackpad e un sensore che, se il portatile cade, mette al sicuro le testine del disco.`},
+ {r:/PowerBook G4.*\b(Ti|Titanium)\b|TiBook/i,ic:'🪙',t:`Titanio`,x:`Il PowerBook G4 del 2001 ha la scocca in titanio ed è spesso appena un pollice, circa 2,5 cm: per l'epoca sottilissimo. Lo chiamavano «TiBook».`},
+ {r:/PowerBook G4.*\b(Ti|Titanium)\b|TiBook/i,ic:'🖼️',t:`Schermo largo`,x:`Con lo schermo da 15,2 pollici in formato allungato, il TiBook anticipò di qualche anno la moda dei portatili widescreen.`},
+ {r:/PowerBook G4.*\b(Ti|Titanium)\b|TiBook/i,ic:'🎨',t:`Vernice delicata`,x:`Il punto debole del TiBook era la vernice: sui bordi tende a scrostarsi. Trovarne uno senza segni è raro.`},
+ {r:/PowerBook G4.*\b(Ti|Titanium)\b|TiBook/i,ic:'🎵',t:`Nato insieme a iTunes`,x:`Il PowerBook G4 fu presentato al Macworld di San Francisco del gennaio 2001, lo stesso in cui Apple mostrò iTunes.`},
+ {r:/PowerBook.*(Adapter|alimentatore)|yo-?yo/i,ic:'🪀',t:`Lo yo-yo`,x:`L'alimentatore dei PowerBook G4 e degli iBook era detto «yo-yo»: il cavo si avvolge attorno al corpo, tra due alette.`},
+ // --- MacBook e MacBook Pro ---
+ {r:/\bMacBook\b(?! ?(Pro|Air))/i,ic:'⌨️',t:`Tastiera a isola`,x:`Il MacBook del 2006 fu il primo Mac con la tastiera «a isola», con i tasti separati: oggi la usano quasi tutti i portatili.`},
+ {r:/\bMacBook\b(?! ?Air)(?!.*\b(201[6-9]|202\d)\b)/i,ic:'🧲',t:`MagSafe`,x:`Il connettore magnetico MagSafe (2006) si stacca se qualcuno inciampa nel cavo: il portatile resta sul tavolo invece di volare a terra.`},
+ {r:/\bMacBook\b(?! ?(Pro|Air)).*Black/i,ic:'🖤',t:`La «tassa del nero»`,x:`Il MacBook nero costava più del bianco con lo stesso processore: in cambio, oltre al colore, c'era solo un disco un po' più grande.`},
+ {r:/\bMacBook\b(?! ?(Pro|Air)).*White/i,ic:'🤍',t:`Bianco ma delicato`,x:`Il punto debole dei MacBook bianchi: il poggiapolsi in policarbonato tende a creparsi vicino ai bordi e a ingiallire con gli anni.`},
+ {r:/\bMacBook\b(?! ?(Pro|Air)).*\b(06|07|2006|2007)\b|\bMacBook\b(?! ?(Pro|Air)).*(White|Black)/i,ic:'📺',t:`Con il telecomando`,x:`Il MacBook aveva il ricevitore a infrarossi per l'Apple Remote: con Front Row diventava un piccolo centro multimediale.`},
+ {r:/MacBook Pro.*\b(08|2008)\b/i,ic:'🤏',t:`Gesti con le dita`,x:`Nel 2008 i MacBook Pro ricevettero i gesti con più dita sul trackpad, come pizzicare per lo zoom e ruotare, appena visti sul primo MacBook Air.`},
+ {r:/MacBook Pro.*\b17"/i,ic:'📏',t:`Il gigante`,x:`Il 17 pollici era il MacBook Pro più grande: Apple lo tolse dal listino nel 2012 e per anni non fece più portatili così grandi.`},
+ {r:/MacBook Pro.*\b(2016|2017|2018|2019)\b/i,ic:'🦋',t:`Tastiera a farfalla`,x:`I MacBook Pro dal 2016 al 2019 hanno la tastiera «a farfalla», sottilissima ma delicata: Apple aprì un programma di riparazione gratuito e poi tornò al meccanismo a forbice.`},
+ {r:/MacBook Pro.*\b(2016|2017|2018|2019)\b/i,ic:'🔌',t:`L'era degli adattatori`,x:`Dal 2016 i MacBook Pro hanno solo porte Thunderbolt 3 (USB-C): addio MagSafe, HDMI e lettore di schede. Le «dongle» diventarono un tormentone, finché nel 2021 Apple le rimise.`},
+ // --- iMac in alluminio ---
+ {r:/iMac.*\b(2007|2008)\b/i,ic:'🪟',t:`Alluminio e vetro`,x:`Gli iMac in alluminio e vetro arrivarono nel 2007, insieme alla tastiera sottile in alluminio che Apple usa ancora oggi, quasi uguale.`},
+ {r:/iMac.*\b2009\b/i,ic:'🖱️',t:`Il primo Magic Mouse`,x:`L'iMac di fine 2009 fu il primo venduto con il Magic Mouse e il primo iMac con lo schermo in formato 16:9.`},
+ {r:/iMac.*\b2011\b/i,ic:'⚡',t:`Thunderbolt`,x:`L'iMac del 2011 portò Thunderbolt; il 27 pollici può perfino fare da monitor a un altro computer (modalità Target Display).`},
+ {r:/iMac.*\b2011\b/i,ic:'💿',t:`L'ultimo con il DVD`,x:`Il 2011 fu l'ultimo iMac con il lettore DVD: il modello sottilissimo del 2012 lo eliminò.`},
+ {r:/\biMac\b/i,ic:'🖥️',t:`Il nome più antico`,x:`Tra i nomi dei Mac di oggi, «iMac» è il più antico: esiste dal 1998.`},
+ // --- accessori Apple ---
+ {r:/Magic Mouse/i,ic:'👆',t:`Un mouse touch`,x:`Il Magic Mouse del 2009 fu il primo mouse con la superficie multi-touch: niente rotella, si scorre con il dito.`},
+ {r:/Magic Mouse/i,ic:'🔋',t:`Pile o presa`,x:`Il primo Magic Mouse va a pile stilo AA. Il Magic Mouse 2 del 2015 ha la batteria interna, ma la porta per ricaricarlo è sotto: mentre carica non si può usare.`},
+ {r:/Wireless Keyboard/i,ic:'⌨️',t:`Alluminio e Bluetooth`,x:`La Apple Wireless Keyboard in alluminio è spessa pochi millimetri e va a pile stilo: nel 2015 fu sostituita dalla Magic Keyboard ricaricabile.`},
+ {r:/EarPods/i,ic:'👂',t:`Disegnate sulle orecchie`,x:`Per progettare le EarPods (2012) Apple disse di aver studiato la forma delle orecchie di centinaia di persone.`},
+ {r:/\bPencil\b/i,ic:'✏️',t:`Ricarica nel posto più strano`,x:`La prima Apple Pencil si ricarica infilandola nella porta Lightning dell'iPad: il risultato è una matita che spunta dal tablet.`},
+ {r:/Watch Series 5/i,ic:'⌚',t:`Sempre acceso`,x:`Apple Watch Series 5 fu il primo con lo schermo sempre acceso e con la bussola.`},
+ {r:/Apple Watch|Watch Series/i,ic:'⌚',t:`La prima novità dopo Jobs`,x:`Apple Watch, presentato nel 2014, fu la prima nuova categoria di prodotti Apple dopo la morte di Steve Jobs.`},
+ // --- iPod ---
+ {r:/iPod/i,ic:'🎵',t:`Mille canzoni in tasca`,x:`Il primo iPod, nell'ottobre 2001, prometteva «1.000 canzoni in tasca» con un disco da 5 GB.`},
+ {r:/iPod/i,ic:'🚀',t:`Un nome dallo spazio`,x:`Il nome «iPod» lo propose il copywriter Vinnie Chieco, pensando alla frase «Open the pod bay doors, HAL» di 2001: Odissea nello spazio.`},
+ {r:/iPod shuffle 1st|iPod shuffle.*\b1st\b/i,ic:'🎲',t:`Life is random`,x:`Il primo iPod shuffle non ha lo schermo: lo slogan era «Life is random». Nelle avvertenze Apple scriveva perfino di non mangiarlo.`},
+ {r:/iPod shuffle 1st|iPod shuffle.*\b1st\b/i,ic:'🔑',t:`Anche chiavetta`,x:`Il primo shuffle si infila direttamente nella porta USB, come una chiavetta, e può fare da memoria per i file.`},
+ {r:/iPod shuffle 2nd/i,ic:'📎',t:`Con la clip`,x:`Il secondo iPod shuffle è un quadratino di alluminio con la clip: Apple lo presentò come il lettore più indossabile del mondo.`},
+ {r:/iPod shuffle 3rd/i,ic:'🗣️',t:`Senza tasti`,x:`Il terzo iPod shuffle non ha tasti: i comandi sono sul filo delle cuffie, e VoiceOver ti dice a voce titolo e artista.`},
+ {r:/iPod shuffle 4th/i,ic:'🔘',t:`Tornano i tasti`,x:`Il quarto iPod shuffle riportò i tasti dopo le critiche al modello senza.`},
+ {r:/iPod (shuffle|nano)/i,ic:'🌅',t:`Fine di un'epoca`,x:`Nel luglio 2017 Apple tolse dal listino nello stesso giorno iPod shuffle e iPod nano.`},
+ {r:/iPod nano (Original|1st)|iPod nano 1 ?GB/i,ic:'👖',t:`Dal taschino`,x:`Steve Jobs presentò il primo iPod nano tirandolo fuori dal taschino piccolo dei jeans: «Vi siete mai chiesti a cosa serve?».`},
+ {r:/iPod nano (Original|1st)|iPod nano 1 ?GB/i,ic:'✏️',t:`Più sottile di una matita`,x:`Apple diceva che il primo iPod nano era più sottile di una matita.`},
+ {r:/iPod nano (Original|1st)|iPod nano 1 ?GB/i,ic:'🩹',t:`Graffi`,x:`Il primo nano si rigava con niente: negli Stati Uniti finì in una causa collettiva per lo schermo che si graffiava.`},
+ {r:/iPod nano (Original|1st)|iPod nano 1 ?GB/i,ic:'🔁',t:`Al posto del più venduto`,x:`Il nano prese il posto dell'iPod mini quando il mini era al massimo del successo: Apple preferì sostituire da sola il suo lettore più venduto.`},
+ {r:/iPod nano 2nd/i,ic:'🌈',t:`Alluminio colorato`,x:`Il secondo nano tornò all'alluminio colorato dell'iPod mini, con fino a 24 ore di musica.`},
+ {r:/iPod nano 3rd|nano.*Fat/i,ic:'🍔',t:`Il «ciccione»`,x:`Il terzo nano, basso e largo, fu soprannominato «fatty». Fu il primo nano che riproduceva i video.`},
+ {r:/iPod nano 4th/i,ic:'🤳',t:`Agitare per mischiare`,x:`Con il quarto nano bastava scuoterlo per mischiare le canzoni, grazie all'accelerometro; girandolo in orizzontale partiva Cover Flow.`},
+ {r:/iPod nano 5th/i,ic:'🎥',t:`La videocamera`,x:`Il quinto nano aveva una videocamera, la radio FM e il contapassi.`},
+ {r:/iPod nano 6th/i,ic:'⌚',t:`Al polso`,x:`Il sesto nano è quadrato e touch, con la clip: in tanti lo portavano al polso con un cinturino, come orologio, anni prima di Apple Watch.`},
+ {r:/iPod nano 7th/i,ic:'🔚',t:`L'ultimo nano`,x:`Il settimo nano, con Lightning e Bluetooth, è l'ultimo iPod nano.`},
+ {r:/iPod mini/i,ic:'🎡',t:`La click wheel`,x:`L'iPod mini introdusse la click wheel, la rotella con i tasti integrati, poi arrivata su tutti gli iPod.`},
+ {r:/iPod mini/i,ic:'💽',t:`Un disco nella pancia`,x:`Dentro l'iPod mini c'è un microdrive da 4 GB, un minuscolo disco rigido: c'era chi comprava il mini solo per toglierlo e usarlo nelle fotocamere.`},
+ {r:/iPod classic/i,ic:'🎡',t:`L'ultima rotella`,x:`L'iPod classic fu l'ultimo iPod con la click wheel: Apple lo tolse dal listino nel settembre 2014.`},
+ {r:/iPod classic.*120/i,ic:'🎶',t:`Trentamila canzoni`,x:`L'iPod classic da 120 GB conteneva circa 30.000 canzoni: quasi tre mesi di musica di fila, senza ripetizioni.`},
+ {r:/iPod touch 2nd/i,ic:'🔊',t:`Con l'altoparlante`,x:`Il secondo iPod touch aggiunse l'altoparlante e i tasti del volume, che il primo non aveva.`},
+ {r:/iPod touch 4th/i,ic:'📹',t:`Retina e FaceTime`,x:`Il quarto iPod touch portò lo schermo Retina, due fotocamere e FaceTime, come l'iPhone 4.`},
+ {r:/iPod touch 5th/i,ic:'🎗️',t:`Con il laccetto`,x:`Il quinto iPod touch è uscito in sei colori; i modelli con la fotocamera posteriore hanno un bottoncino a scomparsa per agganciare il laccetto «loop».`},
+ {r:/iPod touch/i,ic:'🌇',t:`L'ultimo iPod`,x:`Nel maggio 2022 Apple smise di vendere l'iPod touch: con lui finì la storia dell'iPod, iniziata nel 2001.`},
+ // --- iPhone ---
+ {r:/iPhone (4|8|16) ?GB\b|iPhone (2G|\(2007\)|\(Original\))/i,ic:'📱',t:`Tre in uno`,x:`Presentandolo il 9 gennaio 2007, Steve Jobs annunciò «un iPod, un telefono e un comunicatore internet»… e poi rivelò che erano un solo apparecchio.`},
+ {r:/iPhone (4|8|16) ?GB\b|iPhone (2G|\(2007\)|\(Original\))/i,ic:'🇮🇹',t:`Mai venduto in Italia`,x:`Il primo iPhone non fu mai venduto ufficialmente in Italia: da noi arrivò il 3G, nel luglio 2008.`},
+ {r:/iPhone (4|8|16) ?GB\b|iPhone (2G|\(2007\)|\(Original\))/i,ic:'✂️',t:`Niente app, niente copia e incolla`,x:`Il primo iPhone non aveva App Store, 3G né copia e incolla: le app arrivarono un anno dopo, il copia e incolla nel 2009.`},
+ {r:/iPhone 3G\b/i,ic:'🛍️',t:`L'App Store`,x:`L'iPhone 3G arrivò insieme all'App Store, che aprì nel luglio 2008 con circa 500 app.`},
+ {r:/iPhone 3GS\b/i,ic:'🏁',t:`S come speed`,x:`La S di 3GS stava per «speed», velocità. Fu il primo iPhone che registrava video, con il controllo vocale e la bussola.`},
+ {r:/iPhone 4\b/i,ic:'📶',t:`Antennagate`,x:`Con l'iPhone 4 nacque l'«antennagate»: tenendolo in un certo modo il segnale calava. Apple regalò i bumper a tutti.`},
+ {r:/iPhone 4\b/i,ic:'🍺',t:`Dimenticato al bar`,x:`Un prototipo di iPhone 4 fu perso in un bar della California nel 2010 e finì nelle mani di un sito di tecnologia, settimane prima della presentazione.`},
+ {r:/iPhone 4\b/i,ic:'🔍',t:`Retina`,x:`Con l'iPhone 4 arrivò lo schermo «Retina»: 326 pixel per pollice, abbastanza da non vedere più i pixel a distanza normale.`},
+ {r:/iPhone 4S\b/i,ic:'🗣️',t:`Ciao, Siri`,x:`L'iPhone 4S portò Siri. Fu presentato il 4 ottobre 2011, il giorno prima della morte di Steve Jobs.`},
+ {r:/iPhone 5\b/i,ic:'⚡',t:`Lightning`,x:`L'iPhone 5 sostituì il vecchio connettore a 30 pin con Lightning, che si infila nei due versi: in un colpo solo migliaia di accessori diventarono vecchi.`},
+ {r:/iPhone 5\b/i,ic:'📐',t:`Più alto, non più largo`,x:`L'iPhone 5 fu il primo con lo schermo da 4 pollici: più alto ma non più largo, per usarlo ancora con una mano.`},
+ {r:/iPhone 5c\b/i,ic:'🎨',t:`Vestito a festa`,x:`L'iPhone 5c aveva la scocca in policarbonato colorato: in pratica un iPhone 5 in versione pop.`},
+ {r:/iPhone 5s\b/i,ic:'👆',t:`Touch ID`,x:`L'iPhone 5s portò il Touch ID nel tasto Home ed ebbe il primo processore a 64 bit in uno smartphone, l'A7.`},
+ {r:/iPhone 6\b(?! ?Plus)/i,ic:'💳',t:`Più grande, e paga`,x:`Con l'iPhone 6 Apple passò a 4,7 pollici e aggiunse il chip NFC per Apple Pay. Con il 6 Plus è tra gli iPhone più venduti di sempre.`},
+ {r:/iPhone 6s\b/i,ic:'💥',t:`3D Touch`,x:`L'iPhone 6s capiva quanto forte premevi lo schermo (3D Touch) e portò le Live Photo, le foto che si muovono.`},
+ {r:/iPhone SE\b(?! ?(2\b|\(2|20[2-9]\d))/i,ic:'🤏',t:`Piccolo ma potente`,x:`Il primo iPhone SE (2016) aveva il corpo dell'iPhone 5s e il processore dell'iPhone 6s: chi amava i 4 pollici lo adorò.`},
+ {r:/iPhone 7\b/i,ic:'🎧',t:`«Coraggio»`,x:`L'iPhone 7 eliminò il jack delle cuffie: Phil Schiller la definì una scelta di «coraggio». Fu anche il primo iPhone resistente all'acqua.`},
+ {r:/iPhone 7\b/i,ic:'🔘',t:`Il tasto che non si muove`,x:`Il tasto Home dell'iPhone 7 non si abbassa: è un sensore, e il «clic» lo simula un motorino a vibrazione.`},
+ {r:/iPhone 8\b/i,ic:'🔋',t:`Ricarica senza fili`,x:`L'iPhone 8 tornò al retro in vetro per avere la ricarica senza fili.`},
+ {r:/iPhone X\b/i,ic:'🔟',t:`Si legge «ten»`,x:`L'iPhone X festeggiava i dieci anni di iPhone: niente tasto Home, il Face ID e la famosa «tacca» in alto.`},
+ {r:/iPhone XS\b/i,ic:'🔬',t:`7 nanometri`,x:`L'A12 Bionic dell'iPhone Xs è stato uno dei primi chip a 7 nanometri: quasi 7 miliardi di transistor su una superficie più piccola di un'unghia.`},
+ {r:/iPhone SE (2\b|\(2|2020)/i,ic:'♻️',t:`Vecchio fuori, nuovo dentro`,x:`L'iPhone SE del 2020 ha il corpo dell'iPhone 8 e il processore dell'iPhone 11, l'A13.`},
+ {r:/iPhone/i,ic:'🎉',t:`Un miliardo`,x:`Nel luglio 2016 Apple annunciò di aver venduto il miliardesimo iPhone.`},
+ {o:/iOS|iPhone OS/i,ic:'🔤',t:`Da iPhone OS a iOS`,x:`Il sistema dell'iPhone si chiamava «iPhone OS»: diventò «iOS» nel giugno 2010, poco dopo l'arrivo dell'iPad.`},
+ // --- iPad ---
+ {r:/\biPad (Wi-?Fi|\(1st|1st|Original)/i,y:2010,ic:'🚀',t:`Il primo giorno`,x:`Il primo iPad uscì negli Stati Uniti il 3 aprile 2010: 300.000 venduti il primo giorno, un milione in meno di un mese.`},
+ {r:/\biPad (Wi-?Fi|\(1st|1st|Original)/i,y:2010,ic:'🧊',t:`Fermo a iOS 5`,x:`Il primo iPad si è fermato a iOS 5.1.1, appena due anni dopo l'uscita.`},
+ {r:/iPad Air 2\b/i,ic:'📏',t:`Sottilissimo`,x:`L'iPad Air 2 è spesso 6,1 mm: per guadagnare spazio Apple tolse perfino l'interruttore laterale.`},
+ {r:/iPad.*8th Gen|iPad 10\.2.*8/i,ic:'🖊️',t:`Con la matita`,x:`L'iPad di ottava generazione funziona con la prima Apple Pencil e con la Smart Keyboard.`},
+ {r:/iPad/i,ic:'™️',t:`Un nome già preso`,x:`Prima del 2010 il marchio «iPad» era di Fujitsu, che lo usava per un palmare da negozio: Apple dovette comprarlo.`},
+ // --- Apple in generale ---
+ {r:/\bApple\b|\biP(hone|od|ad)\b|\bMac/i,ic:'💸',t:`800 dollari`,x:`Apple nacque il 1° aprile 1976. Il terzo socio, Ronald Wayne, dopo 12 giorni vendette il suo 10% per 800 dollari.`},
+ {r:/\bApple\b|\bMac/i,ic:'🌈',t:`La mela arcobaleno`,x:`Il logo con la mela a strisce colorate restò dal 1977 al 1998, poi arrivò la mela di un solo colore.`},
+ {r:/\bApple\b|\bMac/i,ic:'💡',t:`Think Different`,x:`Lo slogan «Think Different» è del 1997, quando Steve Jobs era appena tornato in un'Apple vicina al fallimento.`},
+ {r:/\bApple\b|\bMac/i,ic:'💰',t:`Mille miliardi`,x:`Nell'agosto 2018 Apple fu la prima azienda americana quotata a valere mille miliardi di dollari.`},
+ {r:/\bApple\b|\biPod\b/i,ic:'🎧',t:`99 centesimi`,x:`L'iTunes Store aprì nell'aprile 2003: ogni canzone costava 99 centesimi di dollaro.`},
+ {r:/\bMac|iBook|PowerBook|iMac/i,ic:'🔀',t:`Tre cervelli`,x:`I Mac hanno cambiato processore tre volte: dai Motorola 68000 ai PowerPC nel 1994, agli Intel nel 2006, ai chip Apple nel 2020.`},
+ // --- Nokia ---
+ {r:/Nokia 3200\b/i,ic:'🖨️',t:`Cover fai da te`,x:`Con il Nokia 3200 la cover si creava da sé: si stampava un'immagine e la si infilava sotto la scocca trasparente.`},
+ {r:/Nokia 3220\b/i,ic:'✨',t:`Messaggi nell'aria`,x:`Con le cover luminose del Nokia 3220, agitando il telefono i LED scrivevano un messaggio nell'aria.`},
+ {r:/Nokia 6630\b/i,ic:'🌍',t:`3G in tasca`,x:`Il Nokia 6630 (2004) fu tra i primi smartphone 3G: funzionava sulle reti GSM e UMTS di mezzo mondo.`},
+ {r:/Nokia N70\b/i,ic:'🤳',t:`Videochiamate`,x:`Il Nokia N70 aveva una seconda fotocamera davanti per le videochiamate 3G, allora una novità.`},
+ {r:/Nokia N80\b/i,ic:'📶',t:`Wi-Fi e 3 megapixel`,x:`Il Nokia N80 (2005) fu tra i primi telefoni con il Wi-Fi e una fotocamera da 3 megapixel.`},
+ {r:/Nokia 9500\b/i,ic:'📡',t:`Il primo Nokia con il Wi-Fi`,x:`Il 9500 Communicator fu il primo telefono Nokia con il Wi-Fi.`},
+ {r:/Communicator/i,ic:'💼',t:`Un ufficio che si apre`,x:`I Communicator si aprono come un piccolo portatile, con la tastiera completa: la serie nacque nel 1996 con il Nokia 9000.`},
+ {r:/Nokia E90\b/i,ic:'🔚',t:`Quinta generazione`,x:`L'E90 è la quinta generazione dei Communicator: il primo con il GPS, e uno schermo interno da 4 pollici.`},
+ {r:/Nokia N8\b/i,ic:'📸',t:`12 megapixel`,x:`Il Nokia N8 aveva una fotocamera da 12 megapixel con ottica Carl Zeiss e flash allo xeno: per anni una delle migliori su un telefono.`},
+ {r:/Nokia 5230\b/i,ic:'🧭',t:`Navigatore gratis`,x:`Nel 2010 Nokia rese gratuita la navigazione di Ovi Maps: il 5230 diventò uno dei navigatori più economici in circolazione.`},
+ {r:/\bNokia\b/i,ic:'📄',t:`Prima la carta`,x:`Nokia nacque nel 1865 in Finlandia come cartiera; poi fece gomma, stivali e cavi, e solo molto dopo telefoni.`},
+ {r:/\bNokia\b/i,ic:'🐍',t:`Snake`,x:`Snake debuttò sui Nokia nel 1997, sul 6110: uno dei giochi più giocati di sempre.`},
+ {r:/\bNokia\b/i,ic:'🎸',t:`La suoneria`,x:`La suoneria Nokia viene da «Gran Vals», un brano per chitarra scritto da Francisco Tárrega nel 1902.`},
+ {r:/\bNokia\b/i,ic:'🥇',t:`Numero uno`,x:`Dal 1998 al 2011 Nokia fu il primo produttore di telefoni cellulari al mondo.`},
+ {o:/Symbian/i,ic:'🏛️',t:`Il sistema più usato`,x:`Symbian, il sistema degli smartphone Nokia, fino al 2010 era il più usato al mondo sugli smartphone.`},
+ // --- Samsung, LG ---
+ {r:/\bSamsung\b/i,ic:'🐟',t:`Pesce secco e noodles`,x:`Samsung nacque nel 1938 in Corea come piccola azienda commerciale: vendeva pesce secco, verdura e noodles.`},
+ {r:/\bSamsung\b/i,ic:'⭐',t:`Tre stelle`,x:`«Samsung» in coreano significa «tre stelle».`},
+ {r:/Samsung Q1/i,ic:'📐',t:`Progetto Origami`,x:`Il Samsung Q1 nacque dal progetto «Origami» di Microsoft: i primi PC ultraportatili (UMPC) con Windows e schermo touch da 7 pollici.`},
+ {o:/Android/i,ic:'🧁',t:`Versioni golose`,x:`Le versioni di Android avevano nomi di dolci in ordine alfabetico: Cupcake, Donut, Eclair, Froyo, Gingerbread… fino a Pie, nel 2018.`},
+ {r:/\bLG G3\b/i,ic:'🔦',t:`Messa a fuoco laser`,x:`L'LG G3 metteva a fuoco con un laser ed è stato tra i primi telefoni con schermo QHD (2560 × 1440).`},
+ {r:/\bLG G3\b/i,ic:'🔙',t:`Tasti dietro`,x:`Sull'LG G3 i tasti del volume e dell'accensione stanno sul retro, sotto la fotocamera.`},
+ {r:/\bLG\b/,ic:'🍀',t:`Lucky e GoldStar`,x:`LG viene da «Lucky-GoldStar»: Lucky faceva cosmetici, GoldStar elettronica.`},
+ // --- Sony, Nintendo ---
+ {r:/PlayStation Portable|\bPSP\b/i,ic:'💿',t:`UMD`,x:`La PSP legge gli UMD, piccoli dischi ottici in un guscio di plastica: sopra uscirono giochi e anche film.`},
+ {r:/PlayStation Portable|\bPSP\b/i,ic:'🎮',t:`80 milioni`,x:`Della PSP sono state vendute circa 80 milioni di unità: la console portatile di maggior successo non firmata Nintendo.`},
+ {r:/Portable Street|PSP.*(Street|E-?1000)/i,ic:'🚫',t:`Senza Wi-Fi`,x:`La PSP Street (E1000) era la PSP economica: senza Wi-Fi, con un solo altoparlante, venduta solo in Europa e nelle regioni PAL.`},
+ {r:/(Portable|PSP).*3000/i,ic:'🎙️',t:`Con il microfono`,x:`La PSP 3000 aggiunse il microfono e uno schermo con colori più vivi.`},
+ {r:/PlayStation Vita|PS ?Vita/i,ic:'🖐️',t:`Touch anche dietro`,x:`La PS Vita ha un touchpad anche sul retro, oltre allo schermo OLED da 5 pollici della prima versione.`},
+ {r:/\bSony\b|PlayStation/i,ic:'📼',t:`Il nonno dell'iPod`,x:`Sony inventò il Walkman nel 1979: il primo lettore di musica davvero tascabile.`},
+ {r:/Game Boy Advance SP|GBA SP/i,ic:'💡',t:`Finalmente la luce`,x:`Il Game Boy Advance SP fu il primo Game Boy con lo schermo illuminato e la batteria ricaricabile: prima si giocava cercando la lampada giusta.`},
+ {r:/Game Boy Advance SP|GBA SP/i,ic:'🎧',t:`Niente cuffie`,x:`Il GBA SP non ha l'uscita per le cuffie: serviva un adattatore da collegare alla presa di ricarica.`},
+ {r:/Game Boy Advance SP|GBA SP/i,ic:'🐚',t:`A conchiglia`,x:`Il GBA SP si chiude a conchiglia come un portacipria: lo schermo resta protetto in tasca.`},
+ {r:/Game Boy/i,ic:'🪖',t:`Sopravvissuto`,x:`Un Game Boy annerito da un bombardamento durante la Guerra del Golfo, ma ancora funzionante, è stato esposto per anni nel negozio Nintendo di New York.`},
+ {r:/Nintendo|Game Boy/i,ic:'🃏',t:`Carte da gioco`,x:`Nintendo nacque nel 1889 a Kyoto producendo carte da gioco hanafuda.`},
+ // --- PC portatili e netbook ---
+ {r:/\bHP 2133|Mini-Note/i,ic:'🎒',t:`Netbook in alluminio`,x:`L'HP 2133 Mini-Note (2008) fu uno dei primi netbook con la scocca in alluminio, pensato per scuole e studenti.`},
+ {r:/2710p/i,ic:'🔄',t:`Si gira`,x:`L'HP Compaq 2710p è un tablet PC: lo schermo ruota e si ripiega sulla tastiera, e ci si scrive con la penna.`},
+ {r:/\bHP\b|Hewlett|Compaq/i,ic:'🏠',t:`Il garage di Palo Alto`,x:`HP nacque nel 1939 in un garage di Palo Alto, oggi considerato il luogo di nascita della Silicon Valley.`},
+ {r:/LifeBook P1610/i,ic:'🔄',t:`Convertibile tascabile`,x:`Il LifeBook P1610 è un convertibile con schermo touch da 8,9 pollici: un tablet PC da borsetta del 2006.`},
+ {r:/Fujitsu/i,ic:'🏯',t:`Dal 1935`,x:`Fujitsu nacque nel 1935 in Giappone, producendo apparecchi per le telecomunicazioni.`},
+ {r:/Aspire One/i,ic:'🎒',t:`Il netbook di massa`,x:`La serie Aspire One, nata nel 2008, fu tra i netbook più venduti: piccoli, economici e leggeri.`},
+ {r:/\bAcer\b/i,ic:'🔤',t:`Prima si chiamava Multitech`,x:`Acer nacque a Taiwan nel 1976 con il nome Multitech.`},
+ {r:/Eee ?PC/i,ic:'🇪',t:`Tre volte facile`,x:`Le tre «e» di Eee PC stanno per Easy to learn, Easy to work, Easy to play. Il primo Eee PC, nel 2007, diede il via alla moda dei netbook.`},
+ {r:/\bAsus\b/i,ic:'🐎',t:`Dal cavallo alato`,x:`Il nome Asus viene dalla parte finale di «Pegasus», il cavallo alato.`},
+ {r:/Sharp HC|HC-?4500/i,ic:'🗂️',t:`Ufficio in tasca`,x:`Lo Sharp HC-4500 è un palmare con Windows CE e tastiera: alla fine degli anni '90 portava Pocket Word, Pocket Excel e la posta in un apparecchio da tasca.`},
+ {r:/\bSharp\b/i,ic:'✏️',t:`Nome da matita`,x:`Il nome Sharp viene da una matita: la «Ever-Sharp», la portamine inventata dal fondatore Tokuji Hayakawa nel 1915.`},
+ // --- processori e sistemi ---
+ {c:/PowerPC|\bG[345]\b/,ic:'🤝',t:`L'alleanza AIM`,x:`I processori PowerPC nacquero nel 1991 dall'alleanza tra Apple, IBM e Motorola (AIM).`},
+ {c:/\bARM\b|Cortex|Apple A\d/i,ic:'🇬🇧',t:`Da Cambridge al mondo`,x:`ARM nacque negli anni '80 in Inghilterra, da Acorn: oggi i suoi processori sono in quasi tutti i telefoni del mondo.`},
+ {c:/\bAtom\b/i,ic:'⚛️',t:`Il cuore dei netbook`,x:`L'Intel Atom (2008) fu il processore dei netbook: consumava pochissimo, a scapito della velocità.`},
+ {c:/Core i[357]/i,ic:'🏷️',t:`i3, i5, i7`,x:`I nomi Core i3, i5 e i7 nacquero tra il 2008 e il 2010: i primi furono i Core i7 «Nehalem».`},
+ {c:/Core 2 Duo/i,ic:'🔁',t:`Due cuori`,x:`Il Core 2 Duo (2006) portò due core nei computer di tutti i giorni: sui Mac arrivò pochi mesi dopo il passaggio a Intel.`},
+ {o:/Mac OS X|^X 10|OS X/i,ic:'🐆',t:`Felini e luoghi`,x:`Le versioni di Mac OS X avevano nomi di felini, da Cheetah a Mountain Lion; dal 2013 nomi di luoghi della California, da Mavericks in poi.`},
+ {o:/Windows XP/i,ic:'🪟',t:`Tredici anni di XP`,x:`Windows XP uscì nel 2001 e Microsoft lo aggiornò fino al 2014: uno dei sistemi più longevi di sempre.`},
+ {o:/Windows CE|Pocket PC/i,ic:'🪟',t:`Windows in miniatura`,x:`Windows CE (1996) era il Windows per palmari e piccoli apparecchi: da lì nacquero Pocket PC e Windows Mobile.`},
+ // --- tipi di oggetto ---
+ {k:/lettore musicale/i,ic:'🎼',t:`Il primo lettore MP3`,x:`Il primo lettore MP3 portatile in commercio fu il coreano MPMan F10, nel 1998: 32 MB, circa mezz'ora di musica.`},
+ {k:/smartphone/i,ic:'📞',t:`Il primo smartphone`,x:`Il primo smartphone è considerato l'IBM Simon del 1994: schermo touch, posta, fax e calendario.`},
+ {k:/smartphone/i,ic:'💬',t:`Il primo SMS`,x:`Il primo SMS fu inviato il 3 dicembre 1992 e diceva «Merry Christmas».`},
+ {k:/tablet/i,ic:'📝',t:`Prima dell'iPad`,x:`Il Newton MessagePad di Apple (1993) fu uno dei primi computer da tenere in mano, con la penna e il riconoscimento della scrittura.`},
+ {k:/portatil/i,ic:'🧳',t:`Portatile per modo di dire`,x:`Uno dei primi portatili, l'Osborne 1 del 1981, pesava più di 10 kg e aveva uno schermo da 5 pollici.`},
+ {k:/all-in-one/i,ic:'🧩',t:`Tutto in uno, dal 1984`,x:`Il primo Macintosh del 1984 era già un «tutto in uno»: schermo, computer e lettore floppy in un solo blocco.`},
+ {k:/console/i,ic:'🕹️',t:`La prima console`,x:`La prima console per la TV fu la Magnavox Odyssey, nel 1972: niente suono e disegni da attaccare allo schermo.`},
+ {k:/mouse/i,ic:'🪵',t:`Il primo mouse`,x:`Il primo mouse, di Douglas Engelbart, era una scatola di legno con due rotelle: lo mostrò al pubblico nel 1968.`},
+ {k:/smartwatch/i,ic:'⌚',t:`Orologi intelligenti`,x:`Già negli anni '80 Seiko e Casio vendevano orologi con calcolatrice, rubrica e perfino giochi.`}
+];
+/* cosa succedeva nel mondo nell'anno di uscita di un pezzo */
+const FUN_YEARS={1984:`usciva il primo Macintosh`,1989:`usciva il Game Boy e Tim Berners-Lee proponeva il World Wide Web`,1991:`il World Wide Web diventava pubblico`,1992:`partiva il primo SMS della storia: «Merry Christmas»`,1994:`usciva in Giappone la prima PlayStation`,1995:`usciva Windows 95`,1996:`Nokia lanciava il 9000 Communicator`,1997:`il computer Deep Blue batteva Kasparov a scacchi`,1998:`nasceva Google`,1999:`nasceva l'euro, per ora solo sulla carta`,2000:`usciva la PlayStation 2`,2001:`nascevano Wikipedia e il primo iPod`,2002:`gli euro arrivavano nelle nostre tasche`,2003:`il Concorde faceva l'ultimo volo e nasceva Skype`,2004:`nascevano Facebook e Gmail`,2005:`nasceva YouTube: il primo video è «Me at the zoo»`,2006:`nasceva Twitter e Plutone diventava un pianeta nano`,2007:`arrivavano il primo iPhone e il primo Kindle`,2008:`apriva l'App Store e usciva il primo telefono Android`,2009:`nascevano Bitcoin e WhatsApp`,2010:`nasceva Instagram e usciva il primo iPad`,2011:`debuttava Siri`,2012:`il rover Curiosity atterrava su Marte`,2013:`usciva GTA V, che incassò un miliardo di dollari in tre giorni`,2014:`il lander Philae si posava su una cometa`,2015:`la sonda New Horizons fotografava Plutone da vicino`,2016:`tutti cercavano Pokémon per strada con Pokémon GO`,2017:`usciva Nintendo Switch`,2018:`Apple superava i mille miliardi di dollari in Borsa`,2019:`veniva mostrata la prima foto di un buco nero`,2020:`Apple presentava il chip M1`,2021:`partiva il telescopio spaziale James Webb`,2022:`arrivava ChatGPT`,2023:`Apple presentava Vision Pro`};
+function funCards(){
+  const all=devices.filter(d=>!d.wish),main=stMain(),out=[],add=(k,ic,t,x,d,d2)=>out.push({k,ic,t,x,d:d||null,d2:d2||null});
+  const yNow=new Date().getFullYear(),N=d=>`«${d.nome}»`,yr=d=>parseInt(d.anno)>1900?parseInt(d.anno):null,M=k=>stVals(k,main).sort((a,b)=>b.v-a.v);
+  const pick=a=>{const m=a.filter(d=>!['acc','part'].includes(kindOf(d.tipologia)));return (m.length?m:a)[0]};
+  /* curiosità scritte a mano */
+  for(const f of FUN_FACTS){const ok=all.filter(d=>(!f.r||f.r.test(`${d.marca||''} ${d.nome}`))&&(!f.c||f.c.test(d.cpu||''))&&(!f.o||f.o.test(d.os_orig||''))&&(!f.k||f.k.test(d.tipologia||''))&&(!f.y||yr(d)===f.y));if(ok.length)add('fact',f.ic,f.t,f.x,pick(ok))}
+  /* quell'anno */
+  const byY=new Map();main.forEach(d=>{const y=yr(d);if(y)byY.set(y,[...(byY.get(y)||[]),d])});
+  for(const [y,L] of byY){if(FUN_YEARS[y])add('year','🗓️',`${y}`,`Nell'anno in cui usciva ${N(L[0])}${L.length===2?' (e un altro tuo pezzo)':L.length>2?` (e altri ${L.length-1} tuoi pezzi)`:''}, ${FUN_YEARS[y]}.`,L[0]);
+    if(L.length>1)add('num','👯',`Classe ${y}`,`Sono usciti nel ${y}: ${L.slice(0,5).map(N).join(', ')}${L.length>5?` e altri ${L.length-5}`:''}.`,L[0],L[1])}
+  /* primati */
+  const rec=(k,ic,t,f,dir=1)=>{const a=M(k);if(a.length<2)return;const o=dir>0?a[0]:a[a.length-1];add('rec',ic,t,f(o,a),o.d)};
+  rec('age','🦕','Il decano',o=>`${N(o.d)} è il pezzo più anziano della collezione: è uscito nel ${o.d.anno}, ${o.v} anni fa.`);
+  rec('age','🐣','Il più giovane',o=>`${N(o.d)} è il pezzo più recente: è uscito nel ${o.d.anno}.`,-1);
+  rec('kg','🏋️','Il peso massimo',o=>`${N(o.d)} è il più pesante: ${fmKg(o.v)}.`);
+  rec('kg','🪶','Il peso piuma',o=>`${N(o.d)} è il più leggero: ${fmKg(o.v)}.`,-1);
+  rec('ram','🧠','Il cervellone',o=>`${N(o.d)} ha più RAM di tutti: ${fmRam(o.v)}.`);
+  rec('ram','🐜','Memoria da formica',o=>`${N(o.d)} ha meno RAM di tutti: ${fmRam(o.v)}.`,-1);
+  rec('cpu','🏎️','Il più veloce',o=>`Il processore di ${N(o.d)} è il più veloce della collezione: ${fmCpu(o.v)}.`);
+  rec('cpu','🐢','Con calma',o=>`Il processore di ${N(o.d)} è il più lento: ${fmCpu(o.v)}. Ma fa il suo lavoro.`,-1);
+  rec('sto','🗄️','Il magazzino',o=>`${N(o.d)} ha più spazio di tutti: ${fmSto(o.v)}.`);
+  rec('sto','🎒','Lo zainetto',o=>`${N(o.d)} ha la memoria più piccola: ${fmSto(o.v)}.`,-1);
+  rec('scr','📺','Lo schermo più grande',o=>`${N(o.d)} ha lo schermo più grande della collezione: ${nfIt(o.v)} pollici.`);
+  rec('scr','🔎','Lo schermo più piccolo',o=>`${N(o.d)} ha lo schermo più piccolo: ${nfIt(o.v)} ${o.v===1?'pollice':'pollici'}.`,-1);
+  rec('val','💎','Il gioiello',o=>`${N(o.d)} è il pezzo che vale di più: ${wrEur(o.v)}.`);
+  const PX=main.map(d=>({d,v:stPx(d)})).filter(o=>o.v).sort((a,b)=>b.v-a.v);
+  if(PX.length>1){add('rec','🖼️','Il più nitido',`${N(PX[0].d)} ha lo schermo con più pixel: ${nfIt(PX[0].v)} milioni.`,PX[0].d);const l=PX[PX.length-1];add('rec','👾','Pixel contati',`${N(l.d)} ha lo schermo con meno pixel: ${Math.round(l.v*1e6).toLocaleString('it')}.`,l.d)}
+  const HR=main.map(d=>({d,v:stHrs(d)})).filter(o=>o.v).sort((a,b)=>b.v-a.v);if(HR.length>1)add('rec','🔋','Il maratoneta',`Sulla carta ${N(HR[0].d)} arriva fino a ${nfIt(HR[0].v)} ore con una carica: il record della collezione.`,HR[0].d);
+  const US=main.map(d=>({d,v:stUsd(d)})).filter(o=>o.v).sort((a,b)=>b.v-a.v);
+  if(US.length>1){add('rec','🤑','Il più caro al lancio',`Al lancio ${N(US[0].d)} costava ${esc(String(US[0].d.prezzo).split(/[,;]/)[0].trim())}: il più caro della collezione.`,US[0].d);const l=US[US.length-1];add('rec','🪙','Il più economico al lancio',`Al lancio ${N(l.d)} costava ${esc(String(l.d.prezzo).split(/[,;]/)[0].trim())}.`,l.d)}
+  const paid=all.map(d=>({d,v:wrNum(d.acq_prezzo)})).filter(o=>o.v>0).sort((a,b)=>b.v-a.v);
+  if(paid.length>1){add('rec','💳','La spesa più grande',`Il pezzo che hai pagato di più è ${N(paid[0].d)}: ${wrEur(paid[0].v)}.`,paid[0].d);const l=paid[paid.length-1];add('rec','🏷️','Il colpo di fortuna',`Il pezzo che hai pagato di meno è ${N(l.d)}: ${wrEur(l.v)}.`,l.d)}
+  const gain=all.map(d=>({d,v:wrNum(d.valore)-wrNum(d.acq_prezzo)})).filter(o=>wrNum(o.d.acq_prezzo)>0&&wrNum(o.d.valore)>0).sort((a,b)=>b.v-a.v);
+  if(gain.length&&gain[0].v>0)add('rec','📈','L\u2019affare',`${N(gain[0].d)} vale ${wrEur(gain[0].v)} più di quanto l'hai pagato: il tuo affare migliore.`,gain[0].d);
+  const disc=US.map(o=>({d:o.d,us:o.v,p:wrNum(o.d.acq_prezzo)})).filter(o=>o.p>0&&o.p<o.us).sort((a,b)=>a.p/a.us-b.p/b.us);
+  if(disc.length)add('rec','✂️','Lo sconto più grande',`Hai pagato ${N(disc[0].d)} ${wrEur(disc[0].p)}: circa ${pctIt(Math.max(1,Math.round(disc[0].p/disc[0].us*100)))} del prezzo di listino.`,disc[0].d);
+  const own=all.filter(d=>+d.acq_anno>1900).sort((a,b)=>+a.acq_anno-+b.acq_anno);
+  if(own.length>1)add('rec','🤝','Il compagno più fedele',`${N(own[0])} è con te dal ${own[0].acq_anno}: ${yNow-+own[0].acq_anno} anni.`,own[0]);
+  const last=all.filter(d=>d.creato).sort((a,b)=>b.creato-a.creato)[0];if(last)add('rec','🆕','L\u2019ultimo arrivato',`L'ultimo pezzo entrato in collezione è ${N(last)}.`,last);
+  const many=all.filter(d=>stQty(d)>1).sort((a,b)=>stQty(b)-stQty(a));if(many.length)add('rec','👨‍👩‍👧‍👦','La famiglia numerosa',`Di ${N(many[0])} hai ${stQty(many[0])} esemplari: nessuno ne ha di più.`,many[0]);
+  const ph=all.map(d=>({d,v:(d.foto||[]).length+(hasUnits(d)?d.istanze.reduce((s,u)=>s+((u.foto||[]).length),0):0)})).sort((a,b)=>b.v-a.v);if(ph[0]&&ph[0].v>2)add('rec','📸','La star',`${N(ph[0].d)} è il più fotografato: ${ph[0].v} foto.`,ph[0].d);
+  const lab=all.map(d=>({d,v:(d.interventi||[]).length+(d.collaudi||[]).length+(d.progetti||[]).length})).sort((a,b)=>b.v-a.v);if(lab[0]&&lab[0].v>1)add('rec','🛠️','Il paziente',`${N(lab[0].d)} è quello che è passato più spesso dal laboratorio: ${lab[0].v} tra interventi, collaudi e progetti.`,lab[0].d);
+  const acc=main.map(d=>({d,v:all.filter(a=>a.collegato===d.id).length})).sort((a,b)=>b.v-a.v);if(acc[0]&&acc[0].v>1)add('rec','🧳','Il più accessoriato',`${N(acc[0].d)} ha ${acc[0].v} accessori collegati.`,acc[0].d);
+  const life=main.map(d=>{const a=String(d.intro||'').match(/(19|20)\d\d/),b=String(d.discontinued||'').match(/(19|20)\d\d/);return {d,v:a&&b?+b[0]-+a[0]:null}}).filter(o=>o.v>0).sort((a,b)=>b.v-a.v);
+  if(life[0])add('rec','⏳','Il più longevo in negozio',`${N(life[0].d)} è rimasto in vendita circa ${life[0].v} ${life[0].v===1?'anno':'anni'}: il più a lungo tra i tuoi pezzi.`,life[0].d);
+  const osn=s=>{const m=String(s||'').match(/(iOS|iPadOS|iPhone OS|watchOS|Android)\s*(\d+)/i);if(!m)return null;const n=+m[2];return /android/i.test(m[1])||n<26?n:n-(/watch/i.test(m[1])?14:7)};/* nel 2025 Apple è passata a 26 (da iOS 18, da watchOS 11) */
+  const upd=main.map(d=>({d,a:osn(d.os_orig),b:osn(d.os_max)})).filter(o=>o.a!=null&&o.b!=null&&o.b>o.a).sort((x,y)=>(y.b-y.a)-(x.b-x.a));
+  if(upd[0])add('rec','🔄','Il più aggiornato',`${N(upd[0].d)} è passato da ${esc(String(upd[0].d.os_orig).slice(0,30))} a ${esc(String(upd[0].d.os_max).slice(0,30))}: ${upd[0].b-upd[0].a} ${upd[0].b-upd[0].a===1?'versione nuova':'versioni nuove'}.`,upd[0].d);
+  /* in numeri */
+  const pcs=all.reduce((s,d)=>s+stQty(d),0);add('num','🧮','Quanti pezzi',`In collezione ci sono ${all.length} oggetti, ${pcs} pezzi contando gli esemplari.`);
+  const RAM=M('ram');if(RAM.length){const t=RAM.reduce((s,o)=>s+o.v*stQty(o.d),0);add('num','🧠','Tutta la RAM',`Sommando la RAM di tutti i pezzi fai ${fmRam(t)}: ${Math.round(t*1024/128).toLocaleString('it')} volte la memoria del primo Macintosh (128 KB).`)}
+  const STO=M('sto');if(STO.length){const t=STO.reduce((s,o)=>s+o.v*stQty(o.d),0);add('num','💾','Tutta la memoria',`I tuoi pezzi insieme hanno ${fmSto(t)} di spazio: circa ${Math.round(t*1000/4).toLocaleString('it')} canzoni MP3, o ${Math.round(t*1000/1.44).toLocaleString('it')} floppy.`)}
+  const KG=M('kg');if(KG.length){const t=KG.reduce((s,o)=>s+o.v*stQty(o.d),0);add('num','⚖️','Quanto pesa la collezione',`I pezzi di cui conosci il peso fanno insieme ${fmKg(t)}: come ${nfIt(t/9)} confezioni da sei bottiglie d'acqua.`)}
+  const CPU=M('cpu');if(CPU.length>2){const t=CPU.reduce((s,o)=>s+o.v,0);add('num','⚡','Gigahertz in fila',`Messi in fila, i processori dei tuoi pezzi sommano ${fmCpu(t)}: ${Math.round(t/4.19).toLocaleString('it')} volte il Game Boy originale (4,19 MHz).`)}
+  const ys=main.map(yr).filter(Boolean);if(ys.length>1){const mn=Math.min(...ys),mx=Math.max(...ys),avg=ys.reduce((s,y)=>s+y,0)/ys.length;
+    add('num','📏','Dal primo all\u2019ultimo',`Tra il pezzo più vecchio (${mn}) e il più nuovo (${mx}) ci sono ${mx-mn} anni di storia della tecnologia.`);
+    add('num','🎂','Età media',`In media i tuoi pezzi sono usciti nel ${Math.round(avg)}: hanno circa ${Math.round(yNow-avg)} anni.`);
+    const dec=new Map();ys.forEach(y=>{const k=Math.floor(y/10)*10;dec.set(k,(dec.get(k)||0)+1)});const [dk,dn]=[...dec].sort((a,b)=>b[1]-a[1])[0];add('num','📼','Il tuo decennio',`Il decennio più rappresentato sono gli anni ${dk<2000?String(dk).slice(2):dk}: ${dn} pezzi su ${ys.length}.`);
+    const [by,bn]=[...byY].map(([y,L])=>[y,L.length]).sort((a,b)=>b[1]-a[1])[0];if(bn>1)add('num','🍾','L\u2019annata d\u2019oro',`Il ${by} è l'anno con più uscite: ${bn} dei tuoi pezzi.`);
+    const pre=(y,t,ic)=>{const n=ys.filter(x=>x<y).length;if(n)add('num',ic,t,`${n} ${n===1?'tuo pezzo è nato':'tuoi pezzi sono nati'} prima ${t.replace(/^Prima /,'')}.`)};
+    pre(2007,'Prima dell\u2019iPhone','📵');pre(1998,'Prima di Google','🔍');pre(2002,'Prima dell\u2019euro','💶');pre(2004,'Prima di Facebook','👍');
+    const mil=ys.filter(y=>y>=2000).length;if(mil&&mil<ys.length)add('num','🎆','Millennium',`${mil} pezzi sono del nuovo millennio, ${ys.length-mil} del secolo scorso.`)}
+  const cnt=(f)=>{const c=new Map();all.forEach(d=>{const k=f(d);if(k)c.set(k,(c.get(k)||0)+1)});return [...c].sort((a,b)=>b[1]-a[1])};
+  const br=cnt(d=>d.marca);if(br.length){add('num','🏭','La marca del cuore',`${esc(br[0][0])} è la marca più presente: ${br[0][1]} oggetti, ${pctIt(Math.round(br[0][1]/all.length*100))} della collezione.`);if(br.length>2)add('num','🌐','Tante marche',`In collezione ci sono ${br.length} marche diverse.`)}
+  const tp=cnt(d=>d.tipologia);if(tp.length)add('num','🗂️','Il tipo più comune',`Il tipo di oggetto più comune è «${esc(tp[0][0])}»: ${tp[0][1]} pezzi.`);
+  const co=cnt(d=>String(d.colore||'').split(/[(,/]/)[0].trim());if(co.length>2)add('num','🎨','I colori',`I tuoi pezzi hanno ${co.length} colori diversi; il più diffuso è «${esc(co[0][0])}» (${co[0][1]}).`);
+  const lu=cnt(d=>d.luogo);if(lu.length>1)add('num','📍','Il posto più affollato',`«${esc(lu[0][0])}» è il luogo con più pezzi: ${lu[0][1]}.`);
+  const tg=new Map();all.forEach(d=>(d.tags||[]).forEach(t=>tg.set(t,(tg.get(t)||0)+1)));const tags=[...tg].sort((a,b)=>b[1]-a[1]);if(tags[0]&&tags[0][1]>1)add('num','🏷️','L\u2019etichetta preferita',`L'etichetta che usi di più è #${esc(tags[0][0])}: su ${tags[0][1]} oggetti.`);
+  const spent=all.reduce((s,d)=>s+wrNum(d.acq_prezzo),0),val=all.reduce((s,d)=>s+wrNum(d.valore),0);
+  if(spent>0)add('num','🧾','Quanto hai speso',`In tutto hai speso circa ${wrEur(spent)}${val>0?`; oggi la collezione vale circa ${wrEur(val)}`:''}.`);
+  const np=all.filter(d=>wrNum(d.acq_prezzo)>0);if(np.length>2)add('num','🛒','Il prezzo medio',`In media hai pagato ${wrEur(np.reduce((s,d)=>s+wrNum(d.acq_prezzo),0)/np.length)} a pezzo.`);
+  const USD=US.filter(o=>/\$|usd/i.test(o.d.prezzo)),usTot=USD.reduce((s,o)=>s+o.v*stQty(o.d),0);if(USD.length>3)add('num','🏪','A prezzo pieno',`Comprati nuovi in America al lancio, i ${USD.length} pezzi con il prezzo in dollari sarebbero costati circa ${Math.round(usTot).toLocaleString('it')} dollari.`);
+  const aq=cnt(d=>+d.acq_anno>1900?d.acq_anno:null);if(aq[0]&&aq[0][1]>1)add('num','🛍️','L\u2019anno degli acquisti',`Il ${aq[0][0]} è l'anno in cui hai comprato più pezzi: ${aq[0][1]}.`);
+  const st=all.filter(d=>d.stato),okn=st.filter(d=>d.stato==='Funzionante').length;if(st.length>3)add('num','✅','Ancora in forma',`${okn} pezzi su ${st.length} sono segnati «Funzionante»: ${pctIt(Math.round(okn/st.length*100))}.`);
+  const ons=all.reduce((s,d)=>s+(d.manutenzioni||[]).filter(m=>m.tipo==='on'||m.tipo==='both').length,0);if(ons>2)add('num','🔌','Accensioni',`Nel giro di manutenzione hai acceso i tuoi pezzi ${ons} volte.`);
+  const dead=all.filter(d=>BATT_NOCH.includes(d.batt_stato)).length;if(dead)add('num','🪫','Batterie a riposo',`${dead} ${dead===1?'pezzo ha':'pezzi hanno'} la batteria morta, assente o che non regge.`);
+  const mins=all.reduce((s,d)=>s+(d.progetti||[]).reduce((t,p)=>t+(p.min||0),0),0);if(mins>=30)add('num','⏱️','Ore in laboratorio',`Hai passato ${hm(mins)} a restaurare i tuoi pezzi.`);
+  const arch=[['PowerPC',/PowerPC|\bG[345]\b/],['Intel',/Intel|Core|Atom|Celeron|Pentium/i],['ARM',/\bARM\b|Cortex|Apple A\d|Exynos|Snapdragon|Qualcomm|Krait|OMAP/i]].map(([n,re])=>[n,main.filter(d=>re.test(d.cpu||'')).length]).filter(x=>x[1]);
+  if(arch.length>1)add('num','🧬','Famiglie di processori',`Processori dei tuoi pezzi: ${arch.map(([n,v])=>`${v} ${n}`).join(', ')}.`);
+  const wl=devices.filter(d=>d.wish);if(wl.length)add('num','💭','Desideri',`In wishlist hai ${wl.length} ${wl.length===1?'oggetto':'oggetti'}${(()=>{const P={Alta:3,Media:2,Bassa:1},t=wl.slice().sort((a,b)=>(P[b.w_priorita]||0)-(P[a.w_priorita]||0))[0];return t?`; in cima c'è «${esc(t.nome)}»`:''})()}.`);
+  /* famiglie */
+  for(const [re,nm,ic] of [[/\biPhone\b/i,'iPhone','📱'],[/\biPod\b/i,'iPod','🎵'],[/\biPad\b/i,'iPad','📲'],[/\bNokia\b/i,'Nokia','📞'],[/\b(iMac|MacBook|PowerBook|iBook|Power ?Mac)/i,'Mac','💻'],[/PlayStation|Game Boy|Nintendo|\bPSP\b/i,'console','🎮']]){
+    const L=main.filter(d=>re.test(`${d.marca||''} ${d.nome}`)&&yr(d)).sort((a,b)=>yr(a)-yr(b));if(L.length>2)add('num',ic,`${L.length} ${nm}`,`Hai ${L.length} ${nm}: si va da ${N(L[0])} (${yr(L[0])}) a ${N(L[L.length-1])} (${yr(L[L.length-1])}), ${yr(L[L.length-1])-yr(L[0])} anni di storia.`,L[0],L[L.length-1])}
+  /* anniversari */
+  main.forEach(d=>{const y=yr(d);if(!y)return;const a=yNow-y;if(a>=10&&a%5===0)add('anni','🎂',`${a} anni`,`Quest'anno ${N(d)} compie ${a} anni: è uscito nel ${y}.`,d);else if(a+1>=10&&(a+1)%5===0)add('anni','🕯️',`Presto ${a+1} anni`,`L'anno prossimo ${N(d)} compirà ${a+1} anni.`,d)});
+  /* confronti: gli estremi uno contro l'altro e con dei riferimenti famosi */
+  const pairs=(a,f,n=6)=>{for(let i=0;i<Math.min(n,Math.floor(a.length/2));i++){const x=a[i],y=a[a.length-1-i];if(x.v/y.v>=2)f(x,y)}};
+  pairs(RAM,(x,y)=>add('cmp','🧠','Questione di memoria',`${N(x.d)} ha ${nfIt(x.v/y.v,0)} volte la RAM di ${N(y.d)}.`,x.d,y.d));
+  pairs(CPU,(x,y)=>add('cmp','⚡','Gara di velocità',`Il processore di ${N(x.d)} ha una frequenza ${nfIt(x.v/y.v,0)} volte quella di ${N(y.d)}.`,x.d,y.d),4);
+  pairs(KG,(x,y)=>add('cmp','⚖️','Sulla bilancia',`${N(x.d)} pesa come ${nfIt(x.v/y.v,0)} ${N(y.d)}.`,x.d,y.d),4);
+  pairs(STO,(x,y)=>add('cmp','💾','Spazio a confronto',`La memoria di ${N(x.d)} è ${nfIt(x.v/y.v,0)} volte quella di ${N(y.d)}.`,x.d,y.d),4);
+  const AG=M('age');pairs(AG,(x,y)=>add('cmp','⏳','Generazioni',`Tra ${N(x.d)} (${x.d.anno}) e ${N(y.d)} (${y.d.anno}) ci sono ${x.v-y.v} anni.`,x.d,y.d),4);
+  const spread=(a,n)=>a.length<=n?a:Array.from({length:n},(_,i)=>a[Math.round(i*(a.length-1)/(n-1))]);
+  spread(RAM,6).forEach(o=>{const r=o.v*1024/4;if(r>=2)add('cmp','🌕','Apollo 11',`${N(o.d)} ha ${Math.round(r).toLocaleString('it')} volte la memoria di lavoro del computer di bordo dell'Apollo 11 (circa 4 KB).`,o.d)});
+  spread(STO,6).forEach(o=>{const n=o.v*1000/1.44;if(n>=2)add('cmp','💾','Una pila di floppy',`Per copiare ${N(o.d)} servirebbero ${Math.round(n).toLocaleString('it')} floppy da 1,44 MB: una pila alta ${(h=>h<1?Math.round(h*100)+' cm':h<1000?nfIt(h,1)+' metri':nfIt(h/1000,1)+' km')(n*.0033)}.`,o.d)});
+  spread(STO,5).forEach(o=>{const n=o.v*1000/4;if(n>=10)add('cmp','🎶','Juke-box',`In ${N(o.d)} ci stanno circa ${Math.round(n).toLocaleString('it')} canzoni MP3: ${nfIt(n*4/60/24,1)} giorni di musica di fila.`,o.d)});
+  spread(CPU,5).forEach(o=>{const r=o.v/4.19;if(r>=2)add('cmp','👾','Contro il Game Boy',`Il processore di ${N(o.d)} ha una frequenza ${nfIt(r,0)} volte quella del Game Boy originale (4,19 MHz).`,o.d)});
+  return out}
+function funCardHTML(c,i){const dv=c.d,t=dv&&thOf(dv);return `<div class="fcard k-${c.k}" data-fi="${i}"><span class="fk">${esc(FUN_K[c.k])}</span><span class="fic">${c.ic}</span><b>${esc(c.t)}</b><p>${esc(c.x)}</p>${dv?`<button class="fdev" data-go="${dv.id}">${t?`<img src="${t}" alt="">`:`<span>${icon(dv)}</span>`}<span>${esc(dv.nome)}</span></button>`:''}</div>`}
+const funShuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+/* una manciata a caso, alternando i tipi */
+function funDeck(C,n=14){const by=new Map();funShuffle(C).forEach(c=>by.set(c.k,[...(by.get(c.k)||[]),c]));const ks=funShuffle([...by.keys()]),out=[];
+  while(out.length<n&&ks.some(k=>by.get(k).length))for(const k of ks){const a=by.get(k);if(a.length&&out.length<n)out.push(a.shift())}return out}
+function openFunAll(){
+  const C=funCards();let k='';
+  openPage('Primati e curiosità',`<div class="chips" id="fak"></div><div id="fal"></div>`,{mount(el){
+    const draw=()=>{const ks=[...new Set(C.map(c=>c.k))];$('#fak',el).innerHTML=[['',`Tutte · ${C.length}`],...ks.map(x=>[x,`${FUN_K[x]} · ${C.filter(c=>c.k===x).length}`])].map(([v,l])=>`<button class="chip ${k===v?'on':''}" data-fk="${v}">${esc(l)}</button>`).join('');
+      $('#fal',el).innerHTML=C.map((c,i)=>[c,i]).filter(([c])=>!k||c.k===k).map(([c,i])=>funCardHTML(c,i)).join('')};draw();
+    el.addEventListener('click',e=>{const f=e.target.closest('[data-fk]');if(f){k=f.dataset.fk;return draw()}const g=e.target.closest('[data-go]');if(g)openDetail(g.dataset.go)})}})}
+/* ---- la pagina ---- */
+const INS_LINKS=[['stats','📊','Numeri e valore','Speso e valore nel tempo, marche, luoghi, inventario',()=>openStats()],
+  ['wrap','🎁','Il tuo anno · RDDC Wrapped','Pezzi nuovi, spesa, il colpo dell\u2019anno, a schermate',()=>openWrapped()],
+  ['grow','📈','La collezione che cresce','Il replay dei tuoi acquisti mese per mese',()=>openGrowth()],
+  ['gaps','🌳','Linee e cosa manca','Le linee come la metro: cosa hai e cosa manca',()=>openLines()],
+  ['tm','⏳','Linea del tempo','Un tunnel di anni con i tuoi pezzi',()=>openTimeMachine()],
+  ['duel','🥊','Sfida','Due pezzi faccia a faccia, categoria per categoria',()=>openDuel()],
+  ['guess','🎲','Indovina l\u2019anno','Un gioco con i tuoi pezzi',()=>openGuess()],
+  ['lab','🛠️','Statistiche del laboratorio','Progetti, ore di lavoro, collaudi, guasti più frequenti',()=>openLab('stat')]];
+function openInsights(){
+  let met=LS.get('rd_stmet','ram');if(!ST_MET.some(m=>m[0]===met))met='ram';
+  const el=openPage('Statistiche e curiosità',`<div class="sec-t">Primati e curiosità</div><div class="fdeck" id="fdk"></div>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm sec" data-ins="shuffle">🎲 Mescola</button><button class="btn sm sec" data-ins="all" id="fall"></button></div>
+    <div class="sec-t">Grafici</div><div class="chips" id="stc"></div><div id="stw"></div>
+    <div class="sec-t">Altre statistiche</div>${INS_LINKS.map(([k,ic,t,s])=>`<button class="res" data-ins="${k}"><b>${ic} ${esc(t)}</b><small>${esc(s)}</small></button>`).join('')}
+    <div class="sttip" id="stt" hidden><b></b><small></small></div>`,{mount(el){
+    const deck=()=>{const C=funCards();$('#fdk',el).innerHTML=funDeck(C).map(funCardHTML).join('');$('#fdk',el).scrollLeft=0;$('#fall',el).textContent=`Tutte le curiosità · ${C.length}`};
+    const chart=()=>{$('#stc',el).innerHTML=ST_MET.map(([k,ic,n])=>`<button class="chip ${k===met?'on':''}" data-stm="${k}">${ic} ${esc(n)}</button>`).join('');$('#stw',el).innerHTML=stChartHTML(met)};
+    deck();chart();
+    const tip=$('#stt',el),showTip=(r,x,y)=>{tip.querySelector('b').textContent=r.dataset.tv;tip.querySelector('small').textContent=[r.querySelector('.stb-n').textContent,r.dataset.tr].filter(Boolean).join(' · ');tip.hidden=false;
+      const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,x+14))+'px';tip.style.top=Math.max(8,y-h-12)+'px'};
+    el.addEventListener('pointermove',e=>{const r=e.target.closest('.stb-r');if(r&&e.pointerType==='mouse')showTip(r,e.clientX,e.clientY);else tip.hidden=true});
+    el.addEventListener('pointerleave',()=>tip.hidden=true);
+    el.addEventListener('focusin',e=>{const r=e.target.closest('.stb-r');if(r&&r.matches(':focus-visible')){const b=r.getBoundingClientRect();showTip(r,b.left+b.width/2,b.top)}else tip.hidden=true});
+    el.addEventListener('scroll',()=>tip.hidden=true,true);
+    el.addEventListener('click',e=>{const s=e.target.closest('[data-stm]');if(s){met=s.dataset.stm;LS.set('rd_stmet',met);tip.hidden=true;return chart()}
+      const g=e.target.closest('[data-go]');if(g)return openDetail(g.dataset.go);
+      const b=e.target.closest('[data-ins]');if(!b)return;const a=b.dataset.ins;
+      if(a==='shuffle'){buzz('tick');return deck()}if(a==='all')return openFunAll();
+      const l=INS_LINKS.find(x=>x[0]===a);if(l)l[4]()});
+  }});
+  return el}
 /* ============ scontorno ============ */
 /* toglie lo sfondo uniforme partendo dai bordi (ottimo per foto prodotto su fondo chiaro) e ritaglia l'oggetto */
 async function autoCut(src,tol=14){
@@ -6686,14 +7076,9 @@ function csv(){
 }
 function openMenu(){
   const h=`<div class="sec-t">Collezione</div>
-  <button class="res" data-m="stats"><b>📊 Statistiche</b></button>
-  <button class="res" data-m="wrap"><b>🎁 Il tuo anno · RDDC Wrapped</b><small>${(y=>y?`${y}: ${devices.filter(d=>!d.wish).flatMap(pieces).filter(d=>+d.acq_anno===y).length} pezzi nuovi, spesa, il colpo dell'anno, il tuo decennio…`:'Serve l\'anno di acquisto negli oggetti')(wrapYears()[0])}</small></button>
-  <button class="res" data-m="gaps"><b>🌳 Linee e cosa manca</b><small>Le linee come linee della metro: cosa hai, cosa manca (in wishlist con un tocco); nuove linee con Gemini${linesLive().length?` · ${linesLive().length} ${linesLive().length===1?'linea tua':'linee tue'}`:''}</small></button>
-  <button class="res" data-m="duel"><b>🥊 Sfida</b><small>Due pezzi faccia a faccia: processore, RAM, anno, valore… vince chi vince più categorie</small></button>
-  <button class="res" data-m="grow"><b>📈 La collezione che cresce</b><small>Il replay dei tuoi acquisti mese per mese, da salvare come video</small></button>
+  <button class="res" data-m="insights"><b>📊 Statistiche e curiosità</b><small>Primati e curiosità sui tuoi pezzi, grafici, Wrapped, linee, sfida e giochi</small></button>
   <button class="res" data-m="buy"><b>🧭 Conviene?</b><small>Screenshot o link di un annuncio: prezzo giusto, difetti tipici, cosa controllare${(n=>n?` · ${n} ${n===1?'analisi recente':'analisi recenti'}`:'')(buyRecent().length)}</small></button>
   <button class="res" data-m="hunt"><b>🗺️ Caccia del weekend</b><small>Fiere, mostre-scambio e mercatini vicino a te, cercati da Gemini</small></button>
-  <button class="res" data-m="guess"><b>🎲 Indovina l'anno</b><small>Un gioco con i tuoi pezzi, da passare agli amici</small></button>
   <button class="res" data-m="cat"><b>🖨️ Catalogo PDF</b><small>Un catalogo impaginato da stampare o salvare in PDF, con foto e schede.</small></button>
   <button class="res" data-m="due"><b>🔧 Interventi in programma</b></button>
   <button class="res" data-m="lab"><b>🛠️ Laboratorio</b><small>Progetti di restauro, collaudi, lista della spesa${(()=>{const n=allProjects().filter(x=>x.p.stato!=='Finito').length;return n?` · ${n} ${n===1?'progetto aperto':'progetti aperti'}`:''})()}</small></button>
@@ -6743,6 +7128,7 @@ function menuWire(el){
       const m=e.target.closest('[data-m]');if(!m)return;const a=m.dataset.m;
       if(a==='glass'){lgSet(m.dataset.v);el.querySelectorAll('[data-m=glass]').forEach(x=>x.classList.toggle('on',x===m));toast(m.dataset.v==='off'?'Vetro liquido spento':!LG.supported()?'Vetro liquido simulato 💧':m.dataset.v==='lite'?'Vetro liquido leggero (senza dispersione dei colori)':'Vetro liquido completo 💧')}
       if(a==='theme'){setTheme(m.dataset.v,m);el.querySelectorAll('[data-m=theme]').forEach(x=>x.classList.toggle('on',x===m))}
+      if(a==='insights')openInsights();
       if(a==='stats')openStats();
       if(a==='gaps')openGaps();
       if(a==='wrap')openWrapped();

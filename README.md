@@ -97,6 +97,17 @@ Menu → «🛠️ Laboratorio» (o dalla scheda **Oggi**, o dalla sezione «Lab
 - **Esportazioni CSV** (per Excel / Fogli, separatore «;»): progetti di restauro, pezzi e lista della spesa, collaudi, registro interventi, sessioni di lavoro. Anche da Menu → «🛠️ Esporta il laboratorio (CSV)».
 - Filtro «Laboratorio» (in restauro, da collaudare, collaudato, mai collaudato) ed etichetta sulle schede con un progetto aperto. Le foto prima/dopo si sincronizzano su GitHub come le altre foto.
 
+## Statistiche e curiosità (2.37)
+Dal Menu (o con Ctrl + K) la voce **📊 Statistiche e curiosità** raccoglie in una pagina tutto quello che è numeri e giochi:
+- **Primati e curiosità**: schede che si scorrono di lato, prese a caso tra più di 300 (🎲 **Mescola** ne pesca altre; **Tutte le curiosità** le mostra tutte, con i filtri per tipo). Ogni scheda porta al pezzo di cui parla.
+  - *Primati*: il più vecchio e il più giovane, il più pesante e il più leggero, più e meno RAM, il processore più veloce e il più lento, memoria e schermo più grandi e più piccoli, più pixel, più autonomia, il più caro al lancio, la spesa più grande, l'affare e lo sconto migliori, il più fotografato, il più passato dal laboratorio, il più aggiornato…;
+  - *Curiosità*: circa 170 fatti scritti a mano su modelli, marche, processori, sistemi e tipi di oggetto della collezione (compaiono solo quelli dei pezzi che hai);
+  - *Quell'anno*: cosa succedeva nel mondo l'anno in cui usciva un tuo pezzo;
+  - *In numeri*: totali di RAM, memoria e peso confrontati con il primo Macintosh, i floppy, le canzoni MP3; marche, colori, luoghi, decenni, spesa, batterie, ore in laboratorio, famiglie (iPhone, iPod, Mac, Nokia…);
+  - *Confronti* tra i pezzi (e con l'Apollo 11 e il Game Boy) e *Anniversari* tondi (10, 15, 20, 25 anni…).
+- **Grafici**: una barra per ogni pezzo, dal più grande al più piccolo, per RAM, memoria, processore, peso, schermo, età o valore (la scelta resta). Sopra, il totale (contando gli esemplari), la media e quanti pezzi hanno il dato. Il peso capisce chili, grammi, once e libbre. Sul computer passando sopra una barra compare il dato originale; un tocco apre la scheda.
+- **Altre statistiche**: Numeri e valore, Il tuo anno (Wrapped), La collezione che cresce, Linee e cosa manca, Linea del tempo, Sfida, Indovina l'anno, Statistiche del laboratorio.
+
 ## Azioni collegate (2.36)
 Collaudi, interventi, progetti e ricambi aggiornano da soli i dati della scheda (o dell'esemplare). Dopo ogni azione un avviso elenca cosa è cambiato, con **ANNULLA** che rimette tutto com'era.
 - **Collaudo** (l'ultimo dell'oggetto o dell'esemplare, anche riaperto e salvato di nuovo):
