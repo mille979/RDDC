@@ -15,7 +15,7 @@ const server = http.createServer((req, res) => {
 });
 
 // ---------- finta API GitHub (Git Data API) ----------
-const gh = { blobs: new Map(), trees: new Map(), commits: new Map(), ref: 'c0', n: 0 };
+const gh = { blobs: new Map(), trees: new Map(), commits: new Map(), ref: 'c0', n: 0, music: [] };
 const sha = b => crypto.createHash('sha1').update(b).digest('hex');
 const putBlob = buf => { const s = sha(Buffer.concat([Buffer.from(`blob ${buf.length}\0`), buf])); gh.blobs.set(s, buf); return s; }; // impronta come la calcola Git
 const putTree = ents => { const s = sha(JSON.stringify(ents) + Math.random()); gh.trees.set(s, ents); return s; };
@@ -39,6 +39,9 @@ async function ghApi(route) {
   if (m === 'POST' && p === 'git/commits') { const s = 'c' + (++gh.n); gh.commits.set(s, { tree: b.tree, parents: b.parents, message: b.message, date: new Date(Date.now() + gh.n * 1000).toISOString() }); return J({ sha: s }, 201); }
   if (m === 'GET' && p === 'commits') { const out = []; for (let c = gh.ref; c && gh.commits.get(c); c = (gh.commits.get(c).parents || [])[0]) { const x = gh.commits.get(c); out.push({ sha: c, commit: { message: x.message || 'inizio', committer: { date: x.date || '2026-01-01T00:00:00Z' } } }); } return J(out); }
   if (m === 'PATCH' && p === 'git/refs/heads/main') { if (gh.commits.get(b.sha).parents[0] !== gh.ref) return J({ message: 'Update is not a fast forward' }, 422); gh.ref = b.sha; return J({ object: { sha: b.sha } }); }
+  /* 2.39: cartella musica/ (elenco e file grezzo) */
+  if (m === 'GET' && p === 'contents/musica') return gh.music.length ? J(gh.music.map(f => ({ type: 'file', name: f.name, sha: sha(f.buf), size: f.buf.length, download_url: null }))) : J({ message: 'Not Found' }, 404);
+  if (m === 'GET' && (x = p.match(/^contents\/musica\/(.+)$/))) { const f = gh.music.find(f => f.name === decodeURIComponent(x[1])); return f ? route.fulfill({ status: 200, headers: { ...H, 'content-type': 'audio/wav' }, body: f.buf }) : J({ message: 'Not Found' }, 404); }
   return J({ message: 'not mocked ' + m + ' ' + p }, 404);
 }
 
@@ -1159,7 +1162,7 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
       await mk('a4', { nome: 'Cavo', tipologia: 'Cavo', acq_anno: '2025' }); await mk('a5', { nome: 'Vecchio', marca: 'Apple', anno: '1984', acq_anno: '2024' }); await mk('w1', { nome: 'Desiderio', wish: true, acq_anno: '2025' }); render(); });
     const D = await U.evaluate(() => { const D = wrapData(2025); return [wrapYears().join(), D.yr.length, D.acc, D.spent, D.worth, D.deal.nome, D.oldest.nome, D.brand.join(), D.on, D.ch, D.days, D.inter, wrapSlides(D).map(s => s.k).join()]; });
     eq(D, ['2025,2024', 4, 1, 140, 645, 'PowerBook G4', 'Game Boy', 'Apple,2', 1, 1, 1, 1, 'intro,mosaic,money,deal,old,dec,brand,man,lab,end'], 'numeri dell\'anno: pezzi, spesa, valore, colpo, il più anziano, marca, giro, laboratorio');
-    await U.evaluate(() => openWrapped(2025)); await U.waitForSelector('.wr-s.s-intro'); await U.waitForTimeout(2600);
+    await U.evaluate(() => openWrapped(2025, { style: 'classico' })); await U.waitForSelector('.wr-s.s-intro'); await U.waitForTimeout(2600);
     eq(await U.evaluate(() => document.querySelector('.s-intro .wn').textContent), '4', 'il numero conta fino al totale');
     await U.evaluate(() => { const r = document.querySelector('.wr-st'), o = { clientX: innerWidth * .8, clientY: 400, bubbles: true, pointerId: 1 }; r.dispatchEvent(new PointerEvent('pointerdown', o)); r.dispatchEvent(new PointerEvent('pointerup', o)); }); await U.waitForTimeout(700);
     eq(await U.evaluate(() => [!!document.querySelector('.wr-s.s-mosaic:not(.out)'), document.querySelectorAll('.wr-pb .done').length]), [true, 1], 'tocco a destra: storia successiva, barra completata');
@@ -2046,6 +2049,56 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
     await U.evaluate(() => openShared({ files: [], meta: { title: '', text: 'Guarda: https://www.vinted.it/items/2-ipod', url: '' } })); await U.waitForSelector('[data-sa="wish"]');
     await U.click('[data-sa="wish"]'); await U.waitForTimeout(400);
     ok(await U.evaluate(() => stack[stack.length - 1].querySelector('h2').textContent === 'Annuncio' && stack.length === 1), '«Aggiungi alla wishlist» apre la lettura dell\'annuncio al posto della scelta');
+    await U.context().close();
+  });
+
+  await test('2.39: RDDC Wrapped — scelta tra tre stili (Classico, Completo, Show con battute) e musica dalla cartella musica/', async () => {
+    const wav = (sec, hz) => { const sr = 8000, n = sr * sec, b = Buffer.alloc(44 + n * 2); b.write('RIFF', 0); b.writeUInt32LE(36 + n * 2, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(sr, 24); b.writeUInt32LE(sr * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 2, 40); for (let i = 0; i < n; i++) b.writeInt16LE(Math.round(Math.sin(i * 2 * Math.PI * hz / sr) * 6000), 44 + i * 2); return b; };
+    gh.music = [{ name: 'Primo_brano@1.wav', buf: wav(5, 440) }, { name: 'Secondo brano.wav', buf: wav(5, 660) }, { name: 'LEGGIMI.md', buf: Buffer.from('# musica') }];
+    const U = await phone('W39'); await U.waitForTimeout(1000);
+    await U.evaluate(async () => { const mk = (id, o) => saveDev({ id, tipologia: 'Portatile', creato: Date.now(), ...o });
+      await mk('a1', { nome: 'iBook G3', marca: 'Apple', anno: '1999', acq_anno: '2025', acq_mese: 'ottobre', acq_prezzo: '40', valore: '120', colore: 'Mandarino', colore_hex: '#ff8a00', peso: '3,0 kg', stato: 'Funzionante', scatola: 'Sì', luogo: 'Casa', manutenzioni: [{ data: '2025-03-01', tipo: 'on' }, { data: '2025-03-01', tipo: 'charge' }, { data: '2025-04-01', tipo: 'on' }, { data: '2025-05-01', tipo: 'ko' }] });
+      await mk('a2', { nome: 'PowerBook G4', marca: 'Apple', anno: '2003', acq_anno: '2025', acq_mese: '10', acq_prezzo: '70', valore: '500', colore: 'Argento', colore_hex: '#c0c0c0', peso: '2400 g', stato: 'Funzionante', luogo: 'Casa' });
+      await mk('a3', { nome: 'Game Boy', marca: 'Nintendo', anno: '1989', tipologia: 'Console', acq_anno: '2025', acq_mese: 'marzo', acq_prezzo: '30', valore: '25', colore: 'Grigio', colore_hex: '#9a9a9a', peso: '220 g', stato: 'Da riparare', luogo: 'Ufficio', interventi: [{ data: '2025-05-02', tipo: 'Pulizia', costo: '12' }] });
+      await mk('a4', { nome: 'Nokia 3310', marca: 'Nokia', anno: '2000', tipologia: 'Cellulare', acq_anno: '2025', acq_prezzo: '0', valore: '30', luogo: 'Casa' });
+      await mk('a5', { nome: 'Vecchio', marca: 'Apple', anno: '1984', acq_anno: '2024' });
+      LS.set('rd_gh', { repo: 'test/RDDC', token: 'TOKEN', branch: 'main' }); render(); });
+    eq(await U.evaluate(() => [musTitle('Primo_brano@1m05.mp3'), musFrom('Primo_brano@1m05.mp3'), musFrom('Brano@45.m4a'), musTitle('Brano@45.m4a'), musFrom('Senza.mp3')]), ['Primo brano', 65, 45, 'Brano', 0], 'nome del brano e secondo di partenza dal nome del file');
+    const D = await U.evaluate(() => { const D = wrapData(2025), P = wrPersona(D); return [D.prevN, D.best, D.months[9], D.months[2], D.mesi, D.types[0].join(), D.brands[0].join(), D.colors.length, D.priciest.nome, D.cheapest.nome, D.free, Math.round(D.kg * 10) / 10, D.works, D.fix, D.boxed, D.places[0].join(), D.care.d.nome, D.care.n, D.ko, D.interCost, D.topVal[0].nome, P[2]]; });
+    eq(D, [1, true, 2, 1, 3, 'Portatile,2', 'Apple,2', 3, 'PowerBook G4', 'Game Boy', 1, 5.6, 2, 1, 1, 'Casa,3', 'iBook G3', 3, 1, 12, 'PowerBook G4', "Il Cacciatore d'affari"], 'numeri in più: confronto, mesi, tipi, marche, colori, prezzi, peso, stato, luoghi, il più coccolato, tipo di collezionista');
+    const K = await U.evaluate(() => ['classico', 'completo', 'show'].map(st => wrapSlides(wrapData(2025), st).map(s => s.k).join()));
+    eq(K[0], 'intro,mosaic,money,deal,old,dec,brand,man,lab,end', 'Classico: le storie di sempre');
+    eq(K[1], 'intro,vs,mosaic,months,types,money,prices,top3,deal,old,age,dec,brand,brands,colors,weight,state,places,man,care,lab,end', 'Completo: tutte le schermate in più');
+    eq(K[2], 'tq,intro,tq,vs,mosaic,tq,money,tq,deal,tq,old,tq,dec,tq,brand,tq,man,tq,lab,tq,persona,tq,end', 'Show: una battuta prima di ogni risultato e il tipo di collezionista');
+    await U.evaluate(() => openWrapped(2025)); await U.waitForSelector('.wr-s.s-pick');
+    eq(await U.evaluate(() => [...document.querySelectorAll('.s-pick [data-ws]')].map(b => b.dataset.ws + ':' + /\d+ storie/.test(b.textContent)).join()), 'classico:true,completo:true,show:true', 'si sceglie tra tre stili');
+    await U.waitForSelector('.wr-snd:not([hidden])', { timeout: 5000 });
+    eq(await U.evaluate(() => musList().map(t => t.n).join('|')), 'Primo_brano@1.wav|Secondo brano.wav', 'brani della cartella musica/ (solo file audio)');
+    await U.click('.s-pick [data-ws="show"]'); await U.waitForSelector('.wr-s.s-tq');
+    ok(await U.evaluate(() => WR_TQ.intro(wrapData(2025)).includes(document.querySelector('.s-tq:not(.out) .wr-tq').textContent)), 'Show: si parte con una battuta');
+    await U.waitForFunction(() => MUS.track && !MUS.ch[MUS.cur].a.paused && MUS.ch[MUS.cur].a.currentTime > 0, null, { timeout: 8000 });
+    const m1 = await U.evaluate(async () => { const c = MUS.ch[MUS.cur]; await new Promise(r => setTimeout(r, 600)); return [MUS.track.n, musFrom(MUS.track.n) ? c.a.currentTime >= 1 : true, document.querySelector('.wr-np').textContent, (await (await caches.open('rddc-musica')).keys()).length >= 1, LS.get('rd_mus').items.length]; });
+    ok(/Primo_brano@1\.wav|Secondo brano\.wav/.test(m1[0]) && m1[1] && m1[2] === '♫ ' + (m1[0].startsWith('Primo') ? 'Primo brano' : 'Secondo brano') && m1[3] && m1[4] === 2, 'la musica parte col tocco sullo stile, dal secondo indicato, con il titolo; il brano resta in cache: ' + JSON.stringify(m1));
+    const tap = x => U.evaluate(x => { const r = document.querySelector('.wr-st'), o = { clientX: innerWidth * x, clientY: 400, bubbles: true, pointerId: 1 }; r.dispatchEvent(new PointerEvent('pointerdown', o)); r.dispatchEvent(new PointerEvent('pointerup', o)); }, x);
+    await tap(.8); await U.waitForTimeout(500);
+    ok(await U.evaluate(() => !!document.querySelector('.wr-s.s-intro:not(.out) .wr-quip') && document.querySelector('.wr').classList.contains('show')), 'dopo la battuta il risultato, con il commento');
+    await U.click('.wr-snd'); await U.waitForTimeout(1200);
+    eq(await U.evaluate(() => [LS.get('rd_wr_mus'), MUS.on, MUS.ch.every(c => c.a.paused), document.querySelector('.wr-snd').textContent]), [false, false, true, '🔇'], 'si spegne la musica (e resta spenta)');
+    await U.click('.wr-snd'); await U.waitForFunction(() => MUS.on && MUS.track && !MUS.ch[MUS.cur].a.paused, null, { timeout: 8000 });
+    for (let k = 0; k < 30; k++) { await tap(.8); await U.waitForTimeout(60); }
+    await U.waitForSelector('.wr-s.s-end:not(.out)');
+    eq(await U.evaluate(() => [[...document.querySelectorAll('.s-end:not(.out) [data-ws]')].map(b => b.dataset.ws).join(), !!document.querySelector('.s-end:not(.out) .wr-pc')]), ['classico,completo', true], 'alla fine: gli altri stili e il tipo di collezionista nella carta');
+    const sha0 = await U.evaluate(() => MUS.track.sha);
+    await U.click('.s-end:not(.out) [data-ws="completo"]'); await U.waitForSelector('.wr-s.s-intro:not(.out)');
+    eq(await U.evaluate(sha0 => [document.querySelectorAll('.wr-pb i').length, document.querySelector('.wr').classList.contains('show'), MUS.track && MUS.track.sha === sha0, LS.get('rd_wr_style')], sha0), [22, false, true, 'completo'], 'cambio di stile: storie di «Completo», la musica continua');
+    await U.evaluate(() => history.back()); await U.waitForTimeout(1400);
+    eq(await U.evaluate(() => [MUS.on, MUS.ch.every(c => c.a.paused)]), [false, true], 'chiudendo, la musica sfuma e si ferma');
+    await U.evaluate(() => openWrapped(2025)); await U.waitForSelector('.wr-s.s-pick');
+    eq(await U.evaluate(() => document.querySelector('.s-pick .wr-opt.on').dataset.ws), 'completo', 'ricorda l\'ultimo stile');
+    await U.click('.s-pick [data-wy="2024"]'); await U.waitForTimeout(700);
+    eq(await U.evaluate(() => document.querySelector('.s-pick:not(.out) .wr-y').textContent), '2024', 'si cambia anno dalla scelta');
+    await U.evaluate(() => history.back()); await U.waitForTimeout(400);
+    gh.music = [];
     await U.context().close();
   });
 
