@@ -789,7 +789,7 @@ details.more>summary{color:var(--mute);padding:10px 4px}
 .wr-mos img,.wr-row img,.wr-col img{width:84%;height:84%;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35))}
 .wr-mos figcaption{position:absolute;left:6px;right:6px;bottom:4px;font-size:10px;line-height:1.15;color:rgba(255,255,255,.88);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 .wr-emo{font-size:44px;line-height:1}
-.wr-hero{height:34vh;display:grid;place-items:center;margin:6px 0}.wr-hero img{max-width:92%;max-height:100%;object-fit:contain;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45));animation:wr-float 5s cubic-bezier(.65,0,.35,1) infinite alternate}.wr-hero .wr-emo{font-size:120px}
+.wr-hero{height:34vh;display:flex;align-items:center;justify-content:center;margin:6px 0;min-height:0}.wr-hero img{max-width:92%;max-height:100%;min-height:0;object-fit:contain;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45));animation:wr-float 5s cubic-bezier(.65,0,.35,1) infinite alternate}.wr-hero .wr-emo{font-size:120px}
 @keyframes wr-float{to{transform:translateY(-12px) rotate(-1.5deg)}}
 .wr-pill{align-self:flex-start;padding:9px 16px;border-radius:999px;font:800 20px system-ui,sans-serif;margin:10px 0 0;background:rgba(255,255,255,.18)}.wr-pill.up{background:#43e08c;color:#063a1c}.wr-pill.dn{background:#ff8a7a;color:#4a0d06}
 .wr-dec{font:900 clamp(60px,19vw,112px)/1 system-ui,sans-serif;margin:0;letter-spacing:-.04em}
@@ -802,6 +802,39 @@ details.more>summary{color:var(--mute);padding:10px 4px}
 .wr-card{background:rgba(255,255,255,.12);border-radius:30px;padding:20px;box-shadow:0 22px 50px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.2)}.wr-col{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
 .wr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wr-grid b{display:block;font:850 27px system-ui,sans-serif}.wr-grid small{color:rgba(255,255,255,.8);font-size:13px}
 .wr-acts{display:flex;gap:10px;margin-top:14px}.wr-acts .btn{flex:1}.wr-yrs{margin-top:10px}.wr-yrs .chip{background:rgba(255,255,255,.16);color:#fff}
+/* 2.39: scelta dello stile, musica, schermate di «Completo» e stile «Show» */
+.wr-yrs{display:flex;flex-wrap:wrap;gap:8px}.wr-yrs .chip.on{background:#fff;color:#1a1208}
+.wr.picking .wr-pb{opacity:0}.wr-pb{transition:opacity .3s}.wr.mus .wr-pb{right:110px}
+.wr-snd{position:absolute;top:calc(2px + env(safe-area-inset-top));right:58px;z-index:6}
+.wr-np{position:absolute;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;margin:0;padding:7px 14px;border-radius:999px;background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:600 13px system-ui,sans-serif;color:#fff;max-width:78vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translate(-50%,10px);transition:opacity .45s cubic-bezier(.25,.8,.25,1),transform .45s cubic-bezier(.25,.8,.25,1);pointer-events:none}.wr-np.on{opacity:1;transform:translate(-50%,0)}
+.wr-pick{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.wr-opt{display:grid;grid-template-columns:50px 1fr;column-gap:12px;row-gap:2px;align-items:center;text-align:left;padding:14px 16px;border-radius:22px;border:0;background:rgba(255,255,255,.13);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);font:inherit;cursor:pointer;transition:transform .18s cubic-bezier(.25,.8,.25,1),background .2s}
+.wr-opt i{grid-row:1/3;font-style:normal;font-size:34px;text-align:center}.wr-opt b{font:800 21px/1.1 system-ui,sans-serif}.wr-opt small{color:rgba(255,255,255,.8);font-size:13.5px;line-height:1.3}
+.wr-opt.on{box-shadow:inset 0 0 0 2px #fff}.wr-opt:active{transform:scale(.97)}.wr-opt.sh{background:linear-gradient(120deg,#ff3d8b,#ff8a3d)}.wr-opt.sh small{color:rgba(255,255,255,.92)}
+.wr-lst{display:flex;flex-direction:column;gap:9px;margin-top:16px}.wr-lst>div{display:grid;grid-template-columns:minmax(0,8.5em) 1fr 34px;align-items:center;gap:10px;font:700 15px system-ui,sans-serif}
+.wr-lst span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wr-lst b{text-align:right}
+.wr-lst i{height:14px;border-radius:7px;background:#fff;transform-origin:0 50%;transform:scaleX(var(--v));animation:wr-bar 1s cubic-bezier(.2,.85,.25,1) both;animation-delay:calc(.6s + var(--i)*.09s)}
+.wr-mon{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;align-items:end;height:28vh;max-height:210px;margin-top:16px}.wr-mon div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}
+.wr-mon i{width:100%;height:calc(var(--v)*(100% - 22px));min-height:3px;border-radius:7px;background:#fff;transform-origin:50% 100%;animation:wr-barv .9s cubic-bezier(.2,.85,.25,1) both;animation-delay:calc(.6s + var(--i)*.06s)}.wr-mon span{font:700 12px system-ui,sans-serif;color:rgba(255,255,255,.75)}@keyframes wr-barv{from{transform:scaleY(0)}}
+.wr-duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.wr-duo>div{background:rgba(255,255,255,.12);border-radius:22px;padding:12px 10px;display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;min-width:0}
+.wr-duo figure{margin:0;height:84px;width:100%;display:flex;align-items:center;justify-content:center}.wr-duo img{max-width:90%;max-height:100%;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35))}.wr-duo .wr-emo{font-size:48px}
+.wr-duo small{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75)}.wr-duo b{font:700 14px/1.2 system-ui,sans-serif;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.wr-duo span{font:850 22px system-ui,sans-serif}
+.wr-rank{display:flex;flex-direction:column;gap:10px;margin-top:14px}.wr-rank>div{display:grid;grid-template-columns:24px 60px minmax(0,1fr) auto;gap:12px;align-items:center;background:rgba(255,255,255,.12);border-radius:20px;padding:8px 14px 8px 12px}
+.wr-rank em{font:900 24px system-ui,sans-serif;font-style:normal;opacity:.8}.wr-rank figure{margin:0;width:60px;height:60px;display:flex;align-items:center;justify-content:center}.wr-rank img{max-width:100%;max-height:100%;object-fit:contain}.wr-rank .wr-emo{font-size:34px}
+.wr-rank b{font:700 16px/1.2 system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.wr-rank span{font:850 18px system-ui,sans-serif;white-space:nowrap}
+.wr-sw{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px}.wr-sw div{display:flex;flex-direction:column;align-items:center;gap:6px;width:74px;animation:wr-pop .65s cubic-bezier(.2,.9,.3,1.4) both;animation-delay:calc(.4s + var(--i)*.09s)}
+.wr-sw i{width:58px;height:58px;border-radius:50%;background:var(--c);box-shadow:0 10px 22px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.35)}.wr-sw small{font-size:12px;text-align:center;line-height:1.15;color:rgba(255,255,255,.88)}
+.wr-pe{font-size:clamp(90px,28vw,150px);line-height:1;animation:wr-pe 1.1s cubic-bezier(.2,.9,.3,1.4) .35s both}@keyframes wr-pe{from{opacity:0;transform:scale(0) rotate(-40deg)}}
+.wr-pc{margin:14px 0 0;font:800 19px system-ui,sans-serif}
+.wr-s{container-type:inline-size}.wr-word{font-size:clamp(36px,calc(150vw / var(--len)),104px);font-size:clamp(36px,calc(170cqi / var(--len)),104px);overflow-wrap:break-word;letter-spacing:-.045em}
+.wr-quip{align-self:flex-start;margin:14px 0 0;padding:11px 16px;border-radius:18px;background:rgba(0,0,0,.3);font:800 19px/1.25 system-ui,sans-serif;rotate:-1.5deg}
+.wr.show .wr-k{align-self:flex-start;background:#fff;color:#111;padding:6px 12px;border-radius:999px;letter-spacing:.1em;font-size:12.5px}.wr.show .wr-card .wr-k{background:none;color:rgba(255,255,255,.8);padding:0}
+.wr.show .wr-big{font-size:clamp(70px,23vw,136px);letter-spacing:-.055em;text-shadow:5px 5px 0 rgba(0,0,0,.22)}.wr.show .wr-s h2{font-size:32px;letter-spacing:-.02em}.wr.show .wr-bg i{opacity:.55;filter:blur(20px)}
+.wr.show.tq .wr-pb i{background:rgba(0,0,0,.16)}.wr.show.tq .wr-pb b{background:rgba(0,0,0,.72)}.wr.show.tq .wr-bg i{opacity:.25}
+.s-tq{overflow:hidden;isolation:isolate}.s-tq::before{content:'';position:absolute;z-index:-1;left:50%;top:50%;width:130vmin;height:130vmin;margin:-65vmin 0 0 -65vmin;border-radius:42% 58% 63% 37%/45% 40% 60% 55%;background:rgba(255,255,255,.22);animation:wr-blob 14s linear infinite}
+@keyframes wr-blob{to{transform:rotate(360deg)}}
+.wr-tq{font:900 clamp(38px,11.5vw,66px)/1.04 system-ui,sans-serif;letter-spacing:-.035em;margin:0;text-wrap:balance}
+.wr-tq span{display:inline-block;animation:wr-word .55s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(.15s + var(--i)*.11s)}@keyframes wr-word{from{opacity:0;transform:translateY(45%) scale(.6) rotate(-6deg)}}
 /* ===== 2.16: Macchina del tempo ===== */
 .page.tmach{background:#000;color:#fff}.tm{position:absolute;inset:0;overflow:hidden;user-select:none;-webkit-user-select:none;--tc:#fff}
 .tm-bg i{position:absolute;inset:0;opacity:0;transition:opacity 1.1s cubic-bezier(.25,.8,.25,1)}.tm-grain{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);pointer-events:none}
@@ -823,7 +856,7 @@ details.more>summary{color:var(--mute);padding:10px 4px}
 .tm-t i{position:absolute;bottom:38px;left:-6px;width:12px;height:calc(6px + var(--h)*28px);border-radius:6px;background:var(--tc);opacity:.8;transition:background 1s}
 .tm-t span{position:absolute;bottom:2px;left:0;transform:translateX(-50%);font:700 12px system-ui,sans-serif;color:rgba(255,255,255,.82);padding:4px 6px}
 .tm-nd{position:absolute;left:50%;top:4px;width:3px;height:70px;margin-left:-1.5px;border-radius:2px;background:var(--tc);box-shadow:0 0 14px var(--tc);transition:background 1s,box-shadow 1s}
-@media (prefers-reduced-motion:reduce){.wr *,.wr-s,.tm *{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.wr *,.wr *::before,.wr-s,.tm *{animation:none!important;transition:none!important}}
 /* ===== 2.17: Mercatino ===== */
 .lensb{position:fixed;right:18px;bottom:calc(84px + env(safe-area-inset-bottom));width:50px;height:50px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;z-index:6;color:var(--ink);background:var(--glass-hi);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6)}
 .lensb .ic{width:24px;height:24px;stroke-width:1.9}.lensb::after{content:'';position:absolute;inset:0;border-radius:50%;padding:2px;background:conic-gradient(from var(--mka),#ff6ec4,#ffaa50,#966eff,#5ac8ff,#ff6ec4);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:mk-spin 6s linear infinite;pointer-events:none}
@@ -1248,8 +1281,9 @@ html.lgs #toast{-webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* versione dell'app: a ogni modifica sale (1.1, 1.2…; 2.0 per i cambi grandi). Deve coincidere con V in sw.js */
-const APP_VER='2.38';
+const APP_VER='2.39';
 const NOVITA=[
+ ['2.39','2026-12-11',['🎵 RDDC Wrapped con la musica: i brani caricati nella cartella musica/ del repository partono in sottofondo quando scegli lo stile, in ordine casuale e con dissolvenza; in basso compare il titolo, in alto 🔊/🔇 per accendere e spegnere. Con @45 alla fine del nome un brano parte dal secondo 45 (il ritornello). Un brano ascoltato resta nel telefono e suona anche offline','🎞️ Tre stili da scegliere all\'apertura: Classico (le storie di sempre), Completo (anche il confronto con l\'anno prima, il mese più ricco, cosa è arrivato, scontrino medio, i più preziosi, l\'età media, le marche, i colori, i chili portati a casa, come sono arrivati, dove sono finiti e il più coccolato) e Show, con colori accesi e una battuta prima di ogni risultato, un commento dopo, il tuo tipo di collezionista e il brano che cambia a ogni capitolo','↺ Alla fine si rivede l\'anno in un altro stile o in un altro anno senza uscire; il Wrapped ricorda l\'ultimo stile scelto']],
  ['2.38','2026-12-11',['✅ «Conviene?» ha una checklist da compilare con Sì e No: prima le verifiche generali (si accende, schermo, batteria, estetica, porte, blocco iCloud, accessori, scatola), poi quelle sui difetti tipici di quel modello. Ogni risposta sposta il prezzo indicativo: si parte dal valore in buone condizioni, ogni No toglie quanto pesa quel difetto sui venduti (lo vedi accanto alla domanda, es. «se no −€ 10»), la scatola o gli accessori aggiungono; con un No grave (non si accende, bloccato) vale solo per i ricambi. Giudizio, forbice e offerta seguono le risposte, e quelle che l\'annuncio dice già sono compilate da sole','⭐ Salva la stima: le stime salvate stanno in cima a «Conviene?» con le loro risposte (si possono riprendere e cambiare) e si sincronizzano con GitHub su tutti i telefoni; sono anche nel backup','📤 Condividi un annuncio o un articolo da Vinted, Subito, eBay… verso RDDC: scegli «Conviene? Stima il prezzo» o «Aggiungi alla wishlist». Funziona anche con il solo testo condiviso','💭 Nuovo desiderio da «Conviene?»: nelle note finiscono le risposte della checklist (✓/✗) e quello che resta da controllare; il budget è l\'offerta calcolata con la checklist']],
  ['2.37','2026-12-10',['📊 Statistiche e curiosità (Menu, o Ctrl + K): una sola voce raccoglie tutto quello che è numeri e giochi. Numeri e valore, Wrapped, La collezione che cresce, Linee e cosa manca, Linea del tempo, Sfida, Indovina l\'anno e le statistiche del laboratorio ora stanno qui','🏆 Primati e curiosità: più di 300 schede sui tuoi pezzi, che si scorrono a caso (🎲 Mescola) o tutte insieme, filtrate per tipo. Il più vecchio e il più leggero, il processore più veloce, la spesa più grande e lo sconto più forte; curiosità sui modelli che hai (dall\'iMac G3 al Nokia N8, dalla PSP all\'iPhone Xs); cosa succedeva nel mondo l\'anno in cui uscivano; compleanni tondi; confronti tra i pezzi e con l\'Apollo 11, il Game Boy e i floppy. Tocca il pezzo per aprirne la scheda','📶 Grafici a barre per oggetto: RAM, memoria, processore, peso, schermo, età e valore, dal più grande al più piccolo, con il totale (esemplari compresi) e la media. Sul computer passando sopra una barra vedi il dato originale della scheda; toccandola apri il pezzo']],
  ['2.36','2026-12-10',['🔗 Le azioni ora si parlano: il collaudo aggiorna da solo lo stato (anche se qualche voce non è provata: niente guasti e «Si accende» ok → «Funzionante»; un guasto → «Da riparare», anche se non apri il progetto) e la batteria (✗ → morta, assente o «tampona ma non regge» secondo cosa scrivi; la capacità in % → buona o regge). Una batteria morta esce dal giro di ricarica. Un avviso elenca cosa è cambiato, con ANNULLA','🔋 Batteria nuova (e carica) quando concludi un progetto che l\'ha cambiata, registri l\'intervento «Batteria» (anche dettato) o monti una batteria dal magazzino; un oggetto «Da riparare» diventa «Da testare» dopo una riparazione, un progetto concluso o un pezzo sostituito, così il collaudo finale lo porta a «Funzionante»','📱 Nel collaudo dei telefoni c\'è la voce «Blocco attivazione assente»: ✗ segna «Blocco iCloud», e lo stato «Blocco iCloud» resta finché questa voce non è ✓. Il «Si accende» ✗ del collaudo finisce anche nello storico della manutenzione','🔌 Giro di manutenzione: fuori anche gli oggetti «Non funzionante», «Per ricambi», in prestito o in esposizione (la scheda dice perché)','📍 Spostando un oggetto (scheda, tabella, più oggetti insieme, inventario) i suoi accessori «Va con» che stavano nello stesso posto si spostano con lui; ritrovato nell\'inventario perde #Da cercare; «✅ Preso!» dalla wishlist porta nella scheda le etichette dell\'annuncio (da testare/funzionante, batteria da cambiare, scatola, graffi) e senza indicazioni lo segna «Da testare»']],
@@ -3613,7 +3647,7 @@ function openKeys(){const m=document.createElement('div');m.className='modal key
 const setLay=k=>{if(k==='table'&&!desk()){toast('La tabella è per gli schermi grandi',2000);return}goBase(()=>{S.layout=k;render();toast('Vista: '+LAYOUTS[k][1],1200)})};
 const PAL=()=>[['➕','Aggiungi un oggetto','nuovo',()=>openAdd()],['🏛️','Museo','scaffali sale',()=>openMuseum()],['⏳','Linea del tempo del museo','macchina del tempo anni',()=>openTimeMachine()],['📊','Statistiche e curiosità','numeri grafici primati curiosità ram',()=>openInsights()],['💶','Numeri e valore','statistiche speso valore',()=>openStats()],
   ['🛠️','Laboratorio','progetti collaudi lista della spesa',()=>openLab('prog')],['⚡','Giro di manutenzione','accendere ricaricare batterie',()=>openMaintenance()],['🔍','Mercatino','fotocamera riconosci',()=>openMarket()],['🌳','Linee e cosa manca','albero famiglia',()=>openLines()],
-  ['🎁','RDDC Wrapped','anno riassunto',()=>openWrapped()],['📈','La collezione che cresce','crescita replay',()=>openGrowth()],['🥊','Sfida','duello confronto',()=>openDuel()],['🎲','Indovina l\'anno','gioco',()=>openGuess()],
+  ['🎁','RDDC Wrapped','anno riassunto musica stile show completo',()=>openWrapped()],['📈','La collezione che cresce','crescita replay',()=>openGrowth()],['🥊','Sfida','duello confronto',()=>openDuel()],['🎲','Indovina l\'anno','gioco',()=>openGuess()],
   ['🧭','Conviene? Guida all\'acquisto','annuncio prezzo mercatino screenshot schermo comprare checklist',()=>openBuy()],['⭐','Stime salvate','conviene stime prezzi annunci checklist',()=>openBuy()],['🏷️','Caccia del weekend','annunci cerca',()=>openHunt()],['🎙️','Detta un intervento','dettatura voce',()=>openDictate()],['📦','Inventario per luogo','controlla luoghi',()=>openInventory()],['☁️','Sincronizza ora','github aggiorna',()=>ghOn()?ghSync(true):syncDB(true)],
   ['🗃️','Collezione','oggetti',()=>goBase(()=>{S.view='col';render()})],['💭','Wishlist','desideri',()=>goBase(()=>{S.view='wish';render()})],
   ['▤','Vista lista','elenco',()=>setLay('list')],['▦','Vista griglia','galleria',()=>setLay('grid')],['⏳','Vista linea del tempo','anni',()=>setLay('time')],['☷','Vista tabella','foglio colonne',()=>setLay('table')],
@@ -5007,7 +5041,68 @@ function gapsData(L,mode){const G2=mode==='gen';const own=devices.filter(d=>!d.w
       if(rows.length<2&&!xs.some(x=>gapRule(x)))continue}
     out.push({f,rows,n:rows.filter(r=>r.own.length).length,tot:rows.length,loose:inFam.filter(d=>!asg.get(d.id))})}
   return out.sort((a,b)=>b.n/b.tot-a.n/a.tot||b.n-a.n||a.f.localeCompare(b.f))}
-/* ===== 2.16: RDDC Wrapped — il tuo anno in collezione, a schermate animate come le storie ===== */
+/* ===== 2.39: musica del Wrapped — i brani della cartella musica/ del repository, in sottofondo come nelle storie ===== */
+const MUS_RX=/\.(mp3|m4a|aac|ogg|oga|opus|wav|flac|webm)$/i;
+const MUS={ctx:null,ch:[],cur:-1,on:false,tok:0,k:0,order:[],items:[],track:null,vol:.85,duck:false,hid:false,onTrack:null,silent:''};
+/* «Titolo@45.mp3» parte dal secondo 45, «Titolo@1m05.mp3» da 1:05 */
+const musTitle=n=>String(n).replace(MUS_RX,'').replace(/\s*@\s*\d+(?:[m:.]\d{1,2})?\s*$/i,'').replace(/_+/g,' ').trim();
+const musFrom=n=>{const m=String(n).replace(MUS_RX,'').match(/@\s*(\d+)(?:[m:.](\d{1,2}))?\s*$/i);return m?(m[2]!=null?(+m[1])*60+(+m[2]):+m[1]):0};
+const musList=()=>MUS.items.length?MUS.items:(MUS.items=(LS.get('rd_mus',{}).items||[]));
+async function musRefresh(force){const c=ghCfg(),st=LS.get('rd_mus',{});if(!c.repo||!navigator.onLine)return musList();
+  if(!force&&st.at&&st.repo===c.repo&&Date.now()-st.at<10*60e3)return musList();
+  try{const r=await fetch(`https://api.github.com/repos/${c.repo}/contents/musica?ref=${encodeURIComponent(c.branch)}`,{cache:'no-store',headers:{Accept:'application/vnd.github+json',...(c.token?{Authorization:'Bearer '+c.token}:{})}});
+    if(!r.ok&&r.status!==404)return musList();
+    const j=r.ok?await r.json():[],items=(Array.isArray(j)?j:[]).filter(f=>f&&f.type==='file'&&MUS_RX.test(f.name)&&f.size>0).map(f=>({n:f.name,sha:f.sha,s:f.size,u:f.download_url||''}));
+    LS.set('rd_mus',{at:Date.now(),repo:c.repo,items});MUS.items=items;musPrune(items);return items}catch(e){return musList()}}
+async function musPrune(items){try{const c=await caches.open('rddc-musica'),keep=new Set(items.map(t=>t.sha));for(const k of await c.keys()){const s=k.url.split('/').pop();if(!keep.has(s))await c.delete(k)}}catch(e){}}
+/* il brano intero (una volta scaricato resta in cache e suona anche offline) */
+async function musBlob(t){const key=new URL('./musica-cache/'+t.sha,location.href).href;let c=null;
+  try{c=await caches.open('rddc-musica');const hit=await c.match(key);if(hit)return await hit.blob()}catch(e){}
+  const g=ghCfg(),tries=[];if(guessRepo()&&guessRepo()===g.repo)tries.push([new URL('musica/'+encodeURIComponent(t.n),location.href).href,{}]);
+  if(g.token&&g.repo)tries.push([`https://api.github.com/repos/${g.repo}/contents/musica/${encodeURIComponent(t.n)}?ref=${encodeURIComponent(g.branch)}`,{headers:{Authorization:'Bearer '+g.token,Accept:'application/vnd.github.raw+json'}}]);
+  if(t.u)tries.push([t.u,{}]);
+  for(const [u,o] of tries){try{const r=await fetch(u,{cache:'no-store',...o});if(!r.ok)continue;const b=await r.blob();if(!b.size)continue;
+    if(c)c.put(key,new Response(b,{headers:{'content-type':b.type||'audio/mpeg'}})).catch(()=>{});return b}catch(e){}}
+  return null}
+function musSilentUrl(){if(MUS.silent)return MUS.silent;const n=800,b=new Uint8Array(44+n),v=new DataView(b.buffer),s=(o,t)=>[...t].forEach((ch,i)=>b[o+i]=ch.charCodeAt(0));
+  s(0,'RIFF');v.setUint32(4,36+n,true);s(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);s(36,'data');v.setUint32(40,n,true);b.fill(128,44);
+  return MUS.silent=URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+/* da chiamare dentro un tocco: sblocca l'audio (su iPhone serve) e prepara due canali per le dissolvenze */
+function musInit(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  if(!MUS.ch.length){const AC=window.AudioContext||window.webkitAudioContext;if(AC&&!MUS.ctx){try{MUS.ctx=new AC()}catch(e){MUS.ctx=null}}
+    MUS.ch=[0,1].map(()=>{const a=new Audio();a.preload='auto';a.playsInline=true;a.setAttribute('playsinline','');let g=null;
+      if(MUS.ctx){try{g=MUS.ctx.createGain();g.gain.value=0;MUS.ctx.createMediaElementSource(a).connect(g);g.connect(MUS.ctx.destination)}catch(e){g=null}}
+      if(!g)a.volume=0;return {a,g,url:'',fx:0}})}
+  if(MUS.ctx&&MUS.ctx.state!=='running')MUS.ctx.resume().catch(()=>{});
+  MUS.ch.forEach(c=>{if(c.url)return;const s=musSilentUrl();c.a.src=s;c.a.play().then(()=>{if(c.a.src===s)c.a.pause()}).catch(()=>{})});
+  return true}
+function musVol(c,v,sec=0){if(!c)return;clearInterval(c.fx);
+  if(c.g&&MUS.ctx){const p=c.g.gain,t=MUS.ctx.currentTime;p.cancelScheduledValues(t);p.setValueAtTime(p.value,t);p.linearRampToValueAtTime(v,t+Math.max(.02,sec));return}
+  const v0=c.a.volume,t0=performance.now(),D=Math.max(20,sec*1000);c.fx=setInterval(()=>{const p=Math.min(1,(performance.now()-t0)/D);try{c.a.volume=Math.max(0,Math.min(1,v0+(v-v0)*p))}catch(e){}if(p>=1)clearInterval(c.fx)},40)}
+const musLevel=()=>MUS.duck?MUS.vol*.35:MUS.vol;
+function musShuffle(){const L=musList(),last=LS.get('rd_mus_last','');const o=L.map((_,i)=>i).sort(()=>Math.random()-.5);
+  if(o.length>1&&L[o[0]].sha===last)o.push(o.shift());MUS.order=o;MUS.k=0;MUS.fresh=true}
+async function musGo(k,fade=1.4){const L=musList();if(!L.length||!MUS.on)return;if(MUS.order.length!==L.length)musShuffle();
+  for(let tries=0;tries<L.length;tries++){const kk=(k+tries)%L.length,t=L[MUS.order[kk]],tok=++MUS.tok;
+    const b=await musBlob(t);if(tok!==MUS.tok||!MUS.on)return;if(!b)continue;
+    const prev=MUS.ch[MUS.cur],ni=(MUS.cur+1)%2,c=MUS.ch[ni];MUS.cur=ni;MUS.k=kk;MUS.track=t;LS.set('rd_mus_last',t.sha);
+    if(c.url)URL.revokeObjectURL(c.url);c.url=URL.createObjectURL(b);musVol(c,0);c.a.src=c.url;
+    const from=musFrom(t.n);if(from)c.a.addEventListener('loadedmetadata',()=>{try{c.a.currentTime=Math.min(from,Math.max(0,(c.a.duration||from+1)-4))}catch(e){}},{once:true});
+    c.a.onended=()=>{if(MUS.on&&MUS.ch[MUS.cur]===c)musGo(MUS.k+1,.8)};
+    c.a.ontimeupdate=()=>{if(MUS.on&&MUS.ch[MUS.cur]===c&&!c.nx&&c.a.duration&&c.a.duration-c.a.currentTime<2.2&&L.length>1){c.nx=1;musGo(MUS.k+1,2)}};c.nx=0;
+    try{await c.a.play()}catch(e){if(tok===MUS.tok)MUS.track=null;return}
+    if(tok!==MUS.tok||!MUS.on){c.a.pause();return}
+    MUS.fresh=false;musVol(c,musLevel(),fade);if(prev&&prev!==c){musVol(prev,0,fade);setTimeout(()=>{if(MUS.ch[MUS.cur]!==prev)prev.a.pause()},fade*1000+150)}
+    MUS.onTrack&&MUS.onTrack(t);return}}
+/* avvio (o ripresa) per il Wrapped; il brano continua tra uno stile e l'altro */
+function musBegin(){if(!LS.get('rd_wr_mus',true))return;musInit();MUS.on=true;MUS.duck=false;const c=MUS.ch[MUS.cur];
+  if(c&&MUS.track&&!c.a.paused){musVol(c,musLevel(),.6);return}if(musList().length){if(!MUS.fresh||MUS.order.length!==musList().length)musShuffle();musGo(0)}}
+function musNext(){if(MUS.on&&musList().length>1)musGo(MUS.k+1,1.6)}
+function musStop(fade=.8){MUS.on=false;MUS.tok++;MUS.track=null;MUS.ch.forEach(c=>{musVol(c,0,fade);setTimeout(()=>{if(!MUS.on)c.a.pause()},fade*1000+150)})}
+function musDuck(on){MUS.duck=on;const c=MUS.ch[MUS.cur];if(MUS.on&&c)musVol(c,musLevel(),.35)}
+document.addEventListener('visibilitychange',()=>{const c=MUS.ch[MUS.cur];if(!c||!MUS.on)return;
+  if(document.hidden){if(!c.a.paused){c.a.pause();MUS.hid=true}}else if(MUS.hid){MUS.hid=false;if(MUS.ctx&&MUS.ctx.state!=='running')MUS.ctx.resume().catch(()=>{});c.a.play().catch(()=>{})}});
+/* ===== 2.16: RDDC Wrapped — il tuo anno in collezione, a schermate animate come le storie (2.39: tre stili) ===== */
 const wrNum=v=>{const t=String(v??'').replace(/[^\d,.-]/g,'');if(!t)return 0;const n=parseFloat(/,\d{1,2}$/.test(t)?t.replace(/\./g,'').replace(',','.'):t.replace(/[.,](?=\d{3}\b)/g,'').replace(',','.'));return isFinite(n)?n:0};
 const wrPh=d=>d.scontorno||fotoOf(d)[0]||'';
 const wrEur=n=>'€ '+Math.round(n).toLocaleString('it');
@@ -5022,11 +5117,63 @@ function wrapData(Y){
   const logs=own.flatMap(d=>(d.manutenzioni||[]).filter(l=>String(l.data||'').startsWith(Y+'')));
   const inter=own.flatMap(d=>(d.interventi||[]).filter(x=>String(x.data||'').startsWith(Y+'')));
   const proj=own.flatMap(d=>(d.progetti||[]).filter(p=>String(p.creato||'').startsWith(Y+'')));
+  /* 2.39: i numeri in più per «Completo» e «Show» */
+  const cnt=(arr,f)=>{const m=new Map();arr.forEach(d=>{const k=f(d);if(k)m.set(k,(m.get(k)||0)+1)});return [...m].sort((a,b)=>b[1]-a[1])};
+  const byY=new Map();pz.forEach(d=>{const y=+d.acq_anno;if(/^\d{4}$/.test(String(d.acq_anno||'')))byY.set(y,(byY.get(y)||0)+1)});
+  const paid=yr.filter(d=>wrNum(d.acq_prezzo)>0).sort((a,b)=>wrNum(b.acq_prezzo)-wrNum(a.acq_prezzo));
+  const mi=d=>{const s=String(d.acq_mese??'').toLowerCase().trim();if(!s)return -1;const n=parseInt(s,10);if(n>=1&&n<=12)return n-1;return s.length>=3?MESI_IT.findIndex(m=>m.startsWith(s.slice(0,3))):-1};
+  const months=Array(12).fill(0);yr.forEach(d=>{const k=mi(d);if(k>=0)months[k]++});
+  const ages=aged.map(d=>Y-parseInt(d.anno)).filter(a=>a>=0);
+  const care=own.map(d=>({d,n:(d.manutenzioni||[]).filter(l=>String(l.data||'').startsWith(Y+'')&&l.tipo!=='ko').length})).sort((a,b)=>b.n-a.n)[0];
+  const cols=cnt(objs.filter(d=>d.colore&&colHex(d)),d=>String(d.colore).trim()).map(([n,c])=>[n,c,colHex(objs.find(d=>String(d.colore||'').trim()===n))]);
   return {Y,yr,objs,acc:yr.length-objs.length,spent,worth,deal:deals[0],oldest:aged[0],dec:[...dec].sort((a,b)=>a[0]-b[0]),brand,brandItems:brand?objs.filter(d=>d.marca===brand[0]):[],
     on:logs.filter(l=>l.tipo==='on').length,ch:logs.filter(l=>l.tipo==='charge').length,days:new Set(logs.map(l=>l.data)).size,inter:inter.length,projDone:proj.filter(p=>p.stato==='Finito').length,proj:proj.length,
-    wish:devices.filter(d=>d.wish),total:pz.filter(isObj).length,totVal:pz.reduce((s,d)=>s+wrNum(d.valore),0)}}
-function wrapSlides(D){const S=[],img=(d,c='')=>{const p=wrPh(d);return p?`<img class="${c}" src="${esc(p)}" alt="">`:`<span class="wr-emo ${c}">${icon(d)}</span>`};
-  const n=(v,pre='',suf='',d=0)=>`<b class="wn" data-n="${v}" data-pre="${esc(pre)}" data-suf="${esc(suf)}" data-d="${d}">${esc(pre)}0${esc(suf)}</b>`;
+    wish:devices.filter(d=>d.wish),total:pz.filter(isObj).length,totVal:pz.reduce((s,d)=>s+wrNum(d.valore),0),
+    prevN:byY.get(Y-1)||0,yrsN:byY.size,best:byY.size>1&&yr.length>0&&Math.max(...byY.values())===yr.length,share:pz.length?yr.length/pz.length:0,
+    months,mesi:months.reduce((s,v)=>s+v,0),types:cnt(yr,d=>String(d.tipologia||'').trim()),brands:cnt(objs,d=>String(d.marca||'').trim()),colors:cols,
+    paidN:paid.length,avg:paid.length?paid.reduce((s,d)=>s+wrNum(d.acq_prezzo),0)/paid.length:0,priciest:paid[0],cheapest:paid.length>1?paid[paid.length-1]:null,
+    free:yr.filter(d=>String(d.acq_prezzo??'').trim()==='0').length,topVal:yr.filter(d=>wrNum(d.valore)>0).sort((a,b)=>wrNum(b.valore)-wrNum(a.valore)).slice(0,3),
+    ageAvg:ages.length?ages.reduce((s,a)=>s+a,0)/ages.length:0,youngest:aged.length>1?aged[aged.length-1]:null,
+    kg:objs.reduce((s,d)=>s+(stKg(d)||0),0),works:objs.filter(d=>/^funzion/i.test(d.stato||'')).length,fix:objs.filter(d=>/ripar|guast|non funz/i.test(d.stato||'')).length,boxed:objs.filter(d=>/^s[iì]/i.test(String(d.scatola||''))).length,
+    places:cnt(yr,d=>String(d.luogo||'').trim()),care:care&&care.n?care:null,ko:logs.filter(l=>l.tipo==='ko').length,interCost:inter.reduce((s,x)=>s+(parseFloat(x.costo)||0),0),
+    wishY:devices.filter(d=>d.wish&&new Date(+d.creato||0).getFullYear()===Y).length}}
+const WR_STYLES=[['classico','🎞️','Classico','Le storie di sempre'],['completo','📊','Completo','Tutti i numeri del tuo anno'],['show','🎤','Show','Battute e colpi di scena prima di ogni risultato']];
+const wrPick=a=>a[Math.floor(Math.random()*a.length)];
+/* le battute prima dei risultati (stile «Show») */
+const WR_TQ={
+  intro:D=>['Un altro anno è passato. I tuoi cassetti, invece, si sono riempiti.','Abbiamo contato tutto. Anche quello nascosto dietro al divano.','Siediti. Quello che stai per vedere resta tra noi.'],
+  vs:D=>['Rispetto all\'anno scorso… ci siamo fatti prendere la mano?','Confronto con l\'anno prima. Niente scuse.'],
+  mosaic:D=>['Facciamo l\'appello. Rispondete «presente».','Ecco i nuovi inquilini. Nessuno paga l\'affitto.'],
+  money:D=>['E ora parliamo di soldi. Respira.','Il tuo portafoglio ha chiesto di non assistere a questa parte.','Questa la saltiamo? No, dai. Coraggio.'],
+  deal:D=>['C\'è un acquisto di cui vai fiero. Lo sappiamo. Lo sanno tutti.','Da qualche parte un venditore si sta ancora mangiando le mani.'],
+  old:D=>['Qualcuno è arrivato da molto lontano. Nel tempo.','Ha più anni di certi tuoi amici. Un po\' di rispetto.'],
+  dec:D=>{const t=D.dec.length?[...D.dec].sort((a,b)=>b[1]-a[1])[0][0]:0;return ['Il tuo cuore batte per un decennio. Indovina quale.',t>=2010?'Vintage sì, ma senza esagerare.':'Spoiler: non sono gli anni dei social.']},
+  brand:D=>['Una marca ti ha fatto perdere la testa. Più delle altre.','Fedeltà: una parola che conosci bene. Almeno con una marca.'],
+  man:D=>['Le batterie hanno qualcosa da dirti.','Accendi, ricarica, ripeti. Il tuo mantra.'],
+  lab:D=>['Cacciavite alla mano: si entra in sala operatoria.','Hai aperto più scocche che regali di Natale.'],
+  persona:D=>['E adesso la domanda vera: che collezionista sei?','Abbiamo analizzato tutto. Il verdetto è pronto.'],
+  end:D=>['Il tuo anno in una carta. Pronta per farti invidiare.','Fine. Il prossimo anno sarà peggio. Cioè, meglio.']};
+/* il commento dopo il risultato */
+const WR_QP={
+  intro:D=>D.yr.length>=20?['Serve una stanza in più.','A questo punto è un trasloco, non una collezione.']:D.yr.length>=5?['Niente male. Lo scaffale un po\' meno contento.','Lo spazio libero in casa: un ricordo.']:['Pochi ma buoni. Si dice così, no?'],
+  vs:D=>D.yr.length>D.prevN?['Qualcuno ha preso la mano.','Crescita da startup. Senza investitori.']:D.yr.length<D.prevN?['Anno di dieta. Dicono.','Pausa di riflessione. Breve, speriamo.']:['Costanza da metronomo.'],
+  money:D=>D.worth>=D.spent?['Altro che hobby: questo è un investimento.','Il commercialista sarebbe fiero di te.']:['L\'amore non si misura in euro.','Diciamo che non l\'hai fatto per soldi.'],
+  deal:D=>{const p=wrNum(D.deal.acq_prezzo),v=wrNum(D.deal.valore),x=p?v/p:0;return x>=2?[`Soldi moltiplicati per ${x.toLocaleString('it',{maximumFractionDigits:1})}. In Borsa prendono appunti.`]:['Un affare è un affare. E questo lo era.']},
+  old:D=>['E porta i suoi anni meglio di noi.','Nessun aggiornamento, nessun problema.'],
+  brand:D=>D.brand&&D.objs.length&&D.brand[1]/D.objs.length>=.5?['Più che una marca, una relazione.']:['Fedele, sì. Ma con qualche scappatella.'],
+  lab:D=>['Garanzia? Sei tu la garanzia.']};
+function wrPersona(D){const sp=D.spent,ws=D.worth,bs=D.brand&&D.objs.length?D.brand[1]/D.objs.length:0,c=[],ol=D.oldest?D.Y-parseInt(D.oldest.anno):0;
+  if(D.ageAvg>=25||ol>=35)c.push([3+D.ageAvg/20,'🏺','L\'Archeologo','Più è vecchio, più ti piace. I musei ti vedono come un concorrente.']);
+  if(sp>0&&ws/sp>=1.5)c.push([2+ws/sp,'🎯','Il Cacciatore d\'affari','Compri a poco e non rivendi mai. I mercatini ti salutano per nome.']);
+  if(D.brand&&D.brand[1]>=3&&bs>=.6)c.push([2+bs*2,'💘','Il Fedelissimo',`${D.brand[0]} dovrebbe mandarti gli auguri a Natale.`]);
+  if(D.inter+D.proj>=3)c.push([2+(D.inter+D.proj)/3,'🩺','Il Chirurgo','Apri, aggiusti, richiudi. La sala operatoria non chiude mai.']);
+  if(D.on+D.ch>=10)c.push([2+(D.on+D.ch)/15,'🔋','Il Custode','Sotto la tua guardia nessuna batteria muore sola.']);
+  if(D.types.length>=4)c.push([1.5+D.types.length/4,'🌀','L\'Onnivoro','Telefoni, console, computer: per te è tutto un unico, enorme amore.']);
+  if(sp>0&&ws<sp)c.push([1.2,'🎻','Il Mecenate','Paghi il giusto e anche qualcosa in più: l\'arte va sostenuta.']);
+  c.sort((a,b)=>b[0]-a[0]);return c[0]||[0,'🧭','Il Curioso','Un po\' di tutto, con giudizio. Più o meno.']}
+const wrImg=(d,c='')=>{const p=wrPh(d);return p?`<img class="${c}" src="${esc(p)}" alt="">`:`<span class="wr-emo ${c}">${icon(d)}</span>`};
+const wrN=(v,pre='',suf='',d=0)=>`<b class="wn" data-n="${v}" data-pre="${esc(pre)}" data-suf="${esc(suf)}" data-d="${d}">${esc(pre)}0${esc(suf)}</b>`;
+function wrapSlides(D,st='classico'){const S=[],img=wrImg,n=wrN;
   S.push({k:'intro',a:'#3a1d06',b:'#c56a12',h:`<p class="wa wr-k">RDDC Wrapped</p><h1 class="wa wr-y">${String(D.Y).split('').map((c,i)=>`<span style="--i:${i}">${c}</span>`).join('')}</h1><p class="wa wr-big">${n(D.yr.length,'','',500)}</p><p class="wa wr-t">${D.yr.length===1?'pezzo nuovo':'pezzi nuovi'} in collezione${D.acc?`<br><small>di cui ${D.acc} tra accessori e ricambi</small>`:''}</p>`});
   if(D.yr.length)S.push({k:'mosaic',a:'#10202c',b:'#2d6f8f',h:`<p class="wa wr-k">Sono arrivati</p><div class="wr-mos">${D.yr.slice(0,12).map((d,i)=>`<figure style="--i:${i}">${img(d)}<figcaption>${esc(d.nome)}</figcaption></figure>`).join('')}</div>${D.yr.length>12?`<p class="wa wr-t">e altri ${D.yr.length-12}</p>`:''}`});
   if(D.spent||D.worth){const g=D.worth-D.spent;S.push({k:'money',a:'#0f2414',b:'#2f8a4b',h:`<p class="wa wr-k">Hai speso</p><p class="wa wr-big">${n(Math.round(D.spent),'€ ','',300)}</p><p class="wa wr-k" style="--w:1">Oggi valgono</p><p class="wa wr-big" style="--w:1">${n(Math.round(D.worth),'€ ','',1500)}</p>${D.spent&&D.worth?`<p class="wa wr-pill ${g>=0?'up':'dn'}" style="--w:2">${g>=0?'▲':'▼'} ${wrEur(Math.abs(g))}${D.spent?` · ${g>=0?'+':'−'}${Math.round(Math.abs(g)/D.spent*100)}%`:''}</p>`:''}`})}
@@ -5036,45 +5183,88 @@ function wrapSlides(D){const S=[],img=(d,c='')=>{const p=wrPh(d);return p?`<img 
   if(D.brand&&D.brand[1]>1)S.push({k:'brand',a:'#1d1d1f',b:'#6b6b70',h:`<p class="wa wr-k">La marca del cuore</p><h1 class="wa wr-brand">${esc(D.brand[0])}</h1><p class="wa wr-t">${D.brand[1]} pezzi su ${D.objs.length}</p><div class="wr-row">${D.brandItems.slice(0,5).map((d,i)=>`<figure style="--i:${i}">${img(d)}</figure>`).join('')}</div>`});
   if(D.on||D.ch)S.push({k:'man',a:'#2a2105',b:'#b08a12',h:`<p class="wa wr-k">Giro di manutenzione</p><div class="wr-trio"><div class="wa"><i>⚡</i>${n(D.on,'','',300)}<small>accensioni</small></div><div class="wa" style="--w:1"><i>🔋</i>${n(D.ch,'','',600)}<small>ricariche</small></div><div class="wa" style="--w:2"><i>📅</i>${n(D.days,'','',900)}<small>giorni di giro</small></div></div><p class="wa wr-t" style="--w:3">Le batterie ringraziano.</p>`});
   if(D.inter||D.proj)S.push({k:'lab',a:'#1f0f0a',b:'#9a4a2a',h:`<p class="wa wr-k">In laboratorio</p><p class="wa wr-big">${n(D.inter,'','',300)}</p><p class="wa wr-t">${D.inter===1?'intervento':'interventi'}</p>${D.proj?`<p class="wa wr-t" style="--w:2">${D.proj} ${D.proj===1?'progetto aperto':'progetti aperti'}${D.projDone?`, ${D.projDone} finiti`:''}</p>`:''}`});
-  S.push({k:'end',a:'#2b1504',b:'#d98a1c',h:`<div class="wa wr-card" id="wrcard"><p class="wr-k">Il mio ${D.Y} in RDDC</p><div class="wr-col">${D.yr.slice(0,6).map(d=>`<figure>${img(d)}</figure>`).join('')}</div><div class="wr-grid"><div><b>${D.yr.length}</b><small>pezzi nuovi</small></div><div><b>${D.total}</b><small>in collezione</small></div>${D.worth?`<div><b>${wrEur(D.worth)}</b><small>valore arrivato</small></div>`:''}${D.oldest?`<div><b>${esc(String(D.oldest.anno))}</b><small>il più anziano</small></div>`:''}</div></div>
-    <div class="wa wr-acts" style="--w:2"><button class="btn" data-wr="share">↗︎ Condividi</button><button class="btn sec" data-wr="again">↺ Rivedi</button></div>${wrapYears().filter(y=>y!==D.Y).length?`<div class="wa chips wr-yrs" style="--w:3">${wrapYears().filter(y=>y!==D.Y).map(y=>`<button class="chip" data-wy="${y}">${y}</button>`).join('')}</div>`:''}`});
-  return S}
+  const X=st==='classico'?{}:wrExtra(D,st),ins=(after,ks)=>{const j=S.findIndex(s=>s.k===after);const add=ks.map(k=>X[k]).filter(Boolean);if(add.length)S.splice(j<0?S.length:j+1,0,...add)};
+  if(st==='completo'){ins('intro',['vs']);ins('mosaic',['months','types']);ins('money',['prices','top3']);ins('old',['age']);ins('brand',['brands','colors','weight','state','places']);ins(S.some(s=>s.k==='man')?'man':S[S.length-1].k,['care'])}
+  if(st==='show'){ins('intro',['vs']);S.push(X.persona)}
+  const oy=wrapYears().filter(y=>y!==D.Y),os=WR_STYLES.filter(s=>s[0]!==st);
+  S.push({k:'end',a:st==='show'?'#1b0030':'#2b1504',b:st==='show'?'#ff3d8b':'#d98a1c',h:`<div class="wa wr-card" id="wrcard"><p class="wr-k">Il mio ${D.Y} in RDDC</p><div class="wr-col">${D.yr.slice(0,6).map(d=>`<figure>${img(d)}</figure>`).join('')}</div><div class="wr-grid"><div><b>${D.yr.length}</b><small>pezzi nuovi</small></div><div><b>${D.total}</b><small>in collezione</small></div>${D.worth?`<div><b>${wrEur(D.worth)}</b><small>valore arrivato</small></div>`:''}${D.oldest?`<div><b>${esc(String(D.oldest.anno))}</b><small>il più anziano</small></div>`:''}</div>${st==='show'?`<p class="wr-pc">${wrPersona(D)[1]} ${esc(wrPersona(D)[2])}</p>`:''}</div>
+    <div class="wa wr-acts" style="--w:2"><button class="btn" data-wr="share">↗︎ Condividi</button><button class="btn sec" data-wr="again">↺ Rivedi</button></div><div class="wa chips wr-yrs" style="--w:3">${os.map(s=>`<button class="chip" data-ws="${s[0]}">${s[1]} ${s[2]}</button>`).join('')}${oy.map(y=>`<button class="chip" data-wy="${y}">${y}</button>`).join('')}</div>`});
+  return st==='show'?wrShow(D,S):S}
+/* le schermate in più: «Completo» (numeri) e «Show» (confronto e tipo di collezionista) */
+function wrExtra(D,st){const X={},img=wrImg,n=wrN,lst=(rows,mx)=>`<div class="wr-lst">${rows.map(([l,v],i)=>`<div style="--i:${i}"><span>${esc(l)}</span><i style="--v:${v/mx}"></i><b>${v}</b></div>`).join('')}</div>`,eur=d=>wrEur(wrNum(d)),wd=t=>`<h1 class="wa wr-dec wr-word" style="--len:${Math.max(7,String(t).length+1)}">${esc(t)}</h1>`;
+  if(D.yrsN>1){const g=D.prevN?Math.round((D.yr.length-D.prevN)/D.prevN*100):null;X.vs={k:'vs',a:'#0c1f2b',b:'#1f7a8c',h:`<p class="wa wr-k">Rispetto al ${D.Y-1}</p><p class="wa wr-big">${n(D.yr.length,'','',300)}</p><p class="wa wr-t">pezzi arrivati, contro ${D.prevN} nel ${D.Y-1}</p>${g!=null&&g!==0?`<p class="wa wr-pill ${g>0?'up':'dn'}" style="--w:1">${g>0?'▲ +':'▼ −'}${Math.abs(g)}%</p>`:''}${D.best?`<p class="wa wr-t" style="--w:2">🏆 Il tuo anno record</p>`:''}<p class="wa wr-t" style="--w:2"><small>${Math.round(D.share*100)}% di tutta la collezione è arrivato in quest'anno</small></p>`}}
+  if(st==='show'){const p=wrPersona(D);X.persona={k:'persona',a:'#120033',b:'#a78bfa',h:`<p class="wa wr-k">Il tuo tipo di collezionista</p><div class="wr-pe">${p[1]}</div><h1 class="wa wr-brand wr-word" style="--len:${Math.max(7,...p[2].split(' ').map(w=>w.length+1))}">${esc(p[2])}</h1><p class="wa wr-t">${esc(p[3])}</p>`};return X}
+  if(D.mesi>=3){const mx=Math.max(...D.months),top=D.months.indexOf(mx);X.months={k:'months',a:'#1a1030',b:'#6a3fa0',h:`<p class="wa wr-k">Il mese più ricco</p>${wd(MESI_IT[top])}<div class="wa wr-mon">${D.months.map((v,i)=>`<div style="--i:${i}"><i style="--v:${v/mx}"></i><span>${MESI_B[i][0].toUpperCase()}</span></div>`).join('')}</div><p class="wa wr-t">${mx} ${mx===1?'pezzo':'pezzi'} in un mese solo</p>`}}
+  if(D.types.length>=2)X.types={k:'types',a:'#0d2320',b:'#2a8a74',dur:7500,h:`<p class="wa wr-k">Cosa è arrivato</p>${wd(D.types[0][0])}${lst(D.types.slice(0,6),D.types[0][1])}`};
+  if(D.paidN>=2)X.prices={k:'prices',a:'#13230b',b:'#5a8a1f',dur:7500,h:`<p class="wa wr-k">Scontrino medio</p><p class="wa wr-big">${n(Math.round(D.avg),'€ ','',300)}</p><div class="wr-duo"><div class="wa" style="--w:1"><small>Il più caro</small><figure>${img(D.priciest)}</figure><b>${esc(D.priciest.nome)}</b><span>${eur(D.priciest.acq_prezzo)}</span></div><div class="wa" style="--w:1"><small>Il più economico</small><figure>${img(D.cheapest)}</figure><b>${esc(D.cheapest.nome)}</b><span>${eur(D.cheapest.acq_prezzo)}</span></div></div>${D.free?`<p class="wa wr-t" style="--w:2">🎁 ${D.free} ${D.free===1?'arrivato':'arrivati'} a costo zero</p>`:''}`};
+  if(D.topVal.length>=2)X.top3={k:'top3',a:'#2b1a00',b:'#b5851a',dur:7500,h:`<p class="wa wr-k">I più preziosi arrivati</p><div class="wr-rank">${D.topVal.map((d,i)=>`<div class="wa" style="--w:${i*.5}"><em>${i+1}</em><figure>${img(d)}</figure><b>${esc(d.nome)}</b><span>${eur(d.valore)}</span></div>`).join('')}</div>`};
+  if(D.ageAvg>0&&D.youngest){const yg=D.youngest;X.age={k:'age',a:'#2a1a12',b:'#8f5a3a',h:`<p class="wa wr-k">Età media all'arrivo</p><p class="wa wr-big">${n(Math.round(D.ageAvg),'',' anni',300)}</p><p class="wa wr-t" style="--w:1">Il più giovane: <b>${esc(yg.nome)}</b> (${esc(String(yg.anno).slice(0,4))})</p><div class="wa wr-hero" style="--w:1;height:24vh">${img(yg)}</div>`}}
+  if(D.brands.length>=3)X.brands={k:'brands',a:'#16161a',b:'#4d4d57',dur:7500,h:`<p class="wa wr-k">Le marche dell'anno</p>${lst(D.brands.slice(0,6),D.brands[0][1])}<p class="wa wr-t" style="--w:2">${D.brands.length} marche diverse</p>`};
+  if(D.colors.length>=2)X.colors={k:'colors',a:'#1d1426',b:'#7a5a8f',h:`<p class="wa wr-k">I colori del tuo anno</p>${wd(D.colors[0][0])}<div class="wr-sw">${D.colors.slice(0,8).map(([nm,c,hx],i)=>`<div style="--i:${i}"><i style="--c:${esc(hx)}"></i><small>${esc(nm)} · ${c}</small></div>`).join('')}</div>`};
+  if(D.kg>=.3){const k=D.kg;X.weight={k:'weight',a:'#102026',b:'#3b7d8f',h:`<p class="wa wr-k">Hai portato a casa</p><p class="wa wr-big">${k>=10?n(Math.round(k),'',' kg',300):`${k.toLocaleString('it',{maximumFractionDigits:1})} kg`}</p><p class="wa wr-t" style="--w:1">di tecnologia, più o meno ${Math.max(1,Math.round(k*2))} ${Math.round(k*2)===1?'pacco':'pacchi'} di pasta da mezzo chilo</p>`}}
+  if(D.objs.length>=2&&(D.works||D.fix||D.boxed))X.state={k:'state',a:'#0f1f17',b:'#2f7a52',h:`<p class="wa wr-k">Come sono arrivati</p><div class="wr-trio"><div class="wa"><i>✅</i>${n(D.works,'','',300)}<small>funzionanti</small></div><div class="wa" style="--w:1"><i>🔧</i>${n(D.fix,'','',600)}<small>da riparare</small></div><div class="wa" style="--w:2"><i>📦</i>${n(D.boxed,'','',900)}<small>con la scatola</small></div></div>`};
+  if(D.places.length>=2)X.places={k:'places',a:'#1f1a0d',b:'#7a6a2f',h:`<p class="wa wr-k">Dove sono finiti</p>${wd(D.places[0][0])}${lst(D.places.slice(0,5),D.places[0][1])}`};
+  if(D.care){const d=D.care.d;X.care={k:'care',a:'#2a1e05',b:'#a37b14',h:`<p class="wa wr-k">Il più coccolato</p><div class="wa wr-hero" style="height:26vh">${img(d)}</div><h2 class="wa">${esc(d.nome)}</h2><p class="wa wr-t">${D.care.n} ${D.care.n===1?'cura':'cure'} nel giro di manutenzione${D.ko?`<br><small>🪫 ${D.ko} ${D.ko===1?'volta':'volte'}, nel giro, qualcosa non si è acceso</small>`:''}</p>${D.interCost?`<p class="wa wr-t" style="--w:2"><small>🔧 ${wrEur(D.interCost)} spesi in interventi</small></p>`:''}`}}
+  return X}
+/* «Show»: ogni risultato arriva dopo una battuta, con colori accesi; la musica cambia brano a ogni capitolo */
+function wrShow(D,S){const pal=[['#1b0030','#ff3d8b','#ff8a3d'],['#00182b','#22d3ee','#a3e635'],['#221a00','#facc15','#fb7185'],['#002114','#4ade80','#22d3ee'],['#2a0600','#ff5a36','#facc15'],['#120033','#a78bfa','#f472b6']],out=[];let p=0;const ch=new Set(['money','brand','persona']);
+  S.forEach((s,j)=>{const c=pal[p++%pal.length];
+    if(s.k!=='mosaic'){const L=(WR_TQ[s.k]||WR_TQ.intro)(D).filter(Boolean),t=wrPick(L);out.push({k:'tq',tk:s.k,a:c[1],b:c[2],fg:c[0],dur:3600,mus:j&&ch.has(s.k)?'next':'',h:`<p class="wr-tq">${t.split(' ').map((w,i)=>`<span style="--i:${i}">${esc(w)}</span>`).join(' ')}</p>`})}
+    const q=WR_QP[s.k]&&s.k!=='end'?wrPick(WR_QP[s.k](D)):'';out.push({...s,a:c[0],b:c[1],h:s.h+(q?`<p class="wa wr-quip" style="--w:3">${esc(q)}</p>`:'')})});
+  return out}
 function wrCount(sec){sec.querySelectorAll('.wn').forEach(b=>{const v=+b.dataset.n,pre=b.dataset.pre,suf=b.dataset.suf,f=x=>pre+Math.round(x).toLocaleString('it')+suf;if(RM()||!v){b.textContent=f(v);return}
     setTimeout(()=>{const t0=performance.now(),D=900+Math.min(900,v*8);let last=-1;const st=now=>{if(!b.isConnected)return;const p=Math.min(1,(now-t0)/D),e=1-Math.pow(1-p,4),x=Math.round(v*e);b.textContent=f(x);if(v<=60&&x!==last&&last>=0)hap.tick(.25);last=x;if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)},+b.dataset.d||0)});
   sec.querySelectorAll('.wr-roll').forEach(b=>{const a=+b.dataset.from,z=+b.dataset.to;if(RM()){b.textContent=z;return}setTimeout(()=>{const t0=performance.now(),D=1300;let last=a;const st=now=>{if(!b.isConnected)return;const p=Math.min(1,(now-t0)/D),e=1-Math.pow(1-p,3),y=Math.round(a+(z-a)*e);b.textContent=y;if(y!==last){hap.tick(.2);last=y}if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)},500)})}
 /* carta da condividere (1080×1920) disegnata su canvas */
-async function wrShareImage(D){const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
-  const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#2b1504');bg.addColorStop(1,'#d98a1c');g.fillStyle=bg;g.fillRect(0,0,W,H);
+async function wrShareImage(D,st='classico'){const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,st==='show'?'#1b0030':'#2b1504');bg.addColorStop(1,st==='show'?'#ff3d8b':'#d98a1c');g.fillStyle=bg;g.fillRect(0,0,W,H);
   const F='-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,Roboto,sans-serif';g.fillStyle='rgba(255,236,205,.8)';g.font=`600 44px ${F}`;g.fillText('RDDC Wrapped',90,170);
   g.fillStyle='#fff';g.font=`800 230px ${F}`;g.fillText(String(D.Y),80,400);
   const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});const ims=(await Promise.all(D.yr.slice(0,6).map(d=>wrPh(d)?load(wrPh(d)):null)));
   const cw=280,chh=280,gx=90,gy=480;ims.forEach((im,i)=>{const x=gx+(i%3)*(cw+30),y=gy+Math.floor(i/3)*(chh+30);g.save();g.beginPath();g.roundRect(x,y,cw,chh,36);g.fillStyle='rgba(255,255,255,.14)';g.fill();g.clip();
     if(im){const k=Math.min(cw/im.width,chh/im.height)*.92,w=im.width*k,h=im.height*k;g.drawImage(im,x+(cw-w)/2,y+(chh-h)/2,w,h)}g.restore()});
-  const st=[[D.yr.length,'pezzi nuovi'],[D.total,'in collezione'],D.worth?[wrEur(D.worth),'valore arrivato']:null,D.oldest?[String(D.oldest.anno),'il più anziano']:null].filter(Boolean);
-  st.forEach(([v,l],i)=>{const x=90+(i%2)*460,y=1240+Math.floor(i/2)*230;g.fillStyle='#fff';g.font=`800 110px ${F}`;g.fillText(String(v),x,y);g.fillStyle='rgba(255,236,205,.85)';g.font=`500 42px ${F}`;g.fillText(l,x,y+60)});
+  const stt=[[D.yr.length,'pezzi nuovi'],[D.total,'in collezione'],D.worth?[wrEur(D.worth),'valore arrivato']:null,D.oldest?[String(D.oldest.anno),'il più anziano']:null].filter(Boolean);
+  stt.forEach(([v,l],i)=>{const x=90+(i%2)*460,y=1240+Math.floor(i/2)*230;g.fillStyle='#fff';g.font=`800 110px ${F}`;g.fillText(String(v),x,y);g.fillStyle='rgba(255,236,205,.85)';g.font=`500 42px ${F}`;g.fillText(l,x,y+60)});
+  if(st==='show'){const p=wrPersona(D);g.fillStyle='#fff';g.font=`800 58px ${F}`;g.fillText(p[1]+' '+p[2],90,H-210)}
   g.fillStyle='rgba(255,255,255,.7)';g.font=`600 38px ${F}`;g.fillText('La mia collezione vintage · RDDC',90,H-110);
   return new Promise(r=>c.toBlob(b=>r(b),'image/png'))}
-function openWrapped(Y){
+/* apre con la scelta dello stile (il tocco sulla scelta fa anche partire la musica); con {style} parte subito */
+function openWrapped(Y,{style}={}){
   const ys=wrapYears();Y=Y||ys[0];if(!Y){toast('Per il riepilogo serve almeno un oggetto con l\'anno di acquisto',4000);return}
-  const D=wrapData(Y),S=wrapSlides(D),DUR=6500;let i=-1,hold=0,paused=false;
-  const el=openPage('Il tuo '+Y,`<div class="wr" style="--a:${S[0].a};--b:${S[0].b}"><div class="wr-bg"><i></i><i></i><i></i></div><div class="wr-pb">${S.map(()=>'<i><b></b></i>').join('')}</div><button class="hb wr-x" data-back aria-label="Chiudi">✕</button><div class="wr-st"></div></div>`,{bare:true,cls:'wrapped',mount(el){
-    const root=$('.wr',el),stg=$('.wr-st',el),bars=[...el.querySelectorAll('.wr-pb b')];
-    const go=k=>{if(k<0)k=0;if(k>=S.length){return}const back=k<i;i=k;const old=stg.querySelector('.wr-s:not(.out)');if(old){old.classList.add('out',back?'back':'fwd');setTimeout(()=>old.remove(),520)}
-      const sec=document.createElement('section');sec.className='wr-s s-'+S[i].k+(back?' back':'');sec.innerHTML=S[i].h;sec.querySelectorAll('.wa').forEach((x,j)=>x.style.setProperty('--j',j));stg.append(sec);
-      root.style.setProperty('--a',S[i].a);root.style.setProperty('--b',S[i].b);bars.forEach((b,j)=>{b.parentElement.className=j<i?'done':j===i?'on':''});
-      const b=bars[i];b.style.animation='none';void b.offsetWidth;b.style.animation='';b.style.animationDuration=(S[i].k==='end'?0:DUR)+'ms';hap.tick(.55);if(S[i].k==='end')hap.thud(.6);wrCount(sec)};
-    bars.forEach((b,j)=>b.addEventListener('animationend',()=>{if(j===i&&!paused&&S[i].k!=='end')go(i+1)}));
-    let pd=null;stg.addEventListener('pointerdown',e=>{if(e.target.closest('button,.chip'))return;pd={x:e.clientX,t:Date.now()};hold=setTimeout(()=>{paused=true;root.classList.add('paused')},220)});
-    const upf=e=>{if(!pd)return;clearTimeout(hold);const wasP=paused;paused=false;root.classList.remove('paused');const P=pd;pd=null;if(wasP||e.type==='pointercancel')return;
+  let D=wrapData(Y),S=[],ST='',i=-1,hold=0,paused=false,bars=[],npT=0;const DUR=6500;
+  const el=openPage('Il tuo '+Y,`<div class="wr picking" style="--a:#2b1504;--b:#d98a1c"><div class="wr-bg"><i></i><i></i><i></i></div><div class="wr-pb"></div><button class="hb wr-snd" data-wm aria-label="Musica" hidden></button><button class="hb wr-x" data-back aria-label="Chiudi">✕</button><div class="wr-st"></div><p class="wr-np" aria-live="polite"></p></div>`,{bare:true,cls:'wrapped',mount(el){
+    const root=$('.wr',el),stg=$('.wr-st',el),pb=$('.wr-pb',el),snd=$('.wr-snd',el),np=$('.wr-np',el);
+    const sndUI=()=>{const on=LS.get('rd_wr_mus',true),has=musList().length>0;snd.hidden=!has;root.classList.toggle('mus',has);snd.textContent=on?'🔊':'🔇';snd.setAttribute('aria-pressed',on?'true':'false')};
+    MUS.onTrack=t=>{if(!el.isConnected)return;np.textContent='♫ '+musTitle(t.n);np.classList.add('on');clearTimeout(npT);npT=setTimeout(()=>np.classList.remove('on'),4200)};
+    const put=(h,cls,back,a,b,fg)=>{const old=stg.querySelector('.wr-s:not(.out)');if(old){old.classList.add('out',back?'back':'fwd');setTimeout(()=>old.remove(),520)}
+      const sec=document.createElement('section');sec.className='wr-s '+cls+(back?' back':'');sec.innerHTML=h;if(fg)sec.style.color=fg;sec.querySelectorAll('.wa').forEach((x,j)=>x.style.setProperty('--j',j));stg.append(sec);
+      root.style.setProperty('--a',a);root.style.setProperty('--b',b);return sec};
+    const pick=()=>{i=-1;S=[];bars=[];pb.innerHTML='';root.classList.add('picking');root.classList.remove('show','tq');const last=LS.get('rd_wr_style','classico');
+      put(`<p class="wa wr-k">RDDC Wrapped</p><h1 class="wa wr-y">${String(D.Y).split('').map((c,k)=>`<span style="--i:${k}">${c}</span>`).join('')}</h1><div class="wr-pick">${WR_STYLES.map(([k,e,t,s],j)=>`<button class="wa wr-opt${k===last?' on':''}${k==='show'?' sh':''}" data-ws="${k}" style="--w:${.6+j*.25}"><i>${e}</i><b>${t}</b><small>${s} · ${wrapSlides(D,k).filter(x=>x.k!=='tq').length} storie</small></button>`).join('')}</div>${ys.length>1?`<div class="wa chips wr-yrs" style="--w:1.5">${ys.map(y=>`<button class="chip${y===D.Y?' on':''}" data-wy="${y}">${y}</button>`).join('')}</div>`:''}`,'s-pick',false,'#2b1504','#d98a1c');
+      sndUI()};
+    const go=k=>{if(!S.length)return;if(k<0)k=0;if(k>=S.length)return;const back=k<i;i=k;const s=S[i];
+      const sec=put(s.h,'s-'+s.k,back,s.a,s.b,s.fg);root.classList.toggle('tq',s.k==='tq');
+      bars.forEach((b,j)=>{b.parentElement.className=j<i?'done':j===i?'on':''});
+      const b=bars[i];b.style.animation='none';void b.offsetWidth;b.style.animation='';b.style.animationDuration=(s.k==='end'?0:(s.dur||DUR))+'ms';hap.tick(s.k==='tq'?.35:.55);if(s.k==='end')hap.thud(.6);
+      if(s.mus==='next'&&!back)musNext();wrCount(sec)};
+    const start=st=>{ST=st;LS.set('rd_wr_style',st);S=wrapSlides(D,st);root.classList.remove('picking');root.classList.toggle('show',st==='show');
+      pb.innerHTML=S.map(()=>'<i><b></b></i>').join('');bars=[...pb.querySelectorAll('b')];bars.forEach((b,j)=>b.addEventListener('animationend',()=>{if(j===i&&!paused&&S[i].k!=='end')go(i+1)}));
+      i=-1;go(0);musBegin();sndUI()};
+    let pd=null;stg.addEventListener('pointerdown',e=>{if(MUS.ctx&&MUS.on&&MUS.ctx.state!=='running')MUS.ctx.resume().catch(()=>{});if(!S.length||e.target.closest('button,.chip'))return;pd={x:e.clientX,t:Date.now()};hold=setTimeout(()=>{paused=true;root.classList.add('paused');musDuck(true)},220)});
+    const upf=e=>{if(!pd)return;clearTimeout(hold);const wasP=paused;paused=false;root.classList.remove('paused');if(wasP)musDuck(false);const P=pd;pd=null;if(wasP||e.type==='pointercancel')return;
       if(Math.abs(e.clientX-P.x)>40){go(i+(e.clientX<P.x?1:-1));return}go(e.clientX<innerWidth*.3?i-1:i+1)};
     stg.addEventListener('pointerup',upf);stg.addEventListener('pointercancel',upf);
-    el.addEventListener('click',async e=>{const b=e.target.closest('[data-wr]'),y=e.target.closest('[data-wy]');
-      if(y){history.back();setTimeout(()=>openWrapped(+y.dataset.wy),320);return}if(!b)return;
-      if(b.dataset.wr==='again'){[...stg.children].forEach(x=>x.remove());i=-1;go(0)}
-      if(b.dataset.wr==='share'){b.disabled=true;try{const bl=await wrShareImage(D),f=new File([bl],`rddc-${Y}.png`,{type:'image/png'});
-        if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'Il mio '+Y+' in RDDC'});else{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}}
+    el.addEventListener('click',async e=>{const b=e.target.closest('[data-wr]'),y=e.target.closest('[data-wy]'),w=e.target.closest('[data-ws]'),m=e.target.closest('[data-wm]');
+      if(m){const on=!LS.get('rd_wr_mus',true);LS.set('rd_wr_mus',on);if(on){if(S.length)musBegin();else musInit()}else musStop(.5);sndUI();hap.tick(.4);return}
+      if(w){hap.tick(.6);start(w.dataset.ws);return}
+      if(y){Y=+y.dataset.wy;D=wrapData(Y);if(S.length&&ST)start(ST);else pick();return}if(!b)return;
+      if(b.dataset.wr==='again'){start(ST)}
+      if(b.dataset.wr==='share'){b.disabled=true;try{const bl=await wrShareImage(D,ST),f=new File([bl],`rddc-${D.Y}.png`,{type:'image/png'});
+        if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'Il mio '+D.Y+' in RDDC'});else{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}}
         catch(er){if(!er||er.name!=='AbortError')toast('Non sono riuscito a preparare l\'immagine',3000)}b.disabled=false}});
-    requestAnimationFrame(()=>go(0))}});
+    el._close=()=>{musStop(.9);MUS.onTrack=null};
+    sndUI();musRefresh().then(L=>{if(!el.isConnected)return;sndUI();if(L.length&&MUS.on&&!MUS.track&&S.length)musBegin();else if(L.length&&!S.length){musShuffle();musBlob(L[MUS.order[0]]).catch(()=>{})}});
+    requestAnimationFrame(()=>style&&WR_STYLES.some(s=>s[0]===style)?start(style):pick())}});
   return el}
 /* ===== 2.16: Macchina del tempo — un tunnel di anni: scorri il righello e gli oggetti ti vengono incontro, lo sfondo cambia epoca ===== */
 const TM_ERAS=[{y:-1e9,n:'Anni del beige',a:'#24160a',b:'#9b7142',c:'#ffd38a'},{y:1984,n:'Platino',a:'#3b3a37',b:'#aaa69c',c:'#ffffff'},{y:1998,n:'Acqua e caramelle',a:'#04263f',b:'#1f97cf',c:'#b5f0ff'},
@@ -6902,7 +7092,7 @@ function openFunAll(){
     el.addEventListener('click',e=>{const f=e.target.closest('[data-fk]');if(f){k=f.dataset.fk;return draw()}const g=e.target.closest('[data-go]');if(g)openDetail(g.dataset.go)})}})}
 /* ---- la pagina ---- */
 const INS_LINKS=[['stats','📊','Numeri e valore','Speso e valore nel tempo, marche, luoghi, inventario',()=>openStats()],
-  ['wrap','🎁','Il tuo anno · RDDC Wrapped','Pezzi nuovi, spesa, il colpo dell\u2019anno, a schermate',()=>openWrapped()],
+  ['wrap','🎁','Il tuo anno · RDDC Wrapped','Tre stili (Classico, Completo, Show) con la tua musica',()=>openWrapped()],
   ['grow','📈','La collezione che cresce','Il replay dei tuoi acquisti mese per mese',()=>openGrowth()],
   ['gaps','🌳','Linee e cosa manca','Le linee come la metro: cosa hai e cosa manca',()=>openLines()],
   ['tm','⏳','Linea del tempo','Un tunnel di anni con i tuoi pezzi',()=>openTimeMachine()],
