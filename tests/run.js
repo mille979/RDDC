@@ -236,6 +236,7 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
   await test('annunci: link condiviso → anteprima → nuovo desiderio con prezzo', async () => {
     await p.route('https://r.jina.ai/**', r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ data: { title: 'Macintosh Classic II | Vinted', description: 'Funzionante', content: '![](https://x/logo.svg) Prezzo 1.180,50 € ' } }) }));
     await p.evaluate(() => openShared({ files: [], meta: { title: '', text: 'Guarda: https://www.vinted.it/items/1-mac', url: '' } }));
+    await p.waitForSelector('[data-sa="wish"]'); await p.click('[data-sa="wish"]');
     await p.waitForSelector('[data-to="new"]');
     eq(await p.evaluate(() => [$('#at').value, $('#ap').value, $('#as').value]), ['Macintosh Classic II', '1180.5', 'Vinted'], 'anteprima');
     await p.fill('#ap', '150'); await p.click('[data-to="new"]'); await p.waitForSelector('#f');
@@ -1979,6 +1980,72 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
     await U.evaluate(() => { history.back(); }); await U.waitForTimeout(300); await U.evaluate(() => { history.back(); }); await U.waitForTimeout(400);
     await U.click('[data-ins="stats"]'); await U.waitForTimeout(400);
     ok(await top(t => /Statistiche/.test(t.querySelector('h2').textContent) && t.querySelector('h2').textContent !== 'Statistiche e curiosità'), 'da qui si aprono le altre statistiche');
+    await U.context().close();
+  });
+
+  await test('2.38: «Conviene?» — checklist Sì/No che sposta la stima, stime salvate e sincronizzate, annuncio condiviso', async () => {
+    const res = { marca: 'Apple', nome: 'iPhone 6', modello: 'A1586', anno: 2014, tipologia: 'Smartphone', titolo: 'iPhone 6 32GB grigio', prezzo: 25, spedizione: 0, sito: 'Vinted', min: 20, tipico: 28, max: 40, buono: 30, ricambi: 8,
+      giudizio: 'buono', motivo: 'Sotto il tipico.', offerta: 22, problemi: ['Touch disease'], domande: ['Ha mai cambiato la batteria?'],
+      verifiche: [{ d: 'Si accende e funziona?', g: 'generale', no: 0, ko: true }, { d: 'Senza blocco iCloud?', g: 'generale', ko: true, a: 'si' }, { d: 'Il display è integro, senza crepe?', g: 'generale', no: 33 },
+        { d: 'Con la scatola originale?', g: 'generale', si: 10 }, { d: 'Il touch risponde bene in alto?', g: 'modello', no: 40 }] };
+    const U = await phone('T238'), calls = [];
+    await U.context().route('https://r.jina.ai/**', r => r.abort());
+    await U.context().route('https://generativelanguage.googleapis.com/**', r => {
+      const q = r.request(), H = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'content-type': 'application/json' };
+      if (q.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: H });
+      if (new URL(q.url()).pathname.endsWith('/models')) return r.fulfill({ status: 200, headers: H, body: JSON.stringify({ models: [{ name: 'models/gemini-3.5-flash', supportedGenerationMethods: ['generateContent'] }] }) });
+      calls.push(JSON.parse(q.postData()));
+      return r.fulfill({ status: 200, headers: H, body: JSON.stringify({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: JSON.stringify(res) }] } }] }) });
+    });
+    await U.waitForTimeout(1000);
+    await U.evaluate(() => { document.querySelectorAll('.modal').forEach(m => m.remove()); toastHide(true); LS.set('rd_gem', { key: 'AIzaTEST' }); });
+    eq(await U.evaluate(() => buyNormChecks(['Prova i tasti', { domanda: 'Schermo ok?', g: 'specifico del modello', no: '35%', a: 'Sì' }, { d: 'Scatola?', si: 200, ko: 'no' }, { d: '' }, 7])),
+      [{ d: 'Prova i tasti', g: 'generale', no: 0, si: 0, ko: false, a: '' }, { d: 'Schermo ok?', g: 'modello', no: 35, si: 0, ko: false, a: 'si' }, { d: 'Scatola?', g: 'generale', no: 0, si: 60, ko: false, a: '' }], 'verifiche ripulite');
+    eq(await U.evaluate(() => [buyKind({ tipologia: 'Portatile' }), buyKind({ nome: 'iPod classic' }), buyKind({ nome: 'Game Boy Advance SP' }), buyKind({ nome: 'iPhone 4' }), buyChecks({ tipologia: 'Portatile', tipico: 100, verifiche: [] }).length, buyChecks({ tipologia: 'Portatile', tipico: 100, verifiche: [] })[0].ko, buyChecks({}).length]),
+      ['pc', 'musica', 'console', 'tel', 9, true, 0], 'senza le verifiche di Gemini c\'è una checklist generale per tipo');
+    // un articolo condiviso da Vinted: si sceglie «Conviene?»
+    await U.evaluate(() => openShared({ files: [], meta: { title: '', text: 'Guarda questo articolo su Vinted: https://www.vinted.it/items/1-iphone', url: '' } }));
+    await U.waitForSelector('[data-sa="buy"]');
+    ok(await U.evaluate(() => stack[stack.length - 1].querySelector('h2').textContent === 'Ricevuto un annuncio' && /Vinted/.test(stack[stack.length - 1].textContent) && !!document.querySelector('[data-sa="wish"]')), 'scelta tra stima e wishlist');
+    await U.click('[data-sa="buy"]'); await U.waitForSelector('.bq', { timeout: 15000 });
+    const pr = calls[0].contents[0].parts.map(x => x.text || '').join('');
+    ok(/https:\/\/www\.vinted\.it\/items\/1-iphone/.test(pr) && /"verifiche"/.test(pr) && /"buono"/.test(pr) && /"ricambi"/.test(pr), 'a Gemini vanno il link e la richiesta della checklist con i pesi');
+    const view = () => U.evaluate(() => { const t = stack[stack.length - 1]; return { sum: t.querySelector('.bsum b').textContent, ver: (t.querySelector('.bsum em') || {}).textContent || '', pill: t.querySelector('.buyg em').textContent, off: (t.querySelector('.buyoff b') || {}).textContent || '', est: t.querySelector('.buyest').textContent, mot: t.querySelector('.buyv > p').textContent }; });
+    const tap = (i, a) => U.evaluate(([i, a]) => stack[stack.length - 1].querySelector(`.bq[data-q="${i}"] [data-qa="${a}"]`).click(), [i, a]);
+    eq(await U.evaluate(() => [stack.length, [...document.querySelectorAll('.bqg')].map(x => x.textContent), document.querySelectorAll('.bq').length, /risposta dall’annuncio/.test(document.querySelector('.bq[data-q="1"]').textContent), document.querySelector('.bq[data-q="1"] [data-qa="si"]').getAttribute('aria-pressed'), /se no −€ 10/.test(document.querySelector('.bq[data-q="2"]').textContent), /se sì \+€ 3/.test(document.querySelector('.bq[data-q="3"]').textContent), /solo per ricambi/.test(document.querySelector('.bq[data-q="0"]').textContent)]),
+      [1, ['Generali', 'Di questo modello'], 5, true, 'true', true, true, true], 'checklist divisa in generali e del modello, con quanto pesa ogni No e la risposta già letta nell\'annuncio');
+    let v = await view();
+    eq([v.sum, v.pill, v.ver], ['€ 30', '👍 Buon prezzo', '👍 Buon prezzo'], 'all\'inizio vale come in buone condizioni');
+    await tap(2, 'no'); v = await view();
+    eq([v.sum, v.pill, v.off, /Vale circa € 20 € 30/.test(v.est), v.mot], ['€ 20', '💸 Caro', '€ 16', true, 'Con le risposte della checklist vale circa € 20: chiedono € 5 in più.'], 'display rotto: da 30 a 20 euro, il giudizio diventa «Caro» e l\'offerta scende');
+    await tap(3, 'si'); v = await view(); eq(v.sum, '€ 23', 'con la scatola sale (+10% della base)');
+    await tap(0, 'no'); v = await view(); eq([v.sum, /solo per ricambi/.test(v.est)], ['€ 8', true], 'non si accende: vale solo per i ricambi');
+    await tap(0, 'no'); v = await view(); eq(v.sum, '€ 23', 'toccando di nuovo la stessa risposta si toglie');
+    eq(await U.evaluate(() => buyRecent()[0].ans), { 2: 'no', 3: 'si' }, 'le risposte restano nell\'analisi');
+    // salvare la stima
+    await U.click('[data-ba="save"]'); await U.waitForTimeout(200);
+    eq(await U.evaluate(() => [stimeLive().length, stimeLive()[0].ans, '_blob' in stimeLive()[0], !!document.querySelector('.buysv'), !document.querySelector('[data-ba="save"]')]), [1, { 2: 'no', 3: 'si' }, false, true, true], 'stima salvata con le risposte');
+    await U.evaluate(() => goBase(() => openBuy())); await U.waitForSelector('[data-bs]');
+    eq(await U.evaluate(() => [[...stack[0].querySelectorAll('.sec-t')].map(x => x.textContent).filter(t => /Stime|Recenti/.test(t)), /vale € 23/.test(stack[0].querySelector('[data-bs]').textContent), stack[0].querySelectorAll('[data-br]').length]), [['⭐ Stime salvate · 1'], true, 0], 'in «Conviene?» le stime salvate, senza doppioni tra le recenti');
+    await U.click('[data-bs]'); await U.waitForSelector('.bq');
+    eq(await U.evaluate(() => [stack[stack.length - 1].querySelector('.bq[data-q="2"] [data-qa="no"]').getAttribute('aria-pressed'), stack[stack.length - 1].querySelector('.bsum b').textContent]), ['true', '€ 23'], 'riaperta, la stima ha ancora le risposte');
+    const mt0 = await U.evaluate(() => stimeLive()[0].mt);
+    await U.waitForTimeout(20); await tap(2, 'si');
+    eq(await U.evaluate(mt0 => [stimeLive()[0].ans[2], stimeLive()[0].mt > mt0, stack[stack.length - 1].querySelector('.bsum b').textContent], mt0), ['si', true, '€ 33'], 'cambiare una risposta aggiorna la stima salvata');
+    // wishlist: la checklist finisce nelle note e l'offerta nel budget
+    await tap(2, 'no'); await U.click('[data-ba="new"]'); await U.waitForSelector('#f [name=nome]');
+    eq(await U.evaluate(() => [(document.querySelector('#f [name=w_budget]') || {}).value, /Checklist: ✓ Senza blocco iCloud\?; ✗ Il display è integro, senza crepe\?; ✓ Con la scatola originale\?/.test(document.querySelector('#f [name=w_note]').value), /Da controllare: Si accende e funziona\?; Il touch risponde bene in alto\?/.test(document.querySelector('#f [name=w_note]').value)]),
+      ['18', true, true], 'nuovo desiderio con la stima della checklist');
+    // sincronizzazione con GitHub e tra telefoni
+    await U.evaluate(async () => { goBase(); LS.set('rd_gh', { repo: 'test/RDDC', token: 'TOKEN', branch: 'main' }); await ghSync(true); });
+    const rem = JSON.parse(ghFiles().get('collezione.json').toString());
+    eq([(rem.stime || []).length, rem.stime[0].r.nome, rem.stime[0].ans], [1, 'iPhone 6', { 2: 'no', 3: 'si' }], 'le stime salvate viaggiano su GitHub');
+    eq(await U.evaluate(() => { const id = stimeLive()[0].id, mt = stimeLive()[0].mt; const a = stimeMerge([{ id, mt: mt - 5, del: true }]), b = stimeLive().length; const c = stimeMerge([{ id, mt: mt + 5, del: true }]); return [a, b, c, stimeLive().length]; }), [false, 1, true, 0], 'da un altro telefono: vince la modifica più recente, anche l\'eliminazione');
+    eq(await U.evaluate(() => { const j = JSON.parse(exportJSON()); return [Array.isArray(j.stime), j.stime.length]; }), [true, 1], 'stime anche nel backup (con l\'eliminazione)');
+    // dalla scelta si può anche mettere l'annuncio in wishlist come prima
+    await U.evaluate(() => openShared({ files: [], meta: { title: '', text: 'Guarda: https://www.vinted.it/items/2-ipod', url: '' } })); await U.waitForSelector('[data-sa="wish"]');
+    await U.click('[data-sa="wish"]'); await U.waitForTimeout(400);
+    ok(await U.evaluate(() => stack[stack.length - 1].querySelector('h2').textContent === 'Annuncio' && stack.length === 1), '«Aggiungi alla wishlist» apre la lettura dell\'annuncio al posto della scelta');
     await U.context().close();
   });
 

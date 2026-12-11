@@ -255,6 +255,17 @@ Da 1100 px di larghezza (computer, tablet grandi in orizzontale) l'app usa lo sp
 - **Trascina e rilascia**: file trascinati su una **scheda** — immagini tra le foto, modelli 3D (.obj con .mtl e texture, .glb, .gltf, .spz, .ply…) come modello 3D (compresso come al solito), PDF e altri file tra gli allegati; immagini trascinate sull'**elenco** o sulla galleria aprono un nuovo oggetto con quelle foto; nel **modulo** le foto trascinate ovunque si aggiungono (e si riordinano trascinandole, come prima). Un riquadro tratteggiato dice dove finiranno.
 - **Museo**: sugli scaffali fino a 8 oggetti per ripiano (secondo la larghezza, ricalcolati se la finestra cambia); sul piedistallo **← →** per passare da un pezzo all'altro, **barra spaziatrice** per la visita guidata, **rotellina** per avvicinarsi all'oggetto (il modello 3D si avvicina già con la rotellina).
 
+## Conviene?: checklist, stime salvate, annunci condivisi (2.38)
+- **Checklist Sì/No**: Gemini prepara 6-9 verifiche generali per il tipo di oggetto (si accende, schermo, batteria, estetica, tasti e porte, blocco iCloud o Google, accessori, scatola) e 3-6 sui difetti tipici del modello, con quanto pesa ciascuna sui prezzi dei venduti.
+  - La stima parte dal **valore in buone condizioni**. Ogni **No** toglie la sua percentuale (accanto alla domanda: «se no −€ 10»); per gli extra (scatola, accessori originali) un **Sì** aggiunge.
+  - Un No grave (non si accende, bloccato da un account) lascia **solo il valore per ricambi**, che è anche il minimo.
+  - Esempio: telefono da 30 € in buone condizioni; schermo integro? No (−33%) → circa 20 €.
+  - Giudizio, forbice e offerta seguono le risposte appena ce n'è una. Le risposte che l'annuncio dà già sono compilate da sole («risposta dall'annuncio») e si possono cambiare. Toccando di nuovo la stessa risposta si toglie; «Azzera le risposte» le toglie tutte.
+  - Se Gemini non manda le verifiche (o per le analisi vecchie) c'è una checklist generale con pesi standard, diversa per telefoni e tablet, computer, console, lettori musicali e altro.
+- **Stime salvate**: «⭐ Salva la stima» la mette in cima a «Conviene?» (anche da Ctrl + K, «Stime salvate»), con le risposte, che si possono riprendere e cambiare. Si sincronizzano con GitHub (campo `stime` di `collezione.json`) e sono nel backup; «Togli» la elimina su tutti i telefoni (con ANNULLA).
+- **Annunci condivisi**: da Vinted, Subito, eBay… «Condividi → RDDC» con un link o un testo apre «Ricevuto un annuncio»: «🧭 Conviene? Stima il prezzo» o «🏷️ Aggiungi alla wishlist». Su iPhone, dove Safari non permette la condivisione verso le app web, si copia il link e si usa «Incolla» in «Conviene?».
+- **Nuovo desiderio** dalla stima: nelle note le risposte della checklist (✓/✗) e cosa resta da controllare; il budget è l'offerta calcolata.
+
 ## Conviene? Guida all'acquisto (2.33)
 Prima di comprare: da uno **screenshot** dell'annuncio (o dal link, o dal testo) Gemini riconosce il modello, cerca sul web le **vendite concluse** e risponde con:
 - **giudizio** (🔥 affare, 👍 buon prezzo, ⚖️ prezzo giusto, 💸 caro, ⛔ da evitare), il **totale con la spedizione** su una barra con la forbice dei prezzi e il prezzo tipico, e **quanto offrire**;

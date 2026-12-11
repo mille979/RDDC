@@ -719,7 +719,22 @@ details.more>summary{color:var(--mute);padding:10px 4px}
 .buyc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}.buyc .chip{text-align:left}.chip.bud-ok{box-shadow:inset 0 0 0 1.5px var(--acc2)}.chip.bud-no{box-shadow:inset 0 0 0 1.5px var(--dng)}
 .buyl{list-style:none;padding-left:0}.buyl li{position:relative;padding-left:20px;margin:5px 0}.buyl li::before{content:'•';position:absolute;left:6px;color:var(--mute)}.buyl li:has(i)::before{content:none}.buyl li i{position:absolute;left:0;font-style:normal;font-size:13px}
 .buyk{margin:2px 0 8px}.bck{display:flex;gap:10px;align-items:flex-start;padding:6px 2px;font-size:14px;cursor:pointer}.bck input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--acc2)}.bck:has(input:checked) span{text-decoration:line-through;opacity:.55}
-.buyact{display:grid;gap:8px;margin-top:14px}.buyact .btn{width:100%}.buyact .row .btn.again{width:auto;flex:none}
+.buyact{display:grid;gap:8px;margin-top:14px}.buyact .btn{width:100%}.buyact .row .btn.again{width:auto;flex:none;min-width:56px}
+/* 2.38 checklist che sposta il prezzo */
+.buyest{margin:10px 0 0;font-size:14.5px}.buyest b{font-size:18px;font-variant-numeric:tabular-nums}.buyest s{color:var(--mute);font-size:13px;margin-left:2px}.buyest small{display:block;color:var(--mute);font-size:12.5px}
+.bqw{margin-top:4px}
+.bsum{position:sticky;top:-12px;z-index:3;display:flex;align-items:center;gap:10px;margin:0 -4px 6px;padding:8px 12px;border-radius:16px;background:var(--glass-hi,var(--card));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--shadow)}
+.bsum>span{display:flex;flex-direction:column;line-height:1.15}.bsum>span small{color:var(--mute);font-size:11.5px}.bsum b{font-size:21px;font-variant-numeric:tabular-nums;transition:color .2s}
+.bsum em{font-style:normal;font-weight:700;font-size:13.5px;padding:3px 10px;border-radius:999px;background:var(--chip)}.bsum .bsn{margin-left:auto;color:var(--mute);font-size:12.5px;font-variant-numeric:tabular-nums}
+.bsum.bv-ok em{background:color-mix(in srgb,var(--acc2) 22%,transparent);color:var(--acc2)}.bsum.bv-mid em{background:color-mix(in srgb,var(--acc) 26%,transparent);color:var(--acc-ink)}.bsum.bv-bad em{background:color-mix(in srgb,var(--dng) 17%,transparent);color:var(--dng)}
+.bqg{font-size:12px;color:var(--mute);font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:12px 2px 2px}
+.bq{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line)}
+.bq-t{flex:1;min-width:0;font-size:14.5px;line-height:1.3}.bq-t small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.bq-b{display:flex;flex:none;border-radius:999px;background:var(--chip);padding:3px;gap:2px}
+.bq-b button{border:0;background:none;color:var(--ink);font:inherit;font-size:14px;font-weight:650;min-width:46px;min-height:36px;padding:0 12px;border-radius:999px;cursor:pointer}
+.bq-b button[aria-pressed=true][data-qa=si]{background:var(--acc2);color:var(--bg)}.bq-b button[aria-pressed=true][data-qa=no]{background:var(--dng);color:var(--bg)}
+.bq.a-no .bq-t{color:var(--ink)}.bq.a-si .bq-t{opacity:.8}
+.buysv{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 6px 8px 14px;border-radius:14px;background:var(--chip);font-weight:650}.buysv .btn{width:auto!important}
 .buyrec{display:flex;gap:12px;align-items:center}.buyrec img,.buyrec>i{width:44px;height:44px;border-radius:10px;object-fit:cover;object-position:top;flex:none;display:grid;place-items:center;font-style:normal;background:var(--line)}.buyrec span{min-width:0}.buyrec b,.buyrec small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .buymini{margin:0;padding:12px 12px 20px;background:var(--bg)!important;min-height:100vh;box-sizing:border-box}
 .bm-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.bm-top b{font-size:17px}.bm-live{color:var(--acc2);font-weight:600}
@@ -1233,8 +1248,9 @@ html.lgs #toast{-webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* versione dell'app: a ogni modifica sale (1.1, 1.2…; 2.0 per i cambi grandi). Deve coincidere con V in sw.js */
-const APP_VER='2.37';
+const APP_VER='2.38';
 const NOVITA=[
+ ['2.38','2026-12-11',['✅ «Conviene?» ha una checklist da compilare con Sì e No: prima le verifiche generali (si accende, schermo, batteria, estetica, porte, blocco iCloud, accessori, scatola), poi quelle sui difetti tipici di quel modello. Ogni risposta sposta il prezzo indicativo: si parte dal valore in buone condizioni, ogni No toglie quanto pesa quel difetto sui venduti (lo vedi accanto alla domanda, es. «se no −€ 10»), la scatola o gli accessori aggiungono; con un No grave (non si accende, bloccato) vale solo per i ricambi. Giudizio, forbice e offerta seguono le risposte, e quelle che l\'annuncio dice già sono compilate da sole','⭐ Salva la stima: le stime salvate stanno in cima a «Conviene?» con le loro risposte (si possono riprendere e cambiare) e si sincronizzano con GitHub su tutti i telefoni; sono anche nel backup','📤 Condividi un annuncio o un articolo da Vinted, Subito, eBay… verso RDDC: scegli «Conviene? Stima il prezzo» o «Aggiungi alla wishlist». Funziona anche con il solo testo condiviso','💭 Nuovo desiderio da «Conviene?»: nelle note finiscono le risposte della checklist (✓/✗) e quello che resta da controllare; il budget è l\'offerta calcolata con la checklist']],
  ['2.37','2026-12-10',['📊 Statistiche e curiosità (Menu, o Ctrl + K): una sola voce raccoglie tutto quello che è numeri e giochi. Numeri e valore, Wrapped, La collezione che cresce, Linee e cosa manca, Linea del tempo, Sfida, Indovina l\'anno e le statistiche del laboratorio ora stanno qui','🏆 Primati e curiosità: più di 300 schede sui tuoi pezzi, che si scorrono a caso (🎲 Mescola) o tutte insieme, filtrate per tipo. Il più vecchio e il più leggero, il processore più veloce, la spesa più grande e lo sconto più forte; curiosità sui modelli che hai (dall\'iMac G3 al Nokia N8, dalla PSP all\'iPhone Xs); cosa succedeva nel mondo l\'anno in cui uscivano; compleanni tondi; confronti tra i pezzi e con l\'Apollo 11, il Game Boy e i floppy. Tocca il pezzo per aprirne la scheda','📶 Grafici a barre per oggetto: RAM, memoria, processore, peso, schermo, età e valore, dal più grande al più piccolo, con il totale (esemplari compresi) e la media. Sul computer passando sopra una barra vedi il dato originale della scheda; toccandola apri il pezzo']],
  ['2.36','2026-12-10',['🔗 Le azioni ora si parlano: il collaudo aggiorna da solo lo stato (anche se qualche voce non è provata: niente guasti e «Si accende» ok → «Funzionante»; un guasto → «Da riparare», anche se non apri il progetto) e la batteria (✗ → morta, assente o «tampona ma non regge» secondo cosa scrivi; la capacità in % → buona o regge). Una batteria morta esce dal giro di ricarica. Un avviso elenca cosa è cambiato, con ANNULLA','🔋 Batteria nuova (e carica) quando concludi un progetto che l\'ha cambiata, registri l\'intervento «Batteria» (anche dettato) o monti una batteria dal magazzino; un oggetto «Da riparare» diventa «Da testare» dopo una riparazione, un progetto concluso o un pezzo sostituito, così il collaudo finale lo porta a «Funzionante»','📱 Nel collaudo dei telefoni c\'è la voce «Blocco attivazione assente»: ✗ segna «Blocco iCloud», e lo stato «Blocco iCloud» resta finché questa voce non è ✓. Il «Si accende» ✗ del collaudo finisce anche nello storico della manutenzione','🔌 Giro di manutenzione: fuori anche gli oggetti «Non funzionante», «Per ricambi», in prestito o in esposizione (la scheda dice perché)','📍 Spostando un oggetto (scheda, tabella, più oggetti insieme, inventario) i suoi accessori «Va con» che stavano nello stesso posto si spostano con lui; ritrovato nell\'inventario perde #Da cercare; «✅ Preso!» dalla wishlist porta nella scheda le etichette dell\'annuncio (da testare/funzionante, batteria da cambiare, scatola, graffi) e senza indicazioni lo segna «Da testare»']],
  ['2.35','2026-12-09',['🖼️ Tenendo premuto il tasto del Mercatino (il cerchio sopra il «+») l\'icona diventa un\'immagine: quando lasci scegli lo screenshot di un annuncio e parte subito «Conviene?». Al computer va bene anche il clic destro; il tocco breve apre la fotocamera come prima']],
@@ -2263,12 +2279,15 @@ Link dell'annuncio: ${url}`:''}${text?`
 Testo dell'annuncio: «${String(text).slice(0,3000)}»`:''}
 Riconosci il modello esatto. Cerca sul web i prezzi di vendite concluse degli ultimi 12-18 mesi in Italia/Europa (eBay venduti, Subito, Vinted, aste, forum di collezionisti) per un esemplare in condizioni simili, e i difetti noti di quel modello.
 Per il giudizio considera il totale (prezzo + spedizione), le condizioni e cosa è incluso.
+Prepara anche una checklist da compilare con Sì o No prima di pagare o al ritiro: prima 6-9 verifiche generali per questo tipo di oggetto (si accende, schermo, batteria, estetica, tasti e porte, blocchi dell'account per telefoni e tablet, accessori, scatola), poi 3-6 verifiche sui difetti tipici di questo modello. Scrivi ogni domanda in modo che «Sì» voglia dire che è a posto. Per ognuna indica di quanto scende il prezzo dei venduti se la risposta è No, in percentuale del valore in buone condizioni, in modo realistico (per un telefono economico uno schermo rotto può dimezzarne il valore, un graffio quasi niente); per gli extra (scatola, accessori originali) indica invece di quanto sale se la risposta è Sì. Se con un No l'oggetto vale solo per i ricambi (non si accende, bloccato da un account) segna "ko":true. Se l'annuncio risponde già chiaramente a una domanda, metti la risposta in "a".
 Rispondi SOLO con un oggetto JSON in italiano (ometti quello che non sai, non inventare):
 {"marca":"","nome":"nome commerciale del modello","modello":"numero di modello","anno":numero,"tipologia":"",
 "titolo":"titolo dell'annuncio","prezzo":numero,"spedizione":numero (0 se gratuita; ometti se non indicata),"sito":"","condizione":"","luogo":"",
 "min":numero,"tipico":numero,"max":numero,"base":"su cosa si basa la forbice, in una frase",
+"buono":numero (valore tipico di un esemplare funzionante e in buone condizioni, senza scatola: la base della checklist),"ricambi":numero (quanto vale anche rotto, per i pezzi),
 "giudizio":"affare"|"buono"|"giusto"|"caro"|"evita","motivo":"perché, in una frase","offerta":numero (prezzo ragionevole da proporre),
-"problemi":["difetti tipici di questo modello"],"controlli":["cosa verificare prima di pagare o al ritiro"],"domande":["domande da fare al venditore"],
+"problemi":["difetti tipici di questo modello"],"domande":["domande da fare al venditore"],
+"verifiche":[{"d":"domanda (Sì = a posto)","g":"generale"|"modello","no":percentuale persa se No,"si":percentuale guadagnata se Sì (solo per gli extra, altrimenti 0),"ko":true|false,"a":"si"|"no" (solo se l'annuncio lo dice)}],
 "rossi":["segnali preoccupanti visti nell'annuncio"],"verdi":["segnali buoni visti nell'annuncio"],"sapere":["altro da sapere: versioni, accessori che dovrebbero esserci, ricambi"],
 "certezza":"alta"|"media"|"bassa"}`;
 function buyNorm(o){o=o||{};
@@ -2276,12 +2295,19 @@ function buyNorm(o){o=o||{};
   const s=x=>typeof x==='string'?clean(x):typeof x==='number'?String(x):'',L=x=>(Array.isArray(x)?x:[]).map(s).filter(Boolean).slice(0,8),g=String(o.giudizio||'').toLowerCase().trim();
   const r={marca:s(o.marca),nome:s(o.nome),modello:s(o.modello),anno:n(o.anno)?Math.round(n(o.anno)):null,tipologia:s(o.tipologia),titolo:s(o.titolo),prezzo:n(o.prezzo),spedizione:n(o.spedizione),sito:s(o.sito),condizione:s(o.condizione),luogo:s(o.luogo),
     min:n(o.min),tipico:n(o.tipico),max:n(o.max),base:s(o.base),giudizio:BUY_V[g]?g:'',motivo:s(o.motivo),offerta:n(o.offerta),
-    problemi:L(o.problemi),controlli:L(o.controlli),domande:L(o.domande),rossi:L(o.rossi),verdi:L(o.verdi),sapere:L(o.sapere),certezza:s(o.certezza)};
+    problemi:L(o.problemi),controlli:L(o.controlli),domande:L(o.domande),rossi:L(o.rossi),verdi:L(o.verdi),sapere:L(o.sapere),certezza:s(o.certezza),
+    buono:n(o.buono),ricambi:n(o.ricambi),verifiche:buyNormChecks(o.verifiche)};
   if(r.tipico==null&&r.min!=null&&r.max!=null)r.tipico=Math.round((r.min+r.max)/2);
   if(r.min==null&&r.tipico!=null)r.min=r.tipico;if(r.max==null&&r.tipico!=null)r.max=r.tipico;
   if(r.min!=null&&r.max!=null&&r.min>r.max)[r.min,r.max]=[r.max,r.min];
   const t=buyTot(r);if(!r.giudizio&&t!=null&&r.tipico)r.giudizio=t<=r.min*.85?'affare':t<=r.tipico*.92?'buono':t<=r.tipico*1.1?'giusto':'caro';
   return r}
+/* 2.38: verifiche della checklist — d domanda (Sì = a posto), g generale|modello, no % persa con No, si % guadagnata con Sì (extra), ko con No vale solo per ricambi, a risposta già data dall'annuncio */
+function buyNormChecks(x){const P=(v,mx)=>{const k=parseFloat(String(v??'').replace(',','.').replace(/[^\d.]/g,''));return isFinite(k)?Math.min(mx,Math.max(0,Math.round(k))):0};
+  const A=v=>{const t=String(v??'').toLowerCase().trim();return /^(s[iì]|yes|true|ok)/.test(t)?'si':/^(no|false)/.test(t)?'no':''};
+  return (Array.isArray(x)?x:[]).map(v=>{if(typeof v==='string')return v.trim()?{d:clean(v),g:'generale',no:0,si:0,ko:false,a:''}:null;if(!v||typeof v!=='object')return null;
+    const d=clean(String(v.d||v.domanda||v.q||''));if(!d)return null;
+    return {d,g:/modell|specific|tipic/i.test(String(v.g||v.gruppo||''))?'modello':'generale',no:P(v.no,95),si:P(v.si,60),ko:v.ko===true||/^(true|s[iì])$/i.test(String(v.ko||'')),a:A(v.a)}}).filter(Boolean).slice(0,16)}
 async function buyAnalyze({img='',url='',text=''},onStep){
   const parts=[];if(img)parts.push({inline_data:{mime_type:(img.match(/^data:([^;]+)/)||[])[1]||'image/jpeg',data:img.split(',')[1]}});
   parts.push({text:BUY_PROMPT(!!img,url,text)});
@@ -2303,21 +2329,87 @@ function buySave(e){const L=buyRecent().filter(x=>x.id!==e.id);const {_blob,...k
 function buyBar(r){if(r.min==null||r.max==null)return '';const t=buyTot(r),lo=Math.min(r.min,t??r.min),hi=Math.max(r.max,t??r.max),pad=Math.max((hi-lo)*.1,hi*.06,5),a=lo-pad,b=hi+pad,P=v=>Math.round(Math.min(100,Math.max(0,(v-a)/(b-a)*100))*10)/10;
   return `<div class="bbar"><span class="bzone" style="left:${P(r.min)}%;width:${Math.max(1,P(r.max)-P(r.min))}%"></span>${r.tipico!=null?`<span class="btyp" style="left:${P(r.tipico)}%"></span>`:''}${t!=null?`<span class="bpin" style="left:${P(t)}%"><b>${eurIt(t)}</b></span>`:''}</div>
   <div class="vr2"><span>${eurIt(r.min)}</span>${r.tipico!=null?`<span>tipico ${eurIt(r.tipico)}</span>`:''}<span>${eurIt(r.max)}</span></div>`}
-function buyHTML(e,{mini=false}={}){const r=e.r,v=BUY_V[r.giudizio],t=buyTot(r),M=buyMatch(r),li=(a,ic)=>a.map(x=>`<li>${ic?`<i>${ic}</i>`:''}${esc(x)}</li>`).join(''),cut=a=>mini?a.slice(0,3):a;
+/* 2.38: checklist dello stato. La base è il valore in buone condizioni; ogni No toglie la sua percentuale, ogni Sì su un extra la aggiunge;
+   un No grave (non si accende, bloccato) lascia solo il valore per ricambi, che è anche il minimo */
+const BUY_GEN={
+  tel:[['Si accende e funziona (chiamate, Wi-Fi, fotocamera)?',0,0,1],['Senza blocco iCloud o account Google?',0,0,1],['Lo schermo è integro, senza crepe, macchie o pixel morti?',40],['Il touch risponde in tutti i punti?',30],['La batteria tiene la carica?',15],['Tasti, altoparlante, microfono e porta di ricarica funzionano?',20],['Scocca senza crepe né ammaccature?',12],['Con caricabatterie o cavo?',0,5],['Con la scatola originale?',0,10]],
+  pc:[['Si accende e arriva al sistema operativo?',0,0,1],['Lo schermo è integro, senza righe, macchie o pixel morti?',35],['Tastiera e trackpad (o mouse) funzionano tutti?',20],['Il disco funziona (avvio normale, niente rumori)?',20],['La batteria (o la pila tampone) è a posto?',12],['Porte, audio, lettore e Wi-Fi funzionano?',15],['Scocca senza crepe, ammaccature o pezzi mancanti?',15],['Con l’alimentatore originale?',0,8],['Con la scatola originale?',0,12]],
+  console:[['Si accende e legge i giochi?',0,0,1],['Lo schermo è integro, senza graffi profondi né macchie?',30],['Tutti i tasti rispondono bene?',20],['La batteria tiene la carica?',15],['Audio e porte (cuffie, ricarica, cartucce) funzionano?',15],['Scocca senza crepe e sportellini presenti?',12],['Con caricabatterie?',0,8],['Con la scatola originale?',0,15]],
+  musica:[['Si accende e suona?',0,0,1],['Lo schermo è integro e leggibile?',30],['Rotella e tasti rispondono bene?',25],['La batteria tiene la carica?',20],['Il disco o la memoria funzionano (niente blocchi)?',25],['Uscita cuffie a posto?',15],['Scocca senza ammaccature profonde?',10],['Con cavo e cuffie?',0,5],['Con la scatola originale?',0,15]],
+  altro:[['Si accende e funziona?',0,0,1],['Niente parti rotte o mancanti?',30],['Tasti, porte e audio funzionano?',20],['Estetica buona (niente crepe né ammaccature)?',15],['Con i suoi accessori?',0,8],['Con la scatola originale?',0,12]]};
+const buyKind=r=>{const t=[r.tipologia,r.nome,r.titolo].join(' ').toLowerCase();
+  return /smartphone|telefon|cellular|iphone|tablet|ipad|galaxy|nokia|blackberry/.test(t)?'tel':/console|game ?boy|\bpsp\b|vita|nintendo|playstation|\bds\b|switch|sega|atari/.test(t)?'console':/lettore|ipod|walkman|mp3|discman|zune/.test(t)?'musica':/portatil|computer|desktop|laptop|notebook|netbook|all-in-one|\bimac\b|macbook|powerbook|ibook|\bmac\b|thinkpad|\bpc\b/.test(t)?'pc':'altro'};
+function buyChecks(r){if((r.verifiche||[]).length)return r.verifiche;if(r.tipico==null&&r.buono==null)return [];return BUY_GEN[buyKind(r)].map(([d,no=0,si=0,ko=0])=>({d,g:'generale',no,si,ko:!!ko,a:''}))}
+const buyRound=v=>v<50?Math.round(v):v<200?Math.round(v/5)*5:Math.round(v/10)*10;
+function buyEst(e){const r=e.r,V=buyChecks(r),b=r.buono??r.tipico;if(b==null||!V.length)return null;
+  const ans=e.ans||{};let pct=0,ko=false,n=0;
+  V.forEach((v,i)=>{const a=ans[i]||v.a;if(!a)return;n++;if(a==='no'){if(v.ko)ko=true;else pct-=v.no}else if(a==='si')pct+=v.si});
+  const parts=r.ricambi!=null?Math.min(r.ricambi,b):b*.1,val=buyRound(ko?parts:Math.max(parts,b*(1+pct/100)));
+  return {base:buyRound(b),val,pct,ko,n,user:Object.keys(ans).length,tot:V.length,V,parts:buyRound(parts)}}
+/* quello che si vede: giudizio, forbice e offerta seguono la checklist appena c'è almeno una risposta */
+function buyView(e){const r=e.r,est=buyEst(e),t=buyTot(r),X={est,giudizio:r.giudizio,min:r.min,max:r.max,tipico:r.tipico,offerta:r.offerta,motivo:r.motivo};
+  if(!est||!est.n)return X;
+  const ref=r.tipico??est.base,k=ref?est.val/ref:1;
+  X.tipico=est.val;X.min=Math.min(est.val,r.min!=null?buyRound(r.min*k):est.val);X.max=Math.max(est.val,r.max!=null?buyRound(r.max*k):est.val);
+  X.offerta=buyRound(r.offerta!=null?r.offerta*k:est.val*.85);if(t!=null&&X.offerta>=t)X.offerta=null;
+  if(t!=null&&r.giudizio!=='evita'){X.giudizio=t<=X.min*.85?'affare':t<=est.val*.92?'buono':t<=est.val*1.1?'giusto':'caro';
+    const d=buyRound(Math.abs(t-est.val)),pre=est.ko?`Vale solo per i ricambi, circa ${eurIt(est.val)}`:`Con le risposte della checklist vale circa ${eurIt(est.val)}`;
+    X.motivo=Math.abs(t-est.val)<=Math.max(1,est.val*.1)?`${pre}: il prezzo chiesto è in linea.`:`${pre}: chiedono ${eurIt(d)} ${t>est.val?'in più':'in meno'}.`}
+  return X}
+function buyCheckHTML(e,X){const est=X.est,ans=e.ans||{},v=BUY_V[X.giudizio];
+  const row=(q,i)=>{const a=ans[i]||q.a,ad=!ans[i]&&q.a,eff=q.ko?'se no vale solo per ricambi':q.no?`se no −${eurIt(Math.max(1,buyRound(est.base*q.no/100)))}`:q.si?`se sì +${eurIt(Math.max(1,buyRound(est.base*q.si/100)))}`:'';
+    return `<div class="bq ${a?'a-'+a:''}" data-q="${i}"><span class="bq-t">${esc(q.d)}${eff||ad?`<small>${esc([eff,ad&&'risposta dall’annuncio'].filter(Boolean).join(' · '))}</small>`:''}</span><span class="bq-b" role="group" aria-label="${esc(q.d)}"><button type="button" data-qa="si" aria-pressed="${a==='si'}">Sì</button><button type="button" data-qa="no" aria-pressed="${a==='no'}">No</button></span></div>`};
+  const G=[['generale','Generali'],['modello','Di questo modello']].map(([g,l])=>{const R=est.V.map((q,i)=>[q,i]).filter(([q])=>q.g===g);return R.length?`<div class="bqg">${l}</div>${R.map(([q,i])=>row(q,i)).join('')}`:''}).join('');
+  return `<div class="bqw"><div class="sec-t">✅ Checklist</div>
+    <div class="bsum ${v?'bv-'+v[2]:''}"><span><small>${est.n?'vale circa':'in buone condizioni'}</small><b>${eurIt(est.n?est.val:est.base)}</b></span>${est.n&&v?`<em>${v[0]} ${v[1]}</em>`:''}<small class="bsn">${est.n}/${est.tot}</small></div>
+    ${G}${est.user?'<button class="btn sm sec" data-ba="reset" style="margin-top:8px">Azzera le risposte</button>':''}</div>`}
+function buyHTML(e,{mini=false}={}){const r=e.r,X=buyView(e),est=X.est,v=BUY_V[X.giudizio],t=buyTot(r),M=buyMatch(r),li=(a,ic)=>a.map(x=>`<li>${ic?`<i>${ic}</i>`:''}${esc(x)}</li>`).join(''),cut=a=>mini?a.slice(0,3):a;
   const chips=[...M.own.map(d=>{const k=pieces(d).length;return `<button class="chip" data-bo="${d.id}">📦 Ce l'hai già: ${esc(d.nome)}${k>1?` · ${k} esemplari`:''}${+d.valore?` · vale ${eurIt(d.valore)}`:''}</button>`}),
     ...M.wish.map(d=>{const b=+d.w_budget;return `<button class="chip ${b&&t!=null?(t<=b?'bud-ok':'bud-no'):''}" data-bo="${d.id}">💭 In wishlist: ${esc(d.nome)}${b?` · budget ${eurIt(b)}${t!=null?(t<=b?' ✓':' superato'):''}`:''}</button>`})].join('');
   const sec=(ic,tit,body)=>body?`<div class="sec-t">${ic} ${tit}</div>${body}`:'';
+  const ticks=a=>a.length?`<div class="buyk">${a.map(x=>`<label class="bck"><input type="checkbox"><span>${esc(x)}</span></label>`).join('')}</div>`:'';
+  const estP=est?`<p class="buyest">${est.n?`Vale circa <b>${eurIt(est.val)}</b>${est.val!==est.base?` <s>${eurIt(est.base)}</s>`:''}<small>${est.ko?'solo per ricambi · ':''}${est.n} di ${est.tot} verifiche</small>`:`In buone condizioni vale circa <b>${eurIt(est.base)}</b><small>${est.tot} verifiche da fare</small>`}</p>`:'';
   return `<div class="buyv ${v?'bv-'+v[2]:''}"><div class="buyh">${e.th?`<img src="${e.th}" alt="">`:''}<div><small>${esc([r.sito||(e.url?siteName(e.url):''),r.luogo,r.anno].filter(Boolean).join(' · '))}</small><b>${esc(buyName(r))}</b>${r.titolo&&r.titolo!==buyName(r)?`<span>${esc(r.titolo)}</span>`:''}</div></div>
     <div class="buyg">${v?`<em>${v[0]} ${v[1]}</em>`:''}${t!=null?`<strong>${eurIt(t)}</strong>${r.spedizione>0?`<small>${eurIt(r.prezzo)} + ${eurIt(r.spedizione)} sped.</small>`:r.spedizione===0?'<small>spedizione gratis</small>':''}`:''}</div>
-    ${r.motivo?`<p>${esc(r.motivo)}</p>`:''}${buyBar(r)}
-    ${r.offerta?`<p class="buyoff">Offri circa <b>${eurIt(r.offerta)}</b></p>`:''}${chips?`<div class="buyc">${chips}</div>`:''}</div>
+    ${X.motivo?`<p>${esc(X.motivo)}</p>`:''}${buyBar(Object.assign({},r,{min:X.min,max:X.max,tipico:X.tipico}))}${estP}
+    ${X.offerta?`<p class="buyoff">Offri circa <b>${eurIt(X.offerta)}</b></p>`:''}${chips?`<div class="buyc">${chips}</div>`:''}</div>
   ${sec('⚠️','Difetti tipici',r.problemi.length?`<ul class="vf buyl">${li(cut(r.problemi))}</ul>`:'')}
-  ${sec('🔍','Cosa controllare',r.controlli.length?`<div class="buyk">${cut(r.controlli).map(x=>`<label class="bck"><input type="checkbox"><span>${esc(x)}</span></label>`).join('')}</div>`:'')}
+  ${est&&!mini?buyCheckHTML(e,X):''}
+  ${sec('🔍','Cosa controllare',ticks(cut(r.controlli.length?r.controlli:mini&&est?est.V.map(q=>q.d):[])))}
   ${mini?'':sec('💬','Domande al venditore',r.domande.length?`<ul class="vf buyl">${li(r.domande)}</ul><button class="btn sm sec" data-ba="ask">📋 Copia le domande</button>`:'')}
   ${sec('🚦','Dall\'annuncio',r.rossi.length||r.verdi.length?`<ul class="vf buyl buys">${li(cut(r.rossi),'🚩')}${li(cut(r.verdi),'✅')}</ul>`:'')}
   ${mini?'':sec('💡','Da sapere',r.sapere.length?`<ul class="vf buyl">${li(r.sapere)}</ul>`:'')}
   <p class="buymeta">${r.base?esc(r.base)+' · ':''}Gemini${r.model?` (${esc(r.model)})`:''}${r.noSearch?' senza ricerca web: prezzi meno affidabili':''}${r.certezza?' · certezza '+esc(r.certezza):''}</p>
   ${!mini&&(r.sources||[]).length?`<details class="more"><summary>Fonti consultate (${r.sources.length})</summary>${r.sources.map(x=>`<a class="res" href="${esc(x.uri)}" target="_blank" rel="noopener"><b>${esc(x.title)}</b></a>`).join('')}</details>`:''}`}
+/* ---- stime salvate: sul telefono e su GitHub (campo «stime» di collezione.json, come le linee) ---- */
+const stimeAll=()=>LS.get('rd_stime',[]),stimeLive=()=>stimeAll().filter(x=>!x.del&&x.r).sort((a,b)=>(b.ts||b.t||0)-(a.ts||a.t||0));
+const stimaOf=id=>stimeAll().some(x=>x.id===id&&!x.del);
+function stimeSave(e){const {_blob,...k}=e;k.mt=Date.now();k.ts=k.ts||Date.now();delete k.del;LS.set('rd_stime',[...stimeAll().filter(x=>x.id!==e.id),k]);dirty()}
+function stimeDel(id){LS.set('rd_stime',stimeAll().map(x=>x.id===id?{id,del:true,mt:Date.now()}:x));dirty()}
+function stimeMerge(rem){if(!Array.isArray(rem))return false;const m=new Map(stimeAll().map(x=>[x.id,x]));let ch=false;
+  for(const r of rem){if(!r||!r.id)continue;const x=m.get(r.id);if(!x||(r.mt||0)>(x.mt||0)){m.set(r.id,r);ch=true}}if(ch)LS.set('rd_stime',[...m.values()]);return ch}
+const stimeForSync=()=>stimeAll().slice().sort((a,b)=>String(a.id).localeCompare(b.id));
+/* una modifica (risposte della checklist) aggiorna l'analisi tra le recenti e, se salvata, la stima */
+function buyKeep(e){const L=buyRecent(),i=L.findIndex(x=>x.id===e.id);if(i>=0){const {_blob,...k}=e;L[i]=k;LS.set('rd_buy',L)}if(stimaOf(e.id))stimeSave(e);const s=stack.find(p=>p._buyRec);if(s)s._buyRec()}
+function buyActs(e,again){const M=buyMatch(e.r),sv=stimaOf(e.id);
+  return `<div class="buyact">${sv?'<div class="buysv"><span>⭐ Stima salvata</span><button class="btn sm sec" data-ba="unsave">Togli</button></div>':'<button class="btn" data-ba="save">⭐ Salva la stima</button>'}
+    ${M.wish.map(d=>`<button class="btn sec" data-ba="to" data-id="${d.id}">🏷️ Aggiungi l'annuncio a «${esc(d.nome)}»</button>`).join('')}
+    <div class="row">${again?'<button class="btn sec again" data-ba="again" title="Analizza di nuovo" aria-label="Analizza di nuovo">↻</button>':''}<button class="btn sec" data-ba="new" style="flex:1">💭 Nuovo desiderio</button></div></div>`}
+/* risultato, nuovo o riaperto: checklist, salvataggio, domande, wishlist */
+function buyShow(out,e,{again=null}={}){
+  const draw=()=>{const sc=out.closest('.body'),y=sc?sc.scrollTop:0;out.innerHTML=buyHTML(e)+buyActs(e,!!again);if(sc)sc.scrollTop=y};
+  draw();
+  out.onclick=async ev=>{const b=ev.target.closest('[data-ba],[data-bo],[data-qa]');if(!b)return;
+    if(b.dataset.bo)return openDetail(b.dataset.bo);
+    if(b.dataset.qa){const i=+b.closest('[data-q]').dataset.q,a=b.dataset.qa;e.ans=Object.assign({},e.ans);if(e.ans[i]===a)delete e.ans[i];else e.ans[i]=a;hap.tick(.5);buyKeep(e);return draw()}
+    const a=b.dataset.ba;
+    if(a==='again')return again&&again();
+    if(a==='reset'){e.ans={};buyKeep(e);return draw()}
+    if(a==='save'){stimeSave(e);buzz('ok');toast('Stima salvata: la trovi in «Conviene?»');draw();const s=stack.find(p=>p._buyRec);if(s)s._buyRec();return}
+    if(a==='unsave'){stimeDel(e.id);draw();const s=stack.find(p=>p._buyRec);if(s)s._buyRec();toast('Tolta dalle stime salvate',4000,{label:'ANNULLA',fn:()=>{stimeSave(e);draw();const s2=stack.find(p=>p._buyRec);if(s2)s2._buyRec()}});return}
+    if(a==='ask'){try{await navigator.clipboard.writeText(`Ciao! Qualche domanda sull'annuncio${e.r.titolo?` «${e.r.titolo}»`:''}:\n${e.r.domande.map(x=>'• '+x).join('\n')}`);toast('Domande copiate: incollale nella chat')}catch(er){toast('Copia non riuscita')}return}
+    if(a==='new'||a==='to'){b.disabled=true;await buyToWish(e,a==='to'?devices.find(d=>d.id===b.dataset.id):null)}};
+  return draw}
 /* screenshot → dataURL per Gemini (lato lungo 2000 px: il testo resta leggibile) e miniatura per i recenti */
 async function buyPrep(blob){const [img,th]=await Promise.all([shrink(blob,2000,.86),shrink(blob,200,.7)]);return {img,th}}
 async function clipImage(){if(!(navigator.clipboard&&navigator.clipboard.read))return null;const items=await navigator.clipboard.read();
@@ -2334,7 +2426,9 @@ function screenOpts(){const o={video:{frameRate:5},audio:false,selfBrowserSurfac
 function openBuy({shots=[],url='',text='',replace=false}={}){
   if(shots.length||url||text)return buyGo({blob:shots.find(isImgFile)||null,url,text},{replace});
   const canPaste=!!(navigator.clipboard&&navigator.clipboard.read),pip='documentPictureInPicture' in window;
-  const recHTML=()=>{const L=buyRecent();return L.length?`<div class="sec-t">Recenti</div>${L.map(x=>{const v=BUY_V[x.r.giudizio],t=buyTot(x.r);return `<button class="res buyrec" data-br="${x.id}">${x.th?`<img src="${x.th}" alt="">`:'<i>🧭</i>'}<span><b>${esc(buyName(x.r))}</b><small>${esc([v&&v[0]+' '+v[1],t!=null&&eurIt(t),agoShort(x.t)].filter(Boolean).join(' · '))}</small></span></button>`}).join('')}`:''};
+  const rowHTML=(x,k)=>{const X=buyView(x),v=BUY_V[X.giudizio],t=buyTot(x.r),est=X.est;return `<button class="res buyrec" data-${k}="${x.id}">${x.th?`<img src="${x.th}" alt="">`:'<i>🧭</i>'}<span><b>${esc(buyName(x.r))}</b><small>${esc([v&&v[0]+' '+v[1],t!=null&&'chiesto '+eurIt(t),est&&est.n&&'vale '+eurIt(est.val),agoShort(x.ts||x.t)].filter(Boolean).join(' · '))}</small></span></button>`};
+  const recHTML=()=>{const S=stimeLive(),ids=new Set(S.map(x=>x.id)),L=buyRecent().filter(x=>!ids.has(x.id));
+    return (S.length?`<div class="sec-t">⭐ Stime salvate · ${S.length}</div>${S.map(x=>rowHTML(x,'bs')).join('')}`:'')+(L.length?`<div class="sec-t">Recenti</div>${L.map(x=>rowHTML(x,'br')).join('')}`:'')};
   openPage('Conviene?',`${gemOn()?'':'<div class="note">⚠️ Serve Gemini <button class="btn sm" data-bi="set">Collega</button></div>'}
     <div class="buyin">${canPaste?'<button class="btn" data-bi="paste">📋 Incolla lo screenshot</button>':''}
     <button class="btn ${canPaste?'sec':''}" data-bi="pick">🖼️ Scegli lo screenshot</button><input type="file" id="bif" accept="image/*" hidden>
@@ -2345,8 +2439,9 @@ function openBuy({shots=[],url='',text='',replace=false}={}){
     $('#bu',el).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();el.querySelector('[data-bi="go"]').click()}});
     el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('buydrop')});el.addEventListener('dragleave',()=>el.classList.remove('buydrop'));
     el.addEventListener('drop',e=>{e.preventDefault();el.classList.remove('buydrop');const f=[...(e.dataTransfer.files||[])].find(isImgFile);if(f)buyGo({blob:f})});
-    el.addEventListener('click',async e=>{const b=e.target.closest('[data-bi],[data-br]');if(!b)return;
+    el.addEventListener('click',async e=>{const b=e.target.closest('[data-bi],[data-br],[data-bs]');if(!b)return;
       if(b.dataset.br){const x=buyRecent().find(y=>y.id===b.dataset.br);if(x)openBuyResult(x);return}
+      if(b.dataset.bs){const x=stimeLive().find(y=>y.id===b.dataset.bs);if(x)openBuyResult(x);return}
       const a=b.dataset.bi;
       if(a==='set')return openGemSettings();
       if(a==='pick')return pick.click();
@@ -2379,7 +2474,10 @@ function buyGo({blob=null,url='',text=''},{replace=false}={}){
   const e={id:uid(),t:Date.now(),url,text,th:'',r:null,_blob:blob};
   const el=openPage('Conviene?',`<div id="bo">${loader(blob?'scan':'web',blob?'Guardo lo screenshot…':'Leggo l\'annuncio…')}</div>`,{replace,cls:'buyp'});
   const out=$('#bo',el);
-  const run=async()=>{
+  const pre=ev=>{const b=ev.target.closest('[data-ba]');if(!b)return;const a=b.dataset.ba;
+    if(a==='set')return openGemSettings();
+    if(a==='ocr')return openListing(url,text,{shots:blob?[blob]:[]})};
+  const run=async()=>{out.onclick=pre;
     if(!gemOn()){out.innerHTML=`<div class="note">⚠️ Serve Gemini <button class="btn sm" data-ba="set">Collega</button></div>${blob||url?'<button class="btn sec" data-ba="ocr" style="width:100%;margin-top:8px">🏷️ Leggi solo titolo e prezzo</button>':''}`;return}
     out.innerHTML=loader('web','Gemini valuta l\'annuncio…','di solito 10–40 secondi');
     const step=(m,tried,search)=>{const x=$('.ldr small',out);if(x)x.textContent=(tried.length?tried.map(t=>`${t[0]}: ${GEM_WHY[t[1]]||t[1]}`).join(' · ')+' → ':'')+`provo ${m}${search?'':' senza ricerca web'}`};
@@ -2387,35 +2485,21 @@ function buyGo({blob=null,url='',text=''},{replace=false}={}){
       let tx=text;if(url&&!blob&&String(text).length<60){const p=await linkPreview(url,text).catch(()=>null);if(p){tx=[p.titolo,p.prezzo&&'Prezzo: € '+p.prezzo,p.spedizione!==''&&'Spedizione: '+(p.spedizione==='0'?'gratis':'€ '+p.spedizione),p.desc,text].filter(Boolean).join('\n');if(p.img&&!e.th)e.th=p.img}}
       e.r=await buyAnalyze({img,url,text:tx},step)}
     catch(er){logErr('Gemini · Conviene?',er);errBox(out,er,'Gemini',run,'gem');return}
-    buySave(e);buzz('ok');draw();const s=stack.find(p=>p._buyRec);if(s)s._buyRec()};
-  const draw=()=>{const M=buyMatch(e.r);out.innerHTML=buyHTML(e)+`<div class="buyact">${M.wish.map(d=>`<button class="btn" data-ba="to" data-id="${d.id}">🏷️ Aggiungi l'annuncio a «${esc(d.nome)}»</button>`).join('')}
-    <div class="row"><button class="btn sec again" data-ba="again" title="Analizza di nuovo" aria-label="Analizza di nuovo">↻</button><button class="btn ${M.wish.length?'sec':''}" data-ba="new" style="flex:1">💭 Nuovo desiderio</button></div></div>`};
-  out.addEventListener('click',async ev=>{const b=ev.target.closest('[data-ba],[data-bo]');if(!b)return;
-    if(b.dataset.bo)return openDetail(b.dataset.bo);
-    const a=b.dataset.ba;
-    if(a==='set')return openGemSettings();
-    if(a==='ocr')return openListing(url,text,{shots:blob?[blob]:[]});
-    if(a==='again')return run();
-    if(a==='ask'){const q=e.r.domande;try{await navigator.clipboard.writeText(`Ciao! Qualche domanda sull'annuncio${e.r.titolo?` «${e.r.titolo}»`:''}:\n${q.map(x=>'• '+x).join('\n')}`);toast('Domande copiate: incollale nella chat')}catch(er){toast('Copia non riuscita')}return}
-    if(a==='new'||a==='to'){b.disabled=true;await buyToWish(e,a==='to'?devices.find(d=>d.id===b.dataset.id):null)}});
+    e.ans={};buySave(e);if(stimaOf(e.id))stimeSave(e);buzz('ok');buyShow(out,e,{again:run});const s=stack.find(p=>p._buyRec);if(s)s._buyRec()};
   run();
   return el}
-function openBuyResult(x){const el=openPage('Conviene?','<div id="bo"></div>',{cls:'buyp'}),out=$('#bo',el),M=buyMatch(x.r);
-  out.innerHTML=buyHTML(x)+`<div class="buyact">${M.wish.map(d=>`<button class="btn" data-ba="to" data-id="${d.id}">🏷️ Aggiungi l'annuncio a «${esc(d.nome)}»</button>`).join('')}<button class="btn ${M.wish.length?'sec':''}" data-ba="new" style="width:100%">💭 Nuovo desiderio</button></div>`;
-  out.addEventListener('click',async ev=>{const b=ev.target.closest('[data-ba],[data-bo]');if(!b)return;if(b.dataset.bo)return openDetail(b.dataset.bo);
-    if(b.dataset.ba==='ask'){try{await navigator.clipboard.writeText(`Ciao! Qualche domanda sull'annuncio${x.r.titolo?` «${x.r.titolo}»`:''}:\n${x.r.domande.map(q=>'• '+q).join('\n')}`);toast('Domande copiate: incollale nella chat')}catch(er){toast('Copia non riuscita')}return}
-    if(b.dataset.ba==='new'||b.dataset.ba==='to'){b.disabled=true;await buyToWish(x,b.dataset.ba==='to'?devices.find(d=>d.id===b.dataset.id):null)}});
-  return el}
-async function buyToWish(e,target){const r=e.r,v=BUY_V[r.giudizio];
+function openBuyResult(x){const el=openPage('Conviene?','<div id="bo"></div>',{cls:'buyp'});buyShow($('#bo',el),x);return el}
+async function buyToWish(e,target){const r=e.r,X=buyView(e),v=BUY_V[X.giudizio],est=X.est,ans=e.ans||{};
+  const qs=est?est.V.map((q,i)=>[q,ans[i]||q.a]):[],done=qs.filter(([,a])=>a).map(([q,a])=>(a==='si'?'✓ ':'✗ ')+q.d),todo=r.controlli.length?r.controlli:qs.filter(([,a])=>!a).map(([q])=>q.d);
   const ann={id:uid(),url:e.url||'',sito:r.sito||(e.url?siteName(e.url):''),titolo:r.titolo||buyName(r),prezzo:r.prezzo!=null?String(r.prezzo):'',spedizione:r.spedizione!=null?String(r.spedizione):'',img:/^https?:/.test(e.th||'')?e.th:'',
     desc:[r.condizione&&'Condizione: '+r.condizione,r.luogo&&'Luogo: '+r.luogo].filter(Boolean).join('\n'),data:today(),config:[r.modello,r.anno].filter(Boolean).join(' · '),etichette:[],
-    note:['🧭 '+(v?v[1]:'Analizzato'),r.min!=null?`forbice ${eurIt(r.min)}–${eurIt(r.max)}`:'',r.offerta?`offri ${eurIt(r.offerta)}`:''].filter(Boolean).join(' · ')};
+    note:['🧭 '+(v?v[1]:'Analizzato'),est&&est.n?`vale circa ${eurIt(est.val)}`:'',X.min!=null?`forbice ${eurIt(X.min)}–${eurIt(X.max)}`:'',X.offerta?`offri ${eurIt(X.offerta)}`:''].filter(Boolean).join(' · ')};
   const media=async d=>{const f=e._blob;if(!f)return;try{const {crop,full}=await shotParts(f),bmp=await createImageBitmap(f);
       if(!(d.foto&&d.foto.length)&&bmp.height>bmp.width*1.3){d.foto=[await shrink(crop,1200)];d.thumb=await shrink(crop,180,.75)}
       d.allegati=[...(d.allegati||[]),{id:uid(),nome:'Screenshot annuncio '+(ann.sito||'')+' '+today()+'.jpg',mime:'image/jpeg',size:Math.round(full.length*.75),data:full,t:today()}]}catch(er){}};
   if(target){(target.annunci=target.annunci||[]).push(ann);if(!target.w_link&&ann.url)target.w_link=ann.url;await media(target);await saveDev(target);render();toast(`Annuncio aggiunto a «${target.nome}»`);goBase(()=>openDetail(target.id));return}
   const d={id:uid(),wish:true,w_priorita:'Media',nome:buyName(r),marca:r.marca||'',modello:r.modello||'',anno:r.anno?String(r.anno):'',tipologia:TIPI.includes(r.tipologia)?r.tipologia:'',annunci:[ann],creato:Date.now(),
-    w_budget:r.offerta?String(Math.round(r.offerta)):'',w_note:[r.problemi.length&&'Difetti tipici: '+r.problemi.join('; '),r.controlli.length&&'Da controllare: '+r.controlli.join('; ')].filter(Boolean).join('\n')};
+    w_budget:X.offerta?String(Math.round(X.offerta)):'',w_note:[r.problemi.length&&'Difetti tipici: '+r.problemi.join('; '),done.length&&'Checklist: '+done.join('; '),todo.length&&'Da controllare: '+todo.join('; ')].filter(Boolean).join('\n')};
   if(ann.url)d.w_link=ann.url;await media(d);S.view='wish';openForm(d,{fromLookup:true});toast('Controlla e salva',2500)}
 /* finestra volante (computer, Chrome/Edge): sempre in primo piano, guarda lo schermo condiviso e analizza con un tocco */
 let BUYPIP=null;
@@ -3530,7 +3614,7 @@ const setLay=k=>{if(k==='table'&&!desk()){toast('La tabella è per gli schermi g
 const PAL=()=>[['➕','Aggiungi un oggetto','nuovo',()=>openAdd()],['🏛️','Museo','scaffali sale',()=>openMuseum()],['⏳','Linea del tempo del museo','macchina del tempo anni',()=>openTimeMachine()],['📊','Statistiche e curiosità','numeri grafici primati curiosità ram',()=>openInsights()],['💶','Numeri e valore','statistiche speso valore',()=>openStats()],
   ['🛠️','Laboratorio','progetti collaudi lista della spesa',()=>openLab('prog')],['⚡','Giro di manutenzione','accendere ricaricare batterie',()=>openMaintenance()],['🔍','Mercatino','fotocamera riconosci',()=>openMarket()],['🌳','Linee e cosa manca','albero famiglia',()=>openLines()],
   ['🎁','RDDC Wrapped','anno riassunto',()=>openWrapped()],['📈','La collezione che cresce','crescita replay',()=>openGrowth()],['🥊','Sfida','duello confronto',()=>openDuel()],['🎲','Indovina l\'anno','gioco',()=>openGuess()],
-  ['🧭','Conviene? Guida all\'acquisto','annuncio prezzo mercatino screenshot schermo comprare',()=>openBuy()],['🏷️','Caccia del weekend','annunci cerca',()=>openHunt()],['🎙️','Detta un intervento','dettatura voce',()=>openDictate()],['📦','Inventario per luogo','controlla luoghi',()=>openInventory()],['☁️','Sincronizza ora','github aggiorna',()=>ghOn()?ghSync(true):syncDB(true)],
+  ['🧭','Conviene? Guida all\'acquisto','annuncio prezzo mercatino screenshot schermo comprare checklist',()=>openBuy()],['⭐','Stime salvate','conviene stime prezzi annunci checklist',()=>openBuy()],['🏷️','Caccia del weekend','annunci cerca',()=>openHunt()],['🎙️','Detta un intervento','dettatura voce',()=>openDictate()],['📦','Inventario per luogo','controlla luoghi',()=>openInventory()],['☁️','Sincronizza ora','github aggiorna',()=>ghOn()?ghSync(true):syncDB(true)],
   ['🗃️','Collezione','oggetti',()=>goBase(()=>{S.view='col';render()})],['💭','Wishlist','desideri',()=>goBase(()=>{S.view='wish';render()})],
   ['▤','Vista lista','elenco',()=>setLay('list')],['▦','Vista griglia','galleria',()=>setLay('grid')],['⏳','Vista linea del tempo','anni',()=>setLay('time')],['☷','Vista tabella','foglio colonne',()=>setLay('table')],
   ['⚙︎','Impostazioni','opzioni',()=>openSettings()],['✨','Novità','versione',()=>openNovita()],['⌨︎','Scorciatoie da tastiera','tasti aiuto',()=>openKeys()]];
@@ -3821,13 +3905,24 @@ async function sharedToData(files){
   if(skip)toast(`${skip} file troppo grandi (max 15 MB) non aggiunti`,4000);
   return {foto,thumb,allegati};
 }
+/* 2.38: annuncio condiviso (link o testo da Vinted, Subito, eBay…): stima con «Conviene?» o annuncio in wishlist */
+function openSharedAd(url,said,shots=[]){const tx=clean(String(said||'').replace(/https?:\/\/\S+/g,'')),tit=annTitle(tx)||tx,urls=[];
+  const th=shots.find(isImgFile)&&!isHeic(shots.find(isImgFile))?(u=>(urls.push(u),u))(URL.createObjectURL(shots.find(isImgFile))):'';
+  openPage('Ricevuto un annuncio',`<div class="buyv"><div class="buyh">${th?`<img src="${th}" alt="">`:''}<div><small>${esc(url?siteName(url):'testo condiviso')}</small><b>${esc(tit.slice(0,140)||url)}</b>${url?`<span>${esc(url)}</span>`:''}</div></div></div>
+    <div class="buyin" style="margin-top:14px"><button class="btn" data-sa="buy">🧭 Conviene? Stima il prezzo</button><button class="btn sec" data-sa="wish">🏷️ Aggiungi alla wishlist</button></div>`,{mount(el){
+    el._close=()=>urls.forEach(u=>URL.revokeObjectURL(u));
+    el.addEventListener('click',e=>{const b=e.target.closest('[data-sa]');if(!b)return;
+      if(b.dataset.sa==='buy')return openBuy({shots,url,text:tx,replace:true});
+      openListing(url,said,{shots,replace:true})})}})}
 function openShared({files,meta}){
   const lk=[meta.url,meta.text,meta.title].filter(Boolean).join(' ').match(/https?:\/\/\S+/);
   /* 2.8: da EveryMac con «Condividi»: il link di una scheda (letto dal worker) o il testo selezionato della pagina */
   const emUrl=lk&&/^https?:\/\/(www\.)?everymac\.com\/\S+/i.test(lk[0])?lk[0]:'',emText=(meta.text||'').length>200&&/Introduction Date|Apple Model No|Apple Order No|Model Identifier|Processor Speed/i.test(meta.text||'');
   if(!files.length&&(emUrl||emText))return openImport({shared:{text:emText?meta.text:'',url:emUrl},onResult:async r=>openForm(await mergeFetched({},r,true),{fromLookup:true})});
-  if(files.length&&lk&&files.every(isImgFile))return openListing(lk[0],[meta.title,meta.text].filter(Boolean).join(' '),{shots:files});
-  if(!files.length&&lk)return openListing(lk[0],[meta.title,meta.text].filter(Boolean).join(' '));
+  const said=[meta.title,meta.text].filter(Boolean).join(' ');
+  if(files.length&&lk&&files.every(isImgFile))return openSharedAd(lk[0],said,files);
+  if(!files.length&&lk)return openSharedAd(lk[0],said);
+  if(!files.length&&clean(said).length>3)return openSharedAd('',said);
   const imgs=files.filter(isImgFile),others=files.filter(f=>!isImgFile(f)),urls=[];
   const link=[meta.url,meta.text].filter(Boolean).join(' ').match(/https?:\/\/\S+/);
   const h=`${imgs.length?`<div class="phgrid" style="margin-bottom:10px">${imgs.map(f=>{if(isHeic(f))return `<div class="pht" style="display:grid;place-items:center;font-size:12px;color:#555">🖼️ HEIC</div>`;const u=URL.createObjectURL(f);urls.push(u);return `<div class="pht"><img src="${u}" alt=""></div>`}).join('')}</div>`:''}
@@ -7077,7 +7172,7 @@ function csv(){
 function openMenu(){
   const h=`<div class="sec-t">Collezione</div>
   <button class="res" data-m="insights"><b>📊 Statistiche e curiosità</b><small>Primati e curiosità sui tuoi pezzi, grafici, Wrapped, linee, sfida e giochi</small></button>
-  <button class="res" data-m="buy"><b>🧭 Conviene?</b><small>Screenshot o link di un annuncio: prezzo giusto, difetti tipici, cosa controllare${(n=>n?` · ${n} ${n===1?'analisi recente':'analisi recenti'}`:'')(buyRecent().length)}</small></button>
+  <button class="res" data-m="buy"><b>🧭 Conviene?</b><small>Screenshot o link di un annuncio: prezzo giusto, difetti tipici, checklist che sposta la stima${(n=>n?` · ${n} ${n===1?'stima salvata':'stime salvate'}`:'')(stimeLive().length)}</small></button>
   <button class="res" data-m="hunt"><b>🗺️ Caccia del weekend</b><small>Fiere, mostre-scambio e mercatini vicino a te, cercati da Gemini</small></button>
   <button class="res" data-m="cat"><b>🖨️ Catalogo PDF</b><small>Un catalogo impaginato da stampare o salvare in PDF, con foto e schede.</small></button>
   <button class="res" data-m="due"><b>🔧 Interventi in programma</b></button>
@@ -7160,7 +7255,7 @@ function menuWire(el){
     const fi=$('#fi',el);if(fi)fi.onchange=async e=>{
       try{const j=JSON.parse(await e.target.files[0].text());const arr=j.devices||j;if(!Array.isArray(arr))throw 0;
         let n=0;for(const d of arr){if(!d||!d.nome)continue;d.id=d.id||uid();d.modificato=d.modificato||Date.now();stamp(d);idx(d);await DB.put(d);const i=devices.findIndex(x=>x.id===d.id);i<0?devices.push(d):devices[i]=d;n++}
-        render();dirty();toast(n+' oggetti importati')}catch(err){toast('File non valido')}
+        linesMerge(j.linee);stimeMerge(j.stime);render();dirty();toast(n+' oggetti importati')}catch(err){toast('File non valido')}
     };
 }
 
@@ -7230,7 +7325,7 @@ async function exportSheet(){
 
 /* ============ database su GitHub ============ */
 const dbUrl=()=>(LS.get('rd_db_url','collezione.json')||'').trim()||'collezione.json';
-function exportJSON(){return JSON.stringify({app:'rddc',v:3,esportato:Date.now(),devices:devices.map(d=>Object.fromEntries(Object.entries(d).filter(([k])=>k[0]!=='_')))})}
+function exportJSON(){return JSON.stringify({app:'rddc',v:3,esportato:Date.now(),devices:devices.map(d=>Object.fromEntries(Object.entries(d).filter(([k])=>k[0]!=='_'))),linee:linesForSync(),stime:stimeForSync()})}
 function markDeleted(id){const a=LS.get('rd_deleted',[]).filter(x=>(x.id||x)!==id);a.push({id,t:Date.now()});LS.set('rd_deleted',a.slice(-3000))}
 function unmarkDeleted(id){LS.set('rd_deleted',LS.get('rd_deleted',[]).filter(x=>(x.id||x)!==id))}
 const deletedMap=()=>new Map(LS.get('rd_deleted',[]).map(x=>typeof x==='string'?[x,0]:[x.id,x.t]));
@@ -7310,7 +7405,7 @@ function ghSync(manual){
         let remote={},arr=[];
         if(tmap.has('collezione.json')){remote=JSON.parse(await (await gh(`git/blobs/${tmap.get('collezione.json')}`,{raw:true})).text());arr=Array.isArray(remote)?remote:(remote.devices||[])}
         const fetchPhoto=async p=>{const sha=tmap.get(p.replace(/^\.\//,''));if(!sha)throw new Error('foto mancante');return (await gh(`git/blobs/${sha}`,{raw:true})).blob()};
-        const r=await mergeRemote(arr.map(x=>JSON.parse(JSON.stringify(x))),tombsOf(remote),fetchPhoto);res.nuovi+=r.nuovi;res.agg+=r.agg;res.canc+=r.canc;linesMerge(remote.linee);
+        const r=await mergeRemote(arr.map(x=>JSON.parse(JSON.stringify(x))),tombsOf(remote),fetchPhoto);res.nuovi+=r.nuovi;res.agg+=r.agg;res.canc+=r.canc;linesMerge(remote.linee);if(stimeMerge(remote.stime)){const sb=stack.find(p=>p._buyRec);if(sb)sb._buyRec()}
         if(!attempt)await migApple();
         if(r.nuovi||r.agg||r.canc)render();
         // contenuto da inviare: foto come file separati (nome = impronta SHA-1, così ognuna si carica una volta sola)
@@ -7330,14 +7425,14 @@ function ghSync(manual){
         for(const p of files.keys())refs.add(p);
         const orphans=[...tmap.keys()].filter(p=>/^(foto|allegati|modelli|\d+)\/[0-9a-f]{40}\.\w{1,7}$/.test(p)&&!refs.has(p));
         const ics=buildICS(out),calNew=tmap.get('calendario.ics')!==await gitBlobSha(ics);
-        if(!files.size&&!orphans.length&&!calNew&&tmap.has('collezione.json')&&stable(remSorted)===stable(out)&&stable(remElim)===stable(elim)&&stable((remote.linee||[]).slice().sort((a,b)=>String(a.id).localeCompare(b.id)))===stable(linesForSync())){m3sent=m3up.filter(x=>tmap.has(x.path));break}
+        if(!files.size&&!orphans.length&&!calNew&&tmap.has('collezione.json')&&stable(remSorted)===stable(out)&&stable(remElim)===stable(elim)&&stable((remote.linee||[]).slice().sort((a,b)=>String(a.id).localeCompare(b.id)))===stable(linesForSync())&&stable((remote.stime||[]).slice().sort((a,b)=>String(a.id).localeCompare(b.id)))===stable(stimeForSync())){m3sent=m3up.filter(x=>tmap.has(x.path));break}
         const entries=[];
         for(const [path,b64] of files){const big=/^modelli\//.test(path),mb=fmtMB(b64.length*.75);
           if(big)isle('m3up',{ic:'☁️',t:`Invio modello 3D · ${mb}`,p:0});
           let sha;try{sha=big?await ghBlobUp(b64,p=>isle('m3up',{ic:'☁️',t:`Invio modello 3D · ${mb}`,p})):(await gh('git/blobs',{method:'POST',body:{content:b64,encoding:'base64'}})).sha}
           catch(e){if(big)isleEnd('m3up','Invio non riuscito',false);const er=new Error(`invio di ${big?'un modello 3D':'un file'} (${mb}) non riuscito: ${e.status===413||e.status===422?'GitHub lo rifiuta, forse è troppo grande: esportalo più leggero (SPZ)':e.status?e.message:'connessione interrotta o app chiusa durante l\'invio'}`);er.status=e.status;er.m3d=big;throw er}
           entries.push({path,mode:'100644',type:'blob',sha})}
-        const body={app:'rddc',v:4,esportato:Date.now(),devices:out,eliminati:elim,linee:linesForSync()};
+        const body={app:'rddc',v:4,esportato:Date.now(),devices:out,eliminati:elim,linee:linesForSync(),stime:stimeForSync()};
         entries.push({path:'collezione.json',mode:'100644',type:'blob',sha:(await gh('git/blobs',{method:'POST',body:{content:JSON.stringify(body),encoding:'utf-8'}})).sha});
         for(const p of orphans)entries.push({path:p,mode:'100644',type:'blob',sha:null});
         if(calNew)entries.push({path:'calendario.ics',mode:'100644',type:'blob',sha:(await gh('git/blobs',{method:'POST',body:{content:ics,encoding:'utf-8'}})).sha});
@@ -7369,10 +7464,10 @@ async function syncDB(manual){
   }catch(e){if(manual)toast('Database non raggiungibile: '+e.message,4000);return}
   const arr=Array.isArray(j)?j:j&&j.devices;
   if(!Array.isArray(arr)){if(manual)toast('Il file del database non è valido');return}
-  const sig=[j.esportato||'',arr.length,arr.reduce((m,d)=>Math.max(m,(d&&(d.modificato||d.creato))||0),0),(j.eliminati||[]).length,(j.linee||[]).reduce((m,l)=>Math.max(m,l.t||0),0)].join('|');
+  const sig=[j.esportato||'',arr.length,arr.reduce((m,d)=>Math.max(m,(d&&(d.modificato||d.creato))||0),0),(j.eliminati||[]).length,(j.linee||[]).reduce((m,l)=>Math.max(m,l.t||0),0),(j.stime||[]).reduce((m,l)=>Math.max(m,l.mt||0),0)].join('|');
   if(!manual&&sig===LS.get('rd_db_sig',''))return;
   const base=new URL(dbUrl(),location.href);
-  const {nuovi,agg,canc}=await mergeRemote(arr,tombsOf(j),async p=>{const r=await fetch(new URL(p,base));if(!r.ok)throw new Error('HTTP '+r.status);return r.blob()});linesMerge(j.linee);
+  const {nuovi,agg,canc}=await mergeRemote(arr,tombsOf(j),async p=>{const r=await fetch(new URL(p,base));if(!r.ok)throw new Error('HTTP '+r.status);return r.blob()});linesMerge(j.linee);stimeMerge(j.stime);
   LS.set('rd_db_sig',sig);LS.set('rd_db_last',{t:Date.now(),n:arr.length,nuovi,agg,canc});
   if(nuovi||agg||canc){render();toast(`Database GitHub: ${nuovi} nuovi, ${agg} aggiornati${canc?', '+canc+' eliminati':''}`,3500)}
   else if(manual)toast('Già tutto aggiornato ✔︎');
