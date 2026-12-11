@@ -15,12 +15,15 @@ const server = http.createServer((req, res) => {
 });
 
 // ---------- finta API GitHub (Git Data API) ----------
-const gh = { blobs: new Map(), trees: new Map(), commits: new Map(), ref: 'c0', n: 0, music: [] };
+const gh = { blobs: new Map(), trees: new Map(), commits: new Map(), ref: 'c0', n: 0 };
 const sha = b => crypto.createHash('sha1').update(b).digest('hex');
 const putBlob = buf => { const s = sha(Buffer.concat([Buffer.from(`blob ${buf.length}\0`), buf])); gh.blobs.set(s, buf); return s; }; // impronta come la calcola Git
 const putTree = ents => { const s = sha(JSON.stringify(ents) + Math.random()); gh.trees.set(s, ents); return s; };
 gh.commits.set('c0', { tree: putTree([{ path: 'index.html', sha: putBlob(Buffer.from('x')), type: 'blob', mode: '100644' }]), parents: [] });
 const ghFiles = () => new Map(gh.trees.get(gh.commits.get(gh.ref).tree).map(e => [e.path, gh.blobs.get(e.sha)]));
+// 2.39: file messi (o tolti con null) direttamente nel repository finto, con un commit
+const ghSeed = files => { const base = new Map(gh.trees.get(gh.commits.get(gh.ref).tree).map(e => [e.path, e])); for (const [p, b] of Object.entries(files)) b === null ? base.delete(p) : base.set(p, { path: p, sha: putBlob(b), type: 'blob', mode: '100644' }); const c = 'c' + (++gh.n); gh.commits.set(c, { tree: putTree([...base.values()]), parents: [gh.ref], message: 'prova', date: new Date(Date.now() + gh.n * 1000).toISOString() }); gh.ref = c; };
+const wav = (sec, hz) => { const sr = 8000, n = sr * sec, b = Buffer.alloc(44 + n * 2); b.write('RIFF', 0); b.writeUInt32LE(36 + n * 2, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(sr, 24); b.writeUInt32LE(sr * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 2, 40); for (let i = 0; i < n; i++) b.writeInt16LE(Math.round(Math.sin(i * 2 * Math.PI * hz / sr) * 6000), 44 + i * 2); return b; };
 async function ghApi(route) {
   const req = route.request(), m = req.method(), p = new URL(req.url()).pathname.replace(/^\/repos\/test\/RDDC\/?/, '');
   const H = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'GET,POST,PATCH,OPTIONS', 'content-type': 'application/json' };
@@ -40,8 +43,8 @@ async function ghApi(route) {
   if (m === 'GET' && p === 'commits') { const out = []; for (let c = gh.ref; c && gh.commits.get(c); c = (gh.commits.get(c).parents || [])[0]) { const x = gh.commits.get(c); out.push({ sha: c, commit: { message: x.message || 'inizio', committer: { date: x.date || '2026-01-01T00:00:00Z' } } }); } return J(out); }
   if (m === 'PATCH' && p === 'git/refs/heads/main') { if (gh.commits.get(b.sha).parents[0] !== gh.ref) return J({ message: 'Update is not a fast forward' }, 422); gh.ref = b.sha; return J({ object: { sha: b.sha } }); }
   /* 2.39: cartella musica/ (elenco e file grezzo) */
-  if (m === 'GET' && p === 'contents/musica') return gh.music.length ? J(gh.music.map(f => ({ type: 'file', name: f.name, sha: sha(f.buf), size: f.buf.length, download_url: null }))) : J({ message: 'Not Found' }, 404);
-  if (m === 'GET' && (x = p.match(/^contents\/musica\/(.+)$/))) { const f = gh.music.find(f => f.name === decodeURIComponent(x[1])); return f ? route.fulfill({ status: 200, headers: { ...H, 'content-type': 'audio/wav' }, body: f.buf }) : J({ message: 'Not Found' }, 404); }
+  if (m === 'GET' && p === 'contents/musica') { const L = gh.trees.get(gh.commits.get(gh.ref).tree).filter(e => /^musica\/[^/]+$/.test(e.path)); return L.length ? J(L.map(e => ({ type: 'file', name: e.path.slice(7), sha: e.sha, size: gh.blobs.get(e.sha).length, download_url: null }))) : J({ message: 'Not Found' }, 404); }
+  if (m === 'GET' && (x = p.match(/^contents\/musica\/(.+)$/))) { const f = ghFiles().get('musica/' + decodeURIComponent(x[1])); return f ? route.fulfill({ status: 200, headers: { ...H, 'content-type': 'audio/wav' }, body: f }) : J({ message: 'Not Found' }, 404); }
   return J({ message: 'not mocked ' + m + ' ' + p }, 404);
 }
 
@@ -2053,8 +2056,7 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
   });
 
   await test('2.39: RDDC Wrapped — scelta tra tre stili (Classico, Completo, Show con battute) e musica dalla cartella musica/', async () => {
-    const wav = (sec, hz) => { const sr = 8000, n = sr * sec, b = Buffer.alloc(44 + n * 2); b.write('RIFF', 0); b.writeUInt32LE(36 + n * 2, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(sr, 24); b.writeUInt32LE(sr * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 2, 40); for (let i = 0; i < n; i++) b.writeInt16LE(Math.round(Math.sin(i * 2 * Math.PI * hz / sr) * 6000), 44 + i * 2); return b; };
-    gh.music = [{ name: 'Primo_brano@1.wav', buf: wav(5, 440) }, { name: 'Secondo brano.wav', buf: wav(5, 660) }, { name: 'LEGGIMI.md', buf: Buffer.from('# musica') }];
+    ghSeed({ 'musica/Primo_brano@1.wav': wav(5, 440), 'musica/Secondo brano.wav': wav(5, 660), 'musica/LEGGIMI.md': Buffer.from('# musica') });
     const U = await phone('W39'); await U.waitForTimeout(1000);
     await U.evaluate(async () => { const mk = (id, o) => saveDev({ id, tipologia: 'Portatile', creato: Date.now(), ...o });
       await mk('a1', { nome: 'iBook G3', marca: 'Apple', anno: '1999', acq_anno: '2025', acq_mese: 'ottobre', acq_prezzo: '40', valore: '120', colore: 'Mandarino', colore_hex: '#ff8a00', peso: '3,0 kg', stato: 'Funzionante', scatola: 'Sì', luogo: 'Casa', manutenzioni: [{ data: '2025-03-01', tipo: 'on' }, { data: '2025-03-01', tipo: 'charge' }, { data: '2025-04-01', tipo: 'on' }, { data: '2025-05-01', tipo: 'ko' }] });
@@ -2098,7 +2100,57 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
     await U.click('.s-pick [data-wy="2024"]'); await U.waitForTimeout(700);
     eq(await U.evaluate(() => document.querySelector('.s-pick:not(.out) .wr-y').textContent), '2024', 'si cambia anno dalla scelta');
     await U.evaluate(() => history.back()); await U.waitForTimeout(400);
-    gh.music = [];
+    ghSeed({ 'musica/Primo_brano@1.wav': null, 'musica/Secondo brano.wav': null, 'musica/LEGGIMI.md': null });
+    await U.context().close();
+  });
+
+  await test('2.40: musica del Wrapped — niente lettore senza brani, brani caricati, spostati e tolti dall\'app, titolo nei comandi di sistema', async () => {
+    const U = await phone('M40'); await U.waitForTimeout(1000);
+    await U.evaluate(async () => { await saveDev({ id: 'm1', nome: 'iBook G3', marca: 'Apple', tipologia: 'Portatile', anno: '1999', acq_anno: '2025', creato: Date.now() }); LS.set('rd_gh', { repo: 'test/RDDC', token: 'TOKEN', branch: 'main' }); LS.set('rd_mus', {}); render(); });
+    await U.evaluate(() => openWrapped(2025)); await U.waitForSelector('.wr-s.s-pick'); await U.waitForTimeout(600);
+    eq(await U.evaluate(() => [document.querySelector('.wr-mbtn').textContent, document.querySelector('.wr-snd').hidden]), ['♫ Aggiungi musica', true], 'senza brani: niente 🔊, e la voce per aggiungerli');
+    await U.click('.s-pick [data-ws="classico"]'); await U.waitForSelector('.wr-s.s-intro'); await U.waitForTimeout(300);
+    eq(await U.evaluate(() => [MUS.ch.length, MUS.track]), [0, null], 'senza brani l\'audio non si tocca (su iPhone nessun lettore vuoto)');
+    await U.evaluate(() => history.back()); await U.waitForTimeout(500);
+    await U.evaluate(() => openWrMusic()); await U.waitForSelector('.wmu-add');
+    eq(await U.evaluate(() => document.querySelector('.wmu-0').textContent), 'Nessun brano', 'pagina vuota');
+    await U.setInputFiles('.wmu input[type=file]', [{ name: 'Mio brano.wav', mimeType: 'audio/wav', buffer: wav(6, 523) }, { name: 'appunti.txt', mimeType: 'text/plain', buffer: Buffer.from('no') }]);
+    await U.waitForSelector('.wmu-r[data-n="Mio brano.wav"]', { timeout: 8000 });
+    const up = await U.evaluate(async () => [musList().map(t => t.n).join(), (await (await caches.open('rddc-musica')).keys()).length]);
+    eq([up, ghFiles().has('musica/Mio brano.wav'), ghFiles().get('musica/Mio brano.wav').length, [...ghFiles().keys()].some(k => /appunti/.test(k))], [['Mio brano.wav', 1], true, 44 + 6 * 8000 * 2, false], 'brano caricato nel repository (cartella musica/) e già nella cache; il file non audio è scartato');
+    await U.fill('.wmu-r .wmu-at input', '0:02'); await U.dispatchEvent('.wmu-r .wmu-at input', 'change');
+    await U.waitForSelector('.wmu-r[data-n="Mio brano@2.wav"]', { timeout: 8000 });
+    eq([ghFiles().has('musica/Mio brano.wav'), ghFiles().has('musica/Mio brano@2.wav'), await U.evaluate(() => [musList()[0].n, musFrom(musList()[0].n), document.querySelector('.wmu-at input').value])], [false, true, ['Mio brano@2.wav', 2, '0:02']], 'punto di partenza: il file si rinomina con @2');
+    await U.click('.wmu-r [data-mu="del"]'); await U.waitForSelector('.wmu-0', { timeout: 8000 });
+    eq([ghFiles().has('musica/Mio brano@2.wav'), await U.evaluate(() => musList().length)], [false, 0], 'Togli: via dal repository');
+    await U.evaluate(() => document.querySelector('#toast button, .toast button') && document.querySelector('#toast button, .toast button').click());
+    await U.waitForSelector('.wmu-r[data-n="Mio brano@2.wav"]', { timeout: 8000 });
+    ok(ghFiles().has('musica/Mio brano@2.wav'), 'ANNULLA lo rimette');
+    await U.evaluate(() => history.back()); await U.waitForTimeout(500);
+    await U.evaluate(() => openWrapped(2025)); await U.waitForSelector('.wr-s.s-pick'); await U.waitForFunction(() => document.querySelector('.wr-mbtn').textContent === '♫ 1 brano' && MUS.pre, null, { timeout: 5000 });
+    await U.click('.s-pick [data-ws="show"]');
+    await U.waitForFunction(() => MUS.track && !MUS.ch[MUS.cur].a.paused && MUS.ch[MUS.cur].a.currentTime >= 2, null, { timeout: 8000 });
+    eq(await U.evaluate(() => [MUS.track.n, MUS.ch[MUS.cur].a.src.startsWith('blob:'), MUS.pre, navigator.mediaSession.metadata && navigator.mediaSession.metadata.title, navigator.mediaSession.metadata && navigator.mediaSession.metadata.artist]), ['Mio brano@2.wav', true, null, 'Mio brano', 'RDDC Wrapped'], 'il brano già pronto parte nel tocco, dal secondo 2, con il titolo nei comandi di sistema');
+    await U.evaluate(() => history.back()); await U.waitForTimeout(1400);
+    eq(await U.evaluate(() => [MUS.on, MUS.ch.every(c => c.a.paused && !c.a.getAttribute('src')), navigator.mediaSession.metadata]), [false, true, null], 'chiudendo: musica ferma, lettore svuotato');
+    ghSeed({ 'musica/Mio brano@2.wav': null });
+    await U.context().close();
+  });
+
+  await test('2.40: su iPhone la musica usa l\'audio semplice (un canale, senza Web Audio) e cambia brano', async () => {
+    ghSeed({ 'musica/Uno.wav': wav(4, 440), 'musica/Due.wav': wav(4, 660) });
+    const U = await phone('I40', { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.0 Mobile/15E148 Safari/604.1' }); await U.waitForTimeout(1000);
+    await U.evaluate(async () => { await saveDev({ id: 'i1', nome: 'iPod', marca: 'Apple', tipologia: 'Lettore musicale', anno: '2001', acq_anno: '2025', creato: Date.now() }); LS.set('rd_gh', { repo: 'test/RDDC', token: 'TOKEN', branch: 'main' }); render(); });
+    await U.evaluate(() => openWrapped(2025)); await U.waitForSelector('.wr-s.s-pick'); await U.waitForFunction(() => document.querySelector('.wr-mbtn').textContent === '♫ 2 brani' && MUS.pre, null, { timeout: 5000 });
+    await U.click('.s-pick [data-ws="classico"]');
+    await U.waitForFunction(() => MUS.track && !MUS.ch[0].a.paused && MUS.ch[0].a.currentTime > 0, null, { timeout: 8000 });
+    const a = await U.evaluate(() => [IOS_AUDIO, MUS.web, MUS.ctx, MUS.ch.length, MUS.ch[0].g, MUS.track.n]);
+    eq(a.slice(0, 5), [true, false, null, 1, null], 'iPhone: niente Web Audio, un canale solo');
+    await U.evaluate(() => musNext()); await U.waitForFunction(n => MUS.track && MUS.track.n !== n && !MUS.ch[0].a.paused, a[5], { timeout: 8000 });
+    ok(await U.evaluate(() => MUS.ch.length === 1 && MUS.ch[0].a.currentTime >= 0), 'cambio brano sullo stesso lettore');
+    await U.evaluate(() => history.back()); await U.waitForTimeout(500);
+    eq(await U.evaluate(() => [MUS.on, MUS.ch[0].a.paused, !!MUS.ch[0].a.getAttribute('src')]), [false, true, false], 'chiudendo si ferma subito e il lettore si svuota');
+    ghSeed({ 'musica/Uno.wav': null, 'musica/Due.wav': null });
     await U.context().close();
   });
 
