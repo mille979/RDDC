@@ -2154,6 +2154,77 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
     await U.context().close();
   });
 
+  await test('2.41: ricerca letterale predefinita con le opzioni, Oggi nascosto cercando, tasti in alto riordinati, scheda aggiornata sul posto', async () => {
+    const U = await phone('T241', { hasTouch: true, isMobile: true });
+    await U.evaluate(async () => { document.querySelectorAll('.modal').forEach(m => m.remove());
+      for (const d of [
+        { id: 'p1', nome: 'iPhone 8GB', marca: 'Apple', linea: 'iPhone', modello: 'A1203', tipologia: 'Smartphone', anno: 2007, man_batt: 'Ricaricabile (da tenere carica)', descrizione: 'Il primo iPhone, poi arrivò l\'iPhone 4.' },
+        { id: 'p4', nome: 'iPhone 4', marca: 'Apple', linea: 'iPhone', modello: 'A1332', tipologia: 'Smartphone', anno: 2010, colore: 'Nero' },
+        { id: 'p4s', nome: 'iPhone 4S', marca: 'Apple', linea: 'iPhone', modello: 'A1387', tipologia: 'Smartphone', anno: 2011, descrizione: 'Successore dell\'iPhone 4, con Siri.' },
+        { id: 'pn', nome: 'iPod nano 4 GB', marca: 'Apple', linea: 'iPod', tipologia: 'Lettore musicale', anno: 2007, note: 'Preso insieme all\'iPhone 4' },
+        { id: 'pb', nome: 'PowerBook G4 12"', marca: 'Apple', tipologia: 'Portatile', anno: 2004, luogo: 'Alex', man_batt: 'Ricaricabile (da tenere carica)', descrizione: 'Lungo. '.repeat(90), manutenzioni: [{ data: '2026-01-02', tipo: 'on' }], man_on: '2026-01-02' },
+      ]) { d.creato = Date.now(); await saveDev(d); }
+      S.view = 'col'; S.q = ''; S.qmode = 'lit'; S.sel = {}; S.layout = 'list'; render(); });
+    // tasti: in testata stato, vista, museo, tema; nella barra fissa ricerca, filtri e menu (ultimo); niente tendina nel campo
+    eq(await U.evaluate(() => [[...document.querySelectorAll('#hdr .brand > button')].map(b => b.id), [...document.querySelectorAll('#top .row > *')].map(b => b.id || b.className), $('#q').hasAttribute('list'), !!$('#dl_recenti'), !!$('#sum #syncS')]),
+      [['syncS', 'bView', 'bMuseo', 'bTheme'], ['qwrap', 'bFil', 'bMenu'], false, false, false], 'ordine dei tasti');
+    ok(await U.evaluate(() => !!document.querySelector('#list .oggi') && $('#qopt').hidden), 'Oggi a ricerca vuota, opzioni nascoste');
+    const st = () => U.evaluate(() => [render.items.slice().sort(), render.qeff, [...document.querySelectorAll('#qopt [data-qm]')].map(b => b.dataset.qm + ':' + b.querySelector('i').textContent + (b.classList.contains('on') ? '*' : '')), !!document.querySelector('#list .oggi')]);
+    await U.fill('#q', 'iphone 4'); await U.waitForTimeout(200);
+    eq(await st(), [['p4'], 'lit', ['lit:1*', 'pre:2', 'all:4'], false], 'letterale: solo l\'iPhone 4, con i conteggi degli altri modi e senza Oggi');
+    await U.fill('#q', 'IPHÒNE   4'); await U.waitForTimeout(200);
+    eq((await st())[0], ['p4'], 'maiuscole, accenti e spazi non contano');
+    await U.fill('#q', 'apple iphone 4'); await U.waitForTimeout(200);
+    eq((await st())[0], ['p4'], 'marca e nome insieme');
+    await U.fill('#q', 'a1332'); await U.waitForTimeout(200);
+    eq((await st())[0], ['p4'], 'per sigla');
+    await U.fill('#q', 'iphone 4'); await U.waitForTimeout(200);
+    await U.click('#qopt [data-qm="pre"]'); await U.waitForTimeout(200);
+    eq((await st()).slice(0, 2), [['p4', 'p4s'], 'pre'], 'inizia con: anche il 4S');
+    eq(await U.evaluate(() => document.activeElement.id), 'q', 'la tastiera resta aperta');
+    await U.click('#qopt [data-qm="all"]'); await U.waitForTimeout(200);
+    eq((await st()).slice(0, 2), [['p1', 'p4', 'p4s', 'pn'], 'all'], 'ovunque: tutte le parole in ogni campo, come prima');
+    await U.click('.qwrap .qx'); await U.waitForTimeout(200);
+    eq(await U.evaluate(() => [S.q, S.qmode, render.items.length, !!document.querySelector('#list .oggi')]), ['', 'lit', 5, true], 'svuotando si torna alla letterale e torna Oggi');
+    await U.fill('#q', 'ipho'); await U.waitForTimeout(200);
+    eq((await st()).slice(0, 2), [['p1', 'p4', 'p4s'], 'pre'], 'mentre si scrive la letterale vuota passa a «inizia con»');
+    ok(await U.evaluate(() => /iniziano con «ipho»/.test($('#qopt .qnote').textContent)), 'e lo dice');
+    await U.fill('#q', 'siri'); await U.waitForTimeout(200);
+    ok(await U.evaluate(() => render.items.length === 0 && /Cerca ovunque · 1/.test($('#list .empty').textContent)), 'niente nei nomi: proposta «Cerca ovunque»');
+    await U.click('#list .empty [data-qm="all"]'); await U.waitForTimeout(200);
+    eq(await U.evaluate(() => [render.items, S.qmode]), [['p4s'], 'all'], 'trovato nella descrizione');
+    // filtri salvati: quelli senza modo (prima della 2.41) cercano ancora ovunque
+    await U.evaluate(() => { LS.set('rd_smart', [{ id: 'f0', n: 'Vecchio', view: 'col', q: 'iphone 4', sel: {} }]); smartApply('f0'); });
+    eq(await U.evaluate(() => [S.qmode, render.items.length]), ['all', 4], 'filtro salvato vecchio: ovunque');
+    await U.evaluate(() => { S.q = ''; $('#q').value = ''; S.qmode = 'lit'; S.sel = { luogo: ['Alex'] }; render(); });
+    eq(await U.evaluate(() => [render.items, !!document.querySelector('#list .oggi')]), [['pb'], false], 'con un filtro Oggi non c\'è');
+    await U.evaluate(() => { S.sel = {}; render(); });
+    // ricerche recenti sotto il campo
+    await U.evaluate(() => { LS.set('rd_qrec', ['powerbook', 'iphone 4']); $('#q').blur(); }); await U.click('#q'); await U.waitForTimeout(150);
+    eq(await U.evaluate(() => [$('#qopt').hidden, [...document.querySelectorAll('#qopt [data-qr]')].map(b => b.dataset.qr)]), [false, ['powerbook', 'iphone 4']], 'recenti a campo vuoto');
+    await U.click('#qopt [data-qr="powerbook"]'); await U.waitForTimeout(200);
+    eq(await U.evaluate(() => [S.q, $('#q').value, render.items]), ['powerbook', 'powerbook', ['pb']], 'un tocco sulla recente la cerca');
+    await U.click('.qwrap .qx'); await U.evaluate(() => $('#q').blur()); await U.waitForTimeout(150);
+    // vista scelta per nome
+    await U.click('#bView'); await U.waitForSelector('.modal.sheet');
+    eq(await U.evaluate(() => [...document.querySelectorAll('.modal.sheet .shi b')].map(b => b.textContent)), ['Lista ✓', 'Griglia', 'Linea del tempo'], 'vista: elenco con nomi');
+    await U.click('.modal.sheet [data-c="2"]'); await U.waitForTimeout(300);
+    eq(await U.evaluate(() => [S.layout, !!document.querySelector('#list .tl')]), ['time', true], 'linea del tempo scelta');
+    // scheda: ⚡ Acceso la aggiorna sul posto, senza riaprirla e senza tornare su
+    await U.evaluate(() => { S.layout = 'list'; render(); openDetail('pb'); }); await U.waitForTimeout(900);
+    await U.evaluate(() => { const pg = stack[stack.length - 1], d = [...pg.querySelectorAll('details')].find(x => /Storico/.test(x.textContent)); d.open = true; pg.querySelector('[data-mon]').scrollIntoView({ block: 'center' }); });
+    await U.waitForTimeout(150);
+    // il tocco parte dal punto in cui si è (il click di Playwright potrebbe scorrere da sé se qualcosa copre il tasto)
+    const before = await U.evaluate(() => { const pg = stack[stack.length - 1], y = $('.body', pg).scrollTop; pg.querySelector('[data-mon]').click(); return y; });
+    ok(before > 300, 'scheda scorsa in basso: ' + before);
+    await U.waitForFunction(() => devices.find(d => d.id === 'pb').man_on === today() && stack[stack.length - 1].querySelector('[data-mon]').textContent.includes('✓'), null, { timeout: 4000 }); await U.waitForTimeout(40);
+    const after = await U.evaluate(() => { const pg = stack[stack.length - 1], st = [...pg.querySelectorAll('details')].find(x => /Storico/.test(x.textContent));
+      return [stack.length, document.querySelectorAll('.page').length, pg.classList.contains('pg-swap'), pg.getAnimations({ subtree: true }).filter(a => a.playState === 'running').length, $('.body', pg).scrollTop, st.open, /\(2\)/.test(st.querySelector('summary').textContent), devices.find(d => d.id === 'pb').man_on === today(), /✓/.test(pg.querySelector('[data-mon]').textContent)]; });
+    eq(after, [1, 1, false, 0, before, true, true, true, true], 'stessa scheda, stessa posizione, Storico aperto, nessuna animazione d\'apertura');
+    await U.evaluate(() => history.back()); await U.waitForTimeout(400);
+    await U.context().close();
+  });
+
   await test('2.7: vetro liquido simulato su iPhone (anche con Chrome)', async () => {
     const U = await phone('U5', { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/140.0 Mobile/15E148 Safari/604.1' });
     eq(await U.evaluate(() => [LG.supported(), document.documentElement.classList.contains('lg'), document.documentElement.classList.contains('lgs')]), [false, false, true], 'simulato al posto della rifrazione');
