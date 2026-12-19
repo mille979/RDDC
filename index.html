@@ -625,6 +625,19 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--wall)
 #sum{padding:9px 4px 0;gap:6px}
 .pill{border:0;border-radius:999px;padding:6px 12px;background:var(--glass);box-shadow:var(--shadow);color:var(--ink);font-size:13px}
 .sync{margin-left:auto}
+/* 2.41: stato del database accanto al marchio; vista, museo e tema a destra in testata; Seleziona in fondo alla riga del conteggio */
+#hdr .sync{margin-left:6px;letter-spacing:0;text-shadow:none;font:500 12px/1 system-ui,sans-serif}
+#hdr .mubtn+.mubtn{margin-left:2px}
+.sumr{margin-left:auto;display:flex;gap:6px}
+/* 2.41: opzioni della ricerca (modi con i conteggi, ricerche recenti) */
+.qopt{padding:8px 2px 0}
+.qopt .qm,.qopt .qr{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.qopt .qm::-webkit-scrollbar,.qopt .qr::-webkit-scrollbar{display:none}
+.qopt .chip{flex:none;padding:6px 12px;font-size:13.5px;white-space:nowrap}
+.qopt .chip i{margin-left:6px}
+.qopt .qr>small{flex:none;font-size:12px;color:var(--mute);padding:0 2px 0 4px}
+.qopt .qrx{padding:6px 10px;color:var(--mute)}
+.qnote{display:block;font-size:12px;color:var(--mute);padding:6px 4px 0}
 /* barra in basso: Collezione / Wishlist con la goccia, e il + a parte */
 #dock{position:fixed;left:14px;bottom:calc(19px + env(safe-area-inset-bottom));z-index:6;padding:5px;border-radius:999px;background:var(--glass-hi);box-shadow:var(--shadow),0 14px 36px rgba(40,20,0,.18);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
 #dock .seg{display:flex;margin:0;padding:0;background:none;border-radius:999px;gap:0;position:relative;letter-spacing:0;text-shadow:none}
@@ -1260,16 +1273,17 @@ html.lgs #toast{-webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter
 </head>
 <body>
 <header id="hdr">
-  <div class="brand"><span class="bv">RDDC<button class="ver" id="bVer" aria-label="Versione e novità"></button></span><span class="hsp"></span><button class="mubtn" id="bMuseo" aria-label="Museo" title="Museo"><svg class="ic" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5M4.5 10v8M9.5 10v8M14.5 10v8M19.5 10v8M3 20h18"/></svg></button><button class="mubtn" id="bTheme" aria-label="Tema chiaro o scuro" title="Tema"></button></div>
+  <!-- 2.41: in testata come si guarda la collezione (vista, museo, tema) e lo stato del database; nella barra fissa cosa si cerca (ricerca, filtri) e il menu, ultimo -->
+  <div class="brand"><span class="bv">RDDC<button class="ver" id="bVer" aria-label="Versione e novità"></button></span><button id="syncS" class="sync" hidden aria-label="Sincronizza ora"></button><span class="hsp"></span><button class="mubtn" id="bView" aria-label="Vista dell'elenco" title="Vista dell'elenco"></button><button class="mubtn" id="bMuseo" aria-label="Museo" title="Museo"><svg class="ic" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5M4.5 10v8M9.5 10v8M14.5 10v8M19.5 10v8M3 20h18"/></svg></button><button class="mubtn" id="bTheme" aria-label="Tema chiaro o scuro" title="Tema"></button></div>
   <h1 id="ttl">Collezione</h1>
 </header>
 <div id="top">
   <div class="row">
-    <input id="q" class="search" type="search" placeholder="Cerca: nome, A1278, EMC, colore, note…" autocomplete="off" list="dl_recenti"><datalist id="dl_recenti"></datalist>
-    <button class="ibtn" id="bView" aria-label="Cambia vista"></button>
+    <input id="q" class="search" type="search" placeholder="Cerca: nome, A1278, EMC…" autocomplete="off" enterkeyhint="search">
     <button class="ibtn" id="bFil" aria-label="Filtri"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg><span class="badge" id="nF" hidden></span></button>
     <button class="ibtn" id="bMenu" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/></svg></button>
   </div>
+  <div id="qopt" class="qopt" hidden></div>
   <div id="sum"></div>
   <div id="smart" class="smart" hidden></div>
 </div>
@@ -1287,8 +1301,9 @@ html.lgs #toast{-webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* versione dell'app: a ogni modifica sale (1.1, 1.2…; 2.0 per i cambi grandi). Deve coincidere con V in sw.js */
-const APP_VER='2.40';
+const APP_VER='2.41';
 const NOVITA=[
+ ['2.41','2026-12-19',['🔎 Ricerca letterale, ora predefinita: «iphone 4» trova solo l\'iPhone 4 (non il 4S né chi lo nomina nella descrizione). Cerca la frase intera a parole intere in nome, marca, linea, sigle (A1332, EMC, Model ID), colore, luogo, stato, raccolte, etichette e processore; maiuscole e accenti non contano','🎚️ Mentre scrivi, sotto la ricerca: Letterale, Inizia con (l\'ultima parola può continuare: 4 e 4S) e Ovunque (tutte le parole in ogni campo, anche descrizioni, specifiche, note e interventi, come prima), ciascuno con quanti risultati dà. Se la letterale non trova niente perché stai ancora scrivendo («ipho») mostra quelli che iniziano così; svuotando la ricerca si torna alla letterale','🕘 Le ricerche recenti compaiono come bottoncini sotto la ricerca quando la tocchi a campo vuoto (✕ per cancellarle), al posto della tendina ▼ nel campo','☀︎ Mentre cerchi o filtri la scheda Oggi non c\'è: in cima ci sono subito i risultati','🧭 Tasti in alto riordinati: in testata come guardi la collezione (Vista, Museo, Tema) e lo stato della sincronizzazione accanto a RDDC; nella barra fissa cosa cerchi (ricerca e filtri) e il menu, per ultimo; sotto, a sinistra il conteggio con i filtri attivi e «da completare», a destra «Seleziona». La vista si sceglie per nome e l\'icona della linea del tempo non è più un orologio','📌 Nella scheda, ⚡ Acceso, 🔋 Carico, «non si sa» e le altre azioni non la riaprono più da capo: si aggiorna sul posto, senza animazione, e resta dov\'eri (anche le sezioni aperte, come Storico)']],
  ['2.40','2026-12-11',['🎵 Brani del Wrapped caricati dall\'app: nella scelta dello stile tocca «♫ Aggiungi musica» (o «♫ N brani») e scegli i file dal telefono, vanno nella cartella musica/ del repository; per ogni brano puoi dire da che punto partire (1:05) o toglierlo (con ANNULLA)','🍎 Su iPhone la musica parte nel tocco sullo stile, senza aspettare, e usa il lettore semplice (suona anche con il silenzioso inserito); il titolo compare nei comandi di sistema e chiudendo il Wrapped il lettore sparisce. Senza brani l\'audio non si tocca più, quindi niente lettore vuoto nelle notifiche','▶︎ Se il telefono blocca l\'avvio, il tasto in alto diventa ▶︎: toccalo e la musica parte']],
  ['2.39','2026-12-11',['🎵 RDDC Wrapped con la musica: i brani caricati nella cartella musica/ del repository partono in sottofondo quando scegli lo stile, in ordine casuale e con dissolvenza; in basso compare il titolo, in alto 🔊/🔇 per accendere e spegnere. Con @45 alla fine del nome un brano parte dal secondo 45 (il ritornello). Un brano ascoltato resta nel telefono e suona anche offline','🎞️ Tre stili da scegliere all\'apertura: Classico (le storie di sempre), Completo (anche il confronto con l\'anno prima, il mese più ricco, cosa è arrivato, scontrino medio, i più preziosi, l\'età media, le marche, i colori, i chili portati a casa, come sono arrivati, dove sono finiti e il più coccolato) e Show, con colori accesi e una battuta prima di ogni risultato, un commento dopo, il tuo tipo di collezionista e il brano che cambia a ogni capitolo','↺ Alla fine si rivede l\'anno in un altro stile o in un altro anno senza uscire; il Wrapped ricorda l\'ultimo stile scelto']],
  ['2.38','2026-12-11',['✅ «Conviene?» ha una checklist da compilare con Sì e No: prima le verifiche generali (si accende, schermo, batteria, estetica, porte, blocco iCloud, accessori, scatola), poi quelle sui difetti tipici di quel modello. Ogni risposta sposta il prezzo indicativo: si parte dal valore in buone condizioni, ogni No toglie quanto pesa quel difetto sui venduti (lo vedi accanto alla domanda, es. «se no −€ 10»), la scatola o gli accessori aggiungono; con un No grave (non si accende, bloccato) vale solo per i ricambi. Giudizio, forbice e offerta seguono le risposte, e quelle che l\'annuncio dice già sono compilate da sole','⭐ Salva la stima: le stime salvate stanno in cima a «Conviene?» con le loro risposte (si possono riprendere e cambiare) e si sincronizzano con GitHub su tutti i telefoni; sono anche nel backup','📤 Condividi un annuncio o un articolo da Vinted, Subito, eBay… verso RDDC: scegli «Conviene? Stima il prezzo» o «Aggiungi alla wishlist». Funziona anche con il solo testo condiviso','💭 Nuovo desiderio da «Conviene?»: nelle note finiscono le risposte della checklist (✓/✗) e quello che resta da controllare; il budget è l\'offerta calcolata con la checklist']],
@@ -1353,7 +1368,8 @@ const isDark=()=>{const t=LS.get('rd_theme','auto');return t==='dark'||(t==='aut
 const IC=(()=>{const s=d=>`<svg class="ic" viewBox="0 0 24 24">${d}</svg>`;return {
   list:s('<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>'),
   grid:s('<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>'),
-  time:s('<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>'),
+  /* 2.41: la linea del tempo non è più un orologio (sembrava «cronologia»): asse verticale con gli anni e le schede */
+  time:s('<path d="M6 3.5v17"/><circle cx="6" cy="7.5" r="2"/><circle cx="6" cy="16.5" r="2"/><rect x="11" y="5" width="9" height="5" rx="1.6"/><rect x="11" y="14" width="9" height="5" rx="1.6"/>'),
   table:s('<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 10h17M3.5 14.5h17M9.5 5v14"/>'),
   moon:s('<path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/>'),
   sun:s('<circle cx="12" cy="12" r="3.8"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/>'),
@@ -1551,13 +1567,29 @@ function val(d,k){
   if(k==='decennio')return d.anno?Math.floor(d.anno/10)*10+'s':'—';
   const v=d[k];return (v===undefined||v===null||v==='')?'—':String(v);
 }
-function idx(d){d._i=[...(d.istanze||[]).flatMap(u=>[u.etichetta,u.stato,u.seriale,u.condizione,u.note,u.colore,u.storage,u.luogo]),...(d.annunci||[]).flatMap(a=>[a.titolo,a.sito,a.config,a.note,...(a.etichette||[])]),...(d.interventi||[]).flatMap(i=>[i.tipo,i.desc]),...(d.progetti||[]).flatMap(p=>[p.titolo,p.note,...(p.pezzi||[]).map(z=>z.t)]),...(d.tags||[]),...(d.allegati||[]).map(a=>a.nome),d.prestito&&d.prestito.a,d.nome,d.marca,d.tipologia,d.linea,d.anno,d.colore,...ALLF.filter(f=>!['descrizione','collegato'].includes(f[0])).map(f=>d[f[0]]),d.descrizione,...(d.specs||[]).map(p=>p[1])].filter(Boolean).join(' ').toLowerCase()}
-function pass(d,skip){
-  const q=S.q.trim().toLowerCase();
-  if(q&&!q.split(/\s+/).every(w=>d._i.includes(w)))return false;
-  for(const [k,set] of Object.entries(S.sel)){ if(k===skip||!set||!set.length)continue; if(!vals(d,k).some(v=>set.includes(v)))return false }
-  return true;
-}
+function idx(d){d._i=[...(d.istanze||[]).flatMap(u=>[u.etichetta,u.stato,u.seriale,u.condizione,u.note,u.colore,u.storage,u.luogo]),...(d.annunci||[]).flatMap(a=>[a.titolo,a.sito,a.config,a.note,...(a.etichette||[])]),...(d.interventi||[]).flatMap(i=>[i.tipo,i.desc]),...(d.progetti||[]).flatMap(p=>[p.titolo,p.note,...(p.pezzi||[]).map(z=>z.t)]),...(d.tags||[]),...(d.allegati||[]).map(a=>a.nome),d.prestito&&d.prestito.a,d.nome,d.marca,d.tipologia,d.linea,d.anno,d.colore,...ALLF.filter(f=>!['descrizione','collegato'].includes(f[0])).map(f=>d[f[0]]),d.descrizione,...(d.specs||[]).map(p=>p[1])].filter(Boolean).join(' ').toLowerCase();d._k=idxKey(d)}
+/* 2.41: ricerca in tre modi. Letterale (predefinita): la frase intera, a parole intere, nei campi brevi che identificano l'oggetto
+   (nome, marca, linea, sigle, colore, luogo, stato, raccolte, etichette, processore…): «iphone 4» trova l'iPhone 4 e non il 4S,
+   né gli oggetti che lo nominano nella descrizione. Inizia con: l'ultima parola può continuare («iphone 4» → 4 e 4S).
+   Ovunque: tutte le parole, in qualsiasi ordine e in qualsiasi campo (descrizione, specifiche, note, interventi…), come prima della 2.41.
+   Se la letterale non trova niente (si sta ancora scrivendo: «ipho»), si usa Inizia con e lo si dice sotto la ricerca. */
+const QMODES={lit:'Letterale',pre:'Inizia con',all:'Ovunque'};
+const nrmQ=s=>String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d\u2033]/g,'"').toLowerCase();
+function idxKey(d){const t=(...a)=>a.filter(x=>x!=null&&x!=='').join(' ');
+  return nrmQ([t(d.marca,d.nome),d.nome,t(d.marca,d.linea),d.linea,d.modello,d.emc,d.identifier,d.ordine,d.seriale,d.tipologia,d.colore,d.luogo,d.stato,d.ruolo,d.anno,d.part_cat,d.etichetta,d.cpu,d.gpu,d.os_orig,d.os_max,
+    ...racOf(d),...(d.tags||[]),...(d.istanze||[]).flatMap(u=>[u.etichetta,u.seriale,u.colore,u.luogo,u.stato])].filter(x=>x!=null&&x!=='').join('\n'))}
+const qTok=q=>nrmQ(q).match(/[\p{L}\p{N}]+/gu)||[];
+const rxEsc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+/* le parole della frase possono essere separate da spazi o segni («iphone 4» = «iPhone-4»), ma non da un campo all'altro (\n) */
+const qRx=(T,pre)=>T.length?new RegExp('(?<![\\p{L}\\p{N}])'+T.map(rxEsc).join('[^\\p{L}\\p{N}\\n]+')+(pre?'':'(?![\\p{L}\\p{N}])'),'u'):null;
+function qc(){const q=String(S.q||'').trim();if(qc.c&&qc.c.q===q)return qc.c;const T=qTok(q);return qc.c={q,T,lit:qRx(T,false),pre:qRx(T,true),w:q.toLowerCase().split(/\s+/).filter(Boolean)}}
+const qMode=()=>QMODES[S.qmode]?S.qmode:'lit';
+function qHit(d,m){const c=qc();if(!c.q)return true;if(m==='all')return c.w.every(w=>d._i.includes(w));
+  const r=m==='pre'?c.pre:c.lit;if(!r)return c.w.every(w=>d._i.includes(w));if(d._k==null)d._k=idxKey(d);return r.test(d._k)}
+function passSel(d,skip){for(const [k,set] of Object.entries(S.sel)){ if(k===skip||!set||!set.length)continue; if(!vals(d,k).some(v=>set.includes(v)))return false }return true}
+/* modo usato davvero (la letterale senza risultati passa a Inizia con): lo decide render() su tutta la sezione con i filtri */
+function qEff(B){const m=qMode();if(m!=='lit'||!qc().q)return m;return B.some(d=>qHit(d,'lit'))||!B.some(d=>qHit(d,'pre'))?'lit':'pre'}
+function pass(d,skip){return qHit(d,render.qeff||qMode())&&passSel(d,skip)}
 function sorter(){
   const c=(a,b)=>String(a||'').localeCompare(String(b||''),'it',{numeric:true,sensitivity:'base'});
   const s=curSort();
@@ -1576,31 +1608,36 @@ function render(){
   const P=pool(),W=isWishView();
   document.querySelectorAll('#seg [data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===S.view));segDrop();$('#ttl').textContent=isWishView()?'Wishlist':'Collezione';
   {const bump=(el,v)=>{if(!el)return;const o=el.textContent;el.textContent=v;if(o!==''&&o!==String(v)&&!RM())el.animate([{scale:1},{scale:1.45},{scale:1}],{duration:380,easing:'cubic-bezier(.2,.9,.3,1.4)'})};bump($('#nC'),devices.filter(d=>!d.wish).length);bump($('#nW'),devices.filter(d=>d.wish).length)}
-  const items=P.filter(d=>pass(d)).sort(sorter());
+  /* 2.41: prima i filtri, poi la ricerca nel modo scelto (la letterale senza risultati passa a «Inizia con») */
+  const B=P.filter(d=>passSel(d));render.qeff=qEff(B);
+  const items=B.filter(d=>qHit(d,render.qeff)).sort(sorter());
   const nF=Object.values(S.sel).reduce((n,a)=>n+(a?a.length:0),0);
   const b=$('#nF');b.hidden=!nF;b.textContent=nF;
   const unit=W?' desideri':' oggetti';
-  let sum=`<span>${items.length===P.length?P.length+unit:items.length+' di '+P.length}</span>`;
+  /* 2.41: a sinistra quanti e con quali filtri, a destra le azioni sull'elenco (Seleziona) */
+  let sum=`<span>${items.length===P.length?P.length+unit:items.length+' di '+P.length}</span>`,sumR='';
   render.items=items.map(d=>d.id);
-  if(SELM)sum=`<span><b>${SELM.size}</b> selezionati</span><button class="pill" data-selall>Tutti (${items.length})</button><button class="pill" data-selnone>Fine</button>`;
-  else if(items.length)sum+=`<button class="pill" data-selon>☑︎ Seleziona</button>`;
+  if(SELM){sum=`<span><b>${SELM.size}</b> selezionati</span>`;sumR=`<button class="pill" data-selall>Tutti (${items.length})</button><button class="pill" data-selnone>Fine</button>`}
+  else if(items.length)sumR=`<button class="pill" data-selon>☑︎ Seleziona</button>`;
   $('#fab').hidden=!!SELM;$('#bulk').hidden=!SELM;if(SELM){const n=SELM.size;$('#bulk').querySelectorAll('button').forEach(b=>b.disabled=b.dataset.b==='cmp'?(n<2||n>3):b.dataset.b==='merge'?n<2:!n)}
   if(W){const tot=items.reduce((s,d)=>s+(parseFloat(d.w_budget)||0),0);if(tot)sum+=`<span>· budget € ${tot.toLocaleString('it')}</span>`}
   for(const [k,a] of Object.entries(S.sel))(a||[]).forEach(v=>sum+=`<button class="pill x" data-rm="${esc(k)}" data-v="${esc(v)}">${esc(v)}</button>`);
-  const writeSum=()=>{$('#sum').innerHTML=sum+'<button id="syncS" class="sync" hidden aria-label="Sincronizza ora"></button>';updSync(syncing?'run':undefined,true)};writeSum();
-  $('#list').style.setProperty('--hh',$('#top').offsetHeight+'px');
+  const writeSum=()=>{$('#sum').innerHTML=sum+(sumR?`<span class="sumr">${sumR}</span>`:'');updSync(syncing?'run':undefined,true)};writeSum();
+  qoptDraw(B);
   const L=$('#list');
   if(W&&!P.length){L.innerHTML=`<div class="empty"><div style="font-size:56px">💭</div><p><b>La wishlist è vuota</b></p><p>Tocca <b>+</b> per aggiungere un oggetto che stai cercando:<br>priorità, budget e link all'annuncio.<br>Quando lo trovi: «Preso!» e passa in collezione.</p></div>`;return}
   if(!P.length){L.innerHTML=`<div class="empty"><div style="font-size:56px">📺</div><p><b>La tua collezione è vuota</b></p><p>Tocca <b>+</b> per aggiungere il primo oggetto:<br>computer, TV CRT, caricabatterie, cavi…</p></div>`;return}
-  if(!items.length){L.innerHTML=`<div class="empty">Nessun risultato.</div>`;return}
+  if(!items.length){const c=qc(),na=c.q&&render.qeff!=='all'?B.filter(d=>qHit(d,'all')).length:0;
+    L.innerHTML=`<div class="empty">${c.q&&render.qeff!=='all'?`Nessun «${esc(c.q)}» nei nomi e nei codici.${na?`<p><button class="btn sec" data-qm="all">Cerca ovunque · ${na}</button></p><p style="font-size:13px;color:var(--mute);margin:8px 0 0">anche in descrizioni, specifiche, note e interventi</p>`:''}`:'Nessun risultato.'}</div>`;return}
   let html='';
   let lay=LAYOUTS[S.layout]?S.layout:'list';if(lay==='table'&&!desk())lay='list';$('#bView').innerHTML=IC[lay]||IC.list;
   /* 2.29: sul computer galleria e tabella usano tutta la larghezza (la scheda si apre come pannello a destra); con l'elenco a destra c'è il cruscotto */
   const full=desk()&&(lay==='grid'||lay==='table'),dash=desk()&&!full;document.body.classList.toggle('desk-full',full);document.body.classList.toggle('desk',desk());
   if(dash){const dh=$('#dash');if(dh)dh.innerHTML=dashHTML()}
   if(!W){const out=devices.filter(d=>!d.wish&&loanOf(d)),late=out.filter(loanOverdue).length;
-    if(!dash)html+=oggiHTML();
-    const inc=P.filter(d=>missing(d).length).length;if(inc&&!(S.sel.completezza||[]).length)sum+=`<button class="pill" data-inc>✎ ${inc} da completare</button>`}
+    /* 2.41: mentre si cerca o si filtra la scheda Oggi non c'è: in cima ci sono subito i risultati */
+    if(!dash&&!qc().q&&!nF)html+=oggiHTML();
+    const inc=P.filter(d=>missing(d).length).length;if(inc&&!SELM&&!(S.sel.completezza||[]).length)sum+=`<button class="pill" data-inc>✎ ${inc} da completare</button>`}
   writeSum();
   {const sm=$('#smart');if(sm){const L=smartList();sm.hidden=!L.length||!!SELM;if(L.length)sm.innerHTML=smartHTML()}}
   const block=a=>lay==='grid'?`<div class="grid">${a.map(gcard).join('')}</div>`:a.map(card).join('');
@@ -1726,10 +1763,10 @@ const stack=[];
 let LEFTTAP=false;
 addEventListener('pointerdown',e=>{if(!wide())return LEFTTAP=false;const t=e.target;if(!t.closest)return;if(t.closest('.page'))LEFTTAP=false;else if(!t.closest('.modal'))LEFTTAP=true},true);
 function collapsePages(){const old=stack.splice(0);old.forEach(x=>{x._close&&x._close();if(RM())x.remove();else{x.classList.add('pg-swapout');setTimeout(()=>x.remove(),220)}})}
-function openPage(title,body,{actions='',replace=false,mount,bare=false,cls=''}={}){
+function openPage(title,body,{actions='',replace=false,mount,bare=false,cls='',instant=false,after}={}){
   const fold=!replace&&LEFTTAP&&wide()&&stack.length>0&&!/\b(museum|viewer)\b/.test(cls);LEFTTAP=false;
-  if(fold)collapsePages();else if(replace)swapTop();
-  const el=document.createElement('div');el.className='page'+(cls?' '+cls:'')+(replace?' pg-swap':'');
+  if(fold)collapsePages();else if(replace)swapTop(instant);
+  const el=document.createElement('div');el.className='page'+(cls?' '+cls:'')+(replace&&!instant?' pg-swap':'');
   el.innerHTML=bare?`<div class="body bare">${body}</div>`:`<header><button class="ibtn" data-back aria-label="Indietro">${IC.back}</button><h2>${esc(title)}</h2><div class="row">${actions}</div></header><div class="body">${body}</div>`;
   document.body.append(el);stack.push(el);
   const st={p:stack.length};
@@ -1737,9 +1774,10 @@ function openPage(title,body,{actions='',replace=false,mount,bare=false,cls=''}=
   if(fold){const n=(history.state&&history.state.p)||0;if(n>1)history.go(-(n-1));else history.replaceState(st,'')}
   else replace||openPage.reuse?history.replaceState(st,''):history.pushState(st,'');openPage.reuse=false;
   el.addEventListener('click',e=>{if(e.target.closest('[data-back]'))history.back()});
-  mount&&mount(el);lgScan(el);setBar();return el;
+  mount&&mount(el);lgScan(el);after&&after(el);setBar();return el;
 }
-function swapTop(){const t=stack.pop();if(t){t._close&&t._close();if(RM())t.remove();else{t.classList.add('pg-swapout');setTimeout(()=>t.remove(),220)}}}
+/* instant (2.41): la pagina è la stessa ridisegnata, la vecchia sparisce subito senza dissolvenza */
+function swapTop(instant){const t=stack.pop();if(t){t._close&&t._close();if(RM()||instant)t.remove();else{t.classList.add('pg-swapout');setTimeout(()=>t.remove(),220)}}}
 addEventListener('popstate',()=>{const p=(history.state&&history.state.p)||0;if(stack.length<=p)return;
   const rem=stack.splice(p);rem.forEach(x=>x._close&&x._close());setTimeout(()=>setBar(),0);
   const top=stack[stack.length-1];if(top&&top._refresh)setTimeout(()=>{if(stack[stack.length-1]===top)top._refresh()},0);
@@ -1772,7 +1810,7 @@ function openFilters(){
   el.addEventListener('click',e=>{
     const c=e.target.closest('.chip');
     if(c){const k=c.dataset.k,v=c.dataset.v;const a=S.sel[k]=S.sel[k]||[];const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);draw();render()}
-    if(e.target.closest('[data-reset]')){S.sel={};S.q='';$('#q').value='';draw();render()}
+    if(e.target.closest('[data-reset]')){S.sel={};S.q='';S.qmode='lit';$('#q').value='';draw();render()}
     const sa=e.target.closest('[data-sapply]');if(sa){smartApply(sa.dataset.sapply);draw()}
     const sd=e.target.closest('[data-sdel]');if(sd){LS.set('rd_smart',smartList().filter(f=>f.id!==sd.dataset.sdel));draw();render();toast('Filtro eliminato')}
     if(e.target.closest('[data-ssave]')){const n=($('#sName',el).value||'').trim();if(!n){$('#sName',el).focus();return}LS.set('rd_smart',[...smartList(),Object.assign({id:uid(),n},smartNow())]);draw();render();toast(`Filtro «${n}» salvato ★`)}
@@ -1886,6 +1924,12 @@ function openDetailFrom(card,id){
   img.style.visibility='hidden';
   hap.tick(.4);heroFly(d.foto[0],img.currentSrc||img.src,F,()=>el.isConnected?heroRect(el):null,{dur:440,onDone(){el.classList.remove('fly-in');img.style.visibility='';hap.thud(.3)}});
 }
+/* 2.41: cosa tenere quando la scheda aperta viene ridisegnata: scorrimento, sezioni a scomparsa aperte (riconosciute dal titolo, senza il numero), descrizione intera */
+function detKeys(el){const n={};return [...el.querySelectorAll('details>summary')].map(s=>{const t=s.textContent.replace(/\s*\(\d+\)\s*$/,'').trim();n[t]=(n[t]||0)+1;return [s,t+'#'+n[t]]})}
+function detKeep(el){const b=$('.body',el),ds=$('#dsct',el);return {y:b?b.scrollTop:0,open:new Set(detKeys(el).filter(([s])=>s.parentElement.open).map(x=>x[1])),more:!!(ds&&!ds.classList.contains('cl')&&$('[data-more]',el))}}
+function detRestore(el,k){detKeys(el).forEach(([s,key])=>{if(k.open.has(key))s.parentElement.open=true});
+  if(k.more){const ds=$('#dsct',el),mb=$('[data-more]',el);if(ds&&mb){ds.classList.remove('cl');mb.textContent='Riduci ▴'}}
+  const b=$('.body',el);if(b)b.scrollTop=k.y}
 function openDetail(id,replace,morph,quiet,dir,peek){
   const d=devices.find(x=>x.id===id);if(!d)return;
   /* 2.30: con gli esemplari foto, colore, stato e luogo sono quelli dell'esemplare scelto nelle schede */
@@ -1952,7 +1996,11 @@ function openDetail(id,replace,morph,quiet,dir,peek){
       !(unitSel(d)||d).prestito&&{a:'data-loan',ic:'📤',t:'Presta / esponi',g:'Oggetto'},{a:'data-cmp',ic:'⇆',t:'Confronta con…',g:'Oggetto'},{a:'data-dup',ic:'⧉',t:'Duplica',g:'Oggetto'},
       {a:'data-del',ic:'🗑️',t:'Elimina',dng:1,g:'—'}])+'</div>'}
   if(peek)return h;
-  return openPage(d.nome,h,{replace,bare:true,cls:'det'+(morph||quiet||dir?' no-anim':'')+(morph?' fly-in':'')+(quiet?' quiet':'')+(dir?' sw-'+dir:''),mount(el){
+  /* 2.41: la stessa scheda ridisegnata (dopo ⚡ Acceso, 🔋 Carico, «non si sa», un allegato, il ritorno da un modulo…) resta com'era:
+     niente animazione d'apertura, stessa posizione di scorrimento, stesse sezioni aperte */
+  const top0=stack[stack.length-1],keep=replace&&!morph&&!dir&&top0&&top0.classList.contains('det')&&top0.dataset.did===id?detKeep(top0):null;
+  if(keep)quiet=true;
+  return openPage(d.nome,h,{replace,instant:!!keep,after:keep?n=>detRestore(n,keep):null,bare:true,cls:'det'+(morph||quiet||dir?' no-anim':'')+(morph?' fly-in':'')+(quiet?' quiet':'')+(dir?' sw-'+dir:''),mount(el){
     el.dataset.did=d.id;
     /* 2.30.1: la fila degli esemplari scorre col dito (il gesto di lato per l'oggetto vicino non parte da lì) e tiene in vista quello scelto */
     {const ut=$('.utabs',el),on=ut&&ut.querySelector('.utab.on');if(on)ut.scrollLeft=Math.max(0,on.offsetLeft-(ut.clientWidth-on.offsetWidth)/2)}
@@ -3612,12 +3660,14 @@ function choose(msg,opts){return new Promise(res=>{const m=document.createElemen
   m.onclick=e=>{const b=e.target.closest('[data-c]');if(b||e.target===m){m.remove();res(b?+b.dataset.c:-1)}};document.body.append(m);lgScan(m)})}
 /* ===== filtri salvati: ricerca + filtri, riapribili con un tocco ===== */
 const smartList=()=>LS.get('rd_smart',[]);
-const smartNorm=f=>stable({view:f.view||'col',q:String(f.q||'').trim().toLowerCase(),sel:Object.fromEntries(Object.entries(f.sel||{}).filter(([,v])=>v&&v.length).map(([k,v])=>[k,v.slice().sort()]))});
-const smartNow=()=>({view:S.view,q:S.q||'',sel:JSON.parse(JSON.stringify(S.sel||{}))});
+/* 2.41: il filtro salvato ricorda anche il modo di ricerca; quelli salvati prima (senza modo) cercavano «ovunque» e continuano così */
+const smartQm=f=>String(f.q||'').trim()?(QMODES[f.qm]?f.qm:'all'):'';
+const smartNorm=f=>stable({view:f.view||'col',q:String(f.q||'').trim().toLowerCase(),qm:smartQm(f),sel:Object.fromEntries(Object.entries(f.sel||{}).filter(([,v])=>v&&v.length).map(([k,v])=>[k,v.slice().sort()]))});
+const smartNow=()=>({view:S.view,q:S.q||'',qm:qMode(),sel:JSON.parse(JSON.stringify(S.sel||{}))});
 const smartEmpty=f=>!String(f.q||'').trim()&&!Object.values(f.sel||{}).some(v=>v&&v.length);
 function smartApply(id){const f=smartList().find(x=>x.id===id);if(!f)return;
-  if(smartNorm(f)===smartNorm(smartNow())){S.sel={};S.q='';$('#q').value='';toast('Filtro tolto')}
-  else{S.view=f.view||'col';S.q=f.q||'';$('#q').value=S.q;S.sel=JSON.parse(JSON.stringify(f.sel||{}))}
+  if(smartNorm(f)===smartNorm(smartNow())){S.sel={};S.q='';S.qmode='lit';$('#q').value='';toast('Filtro tolto')}
+  else{S.view=f.view||'col';S.q=f.q||'';S.qmode=smartQm(f)||'lit';$('#q').value=S.q;S.sel=JSON.parse(JSON.stringify(f.sel||{}))}
   render();scrollTo({top:0,behavior:RM()?'auto':'smooth'})}
 function smartHTML(){const L=smartList(),cur=smartNorm(smartNow());return L.map(f=>`<button class="chip ${smartNorm(f)===cur?'on':''}" data-smart="${f.id}">★ ${esc(f.n)}</button>`).join('')}
 /* ===== scorrere tra le schede: l'ordine è quello dell'elenco (con ricerca e filtri) ===== */
@@ -7755,11 +7805,28 @@ function addClear(inp){if(!inp||inp._clr||!inp.parentNode)return;inp._clr=1;cons
   b.addEventListener('click',()=>{inp.value='';inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));upd();inp.focus();hap.tick(.3)})}
 function clrScan(root){if(root&&root.querySelectorAll)root.querySelectorAll('input[type="search"],input.in[placeholder^="Cerca"]').forEach(addClear)}
 addClear($('#q'));
-$('#q').addEventListener('input',e=>{S.q=e.target.value;render();clearTimeout(qRecent.t);qRecent.t=setTimeout(qRecent,1800)});
-/* 2.9: ultime ricerche suggerite nel campo (si ricordano quelle che trovano qualcosa) */
-function qRecent(){const q=($('#q').value||'').trim();if(q.length>=2&&(render.items||[]).length){LS.set('rd_qrec',[q,...LS.get('rd_qrec',[]).filter(x=>x.toLowerCase()!==q.toLowerCase()&&!q.toLowerCase().startsWith(x.toLowerCase()))].slice(0,8))}qRecentDL()}
-function qRecentDL(){const d=$('#dl_recenti');if(d)d.innerHTML=LS.get('rd_qrec',[]).map(x=>`<option value="${esc(x)}">`).join('')}
-qRecentDL();$('#q').addEventListener('change',qRecent);
+/* 2.41: svuotando la ricerca si torna alla letterale */
+$('#q').addEventListener('input',e=>{S.q=e.target.value;if(!S.q.trim())S.qmode='lit';render();clearTimeout(qRecent.t);qRecent.t=setTimeout(qRecent,1800)});
+/* 2.9: ultime ricerche suggerite nel campo (si ricordano quelle che trovano qualcosa); 2.41: sotto la ricerca, quando è vuota e la si tocca */
+function qRecent(){const q=($('#q').value||'').trim();if(q.length>=2&&(render.items||[]).length){LS.set('rd_qrec',[q,...LS.get('rd_qrec',[]).filter(x=>x.toLowerCase()!==q.toLowerCase()&&!q.toLowerCase().startsWith(x.toLowerCase()))].slice(0,8))}}
+$('#q').addEventListener('change',qRecent);
+/* 2.41: opzioni sotto la ricerca — con del testo i tre modi (con quanti risultati dà ciascuno), a campo vuoto le ricerche recenti */
+function qoptDraw(B){const o=$('#qopt');if(!o)return;const c=qc(),rec=LS.get('rd_qrec',[]);
+  if(c.q&&!SELM){B=B||pool().filter(d=>passSel(d));const m=qMode(),eff=render.qeff||m;
+    o.innerHTML=`<div class="qm" role="radiogroup" aria-label="Modo di ricerca">${Object.entries(QMODES).map(([k,l])=>`<button type="button" role="radio" aria-checked="${k===m}" class="chip ${k===m?'on':''}" data-qm="${k}">${l}<i>${B.filter(d=>qHit(d,k)).length}</i></button>`).join('')}</div>${eff!==m?`<small class="qnote">Nessun nome esatto: mostro quelli che iniziano con «${esc(c.q)}»</small>`:''}`;o.hidden=false}
+  else if(!c.q&&!SELM&&rec.length&&document.activeElement===$('#q')){o.innerHTML=`<div class="qr"><small>Recenti</small>${rec.map(x=>`<button type="button" class="chip" data-qr="${esc(x)}">${esc(x)}</button>`).join('')}<button type="button" class="chip qrx" data-qrclr aria-label="Cancella le ricerche recenti">✕</button></div>`;o.hidden=false}
+  else{o.hidden=true;o.innerHTML=''}
+  const L=$('#list');if(L)L.style.setProperty('--hh',$('#top').offsetHeight+'px')}
+$('#q').addEventListener('focus',()=>qoptDraw());
+$('#q').addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==$('#q')&&!qc().q)qoptDraw()},0));
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();qRecent();e.target.blur()}});
+/* un tocco sulle opzioni non chiude la tastiera */
+$('#qopt').addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
+$('#qopt').addEventListener('click',e=>{const r=e.target.closest('[data-qr]');
+  if(r){const q=$('#q');q.value=S.q=r.dataset.qr;S.qmode='lit';hap.tick(.3);render();return}
+  if(e.target.closest('[data-qrclr]')){LS.set('rd_qrec',[]);hap.tick(.3);qoptDraw();return}});
+/* il modo di ricerca: dalle opzioni o dal «Cerca ovunque» dell'elenco vuoto */
+document.addEventListener('click',e=>{const b=e.target.closest('#qopt [data-qm],#list .empty [data-qm]');if(!b)return;if(S.qmode!==b.dataset.qm||render.qeff!==b.dataset.qm){S.qmode=b.dataset.qm;hap.tick(.4);render()}});
 $('#seg').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b||b.dataset.view===S.view)return;S.view=b.dataset.view;render();scrollTo(0,0)});
 function openNovita(){openPage('Novità',``+NOVITA.map(([v,dt,l])=>`<div class="sec-t">Versione ${v} · ${fmtD(dt)}</div><ul class="nov" style="margin:0;padding-left:20px">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join(''))}
 $('#bVer').textContent=APP_VER;$('#bVer').onclick=openNovita;
@@ -7980,9 +8047,12 @@ $('#pane0').addEventListener('click',e=>{if(oggiGo(e))return;const t=e.target;
   const rc=t.closest('[data-drac]');if(rc){S.view='col';S.sel.raccolta=[rc.dataset.drac];render();scrollTo(0,0)}});
 $('#bMuseo').onclick=openMuseum;
 $('#bTheme').onclick=e=>setTheme(isDark()?'light':'dark',e.currentTarget);
-$('#bView').onclick=()=>{const k=Object.keys(LAYOUTS).filter(x=>x!=='table'||desk());S.layout=k[(k.indexOf(S.layout||'list')+1)%k.length];render();toast('Vista: '+LAYOUTS[S.layout][1],1400)};
+/* 2.41: la vista si sceglie per nome invece di girare alla cieca */
+$('#bView').onclick=async()=>{const k=Object.keys(LAYOUTS).filter(x=>x!=='table'||desk()),cur=LAYOUTS[S.layout]&&k.includes(S.layout)?S.layout:'list',SUB={list:'Schede una sotto l\'altra',grid:'Galleria di foto',time:'Anno per anno',table:'Righe e colonne, si modifica nelle celle'};
+  const i=await sheet('Vista dell\'elenco',k.map(x=>({ic:IC[x],t:LAYOUTS[x][1]+(x===cur?' ✓':''),sub:SUB[x],g:1})));if(i<0||k[i]===cur)return;S.layout=k[i];hap.tick(.4);render()};
 matchMedia('(min-width:1100px)').addEventListener('change',()=>render());
-$('#sum').addEventListener('click',e=>{if(e.target.closest('#syncS')){ghSync(true);return}
+$('#syncS').addEventListener('click',()=>ghSync(true));
+$('#sum').addEventListener('click',e=>{
   if(e.target.closest('[data-selon]'))return startSel();
   if(e.target.closest('[data-selall]')){(render.items||[]).forEach(id=>SELM.add(id));return render()}
   if(e.target.closest('[data-selnone]'))return endSel();if(e.target.closest('[data-inc]')){S.sel.completezza=['Da completare'];render();return}const b=e.target.closest('[data-rm]');if(!b)return;const a=S.sel[b.dataset.rm]||[];S.sel[b.dataset.rm]=a.filter(x=>x!==b.dataset.v);render()});
