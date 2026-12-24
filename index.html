@@ -873,6 +873,61 @@ details.more>summary{color:var(--mute);padding:10px 4px}
 .lensb.held,.lensb.held:active{transform:scale(1.16);transition:transform .22s cubic-bezier(.3,1.7,.5,1)}.lensb.held::after{animation-duration:.5s;padding:3px}
 .lensb.held .ic-lens{display:none}.lensb.held .ic-shot{display:block}
 @property --mka{syntax:'<angle>';inherits:false;initial-value:0deg}@keyframes mk-spin{to{--mka:360deg}}
+/* 2.41: assistente — tasto ✨, barra in basso e conversazione */
+.agb{position:fixed;left:14px;bottom:calc(84px + env(safe-area-inset-bottom));width:50px;height:50px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;z-index:6;background:var(--glass-hi);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:transform .2s,opacity .2s}
+.agb .ag-star{width:27px;height:27px}.agb:active{transform:scale(.92)}
+@media (max-width:380px){.agb{left:10px}}
+.ag-star{width:20px;height:20px;flex:none;display:block}.hb .ag-star{width:19px;height:19px;margin:auto}
+body:has(.agw.on) :is(#dock,#fab,#fabLens,#fabAg,#bulk){opacity:0;pointer-events:none;transition:opacity .2s}
+.agw{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 12px calc(12px + max(env(safe-area-inset-bottom),var(--agkb,0px)));pointer-events:none}
+.agw[hidden]{display:none}
+.ag-scrim{position:absolute;inset:0;pointer-events:auto;background:linear-gradient(to top,rgba(30,16,0,.46),rgba(30,16,0,.18) 55%,rgba(30,16,0,.06));opacity:0;transition:opacity .25s}
+.agw.on .ag-scrim{opacity:1}
+.ag-sheet,.ag-bar{position:relative;width:100%;max-width:680px;pointer-events:auto;opacity:0;transform:translateY(22px) scale(.98);transition:opacity .22s,transform .34s cubic-bezier(.2,.9,.3,1.1)}
+.agw.on .ag-sheet,.agw.on .ag-bar{opacity:1;transform:none}
+.ag-sheet{margin-bottom:10px;max-height:min(62vh,calc(var(--agvh,100vh) - 150px));display:flex;flex-direction:column;overflow:hidden;border-radius:24px;background:color-mix(in srgb,var(--glass-hi) 50%,var(--bg));box-shadow:var(--shadow),0 18px 50px rgba(40,20,0,.22);-webkit-backdrop-filter:blur(24px) saturate(1.7);backdrop-filter:blur(24px) saturate(1.7);padding:8px 14px 0}
+.ag-sheet.empty{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;overflow:visible}
+.ag-sheet.empty .ag-top{display:none}.ag-sheet.empty .ag-log{overflow:visible;padding:0;margin:0}
+.ag-top{flex:none;display:flex;justify-content:flex-end;gap:6px;margin:0 -6px 2px}
+.ag-x{width:34px;height:34px;border-radius:50%;border:0;padding:0;background:var(--chip);color:var(--mute);display:grid;place-items:center;box-shadow:var(--rim)}.ag-x .ic{width:17px;height:17px}
+.ag-log{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;margin:0 -14px;padding:2px 14px 14px;display:flex;flex-direction:column;gap:14px;font-size:15.5px;line-height:1.42;color:var(--ink)}
+.ag-me{align-self:flex-end;max-width:85%;background:color-mix(in srgb,var(--acc) 22%,var(--card));padding:9px 13px;border-radius:18px 18px 5px 18px;display:flex;flex-direction:column;gap:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ag-mimg{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}.ag-mimg img{width:58px;height:58px;object-fit:cover;border-radius:10px}
+.ag-it{display:flex;gap:10px;align-items:flex-start}.ag-it>.ag-star{margin-top:2px}.ag-it>div{flex:1;min-width:0}.ag-it p{margin:0;overflow-wrap:anywhere}
+.ag-think{display:flex;align-items:center;gap:4px;color:var(--mute)}.ag-think span{margin-right:4px}
+.ag-think i{width:5px;height:5px;border-radius:50%;background:currentColor;animation:ag-dot 1.1s infinite ease-in-out}.ag-think i:nth-of-type(2){animation-delay:.15s}.ag-think i:nth-of-type(3){animation-delay:.3s}
+@keyframes ag-dot{0%,80%,100%{opacity:.25;transform:none}40%{opacity:1;transform:translateY(-3px)}}
+.ag-wait>.ag-star{animation:ag-spin 1.8s cubic-bezier(.5,0,.5,1) infinite}@keyframes ag-spin{to{transform:rotate(360deg)}}
+.ag-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ag-act{font-size:13px;line-height:1.3;padding:5px 10px;border-radius:12px;background:var(--chip);box-shadow:var(--rim)}
+.ag-act.undone{text-decoration:line-through;opacity:.55}
+.ag-tit{font:650 11.5px/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:12px 0 0}
+.ag-dvs{display:flex;gap:8px;overflow-x:auto;margin:8px -14px 0 0;padding:2px 14px 6px 0;scroll-snap-type:x proximity;scrollbar-width:none}.ag-dvs::-webkit-scrollbar{display:none}
+.ag-dv{flex:none;width:182px;scroll-snap-align:start;display:flex;gap:9px;align-items:center;padding:7px;border:0;border-radius:15px;background:var(--card);box-shadow:var(--shadow);text-align:left;color:var(--ink);font:inherit}
+.ag-dv img,.ag-dv .ag-ic{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none;display:grid;place-items:center;font-style:normal;font-size:24px;background:var(--chip)}
+.ag-dv .ag-ic svg{width:26px;height:26px}
+.ag-dv span{display:flex;flex-direction:column;min-width:0;gap:2px}.ag-dv b{font-size:13.5px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ag-dv small{font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ag-undo{margin-top:10px}.ag-undone{display:block;margin-top:8px;color:var(--mute)}
+.ag-err .errc{margin:2px 0 0}
+.ag-sug{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 4px}
+.ag-sug .chip{background:var(--glass-hi);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);padding:9px 14px;font-size:14px}
+.ag-bar{border-radius:28px;background:color-mix(in srgb,var(--glass-hi) 55%,var(--bg));box-shadow:var(--shadow),0 14px 40px rgba(40,20,0,.25);-webkit-backdrop-filter:blur(24px) saturate(1.7);backdrop-filter:blur(24px) saturate(1.7);padding:5px}
+.ag-bar::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(100deg,#5ac8ff,#966eff,#ff6ec4,#ffaa50);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.6;pointer-events:none}
+.agw.busy .ag-bar::before,.agw.listen .ag-bar::before{opacity:1;padding:2px;background:conic-gradient(from var(--mka),#ff6ec4,#ffaa50,#966eff,#5ac8ff,#ff6ec4);animation:mk-spin 2.4s linear infinite}
+.agw.listen .ag-bar{box-shadow:var(--shadow),0 14px 40px rgba(40,20,0,.25),0 0 0 7px color-mix(in srgb,#966eff 16%,transparent)}
+.ag-row{display:flex;align-items:flex-end;gap:2px}
+#agin{flex:1;min-width:0;border:0;background:none;resize:none;outline:none;box-shadow:none;font:16px/1.35 system-ui,sans-serif;color:var(--ink);padding:12px 4px;margin:0;max-height:140px;min-height:46px}
+#agin::placeholder{color:var(--mute)}
+.agw.busy #agin{opacity:.55}
+.ag-ib{width:46px;height:46px;flex:none;border-radius:50%;border:0;background:none;color:var(--ink);display:grid;place-items:center;padding:0}.ag-ib .ic{width:23px;height:23px}
+.ag-ib[hidden]{display:none}
+.ag-go{background:var(--acc);color:var(--on-acc)}.ag-go .ic{stroke-width:2.4}
+.agw.listen .ag-mic{background:color-mix(in srgb,#966eff 22%,transparent);color:#7a4dff}
+.agw.listen .ag-mic .ic{animation:ag-pulse 1s ease-in-out infinite}@keyframes ag-pulse{50%{transform:scale(1.15)}}
+.ag-att{display:flex;gap:8px;padding:8px 8px 2px;flex-wrap:wrap}.ag-att[hidden]{display:none}
+.ag-th{position:relative}.ag-th img{width:58px;height:58px;object-fit:cover;border-radius:12px;display:block}
+.ag-th button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#241a0c;color:#fff;font-size:11px;display:grid;place-items:center;padding:0}
+@media (prefers-reduced-motion:reduce){.ag-sheet,.ag-bar{transition:none}.ag-wait>.ag-star,.agw.busy .ag-bar::before,.agw.listen .ag-bar::before{animation:none}}
 .page.market{background:#000;color:#fff;animation:none}.mk{position:absolute;inset:0;overflow:hidden}
 .mk-st{position:absolute;inset:0;transform-origin:50% 0;transition:transform .65s cubic-bezier(.2,.85,.25,1),border-radius .5s cubic-bezier(.2,.85,.25,1),inset .5s cubic-bezier(.2,.85,.25,1);overflow:hidden;border-radius:0}
 /* scattata la foto: si stacca dai bordi con gli angoli arrotondati e il bordo colorato segue esattamente lo stesso ritaglio */
@@ -1276,7 +1331,7 @@ html.lgs #toast{-webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter
 <div id="list"></div>
 <div id="pane0"><div class="p0" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="5" width="11" height="8.5" rx="2"/><rect x="11.5" y="8" width="6.5" height="11" rx="1.8"/><circle cx="8" cy="16.5" r="3"/></svg><b>Scegli un oggetto</b><small>La scheda si apre qui accanto</small></div><div class="dash" id="dash"></div></div>
 <nav id="dock" aria-label="Sezioni"><div class="seg" id="seg"><button data-view="col">Collezione<i id="nC"></i></button><button data-view="wish">Wishlist<i id="nW"></i></button></div></nav>
-<button class="fab" id="fab" aria-label="Aggiungi"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="lensb" id="fabLens" aria-label="Mercatino: riconosci un oggetto; tieni premuto per lo screenshot di un annuncio" title="Mercatino · tieni premuto: screenshot di un annuncio"><svg class="ic ic-lens" viewBox="0 0 24 24"><path d="M4 9V6.5A2.5 2.5 0 0 1 6.5 4H9M15 4h2.5A2.5 2.5 0 0 1 20 6.5V9M20 15v2.5a2.5 2.5 0 0 1-2.5 2.5H15M9 20H6.5A2.5 2.5 0 0 1 4 17.5V15"/><circle cx="12" cy="12" r="3.3"/></svg><svg class="ic ic-shot" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9.3" cy="9.3" r="1.7"/><path d="M20 15.2l-4.6-4.6L5.8 20"/></svg></button><input type="file" id="lensShot" accept="image/*" hidden>
+<button class="fab" id="fab" aria-label="Aggiungi"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="lensb" id="fabLens" aria-label="Mercatino: riconosci un oggetto; tieni premuto per lo screenshot di un annuncio" title="Mercatino · tieni premuto: screenshot di un annuncio"><svg class="ic ic-lens" viewBox="0 0 24 24"><path d="M4 9V6.5A2.5 2.5 0 0 1 6.5 4H9M15 4h2.5A2.5 2.5 0 0 1 20 6.5V9M20 15v2.5a2.5 2.5 0 0 1-2.5 2.5H15M9 20H6.5A2.5 2.5 0 0 1 4 17.5V15"/><circle cx="12" cy="12" r="3.3"/></svg><svg class="ic ic-shot" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9.3" cy="9.3" r="1.7"/><path d="M20 15.2l-4.6-4.6L5.8 20"/></svg></button><input type="file" id="lensShot" accept="image/*" hidden><button class="agb" id="fabAg" aria-label="Assistente: tocca per scrivere, tieni premuto per parlare" title="Assistente · tieni premuto per parlare (A)"><svg class="ag-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#agGr)" d="M12 2.2c.55 5.2 4.6 9.25 9.8 9.8-5.2.55-9.25 4.6-9.8 9.8-.55-5.2-4.6-9.25-9.8-9.8 5.2-.55 9.25-4.6 9.8-9.8z"/></svg></button><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="agGr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ac8ff"/><stop offset=".5" stop-color="#966eff"/><stop offset="1" stop-color="#ff6ec4"/></linearGradient></defs></svg>
 <div id="bulk" hidden><button data-b="luogo">📍 Luogo</button><button data-b="stato">Stato</button><button data-b="tag"># Etichette</button><button data-b="rac">🗂️ Raccolte</button><button data-b="ver">✓ Verificati</button><button data-b="cmp">⇆ Confronta</button><button data-b="merge">⧉ Unisci come esemplari</button><button data-b="del" class="dng">🗑</button></div>
 <div id="toast"></div>
 <div id="print"></div>
@@ -1287,8 +1342,9 @@ html.lgs #toast{-webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* versione dell'app: a ogni modifica sale (1.1, 1.2…; 2.0 per i cambi grandi). Deve coincidere con V in sw.js */
-const APP_VER='2.40';
+const APP_VER='2.41';
 const NOVITA=[
+ ['2.41','2026-12-24',['✨ Assistente: il nuovo tasto con la stellina (in basso a sinistra, e in alto nella scheda di ogni oggetto) apre una barra in basso dove scrivi o parli e RDDC fa quello che chiedi, con la tua chiave di Gemini. Tocca per scrivere, tieni premuto per parlare subito; su computer basta il tasto A','🗣️ Capisce i comandi di tutti i giorni: «aggiungi l\'iPod classic alla wishlist, budget 60», «ho ricaricato gli iPod», «ho acceso il PowerBook», «sposta i Nokia da Alex a Damiano», «metti il Game Boy nella raccolta Console», «l\'ho preso a 40 euro», «registra una pulizia sull\'iMac», «cosa devo ricaricare?», «quali portatili ho a Uni?», «sincronizza»','📷 Con il + allega foto: «ho preso questi» crea gli oggetti e usa le foto come foto della scheda','🧭 Sa cosa stai guardando: «questo» è la scheda aperta o gli oggetti selezionati','📦 Gli spostamenti finiscono nello storico dei luoghi (anche per i singoli esemplari) e gli accessori collegati seguono il loro oggetto; le ricariche e le accensioni contano nel giro di manutenzione','↩︎ Ogni risposta mostra cosa ha fatto e gli oggetti toccati; «Annulla» rimette tutto com\'era, anche gli oggetti creati o eliminati (eliminare chiede sempre conferma)']],
  ['2.40','2026-12-11',['🎵 Brani del Wrapped caricati dall\'app: nella scelta dello stile tocca «♫ Aggiungi musica» (o «♫ N brani») e scegli i file dal telefono, vanno nella cartella musica/ del repository; per ogni brano puoi dire da che punto partire (1:05) o toglierlo (con ANNULLA)','🍎 Su iPhone la musica parte nel tocco sullo stile, senza aspettare, e usa il lettore semplice (suona anche con il silenzioso inserito); il titolo compare nei comandi di sistema e chiudendo il Wrapped il lettore sparisce. Senza brani l\'audio non si tocca più, quindi niente lettore vuoto nelle notifiche','▶︎ Se il telefono blocca l\'avvio, il tasto in alto diventa ▶︎: toccalo e la musica parte']],
  ['2.39','2026-12-11',['🎵 RDDC Wrapped con la musica: i brani caricati nella cartella musica/ del repository partono in sottofondo quando scegli lo stile, in ordine casuale e con dissolvenza; in basso compare il titolo, in alto 🔊/🔇 per accendere e spegnere. Con @45 alla fine del nome un brano parte dal secondo 45 (il ritornello). Un brano ascoltato resta nel telefono e suona anche offline','🎞️ Tre stili da scegliere all\'apertura: Classico (le storie di sempre), Completo (anche il confronto con l\'anno prima, il mese più ricco, cosa è arrivato, scontrino medio, i più preziosi, l\'età media, le marche, i colori, i chili portati a casa, come sono arrivati, dove sono finiti e il più coccolato) e Show, con colori accesi e una battuta prima di ogni risultato, un commento dopo, il tuo tipo di collezionista e il brano che cambia a ogni capitolo','↺ Alla fine si rivede l\'anno in un altro stile o in un altro anno senza uscire; il Wrapped ricorda l\'ultimo stile scelto']],
  ['2.38','2026-12-11',['✅ «Conviene?» ha una checklist da compilare con Sì e No: prima le verifiche generali (si accende, schermo, batteria, estetica, porte, blocco iCloud, accessori, scatola), poi quelle sui difetti tipici di quel modello. Ogni risposta sposta il prezzo indicativo: si parte dal valore in buone condizioni, ogni No toglie quanto pesa quel difetto sui venduti (lo vedi accanto alla domanda, es. «se no −€ 10»), la scatola o gli accessori aggiungono; con un No grave (non si accende, bloccato) vale solo per i ricambi. Giudizio, forbice e offerta seguono le risposte, e quelle che l\'annuncio dice già sono compilate da sole','⭐ Salva la stima: le stime salvate stanno in cima a «Conviene?» con le loro risposte (si possono riprendere e cambiare) e si sincronizzano con GitHub su tutti i telefoni; sono anche nel backup','📤 Condividi un annuncio o un articolo da Vinted, Subito, eBay… verso RDDC: scegli «Conviene? Stima il prezzo» o «Aggiungi alla wishlist». Funziona anche con il solo testo condiviso','💭 Nuovo desiderio da «Conviene?»: nelle note finiscono le risposte della checklist (✓/✗) e quello che resta da controllare; il budget è l\'offerta calcolata con la checklist']],
@@ -1895,7 +1951,7 @@ function openDetail(id,replace,morph,quiet,dir,peek){
   let h=`<div class="hero ${ph?'':'noph'}">
     ${ph?`<img class="hbg" src="${ph}" alt=""><img class="himg" src="${ph}" alt="" data-view="0">`:`<div class="hicon">${icon(d)}</div>`}
     <button class="hb l" data-back aria-label="Indietro">${IC.back}</button>${(()=>{const L=render.items||[],i=L.indexOf(d.id);return i>=0&&L.length>1?`<span class="hpos">${i+1} / ${L.length}</span>`:''})()}
-    <div class="hbr">${d.m3d?'<button class="hb hb3d" data-m3open aria-label="Modello 3D">3D</button>':''}<button class="hb hbadd" data-addx aria-label="Aggiungi" title="Aggiungi">＋</button><button class="hb" data-edit aria-label="Modifica">✎</button></div>
+    <div class="hbr">${d.m3d?'<button class="hb hb3d" data-m3open aria-label="Modello 3D">3D</button>':''}<button class="hb hbag" data-agopen aria-label="Assistente" title="Assistente">${AG_STAR}</button><button class="hb hbadd" data-addx aria-label="Aggiungi" title="Aggiungi">＋</button><button class="hb" data-edit aria-label="Modifica">✎</button></div>
     <div class="cap">${sub?`<small>${esc(sub)}</small>`:''}<h1>${esc(d.nome)}</h1>${hchips?`<div class="hchips">${hchips}</div>`:''}</div>
   </div>`;
   if(PH.length>1)h+=`<div class="thumbs">${PH.map((f,i)=>`<img src="${f}" alt="" data-view="${i}">`).join('')}</div>`;
@@ -3648,14 +3704,14 @@ function detailStep(id,dir){const L=render.items||[],i=L.indexOf(id);if(i<0)retu
   hap.tick(.6);openDetail(n,true,false,true,dir>0?'next':'prev')}
 addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key)||e.target.closest('input,textarea,select'))return;const top=stack[stack.length-1];if(!top||!top.classList.contains('det')||!top.dataset.did)return;detailStep(top.dataset.did,e.key==='ArrowRight'?1:-1)});
 /* ===== 2.29: scorciatoie da tastiera e barra dei comandi ===== */
-const KEYS=[['Ctrl + K · /','Barra dei comandi: azioni e oggetti'],['J · K','Oggetto successivo / precedente (anche con la scheda aperta)'],['Invio','Apre l\'oggetto evidenziato · nella tabella modifica la cella'],['← →','Oggetto precedente / successivo nella scheda · nella tabella cambia cella'],['E','Modifica l\'oggetto aperto'],['N','Aggiungi un oggetto'],['1 · 2 · 3 · 4','Vista lista, griglia, linea del tempo, tabella'],['Esc','Chiude finestra, scheda o selezione'],['Ctrl + S','Salva il modulo aperto'],['Ctrl + V','Con uno screenshot negli appunti: «Conviene?»'],['?','Questo elenco']];
+const KEYS=[['Ctrl + K · /','Barra dei comandi: azioni e oggetti'],['A','Assistente: chiedi o scrivi cosa fare'],['J · K','Oggetto successivo / precedente (anche con la scheda aperta)'],['Invio','Apre l\'oggetto evidenziato · nella tabella modifica la cella'],['← →','Oggetto precedente / successivo nella scheda · nella tabella cambia cella'],['E','Modifica l\'oggetto aperto'],['N','Aggiungi un oggetto'],['1 · 2 · 3 · 4','Vista lista, griglia, linea del tempo, tabella'],['Esc','Chiude finestra, scheda o selezione'],['Ctrl + S','Salva il modulo aperto'],['Ctrl + V','Con uno screenshot negli appunti: «Conviene?»'],['?','Questo elenco']];
 function openKeys(){const m=document.createElement('div');m.className='modal keys';m.innerHTML=`<div><p><b>⌨︎ Scorciatoie da tastiera</b></p><div class="kl">${KEYS.map(([k,t])=>`<div><span>${k.split(' · ').map(x=>x.split(' + ').map(y=>`<kbd>${esc(y)}</kbd>`).join(' + ')).join(' <i>o</i> ')}</span><small>${esc(t)}</small></div>`).join('')}</div><div class="row" style="justify-content:flex-end"><button class="btn" data-n>Chiudi</button></div></div>`;
   m.onclick=e=>{if(e.target===m||e.target.matches('[data-n]'))m.remove()};document.body.append(m);lgScan(m)}
 const setLay=k=>{if(k==='table'&&!desk()){toast('La tabella è per gli schermi grandi',2000);return}goBase(()=>{S.layout=k;render();toast('Vista: '+LAYOUTS[k][1],1200)})};
 const PAL=()=>[['➕','Aggiungi un oggetto','nuovo',()=>openAdd()],['🏛️','Museo','scaffali sale',()=>openMuseum()],['⏳','Linea del tempo del museo','macchina del tempo anni',()=>openTimeMachine()],['📊','Statistiche e curiosità','numeri grafici primati curiosità ram',()=>openInsights()],['💶','Numeri e valore','statistiche speso valore',()=>openStats()],
   ['🛠️','Laboratorio','progetti collaudi lista della spesa',()=>openLab('prog')],['⚡','Giro di manutenzione','accendere ricaricare batterie',()=>openMaintenance()],['🔍','Mercatino','fotocamera riconosci',()=>openMarket()],['🌳','Linee e cosa manca','albero famiglia',()=>openLines()],
   ['🎁','RDDC Wrapped','anno riassunto musica stile show completo',()=>openWrapped()],['📈','La collezione che cresce','crescita replay',()=>openGrowth()],['🥊','Sfida','duello confronto',()=>openDuel()],['🎲','Indovina l\'anno','gioco',()=>openGuess()],
-  ['🧭','Conviene? Guida all\'acquisto','annuncio prezzo mercatino screenshot schermo comprare checklist',()=>openBuy()],['⭐','Stime salvate','conviene stime prezzi annunci checklist',()=>openBuy()],['🏷️','Caccia del weekend','annunci cerca',()=>openHunt()],['🎙️','Detta un intervento','dettatura voce',()=>openDictate()],['📦','Inventario per luogo','controlla luoghi',()=>openInventory()],['☁️','Sincronizza ora','github aggiorna',()=>ghOn()?ghSync(true):syncDB(true)],
+  ['🧭','Conviene? Guida all\'acquisto','annuncio prezzo mercatino screenshot schermo comprare checklist',()=>openBuy()],['⭐','Stime salvate','conviene stime prezzi annunci checklist',()=>openBuy()],['🏷️','Caccia del weekend','annunci cerca',()=>openHunt()],['✨','Assistente','chiedi parla scrivi comandi gemini agente voce',()=>agOpen()],['🎙️','Detta un intervento','dettatura voce',()=>openDictate()],['📦','Inventario per luogo','controlla luoghi',()=>openInventory()],['☁️','Sincronizza ora','github aggiorna',()=>ghOn()?ghSync(true):syncDB(true)],
   ['🗃️','Collezione','oggetti',()=>goBase(()=>{S.view='col';render()})],['💭','Wishlist','desideri',()=>goBase(()=>{S.view='wish';render()})],
   ['▤','Vista lista','elenco',()=>setLay('list')],['▦','Vista griglia','galleria',()=>setLay('grid')],['⏳','Vista linea del tempo','anni',()=>setLay('time')],['☷','Vista tabella','foglio colonne',()=>setLay('table')],
   ['⚙︎','Impostazioni','opzioni',()=>openSettings()],['✨','Novità','versione',()=>openNovita()],['⌨︎','Scorciatoie da tastiera','tasti aiuto',()=>openKeys()]];
@@ -3679,6 +3735,7 @@ addEventListener('keydown',e=>{const k=e.key,mod=e.ctrlKey||e.metaKey,inField=e.
   if(mod&&(k==='k'||k==='K')){e.preventDefault();return openPalette()}
   if(mod&&(k==='s'||k==='S')){e.preventDefault();const top=stack[stack.length-1],b=top&&top.querySelector('[data-save]:not([disabled])');if(b)b.click();return}
   if(k==='Escape'){if(document.querySelector('.modal.pal'))return;const m=[...document.querySelectorAll('.modal:not(.out)')].pop();if(m){e.preventDefault();m.dispatchEvent(new MouseEvent('click',{bubbles:true}));return}
+    if(AG.open){e.preventDefault();agClose();return}
     if(inField&&!stack.length){e.target.blur();return}if(stack.length||document.querySelector('.peek')){e.preventDefault();history.back();return}if(SELM)return endSel();if(TF){TF=null;document.querySelectorAll('.tbl td.tf').forEach(x=>x.classList.remove('tf'))}return}
   if(inField||mod||e.altKey||document.querySelector('.modal:not(.out)'))return;
   /* tabella: frecce tra le celle, Invio per modificare */
@@ -3691,6 +3748,7 @@ addEventListener('keydown',e=>{const k=e.key,mod=e.ctrlKey||e.metaKey,inField=e.
   if(k==='Enter'&&KF&&!stack.length){const c=document.querySelector(`#list [data-id="${KF}"]`);if(c){e.preventDefault();return openDetailFrom(c,KF)}}
   if(k==='e'||k==='E'){const top=stack[stack.length-1];if(top&&top.classList.contains('det')){const d=devices.find(x=>x.id===top.dataset.did);if(d){e.preventDefault();openForm(d)}}return}
   if(k==='n'||k==='N'){e.preventDefault();return openAdd()}
+  if(k==='a'||k==='A'){e.preventDefault();return agOpen()}
   const L={'1':'list','2':'grid','3':'time','4':'table'}[k];if(L&&!stack.length){e.preventDefault();setLay(L)}});
 /* ===== 2.29: trascina e rilascia dal computer — sulla scheda: foto, allegati, modelli 3D; sull'elenco: foto per un nuovo oggetto ===== */
 const dropKind=f=>{const n=(f.name||'').toLowerCase();if(/\.(obj|mtl|glb|gltf|bin|spz|ply|splat|ksplat|sog)$/.test(n))return '3d';if(/^image\//.test(f.type||'')||/\.(jpe?g|png|webp|heic|heif|gif|avif)$/.test(n))return 'img';return 'att'};
@@ -5806,6 +5864,291 @@ function openDictate(pre){const SR=window.SpeechRecognition||window.webkitSpeech
         out.querySelectorAll('[data-cs]').forEach(c=>{if(!c.checked)return;const x=R.stt[+c.dataset.cs],d=devices.find(z=>z.id===x.device_id);if(d){d.stato=x.stato;ch.add(d)}});
         for(const d of ch)await saveDev(d);render();hap.thud(.5);if(dfx.labs.length)fxShow(dfx,`Salvato in ${ch.size} ${ch.size===1?'scheda':'schede'} ✔︎`);else toast(ch.size?`Salvato in ${ch.size} ${ch.size===1?'scheda':'schede'} ✔︎`:'Niente da salvare',3000);if(ch.size){ta.value='';out.innerHTML='';R=null}}})}});
   return el}
+/* ===== 2.41: Assistente — una barra in basso (voce o testo, anche con foto) e un'interfaccia a comandi con cui Gemini agisce sulla collezione.
+   Gemini riceve il catalogo e le funzioni qui sotto (function calling); l'app esegue le funzioni sui dati e ogni turno si annulla con un tocco ===== */
+const AG={hist:[],log:[],busy:false,model:'',open:false,files:[],el:null,rec:null};
+const AG_STAR=`<svg class="ag-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#agGr)" d="M12 2.2c.55 5.2 4.6 9.25 9.8 9.8-5.2.55-9.25 4.6-9.8 9.8-.55-5.2-4.6-9.25-9.8-9.8 5.2-.55 9.25-4.6 9.8-9.8z"/></svg>`;
+const agS=v=>v==null?'':String(v).trim();
+const agDev=id=>devices.find(x=>x.id===String(id));
+/* una riga del catalogo per oggetto: quello che serve a Gemini per riconoscere gli oggetti e scegliere gli id */
+function agLine(d){const x=[];
+  if(d.wish)x.push('WISHLIST'+(d.w_priorita?' priorità '+d.w_priorita:'')+(+d.w_budget?' budget '+d.w_budget+' €':''));
+  if(hasUnits(d))x.push(`${d.istanze.length} esemplari: `+d.istanze.map((u,i)=>`n.${i+1}${u.etichetta?' «'+u.etichetta+'»':''}${(u.luogo||d.luogo)?' a '+(u.luogo||d.luogo):''}${u.stato?' '+u.stato:''}`).join('; '));
+  else{if(d.luogo)x.push('luogo '+d.luogo);if(d.stato)x.push(d.stato);if(+d.quantita>1)x.push('quantità '+d.quantita)}
+  const r=racOf(d);if(r.length)x.push('raccolte '+r.join(', '));
+  if((d.tags||[]).length)x.push('#'+d.tags.join(' #'));
+  if(d.ruolo&&d.ruolo!=='Collezione')x.push('ruolo '+d.ruolo);
+  if(d.modello)x.push('modello '+d.modello);
+  if(d.colore)x.push(d.colore);
+  if(+d.valore)x.push('valore '+d.valore+' €');
+  if(loanOf(d))x.push('in prestito');
+  const col=linkedTo(d);if(col)x.push('va con '+col.id);
+  return [d.id,d.nome,d.marca,d.anno,d.tipologia].map(agS).join(' | ')+(x.length?' | '+x.join(' | '):'')}
+function agSystem(){
+  const L=devices.slice().sort((a,b)=>(!!a.wish-!!b.wish)||String(a.nome).localeCompare(String(b.nome),'it'));
+  const due=manDue().slice(0,40).map(t=>unitName(t)+' (id '+t.d.id+': '+[t.st.dueOn&&'accensione',t.st.dueCh&&'ricarica'].filter(Boolean).join(' e ')+')');
+  return `Sei l'assistente di RDDC, l'app con cui il proprietario cataloga la sua collezione di elettronica vintage (computer, telefoni, console, televisori, lettori, accessori, ricambi) e la wishlist degli oggetti che cerca.
+Ti parla a voce o per iscritto, in italiano, spesso in modo breve e colloquiale (la voce può storpiare i nomi: riconosci il modello più vicino nel catalogo). Esegui quello che chiede chiamando le funzioni, senza chiedere conferma per le azioni normali: ogni turno si annulla con un tasto. Chiedi un chiarimento solo se la richiesta è davvero ambigua.
+Regole:
+- Usa sempre gli id del catalogo. «Questo», «questi», «quelli» sono gli oggetti selezionati o la scheda aperta indicati nel contesto del messaggio; se ha allegato foto, sono gli oggetti nelle foto.
+- «Archivio», «posto», «casa», «da Tizio», «in cantina» indicano il luogo: per spostare usa sposta_oggetti (registra anche lo spostamento). Le raccolte (es. Apple, Portatili) e le etichette sono gruppi: usa raccolte_etichette.
+- «Ho caricato / ricaricato X» vuol dire che ha ricaricato la batteria: manutenzione con cosa=carica. «Ho acceso X»: cosa=accensione. «Ho fatto il giro» su più oggetti: cosa=entrambe. Solo se allega foto o descrive oggetti nuovi da aggiungere si tratta di crearli.
+- «Aggiungi alla wishlist», «cerco», «mi manca», «vorrei»: crea_oggetti con wishlist=true; un «aggiungi X» senza altro va nella vista aperta (wishlist o collezione). «L'ho preso», «l'ho comprato» per un oggetto della wishlist: segna_preso. Un oggetto nuovo che possiede già: crea_oggetti con wishlist=false.
+- Oggetti nuovi: nome commerciale preciso (es. «iPod nano (2ª generazione)»), marca, anno e tipologia quando li conosci con sicurezza; se una foto allegata ritrae l'oggetto indica il suo numero in «foto». Se l'oggetto è già nel catalogo non duplicarlo: dillo (o aumenta la quantità se lo chiede).
+- Fai tutte le chiamate che servono nella stessa risposta (anche più funzioni insieme): dopo le azioni l'app chiude il turno da sola. Per un oggetto nuovo metti luogo, raccolte, etichette e stato direttamente in crea_oggetti.
+- Per rispondere a domande con un elenco di oggetti (quali, quanti, dove sono…) chiama mostra_oggetti e poi rispondi con una frase. Per dettagli non presenti nel catalogo usa leggi_schede.
+- Rispondi in italiano, in una o due frasi, con il tono di un assistente pratico. Niente elenchi lunghi, niente tabelle. Non inventare dati della collezione.
+Oggi è ${today()}.
+Luoghi già usati: ${listOpts('luoghi').join(', ')||'nessuno'}. Raccolte: ${listOpts('raccolte').join(', ')}. Etichette: ${[...new Set(devices.flatMap(d=>d.tags||[]))].join(', ')||'nessuna'}.
+Stati: ${STATI.join(', ')}. Tipi di intervento: ${INT_TIPI.join(', ')}.
+${due.length?`Giro di manutenzione, da fare: ${due.join('; ')}.\n`:''}Catalogo (${L.length} oggetti; id | nome | marca | anno | tipologia | altro):
+${L.map(agLine).join('\n')}`}
+/* campi che si possono cambiare con modifica_oggetti (le foto, i registri e i collegamenti restano all'interfaccia) */
+const AG_FDEF=new Map([...TOP,...ALLF].filter(f=>!['compat','collegato','etichetta'].includes(f[0])).map(f=>[f[0],f]));
+const AG_FIELDS=[...AG_FDEF.keys()];
+const AG_SCREENS={collezione:()=>goBase(()=>{S.view='col';render()}),wishlist:()=>goBase(()=>{S.view='wish';render()}),statistiche:()=>openInsights(),valore:()=>openStats(),giro:()=>openMaintenance(),laboratorio:()=>openLab('prog'),museo:()=>openMuseum(),wrapped:()=>openWrapped(),mercatino:()=>openMarket(),linee:()=>openLines(),inventario:()=>openInventory(),stime:()=>openBuy(),impostazioni:()=>openSettings()};
+const AGT={ids:{type:'array',items:{type:'string'},description:'id degli oggetti (dal catalogo)'},list:{type:'array',items:{type:'string'}},es:{type:'integer',description:'facoltativo: numero dell\'esemplare (da 1) per gli oggetti con più esemplari; senza, tutti'}};
+const AG_TOOLS=[
+  {name:'mostra_oggetti',description:'Mostra all\'utente alcuni oggetti come schede da toccare (risultato di una ricerca o di una domanda).',parameters:{type:'object',properties:{ids:AGT.ids,titolo:{type:'string',description:'breve titolo dell\'elenco'}},required:['ids']}},
+  {name:'leggi_schede',description:'Legge tutti i dati di alcune schede (specifiche, note, registro degli interventi, valore, prestiti…), quando servono dettagli che il catalogo non ha.',parameters:{type:'object',properties:{ids:AGT.ids},required:['ids']}},
+  {name:'crea_oggetti',description:'Aggiunge oggetti nuovi alla collezione o alla wishlist.',parameters:{type:'object',properties:{oggetti:{type:'array',items:{type:'object',properties:{
+    nome:{type:'string',description:'nome commerciale completo'},marca:{type:'string'},modello:{type:'string',description:'sigla o numero di modello, se noto'},anno:{type:'integer',description:'anno di uscita del modello'},tipologia:{type:'string',enum:TIPI},
+    wishlist:{type:'boolean',description:'true: oggetto cercato (wishlist); false: lo possiede già'},priorita:{type:'string',enum:['Alta','Media','Bassa']},budget:{type:'number',description:'budget massimo in euro (wishlist)'},link:{type:'string',description:'link a un annuncio (wishlist)'},note_ricerca:{type:'string',description:'configurazione, colore, condizioni cercate (wishlist)'},
+    luogo:{type:'string'},raccolte:AGT.list,etichette:AGT.list,stato:{type:'string',enum:STATI},quantita:{type:'integer'},prezzo_pagato:{type:'number',description:'euro'},anno_acquisto:{type:'integer',description:'se l\'ha appena preso, l\'anno corrente'},colore:{type:'string'},note:{type:'string'},
+    foto:{type:'integer',description:'numero (da 1) della foto allegata che ritrae questo oggetto'}},required:['nome']}},
+    completa_online:{type:'boolean',description:'true per completare le specifiche cercando sul web (più lento): solo se l\'utente lo chiede'}},required:['oggetti']}},
+  {name:'modifica_oggetti',description:'Cambia uno o più campi di alcune schede, con lo stesso valore per tutte. Campi: '+AG_FIELDS.map(k=>`${k} (${AG_FDEF.get(k)[1].replace(/\s*\*$/,'').replace(/\s*\(.*$/,'')})`).join(', ')+'. Date nel formato AAAA-MM-GG.',parameters:{type:'object',properties:{ids:AGT.ids,modifiche:{type:'array',items:{type:'object',properties:{campo:{type:'string',enum:AG_FIELDS},valore:{type:'string',description:'nuovo valore; stringa vuota per cancellarlo'}},required:['campo','valore']}},esemplare:AGT.es},required:['ids','modifiche']}},
+  {name:'sposta_oggetti',description:'Sposta oggetti (o i loro esemplari) in un altro luogo e registra lo spostamento; gli accessori collegati che erano nello stesso posto li seguono.',parameters:{type:'object',properties:{ids:AGT.ids,luogo:{type:'string',description:'luogo di arrivo'},solo_da:{type:'string',description:'facoltativo: sposta solo gli esemplari che ora sono in questo luogo'}},required:['ids','luogo']}},
+  {name:'raccolte_etichette',description:'Aggiunge o toglie raccolte ed etichette ad alcuni oggetti.',parameters:{type:'object',properties:{ids:AGT.ids,aggiungi_raccolte:AGT.list,togli_raccolte:AGT.list,aggiungi_etichette:AGT.list,togli_etichette:AGT.list},required:['ids']}},
+  {name:'manutenzione',description:'Registra che oggi alcuni oggetti sono stati ricaricati e/o accesi (giro di manutenzione).',parameters:{type:'object',properties:{ids:AGT.ids,cosa:{type:'string',enum:['carica','accensione','entrambe']},esemplare:AGT.es},required:['ids','cosa']}},
+  {name:'registra_intervento',description:'Aggiunge un intervento al registro di un oggetto (pulizia, riparazione, batteria, upgrade…).',parameters:{type:'object',properties:{id:{type:'string'},tipo:{type:'string',enum:INT_TIPI},descrizione:{type:'string'},data:{type:'string',description:'AAAA-MM-GG, se non è oggi'},costo:{type:'number',description:'euro'},esemplare:AGT.es},required:['id','tipo']}},
+  {name:'segna_preso',description:'Oggetti della wishlist appena comprati: passano in collezione.',parameters:{type:'object',properties:{ids:AGT.ids,prezzo_pagato:{type:'number',description:'euro, per un oggetto solo'},luogo:{type:'string'}},required:['ids']}},
+  {name:'elimina_oggetti',description:'Elimina oggetti dalla collezione o dalla wishlist (l\'app chiede conferma all\'utente).',parameters:{type:'object',properties:{ids:AGT.ids},required:['ids']}},
+  {name:'apri',description:'Apre la scheda di un oggetto o una schermata dell\'app.',parameters:{type:'object',properties:{id:{type:'string',description:'id dell\'oggetto'},schermata:{type:'string',enum:Object.keys(AG_SCREENS)}}}},
+  {name:'sincronizza',description:'Sincronizza subito la collezione (GitHub o il file di backup).'}];
+/* le funzioni che cambiano i dati (o la schermata): quando riescono tutte il turno si chiude senza un'altra richiesta a Gemini */
+const AG_WRITE=new Set(['mostra_oggetti','crea_oggetti','modifica_oggetti','sposta_oggetti','raccolte_etichette','manutenzione','registra_intervento','segna_preso','elimina_oggetti','apri','sincronizza']);
+function agTouch(T,d){if(!T.snap.has(d.id))T.snap.set(d.id,structuredClone(d))}
+function agFind(ids){const L=[],miss=[];for(const id of [].concat(ids||[]).slice(0,300)){const d=agDev(id);if(d&&!L.includes(d))L.push(d);else if(!d)miss.push(String(id))}return {L,miss}}
+const agUnits=(d,n)=>{if(!hasUnits(d))return [null];const u=n?d.istanze[+n-1]:null;return u?[u]:d.istanze};
+const agNames=L=>L.length<=3?L.map(d=>'«'+d.nome+'»').join(', '):`${L.length} oggetti`;
+/* nome di luogo o raccolta: si riusa quello già scritto (stesse maiuscole) se c'è */
+const agCanon=(v,opts)=>{v=agS(v).replace(/^#/,'');const m=opts.find(x=>x.toLowerCase()===v.toLowerCase());return m||v};
+const agMiss=(o,miss)=>miss.length?Object.assign(o,{mancanti:miss}):o;
+function agVal(k,v){const f=AG_FDEF.get(k),t=(f&&f[2])||'';v=agS(v);if(v==='')return '';
+  if(t.startsWith('select:')){const o=t.slice(7).split('|');return o.find(x=>x.toLowerCase()===v.toLowerCase())||o.find(x=>x.toLowerCase().startsWith(v.toLowerCase()))||null}
+  if(k==='stato')return STATI.find(x=>x.toLowerCase()===v.toLowerCase())||null;
+  if(k==='tipologia')return TIPI.find(x=>x.toLowerCase()===v.toLowerCase())||v;
+  if(t==='number'){const n=parseFloat(v.replace(/[^\d.,-]/g,'').replace(',','.'));return isFinite(n)?String(n):null}
+  if(t==='date'){if(/^oggi$/i.test(v))return today();return /^\d{4}-\d{2}-\d{2}$/.test(v)?v:null}
+  return v.slice(0,4000)}
+const AG_EXEC={
+  async mostra_oggetti(a,T){const {L,miss}=agFind(a.ids);T.show.push({t:agS(a.titolo),ids:L.map(d=>d.id)});return agMiss({mostrati:L.length},miss)},
+  async leggi_schede(a,T){const {L,miss}=agFind(a.ids),SK=new Set(['foto','thumb','allegati','m3d','fts','tagli','annunci','modificato','creato','museo']);T.say('Leggo le schede…');
+    const cut=v=>typeof v==='string'?v.slice(0,700):Array.isArray(v)?v.slice(-12).map(cut):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).filter(([k])=>!SK.has(k)&&k[0]!=='_').map(([k,x])=>[k,cut(x)])):v;
+    return agMiss({schede:L.slice(0,12).map(d=>cut(d))},miss)},
+  async crea_oggetti(a,T){const out=[];T.say('Aggiungo…');
+    for(const o of [].concat(a.oggetti||[]).slice(0,30)){const nome=agS(o&&o.nome);if(!nome)continue;
+      const d={id:uid(),nome,creato:Date.now(),modificato:Date.now()};
+      for(const k of ['marca','modello','colore','note'])if(agS(o[k]))d[k]=agS(o[k]).slice(0,2000);
+      if(+o.anno>1900&&+o.anno<2100)d.anno=String(Math.round(+o.anno));
+      const tip=agVal('tipologia',o.tipologia);if(tip&&TIPI.includes(tip))d.tipologia=tip;
+      if(o.wishlist){d.wish=true;d.w_priorita=['Alta','Media','Bassa'].includes(o.priorita)?o.priorita:'Media';if(+o.budget>0)d.w_budget=String(+o.budget);if(/^https?:\/\//.test(agS(o.link)))d.w_link=agS(o.link);if(agS(o.note_ricerca))d.w_note=agS(o.note_ricerca)}
+      else{d.quantita=Math.max(1,parseInt(o.quantita,10)||1);if(agS(o.luogo))d.luogo=agCanon(o.luogo,listOpts('luoghi'));const st=agVal('stato',o.stato);if(st)d.stato=st;if(+o.prezzo_pagato>0)d.acq_prezzo=String(+o.prezzo_pagato);if(+o.anno_acquisto>1900)d.acq_anno=Math.round(+o.anno_acquisto)}
+      const r=[...new Set([].concat(o.raccolte||[]).map(x=>agCanon(x,listOpts('raccolte'))).filter(Boolean))];if(r.length)d.raccolta=r;
+      const tg=[...new Set([].concat(o.etichette||[]).map(x=>agS(x).replace(/^#/,'')).filter(Boolean))];if(tg.length)d.tags=tg;
+      const f=T.files[(parseInt(o.foto,10)||0)-1];if(f){try{d.foto=[await shrink(f.src,1200)];d.thumb=await shrink(f.src,180,.75);f.used=true}catch(e){logErr('Assistente · foto',e)}}
+      T.snap.set(d.id,null);await saveDev(d);out.push(d)}
+    if(!out.length)return {errore:'nessun oggetto con un nome'};
+    let fill=0;if(a.completa_online&&gemOn())for(const d of out.slice(0,4)){T.say(`Cerco le specifiche di «${d.nome}»…`);
+      try{const r=await gemAsk([d.marca,d.nome,d.modello].filter(Boolean).join(' '),d.tipologia||'',null);Object.assign(d,await mergeFetched(d,r,false));await saveDev(d);fill++}catch(e){logErr('Assistente · scheda online',e)}}
+    const W=out.filter(d=>d.wish),C=out.filter(d=>!d.wish);
+    if(W.length)T.acts.push({ic:'💭',t:`In wishlist: ${agNames(W)}`,ids:W.map(d=>d.id)});
+    if(C.length)T.acts.push({ic:'➕',t:`In collezione: ${agNames(C)}`,ids:C.map(d=>d.id)});
+    if(fill)T.acts.push({ic:'🔎',t:`Specifiche trovate online per ${fill===1?'1 oggetto':fill+' oggetti'}`});
+    T.show.push({ids:out.map(d=>d.id)});
+    return {creati:out.map(d=>({id:d.id,nome:d.nome,wishlist:!!d.wish})),specifiche_online:fill}},
+  async modifica_oggetti(a,T){const {L,miss}=agFind(a.ids),M=[].concat(a.modifiche||[]).filter(m=>m&&AG_FDEF.has(m.campo));if(!M.length)return agMiss({errore:'nessun campo valido'},miss);
+    const bad=[],ok=new Set(),ch=[];T.say('Modifico…');
+    for(const d of L){agTouch(T,d);let did=false;
+      for(const m of M){const k=m.campo;
+        if(k==='luogo'){for(const u of agUnits(d,a.esemplare)){const x=u||d,to=agCanon(m.valore,listOpts('luoghi'));if((x.luogo||'')!==to){x.spostamenti=[...(x.spostamenti||[]),{data:today(),da:x.luogo||'',a:to}];x.luogo=to;did=true}}ok.add(k);continue}
+        if(k==='raccolta'||k==='tags'){const v=[...new Set(agS(m.valore).split(/\s*[,;]\s*/).map(x=>k==='raccolta'?agCanon(x,listOpts('raccolte')):agS(x).replace(/^#/,'')).filter(Boolean))];
+          if(k==='raccolta')d.raccolta=v.length?v:'';else if(v.length)d.tags=v;else delete d.tags;did=true;ok.add(k);continue}
+        const v=agVal(k,m.valore);if(v===null){bad.push(`${k}: «${m.valore}» non valido`);continue}
+        const X=hasUnits(d)&&UNIT_OWN.includes(k)?agUnits(d,a.esemplare):[null];
+        for(const u of X){const x=u||d;if((x[k]??'')===v)continue;if(v==='')delete x[k];else x[k]=v;did=true}ok.add(k)}
+      if(did){if(hasUnits(d))syncUnits(d);await saveDev(d);ch.push(d)}}
+    if(ch.length)T.acts.push({ic:'✏️',t:`${[...ok].map(k=>(AG_FDEF.get(k)[1]||k).replace(/\s*[*(].*$/,'')).join(', ')}: ${agNames(ch)}`,ids:ch.map(d=>d.id)});
+    return agMiss(Object.assign({modificati:ch.length},bad.length?{errore:bad.join('; ')}:{}),miss)},
+  async sposta_oggetti(a,T){const {L,miss}=agFind(a.ids),to=agCanon(a.luogo,listOpts('luoghi')),from=agS(a.solo_da).toLowerCase();if(!to)return {errore:'manca il luogo di arrivo'};
+    const moved=[];let n=0,acc=0;T.say('Sposto…');
+    for(const d of L){agTouch(T,d);const da=d.luogo||'';let did=false;
+      if(hasUnits(d)){for(const u of d.istanze){const cur=u.luogo||d.luogo||'';if(from&&cur.toLowerCase()!==from)continue;if(cur!==to){u.spostamenti=[...(u.spostamenti||[]),{data:today(),da:cur,a:to}];u.luogo=to;n++;did=true}}if(did)syncUnits(d)}
+      else if(!from||da.toLowerCase()===from){if(setLuogo(d,to)){n++;did=true}}
+      if(!did)continue;foundTag(d);await saveDev(d);moved.push(d);
+      if(!hasUnits(d)&&(d.luogo||'')!==da)for(const x of devices.filter(x=>x.collegato===d.id&&!x.wish&&!hasUnits(x)&&(x.luogo||'')===da&&!L.includes(x))){agTouch(T,x);if(setLuogo(x,d.luogo||'')){await saveDev(x);acc++}}}
+    if(moved.length)T.acts.push({ic:'📦',t:`${moved.length===1?'«'+moved[0].nome+'»':n+' pezzi'} → ${to}${acc?` · ${acc===1?'1 accessorio':acc+' accessori'} con loro`:''}`,ids:moved.map(d=>d.id)});
+    return agMiss({spostati:n,oggetti:moved.length,accessori:acc,luogo:to,gia_li:L.length-moved.length},miss)},
+  async raccolte_etichette(a,T){const {L,miss}=agFind(a.ids),R=listOpts('raccolte'),lst=x=>[].concat(x||[]).map(agS).map(v=>v.replace(/^#/,'')).filter(Boolean),aR=lst(a.aggiungi_raccolte).map(x=>agCanon(x,R)),tR=lst(a.togli_raccolte).map(x=>x.toLowerCase()),aT=lst(a.aggiungi_etichette),tT=lst(a.togli_etichette).map(x=>x.toLowerCase());
+    const ch=[];T.say('Riordino…');
+    for(const d of L){const r0=racOf(d),t0=d.tags||[],r=[...new Set([...r0.filter(x=>!tR.includes(x.toLowerCase())),...aR])],t=[...new Set([...t0.filter(x=>!tT.includes(x.toLowerCase())),...aT])];
+      if(stable(r)===stable(r0)&&stable(t)===stable(t0))continue;agTouch(T,d);d.raccolta=r.length?r:'';if(t.length)d.tags=t;else delete d.tags;await saveDev(d);ch.push(d)}
+    if(ch.length)T.acts.push({ic:'🗂️',t:[aR.length&&'+ '+aR.join(', '),tR.length&&'− '+lst(a.togli_raccolte).join(', '),aT.length&&'+ #'+aT.join(' #'),tT.length&&'− #'+lst(a.togli_etichette).join(' #')].filter(Boolean).join(' · ')+': '+agNames(ch),ids:ch.map(d=>d.id)});
+    return agMiss({modificati:ch.length},miss)},
+  async manutenzione(a,T){const {L,miss}=agFind(a.ids),tipo={carica:'charge',accensione:'on',entrambe:'both'}[a.cosa]||'both';let n=0;T.say('Registro…');
+    for(const d of L.filter(d=>!d.wish)){agTouch(T,d);for(const u of agUnits(d,a.esemplare)){manLog(d,u,tipo);n++}await saveDev(d)}
+    if(n)T.acts.push({ic:tipo==='on'?'⚡':'🔋',t:`${tipo==='charge'?'Ricarica':tipo==='on'?'Accensione':'Accensione e ricarica'} di oggi: ${agNames(L.filter(d=>!d.wish))}`,ids:L.map(d=>d.id)});
+    return agMiss({registrati:n},miss)},
+  async registra_intervento(a,T){const d=agDev(a.id);if(!d)return {errore:'oggetto non trovato',mancanti:[String(a.id)]};agTouch(T,d);
+    const u=hasUnits(d)&&a.esemplare?agUnits(d,a.esemplare)[0]:null,ni={id:uid(),data:/^\d{4}-\d{2}-\d{2}$/.test(agS(a.data))?agS(a.data):today(),tipo:INT_TIPI.includes(a.tipo)?a.tipo:'Altro',desc:agS(a.descrizione).slice(0,500),costo:+a.costo>0?String(+a.costo):'',prossimo:''};
+    if(u)ni.es=u.id;(d.interventi=d.interventi||[]).push(ni);const fx=intFx(d,ni,u&&u.id);await saveDev(d);
+    T.acts.push({ic:'🔧',t:`${ni.tipo} · «${d.nome}»${fx.labs.length?' · '+fx.labs.join(' · '):''}`,ids:[d.id]});return {ok:true,effetti:fx.labs}},
+  async segna_preso(a,T){const {L,miss}=agFind(a.ids),W=L.filter(d=>d.wish);if(!W.length)return agMiss({errore:'nessuno di questi è in wishlist'},miss);T.say('In collezione…');
+    for(const d of W){agTouch(T,d);d.wish=false;d.acq_anno=d.acq_anno||new Date().getFullYear();if(d.w_note)d.note=[d.note,d.w_note].filter(Boolean).join('\n');
+      if(W.length===1&&+a.prezzo_pagato>0)d.acq_prezzo=String(+a.prezzo_pagato);else if(d.annunci&&d.annunci.length===1&&!d.acq_prezzo&&annTot(d.annunci[0])!=null)d.acq_prezzo=String(annTot(d.annunci[0]));
+      if(!d.stato)d.stato='Da testare';if(agS(a.luogo))setLuogo(d,agCanon(a.luogo,listOpts('luoghi')));
+      ['w_priorita','w_budget','w_link','w_note'].forEach(k=>delete d[k]);await saveDev(d)}
+    T.acts.push({ic:'🎉',t:`Preso: ${agNames(W)}`,ids:W.map(d=>d.id)});T.show.push({ids:W.map(d=>d.id)});return agMiss({in_collezione:W.length},miss)},
+  async elimina_oggetti(a,T){const {L,miss}=agFind(a.ids);if(!L.length)return agMiss({errore:'nessun oggetto trovato'},miss);
+    if(!await ask(`Eliminare ${L.length===1?'«'+L[0].nome+'»':L.length+' oggetti: '+L.slice(0,8).map(d=>d.nome).join(', ')+(L.length>8?'…':'')}?`,'Elimina',true))return {annullato:true,motivo:'l\'utente non ha confermato'};
+    for(const d of L){agTouch(T,d);await DB.del(d.id);markDeleted(d.id)}devices=devices.filter(x=>!L.includes(x));dirty();
+    T.acts.push({ic:'🗑️',t:`Eliminati: ${agNames(L)}`});return agMiss({eliminati:L.length},miss)},
+  async apri(a,T){const d=a.id&&agDev(a.id),f=AG_SCREENS[a.schermata];if(d)T.open=()=>goBase(()=>openDetail(d.id));else if(f)T.open=f;else return {errore:'niente da aprire'};T.acts.push({ic:'↗︎',t:d?`Apro «${d.nome}»`:`Apro ${a.schermata}`});return {ok:true}},
+  async sincronizza(a,T){T.say('Sincronizzo…');ghOn()?ghSync(true):syncDB(true);T.acts.push({ic:'☁️',t:'Sincronizzazione avviata'});return {ok:true}}};
+/* Gemini con le funzioni: la stessa catena di modelli, limiti e riserve delle altre richieste; cambiando modello a metà le firme dei pensieri non valgono più */
+const agBody=()=>({systemInstruction:{parts:[{text:agSystem()}]},contents:AG.hist,tools:[{functionDeclarations:AG_TOOLS}],toolConfig:{functionCallingConfig:{mode:'AUTO'}}});
+function agResign(){for(const c of AG.hist)if(c.role==='model')for(const p of c.parts||[])if(p.functionCall||p.thoughtSignature)p.thoughtSignature='skip_thought_signature_validator'}
+async function agGen(){let list=[];try{list=await gemModels()}catch(e){if(GEM_KEYERR.includes(e.kind))throw e;logErr('Gemini · elenco modelli',e)}
+  const order=[...new Set([AG.model,...gemOrder(list)].filter(Boolean))],tried=[];let last=null;
+  for(const m of order){const cd=gemCooling(m);if(cd){tried.push([m,cd.kind]);continue}
+    if(AG.model&&m!==AG.model)agResign();
+    for(let k=0;k<2;k++){
+      try{const j=await gemFetch(`models/${m}:generateContent`,agBody(),m),c=(j.candidates||[])[0]||{},P=((c.content||{}).parts||[]).filter(p=>p&&(p.text!=null||p.functionCall));
+        if(!P.length){if(c.finishReason==='MALFORMED_FUNCTION_CALL'&&!k)continue;if(c.finishReason==='SAFETY'||(j.promptFeedback||{}).blockReason)throw new AppErr('bloccata',`risposta bloccata (${c.finishReason||j.promptFeedback.blockReason})`,{model:m});
+          if(c.finishReason&&c.finishReason!=='STOP')throw new AppErr('risposta',`risposta interrotta (${c.finishReason})`,{model:m})}
+        AG.model=m;gemSet({ok:m});return {content:{role:'model',parts:P.length?(c.content.parts||[]).filter(p=>!p.thought||p.thoughtSignature):[{text:'Fatto.'}]},model:m}}
+      catch(e){if(GEM_STOP.includes(e.kind)){e.tried=tried;throw e}if(['minuto','giorno','gratis0','quota'].includes(e.kind))gemCool(m,e);if(e.kind==='modello')LS.set('rd_gem_models',null);tried.push([m,e.kind]);last=e;if(e.kind==='timeout'){e.tried=tried;throw e}break}}}
+  if(!last){const cds=Object.values(gemCds()),soon=cds.length?Math.min(...cds.map(c=>c.until)):Date.now()+60000;last=new AppErr(cds.length&&cds.every(c=>c.kind==='giorno')?'giorno':'minuto','tutti i modelli hanno raggiunto il limite',{until:soon,waitMs:soon-Date.now()})}
+  last.tried=tried;throw last}
+/* contesto del messaggio: scheda aperta, oggetti selezionati, vista e ricerca */
+function agContext(){const a=[],top=stack[stack.length-1];
+  if(top&&top.classList.contains('det')){const d=agDev(top.dataset.did);if(d)a.push(`scheda aperta: ${d.nome} (id ${d.id})`)}
+  if(SELM&&SELM.size)a.push(`oggetti selezionati (${SELM.size}): `+[...SELM].map(id=>{const d=agDev(id);return d?`${d.nome} (id ${id})`:''}).filter(Boolean).join(', '));
+  a.push('vista '+(isWishView()?'wishlist':'collezione'));if(S.q)a.push(`ricerca «${S.q}»`);
+  return '[Contesto: '+a.join(' · ')+']'}
+async function agTurn(text,files,onStep){
+  const parts=[];files.forEach((f,i)=>parts.push({text:`Foto ${i+1}:`},{inline_data:{mime_type:'image/jpeg',data:f.b64}}));parts.push({text:agContext()+'\n'+text});
+  /* conversazioni lunghe: si tengono gli ultimi turni, tagliando sempre all'inizio di un messaggio dell'utente */
+  while(AG.hist.length>40){const i=AG.hist.findIndex((c,k)=>k>0&&c.role==='user'&&!c.parts.some(p=>p.functionResponse));if(i<1)break;AG.hist.splice(0,i)}
+  const start=AG.hist.length;AG.hist.push({role:'user',parts});
+  const T={snap:new Map(),acts:[],show:[],txt:[],open:null,files,say:s=>onStep&&onStep(s)};
+  try{for(let step=0;step<6;step++){if(step)T.say('Ci penso…');
+      const r=await agGen();AG.hist.push(r.content);
+      const P=r.content.parts,calls=P.filter(p=>p.functionCall),tx=P.filter(p=>p.text&&!p.thought).map(p=>p.text).join('').trim();if(tx)T.txt.push(tx);
+      if(!calls.length)break;
+      const resp=[];let more=false;
+      for(const p of calls){const fc=p.functionCall,fn=AG_EXEC[fc.name];let out;
+        try{out=fn?await fn(fc.args||{},T):{errore:'funzione sconosciuta: '+fc.name}}catch(e){logErr('Assistente · '+fc.name,e);out={errore:String(e&&e.message||e)}}
+        if(!AG_WRITE.has(fc.name)||out.errore||out.mancanti)more=true;
+        resp.push({functionResponse:Object.assign({name:fc.name,response:{risultato:out}},fc.id?{id:fc.id}:{})})}
+      AG.hist.push({role:'user',parts:resp});
+      if(!more)break}
+    if(AG.hist[AG.hist.length-1].role==='user')AG.hist.push({role:'model',parts:[{text:T.txt.join(' ')||agSummary(T)}]})}
+  catch(e){AG.hist.splice(start);e.T=T;throw e}
+  finally{const u=AG.hist[start];if(u)u.parts=u.parts.map(p=>p.inline_data?{text:'[foto allegata]'}:p)}
+  return T}
+const agSummary=T=>T.acts.length?'Fatto.':T.show.length?'Ecco.':'Fatto.';
+/* annulla tutto il turno: le schede tornano com'erano, quelle create spariscono, quelle eliminate tornano */
+async function agUndo(T){for(const [id,old] of [...T.snap].reverse()){const i=devices.findIndex(x=>x.id===id);
+    if(old===null){if(i>-1){await DB.del(id);markDeleted(id);devices.splice(i,1)}}
+    else{unmarkDeleted(id);await saveDev(structuredClone(old))}}
+  T.snap.clear();render();dirty()}
+/* ---- interfaccia: tasto ✨, barra in basso e conversazione ---- */
+const agMd=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,;:!?]|$)/g,'$1<i>$2</i>').replace(/^\s*[-*•]\s+/gm,'• ').replace(/\n/g,'<br>');
+function agDvHTML(id){const d=agDev(id);if(!d)return '';const th=d.thumb||(d.foto&&d.foto[0])||'',P=pieces(d),loc=[...new Set(P.map(p=>p.luogo).filter(Boolean))].join(', ');
+  return `<button class="ag-dv" data-agid="${d.id}">${th?`<img src="${th}" alt="">`:`<i class="ag-ic">${icon(d)}</i>`}<span><b>${esc(d.nome)}</b><small>${esc([d.wish?'💭 wishlist':'',d.anno,loc&&'📍 '+loc,P.length>1?P.length+' esemplari':''].filter(Boolean).join(' · '))}</small></span></button>`}
+const AG_SUG=()=>{const L=listOpts('luoghi').filter(l=>devices.some(d=>pieces(d).some(p=>p.luogo===l)));
+  return [['🔋','Cosa devo ricaricare?',1],['💭','Aggiungi alla wishlist '],['⚡','Ho ricaricato '],L.length>1?['📦',`Sposta da ${L[0]} a ${L[1]} `]:['📦','Sposta in '],['🔎','Quali ']]};
+function agDraw(){const w=AG.el;if(!w)return;const log=$('#aglog',w),sh=$('#agsheet',w);
+  if(!AG.log.length){log.innerHTML=`<div class="ag-sug">${AG_SUG().map(([ic,t,go])=>`<button class="chip" data-agsug="${esc(t)}"${go?' data-aggo':''}>${ic} ${esc(t.trim())}${go?'':'…'}</button>`).join('')}</div>`;sh.classList.add('empty');return}
+  sh.classList.remove('empty');
+  log.innerHTML=AG.log.map((m,i)=>{if(m.who==='me')return `<div class="ag-me">${(m.imgs||[]).length?`<span class="ag-mimg">${m.imgs.map(s=>`<img src="${s}" alt="">`).join('')}</span>`:''}${m.text?`<span>${esc(m.text)}</span>`:''}</div>`;
+    if(m.nokey)return `<div class="ag-it">${AG_STAR}<div><p>Serve la chiave gratuita di Gemini.</p><button class="btn sm" data-ageset>Imposta Gemini</button></div></div>`;
+    if(m.busy)return `<div class="ag-it ag-wait">${AG_STAR}<div><p class="ag-think"><span>${esc(m.step||'Ci penso…')}</span><i></i><i></i><i></i></p></div></div>`;
+    const T=m.T||(m.err&&m.err.T),acts=T?T.acts:[],ids=T?[...new Set(T.show.flatMap(s=>s.ids))]:[],tit=T&&T.show.map(s=>s.t).filter(Boolean)[0];
+    return `<div class="ag-it">${AG_STAR}<div>${m.text?`<p>${agMd(m.text)}</p>`:''}${m.err?`<div class="ag-err" data-agerr="${i}">${errCard(m.err,{where:'Assistente',retry:i===AG.log.length-1&&!(T&&T.snap.size),settings:'gem'})}</div>`:''}
+      ${acts.length?`<div class="ag-acts">${acts.map(a=>`<span class="ag-act${m.undone?' undone':''}">${a.ic} ${esc(a.t)}</span>`).join('')}</div>`:''}
+      ${ids.length?`${tit?`<div class="ag-tit">${esc(tit)}</div>`:''}<div class="ag-dvs">${ids.slice(0,60).map(agDvHTML).join('')}</div>`:''}
+      ${T&&T.snap.size&&!m.undone?`<button class="btn sm sec ag-undo" data-agundo="${i}">↩︎ Annulla</button>`:m.undone?'<small class="ag-undone">Annullato</small>':''}</div></div>`}).join('');
+  requestAnimationFrame(()=>{log.scrollTop=log.scrollHeight})}
+function agAttDraw(){const w=AG.el,b=$('#agatt',w);b.hidden=!AG.files.length;b.innerHTML=AG.files.map((f,i)=>`<span class="ag-th"><img src="${f.prev}" alt=""><button type="button" data-agrm="${i}" aria-label="Togli la foto">✕</button></span>`).join('');agInput()}
+function agInput(){const w=AG.el,ta=$('#agin',w),has=!!ta.value.trim()||AG.files.length>0;$('.ag-go',w).hidden=!has;$('.ag-mic',w).hidden=has&&!AG.rec;
+  ta.style.height='auto';ta.style.height=Math.min(140,ta.scrollHeight)+'px'}
+async function agAddFiles(fs){for(const f of [...fs].slice(0,6-AG.files.length)){try{const src=isHeic(f)?await heicToJpeg(f):f;AG.files.push({src,prev:await shrink(src,200,.7),b64:(await shrink(src,1024,.8)).split(',')[1]})}catch(e){logErr('Assistente · foto',e);toast('Foto non leggibile',2000)}}agAttDraw()}
+function agRetry(i){const m=AG.log[i];if(!m||m.q==null)return;AG.log.splice(i-1,2);const w=AG.el;$('#agin',w).value=m.q;AG.files=m.files||[];agAttDraw();agSend()}
+async function agSend(){const w=AG.el,ta=$('#agin',w),q=ta.value.trim();if(AG.busy||(!q&&!AG.files.length))return;
+  agMicStop(true);
+  if(!gemOn()){AG.log.push({who:'me',text:q},{who:'ag',nokey:true});ta.value='';agInput();agDraw();return}
+  const files=AG.files.splice(0);ta.value='';agAttDraw();ta.blur();
+  const ag={who:'ag',busy:true,step:'',q,files};AG.log.push({who:'me',text:q,imgs:files.map(f=>f.prev)},ag);AG.busy=true;w.classList.add('busy');agDraw();
+  try{ag.T=await agTurn(q||'Guarda le foto e fai quello che serve.',files,s=>{ag.step=s;const p=w.querySelector('.ag-wait .ag-think span');if(p)p.textContent=s});ag.text=ag.T.txt.join('\n')||agSummary(ag.T);hap.thud(.4)}
+  catch(e){ag.err=e;logErr('Assistente',e)}
+  ag.busy=false;AG.busy=false;w.classList.remove('busy');render();agDraw();
+  if(ag.T&&ag.T.open){const fn=ag.T.open;await agClose();fn()}}
+function agMicStop(cancel){const r=AG.rec;if(!r)return;AG.recCancel=!!cancel;try{cancel?r.abort():r.stop()}catch(_){}}
+function agMic(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,w=AG.el,ta=$('#agin',w);if(AG.busy)return;
+  if(AG.rec)return agMicStop(false);
+  if(!SR){ta.focus();toast('Usa il microfono della tastiera per dettare',2500);return}
+  const rec=new SR(),base=ta.value.trim()?ta.value.trim()+' ':'';let said=false;rec.lang='it-IT';rec.interimResults=true;rec.continuous=false;AG.rec=rec;AG.recCancel=false;
+  rec.onresult=ev=>{let s='';for(let i=0;i<ev.results.length;i++)s+=ev.results[i][0].transcript;ta.value=base+s;said=true;agInput()};
+  rec.onerror=ev=>{if(!['aborted','no-speech'].includes(ev.error))toast('Microfono: '+(ev.error==='not-allowed'?'permesso negato':ev.error),2500)};
+  rec.onend=()=>{AG.rec=null;w.classList.remove('listen');ta.placeholder='Chiedi a RDDC';agInput();if(said&&!AG.recCancel&&ta.value.trim())agSend()};
+  try{rec.start();w.classList.add('listen');ta.placeholder='Ti ascolto…';agInput();hap.tick(.6)}catch(e){AG.rec=null;toast('Non riesco ad avviare il microfono',2500)}}
+const agVV=()=>{const v=window.visualViewport,w=AG.el;if(!v||!w)return;w.style.setProperty('--agkb',Math.max(0,Math.round(innerHeight-v.height-v.offsetTop))+'px');w.style.setProperty('--agvh',Math.round(v.height)+'px')};
+function agEnsure(){if(AG.el)return AG.el;const w=document.createElement('div');w.id='agw';w.className='agw';w.hidden=true;
+  w.innerHTML=`<div class="ag-scrim" data-ag="close"></div>
+    <section class="ag-sheet empty" id="agsheet" aria-label="Assistente" aria-live="polite"><div class="ag-top"><button type="button" class="ag-x" data-ag="new" aria-label="Nuova conversazione" title="Nuova conversazione"><svg class="ic" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button><button type="button" class="ag-x" data-ag="close" aria-label="Chiudi"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="ag-log" id="aglog"></div></section>
+    <form class="ag-bar" id="agbar" autocomplete="off"><div class="ag-att" id="agatt" hidden></div><div class="ag-row">
+      <button type="button" class="ag-ib" data-ag="foto" aria-label="Allega foto"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <textarea id="agin" rows="1" placeholder="Chiedi a RDDC" enterkeyhint="send" aria-label="Chiedi a RDDC"></textarea>
+      <button type="button" class="ag-ib ag-mic" data-ag="mic" aria-label="Parla"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
+      <button type="submit" class="ag-ib ag-go" aria-label="Invia" hidden><svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div>
+      <input type="file" id="agfile" accept="image/*" multiple hidden></form>`;
+  document.body.append(w);AG.el=w;const ta=$('#agin',w);
+  w.addEventListener('click',async e=>{const er=e.target.closest('[data-eretry],[data-eset]');if(er){e.stopPropagation();const i=+er.closest('[data-agerr]').dataset.agerr;if(er.matches('[data-eretry]'))return agRetry(i);await agClose();return er.dataset.eset==='or'?openORSettings({}):openGemSettings({})}
+    const b=e.target.closest('[data-ag],[data-agid],[data-agundo],[data-agsug],[data-ageset],[data-agrm]');if(!b)return;
+    if(b.dataset.ag==='close')return agClose();
+    if(b.dataset.ag==='new'){if(AG.busy)return;AG.hist=[];AG.log=[];AG.model='';agDraw();return}
+    if(b.dataset.ag==='foto')return $('#agfile',w).click();
+    if(b.dataset.ag==='mic')return agMic();
+    if(b.dataset.agid){const id=b.dataset.agid;await agClose();return goBase(()=>openDetail(id))}
+    if(b.dataset.agundo!=null){const m=AG.log[+b.dataset.agundo];if(!m||!m.T||m.undone)return;b.disabled=true;await agUndo(m.T);m.undone=true;AG.hist.push({role:'user',parts:[{text:'[Ho annullato tutto quello che hai fatto nel turno precedente: le schede sono tornate com\'erano.]'}]},{role:'model',parts:[{text:'Va bene, annullato.'}]});agDraw();toast('Annullato');return}
+    if(b.dataset.agsug!=null){ta.value=b.dataset.agsug;agInput();if(b.hasAttribute('data-aggo'))return agSend();ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);return}
+    if(b.hasAttribute('data-ageset')){await agClose();return openGemSettings({})}
+    if(b.dataset.agrm!=null){AG.files.splice(+b.dataset.agrm,1);agAttDraw()}});
+  $('#agfile',w).addEventListener('change',e=>{agAddFiles(e.target.files);e.target.value=''});
+  $('#agbar',w).addEventListener('submit',e=>{e.preventDefault();agSend()});
+  ta.addEventListener('input',agInput);
+  ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();agSend()}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();agClose()}});
+  ta.addEventListener('paste',e=>{const fs=[...(e.clipboardData&&e.clipboardData.files||[])].filter(f=>/^image\//.test(f.type));if(fs.length){e.preventDefault();agAddFiles(fs)}});
+  return w}
+function agOpen({listen=false}={}){const w=agEnsure();if(AG.open){if(listen)agMic();else $('#agin',w).focus();return}
+  AG.open=true;w.hidden=false;agDraw();agAttDraw();agVV();requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('on')));
+  history.pushState({p:stack.length,ag:1},'');AG.pop=()=>{if(AG.open)agHide()};addEventListener('popstate',AG.pop);
+  if(window.visualViewport){visualViewport.addEventListener('resize',agVV);visualViewport.addEventListener('scroll',agVV)}
+  hap.tick(.4);if(listen)agMic();else if(matchMedia('(pointer:fine)').matches)setTimeout(()=>$('#agin',w).focus(),60)}
+function agHide(){const w=AG.el;AG.open=false;removeEventListener('popstate',AG.pop);agMicStop(true);w.classList.remove('on');
+  if(window.visualViewport){visualViewport.removeEventListener('resize',agVV);visualViewport.removeEventListener('scroll',agVV)}
+  if(w.contains(document.activeElement))document.activeElement.blur();setTimeout(()=>{if(!AG.open)w.hidden=true},RM()?0:280)}
+function agClose(){return new Promise(res=>{if(!AG.open)return res();agHide();const f=()=>{removeEventListener('popstate',f);res()};addEventListener('popstate',f);history.back()})}
+/* il tasto ✨: tocco = barra; tenuto premuto = barra che ascolta subito */
+{const b=$('#fabAg');let t=0,long=false;
+  b.addEventListener('pointerdown',()=>{long=false;clearTimeout(t);t=setTimeout(()=>{long=true;hap.thud(.5);agOpen({listen:true})},450)});
+  ['pointerup','pointerleave','pointercancel'].forEach(k=>b.addEventListener(k,()=>clearTimeout(t)));
+  b.addEventListener('contextmenu',e=>e.preventDefault());
+  b.addEventListener('click',e=>{if(long){long=false;return}agOpen()})}
+document.addEventListener('click',e=>{if(e.target.closest('[data-agopen]'))agOpen()});
 /* ===== 2.19: Linee — «Cosa manca» e l'albero di famiglia in una pagina sola, più le linee tracciate con Gemini ===== */
 const TREE=[['Portatili pro',['PowerBook','PowerBook G3','PowerBook G4','MacBook Pro']],['Portatili per tutti',['iBook','MacBook']],['MacBook Air',['MacBook Air']],['iMac',['iMac']],['Desktop pro',['Power Mac G4','Power Mac G5','Mac Pro']],['Mac mini',['Mac mini']]];
 /* linee personali: salvate sul telefono e sincronizzate con GitHub insieme alla collezione (campo «linee» di collezione.json) */
