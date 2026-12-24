@@ -2154,6 +2154,123 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
     await U.context().close();
   });
 
+  /* 2.41: Gemini simulato con le funzioni: risponde con functionCall secondo l'ultimo messaggio, poi con testo */
+  const agRoute = (ctx, calls, plan) => ctx.route('https://generativelanguage.googleapis.com/**', r => {
+    const q = r.request(), H = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'content-type': 'application/json' };
+    if (q.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: H });
+    if (new URL(q.url()).pathname.endsWith('/models')) return r.fulfill({ status: 200, headers: H, body: JSON.stringify({ models: ['gemini-3.5-flash', 'gemini-2.5-flash'].map(m => ({ name: 'models/' + m, supportedGenerationMethods: ['generateContent'] })) }) });
+    const body = JSON.parse(q.postData()), model = (q.url().match(/models\/([^:]+):/) || [])[1]; calls.push({ model, body });
+    const out = plan(body, model);
+    if (out.status) return r.fulfill({ status: out.status, headers: H, body: JSON.stringify(out.body) });
+    return r.fulfill({ status: 200, headers: H, body: JSON.stringify({ candidates: [{ finishReason: 'STOP', content: { role: 'model', parts: out } }] }) });
+  });
+  const agLast = b => { const c = b.contents[b.contents.length - 1]; return { fr: c.parts.filter(p => p.functionResponse).map(p => p.functionResponse), txt: c.parts.filter(p => p.text).map(p => p.text).join(' ') }; };
+  const agAsk = async (U, t) => { const n = await U.evaluate(() => AG.log.length); await U.fill('#agin', t); await U.press('#agin', 'Enter'); await U.waitForFunction(n => AG.log.length >= n + 2 && !AG.busy, n, { timeout: 10000 }); await U.waitForTimeout(150); };
+
+  await test('2.41: assistente — barra in basso, Gemini usa le funzioni (wishlist, ricarica, spostamento tra luoghi, domanda) e Annulla rimette tutto', async () => {
+    const U = await phone('A41'), calls = [];
+    await agRoute(U.context(), calls, (b) => {
+      const { fr, txt } = agLast(b);
+      if (fr.some(f => f.name === 'leggi_schede')) return [{ text: 'Il tuo **iPod nano** ha 8 GB.' }];
+      if (/wishlist/.test(txt)) return [{ functionCall: { name: 'crea_oggetti', args: { oggetti: [{ nome: 'iPod classic (5ª generazione)', marca: 'Apple', anno: 2005, tipologia: 'Lettore musicale', wishlist: true, priorita: 'Alta', budget: 60 }] } }, thoughtSignature: 'firma-1' }];
+      if (/caricato/.test(txt)) return [{ functionCall: { name: 'manutenzione', args: { ids: ['i1', 'i2'], cosa: 'carica' } }, thoughtSignature: 'firma-2' }];
+      if (/sposta/.test(txt)) return [{ text: 'Sposto gli iPod.' }, { functionCall: { name: 'sposta_oggetti', args: { ids: ['i1', 'i2', 'zz'], luogo: 'alex', solo_da: 'damiano' } }, thoughtSignature: 'firma-3' }];
+      if (/memoria/.test(txt)) return [{ functionCall: { name: 'leggi_schede', args: { ids: ['i1'] } }, thoughtSignature: 'firma-4' }];
+      return [{ text: 'Non ho capito.' }];
+    });
+    await U.evaluate(async () => { document.querySelectorAll('.modal').forEach(m => m.remove()); LS.set('rd_gem', { key: 'AIzaTEST' });
+      for (const d of [{ id: 'i1', nome: 'iPod nano (2ª generazione)', marca: 'Apple', tipologia: 'Lettore musicale', anno: '2006', luogo: 'Damiano', storage: '8 GB', man_batt: 'Ricaricabile (da tenere carica)' },
+        { id: 'i2', nome: 'iPod mini', marca: 'Apple', tipologia: 'Lettore musicale', anno: '2004', luogo: 'Damiano', man_batt: 'Ricaricabile (da tenere carica)', istanze: [{ id: 'u1', luogo: 'Damiano', stato: 'Funzionante' }, { id: 'u2', luogo: 'Alex', stato: 'Da testare' }], quantita: 2 },
+        { id: 'a1', nome: 'Dock iPod', marca: 'Apple', tipologia: 'Accessorio', luogo: 'Damiano', collegato: 'i1' },
+        { id: 'n1', nome: 'Nokia 3310', marca: 'Nokia', tipologia: 'Smartphone', luogo: 'Alex' }]) await saveDev(Object.assign(d, { creato: Date.now() }));
+      render(); });
+    await U.click('#fabAg'); await U.waitForSelector('.agw.on .ag-bar'); await U.waitForTimeout(350);
+    eq(await U.evaluate(() => [AG.open, getComputedStyle(document.querySelector('#dock')).opacity, document.querySelectorAll('.ag-sug .chip').length > 2, history.state.ag]), [true, '0', true, 1], 'la barra si apre sopra il dock, con i suggerimenti');
+    await agAsk(U, 'aggiungi l\'iPod classic 5G alla wishlist, budget 60');
+    const w = await U.evaluate(() => devices.filter(d => /iPod classic/.test(d.nome)).map(d => [d.wish, d.w_priorita, d.w_budget, d.anno, d.tipologia]));
+    eq([w, calls.length], [[[true, 'Alta', '60', '2005', 'Lettore musicale']], 1], 'in wishlist con priorità e budget, con una sola richiesta a Gemini');
+    const b0 = calls[0].body;
+    ok(/i1 \| iPod nano \(2ª generazione\) \| Apple \| 2006 \| Lettore musicale \| luogo Damiano/.test(b0.systemInstruction.parts[0].text) && /2 esemplari: n\.1 a Damiano Funzionante; n\.2 a Alex Da testare/.test(b0.systemInstruction.parts[0].text), 'il catalogo (con gli esemplari) è nelle istruzioni');
+    eq(b0.tools[0].functionDeclarations.map(f => f.name).slice(0, 4), ['mostra_oggetti', 'leggi_schede', 'crea_oggetti', 'modifica_oggetti'], 'le funzioni sono dichiarate');
+    ok(/\[Contesto: vista collezione\]/.test(b0.contents[0].parts[0].text), 'il contesto viaggia col messaggio');
+    ok(await U.evaluate(() => /In wishlist: «iPod classic \(5ª generazione\)»/.test(document.querySelector('.ag-log').textContent) && !!document.querySelector('.ag-dv') && !!document.querySelector('.ag-undo')), 'riepilogo, scheda dell\'oggetto e Annulla');
+    await agAsk(U, 'ho caricato gli iPod');
+    const T = await U.evaluate(() => today());
+    eq(await U.evaluate(() => { const a = devices.find(d => d.id === 'i1'), b = devices.find(d => d.id === 'i2'); return [a.man_charge, b.istanze.map(u => u.man_charge), (a.manutenzioni || []).map(m => m.tipo), (b.manutenzioni || []).length]; }), [T, [T, T], ['charge'], 2], '«ho caricato» = ricarica nel giro di manutenzione (anche per ogni esemplare)');
+    const b1 = calls[1].body;
+    eq(b1.contents.map(c => c.role + ':' + c.parts.map(p => Object.keys(p).sort().join('+')).join(',')), ['user:text', 'model:functionCall+thoughtSignature', 'user:functionResponse', 'model:text', 'user:text'], 'la conversazione prosegue con chiamate, firme e risposte delle funzioni');
+    eq(b1.contents[1].parts[0].thoughtSignature, 'firma-1', 'la firma dei pensieri torna a Gemini com\'era');
+    await agAsk(U, 'sposta gli iPod da damiano ad alex');
+    eq(await U.evaluate(() => { const a = devices.find(d => d.id === 'i1'), b = devices.find(d => d.id === 'i2'), c = devices.find(d => d.id === 'a1'); return [a.luogo, a.spostamenti.map(s => s.da + '>' + s.a), b.istanze.map(u => u.luogo), b.istanze[1].spostamenti || [], b.luogo, c.luogo]; }),
+      ['Alex', ['Damiano>Alex'], ['Alex', 'Alex'], [], 'Alex', 'Alex'], 'spostati da Damiano ad Alex (nome del luogo come già scritto), solo l\'esemplare che era lì, con lo storico; l\'accessorio collegato segue');
+    eq(calls.length, 4, 'id sconosciuto: Gemini riceve l\'elenco dei mancanti e chiude lui il turno');
+    eq(agLast(calls[3].body).fr[0].response.risultato.mancanti, ['zz'], 'mancanti segnalati');
+    ok(await U.evaluate(() => /Sposto gli iPod/.test(document.querySelector('.ag-log').textContent) && /pezzi → Alex · 1 accessorio con loro/.test(document.querySelector('.ag-log').textContent)), 'testo di Gemini e riepilogo dello spostamento');
+    const undos = await U.$$('.ag-undo'); await undos[undos.length - 1].click(); await U.waitForTimeout(400);
+    eq(await U.evaluate(T => { const a = devices.find(d => d.id === 'i1'), b = devices.find(d => d.id === 'i2'), c = devices.find(d => d.id === 'a1'); return [a.luogo, (a.spostamenti || []).length, b.istanze.map(u => u.luogo), b.luogo, c.luogo, a.man_charge === T]; }, T),
+      ['Damiano', 0, ['Damiano', 'Alex'], 'Damiano', 'Damiano', true], 'Annulla rimette lo spostamento com\'era (la ricarica del turno prima resta)');
+    await (await U.$$('.ag-undo'))[0].click(); await U.waitForTimeout(400);
+    eq(await U.evaluate(() => [devices.some(d => /iPod classic/.test(d.nome)), document.querySelectorAll('.ag-undone').length, LS.get('rd_deleted', []).length > 0]), [false, 2, true], 'Annulla della wishlist: l\'oggetto creato sparisce (anche dal database sincronizzato)');
+    const n = calls.length; await agAsk(U, 'quanta memoria ha l\'iPod nano?');
+    eq([calls.length - n, await U.evaluate(() => document.querySelector('.ag-it:last-child p').innerHTML)], [2, 'Il tuo <b>iPod nano</b> ha 8 GB.'], 'domanda: Gemini legge la scheda e poi risponde');
+    eq(agLast(calls[calls.length - 1].body).fr[0].response.risultato.schede[0].storage, '8 GB', 'leggi_schede manda i dati della scheda');
+    await U.keyboard.press('Escape'); await U.waitForTimeout(400);
+    eq(await U.evaluate(() => [AG.open, document.querySelector('#agw').hidden]), [false, true], 'Esc chiude la barra');
+    await U.keyboard.press('a'); await U.waitForSelector('.agw.on'); await U.waitForTimeout(300);
+    eq(await U.evaluate(() => [AG.open, AG.log.length]), [true, 8], 'il tasto A la riapre con la conversazione');
+    await U.goBack(); await U.waitForTimeout(400); ok(await U.evaluate(() => !AG.open), 'indietro la chiude');
+    await U.context().close();
+  });
+
+  await test('2.41: assistente — «questo» è la scheda aperta o la selezione, foto allegata, eliminazione con conferma, cambio di modello a metà, senza chiave', async () => {
+    const U = await phone('B41'), calls = []; let busy35 = false;
+    await agRoute(U.context(), calls, (b, model) => {
+      const { fr, txt } = agLast(b);
+      if (busy35 && model === 'gemini-3.5-flash') return { status: 429, body: { error: { code: 429, status: 'RESOURCE_EXHAUSTED', message: 'Quota exceeded for metric: generate_content_free_tier_requests, limit: 10', details: [{ '@type': 'type.googleapis.com/google.rpc.QuotaFailure', violations: [{ quotaId: 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', quotaValue: '10' }] }, { '@type': 'type.googleapis.com/google.rpc.RetryInfo', retryDelay: '30s' }] } } };
+      if (fr.some(f => f.name === 'leggi_schede')) return [{ text: 'È un Nokia del 2000.' }];
+      if (/elimina/.test(txt)) return [{ functionCall: { name: 'elimina_oggetti', args: { ids: [(txt.match(/id (\w+)\)/) || [])[1]] } } }];
+      if (/foto/i.test(txt)) return [{ functionCall: { name: 'crea_oggetti', args: { oggetti: [{ nome: 'Game Boy Color', marca: 'Nintendo', tipologia: 'Console', wishlist: false, luogo: 'Uni', raccolte: ['console'], stato: 'Funzionante', foto: 1 }] } }, thoughtSignature: 'f-1' }];
+      if (/raccolta/.test(txt)) return [{ functionCall: { name: 'raccolte_etichette', args: { ids: (txt.match(/selezionati \(\d+\): (.*?)\]/)[1].match(/id (\w+)/g) || []).map(x => x.slice(3)), aggiungi_raccolte: ['nokia'], aggiungi_etichette: ['#Raro'] } } }];
+      if (/anno/.test(txt)) { busy35 = true; return [{ functionCall: { name: 'leggi_schede', args: { ids: ['n1'] } }, thoughtSignature: 'f-35' }]; }
+      return [{ text: 'Ok.' }];
+    });
+    await U.evaluate(async () => { document.querySelectorAll('.modal').forEach(m => m.remove()); LS.set('rd_gem', { key: 'AIzaTEST' });
+      for (const d of [{ id: 'n1', nome: 'Nokia 3310', marca: 'Nokia', tipologia: 'Smartphone', anno: '2000', luogo: 'Alex', raccolta: ['Nokia'] }, { id: 'n2', nome: 'Nokia 8210', marca: 'Nokia', tipologia: 'Smartphone', anno: '1999', luogo: 'Alex' }, { id: 'n3', nome: 'Nokia 3210', marca: 'Nokia', tipologia: 'Smartphone', anno: '1999' }]) await saveDev(Object.assign(d, { creato: Date.now() }));
+      render(); });
+    await U.evaluate(() => openDetail('n3')); await U.waitForSelector('.det .hbag'); await U.waitForTimeout(500);
+    await U.click('.det .hbag'); await U.waitForSelector('.agw.on');
+    await U.fill('#agin', 'elimina questo'); await U.press('#agin', 'Enter');
+    await U.waitForSelector('.modal .btn:not(.sec)'); ok(/Eliminare «Nokia 3210»/.test(await U.textContent('.modal p')), 'eliminare chiede conferma, sopra la barra');
+    ok(/scheda aperta: Nokia 3210 \(id n3\)/.test(calls[0].body.contents[0].parts[0].text), '«questo» è la scheda aperta');
+    await U.click('.modal .btn:not(.sec)'); await U.waitForFunction(() => !AG.busy && !devices.some(d => d.id === 'n3'), null, { timeout: 8000 }); await U.waitForTimeout(200);
+    await U.click('.ag-undo'); await U.waitForTimeout(400);
+    eq(await U.evaluate(() => [devices.some(d => d.id === 'n3'), LS.get('rd_deleted', []).some(x => (x.id || x) === 'n3')]), [true, false], 'Annulla riporta l\'oggetto eliminato');
+    await U.evaluate(() => agClose()); await U.waitForTimeout(300); await U.evaluate(() => goBase()); await U.waitForTimeout(500);
+    await U.evaluate(() => { startSel(); SELM.add('n1'); SELM.add('n2'); render(); }); await U.waitForTimeout(200);
+    await U.evaluate(() => agOpen()); await U.waitForSelector('.agw.on');
+    await agAsk(U, 'metti questi nella raccolta');
+    eq(await U.evaluate(() => ['n1', 'n2'].map(id => { const d = devices.find(x => x.id === id); return [racOf(d), d.tags]; })), [[['Nokia'], ['Raro']], [['Nokia'], ['Raro']]], '«questi» sono i selezionati; raccolta già esistente (stesse maiuscole), etichetta senza #');
+    const png = Buffer.from(await U.evaluate(() => { const c = document.createElement('canvas'); c.width = 60; c.height = 90; const g = c.getContext('2d'); g.fillStyle = '#7a3'; g.fillRect(0, 0, 60, 90); return c.toDataURL('image/png').split(',')[1]; }), 'base64');
+    await U.setInputFiles('#agfile', { name: 'gbc.png', mimeType: 'image/png', buffer: png }); await U.waitForSelector('.ag-th img');
+    ok(await U.evaluate(() => !document.querySelector('.ag-go').hidden && document.querySelector('.ag-mic').hidden), 'con una foto il tasto diventa «invia»');
+    await agAsk(U, 'ho preso questo, foto');
+    eq(await U.evaluate(() => { const d = devices.find(x => x.nome === 'Game Boy Color'); return d && [d.wish, d.luogo, racOf(d), d.stato, /^data:image\/jpeg/.test(d.foto[0]), !!d.thumb, d.quantita]; }), [undefined, 'Uni', ['Console'], 'Funzionante', true, true, 1], 'oggetto creato in collezione con la foto allegata');
+    const ph = calls[calls.length - 1].body.contents.slice(-1)[0].parts;
+    eq([ph[0].text, !!ph[1].inline_data, ph[1].inline_data.mime_type], ['Foto 1:', true, 'image/jpeg'], 'la foto va a Gemini');
+    eq(await U.evaluate(() => AG.hist.flatMap(c => c.parts).filter(p => p.inline_data).length), 0, 'dopo il turno la foto esce dalla cronologia (le richieste dopo restano leggere)');
+    await agAsk(U, 'di che anno è il Nokia 3310?');
+    const last = calls.slice(-2);
+    const sg = last[1].body.contents.filter(c => c.role === 'model').flatMap(c => c.parts).filter(p => p.functionCall).map(p => p.thoughtSignature);
+    eq([last.map(c => c.model), sg.length, sg.every(x => x === 'skip_thought_signature_validator'), last[0].body.contents.slice(-1)[0].parts.length],
+      [['gemini-3.5-flash', 'gemini-2.5-flash'], 4, true, 1], 'al limite al minuto passa al modello successivo e le firme dell\'altro modello non vengono più validate');
+    ok(/È un Nokia del 2000/.test(await U.evaluate(() => document.querySelector('.ag-it:last-child').textContent)), 'risposta dal secondo modello');
+    await U.evaluate(() => LS.set('rd_gem', {})); await agAsk(U, 'ciao');
+    ok(await U.evaluate(() => !!document.querySelector('.ag-it:last-child [data-ageset]')), 'senza chiave: il tasto per impostare Gemini');
+    await U.click('.ag-it:last-child [data-ageset]'); await U.waitForTimeout(600);
+    eq(await U.evaluate(() => [AG.open, stack.length > 0 && /Gemini/.test(stack[stack.length - 1].querySelector('h1,h2,.title,header').textContent)]), [false, true], 'la barra si chiude e si aprono le impostazioni di Gemini');
+    await U.context().close();
+  });
+
   await test('2.7: vetro liquido simulato su iPhone (anche con Chrome)', async () => {
     const U = await phone('U5', { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/140.0 Mobile/15E148 Safari/604.1' });
     eq(await U.evaluate(() => [LG.supported(), document.documentElement.classList.contains('lg'), document.documentElement.classList.contains('lgs')]), [false, false, true], 'simulato al posto della rifrazione');
