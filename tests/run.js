@@ -2271,6 +2271,66 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
     await U.context().close();
   });
 
+  await test('2.42: anteprima con pressione lunga — marca, anno e nome entrano sulla foto solo quando la foto è atterrata', async () => {
+    const U = await phone('P42');
+    const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+    await U.evaluate(async png => { document.querySelectorAll('.modal').forEach(m => m.remove());
+      await saveDev({ id: 'pf1', nome: 'iBook G3', marca: 'Apple', anno: 1999, tipologia: 'Portatile', foto: [png], creato: Date.now() });
+      await saveDev({ id: 'pf2', nome: 'Senza foto', marca: 'Apple', anno: 2001, tipologia: 'Portatile', creato: Date.now() - 1 }); render();
+      openPeek('pf1', document.querySelector('#list [data-id="pf1"]')); }, png);
+    await U.waitForSelector('.peek.on');
+    const cap = () => U.evaluate(() => { const m = document.querySelector('.peek'), c = m && m.querySelector('.pk-cap'); return [!!document.querySelector('.hfly'), m.classList.contains('landed'), +getComputedStyle(c).opacity > .5]; });
+    eq(await cap(), [true, false, false], 'mentre la foto vola la didascalia non è ancora sulla foto');
+    await U.waitForTimeout(950);
+    eq(await cap(), [false, true, true], 'a foto atterrata marca, anno e nome sono entrati');
+    ok(await U.evaluate(() => getComputedStyle(document.querySelector('.peek .pk-cap b')).animationName === 'tx-in'), 'il nome entra con l\'animazione (non di colpo)');
+    await U.evaluate(() => history.back()); await U.waitForTimeout(450);
+    await U.evaluate(() => openPeek('pf2', document.querySelector('#list [data-id="pf2"]'))); await U.waitForSelector('.peek.on'); await U.waitForTimeout(80);
+    ok(await U.evaluate(() => document.querySelector('.peek').classList.contains('landed')), 'senza foto in volo la didascalia entra subito');
+    await U.evaluate(() => history.back()); await U.waitForTimeout(450);
+    await U.context().close();
+  });
+
+  await test('2.42: la scheda segue il tipo di prodotto — televisore senza processore né sistema, lettore senza RAM, tipo corretto dai dati TV (con ANNULLA)', async () => {
+    const U = await phone('T42');
+    const r = await U.evaluate(async () => { document.querySelectorAll('.modal').forEach(m => m.remove());
+      const base = { marca: 'X', anno: 1990, luogo: 'Damiano', stato: 'Funzionante', foto: ['f'], scontorno: 's' }, M = t => missing({ id: 'm', nome: 'm', tipologia: t, ...base });
+      return { tv: M('Televisore CRT'), music: M('Lettore musicale'), phone: M('Smartphone'), comp: M('Portatile'), cam: M('Fotocamera'), kinds: ['Portatile', 'Smartphone', 'Tablet', 'Lettore musicale', 'Console', 'Fotocamera', 'Rete', 'Altro', 'Televisore CRT', 'Mouse'].map(prodOf) }; });
+    eq(r.tv, ['modello', 'tv_pollici'], 'televisore: modello e pollici, niente processore né sistema');
+    eq(r.music, ['modello'], 'lettore musicale: niente processore e RAM obbligatori');
+    eq(r.phone, ['modello', 'cpu', 'os_orig'], 'telefono: processore e sistema operativo, la RAM no');
+    eq(r.comp, ['modello', 'cpu', 'ram'], 'computer: come prima');
+    eq(r.cam, ['modello'], 'fotocamera: solo il modello');
+    eq(r.kinds, ['comp', 'phone', 'phone', 'music', 'console', 'camera', 'net', 'other', 'tv', 'acc'], 'sottotipi');
+    // il modulo mostra solo i dati che servono (quelli già compilati restano visibili)
+    const f = await U.evaluate(async () => { openForm({ id: 'nf', nome: 'Prova', tipologia: 'Lettore musicale', gpu: 'PowerVR' }); await new Promise(r => setTimeout(r, 400));
+      const el = stack.at(-1), fm = el.querySelector('form'), vis = () => [...el.querySelectorAll('[data-hw]')].filter(x => !x.hidden && !x.closest('[hidden]')).map(x => x.dataset.hw), set = t => { fm.tipologia.value = t; fm.tipologia.dispatchEvent(new Event('input', { bubbles: true })); return vis(); };
+      const o = { music: vis(), cam: set('Fotocamera'), tv: set('Televisore CRT'), comp: set('Portatile') }; history.back(); await new Promise(r => setTimeout(r, 400)); return o; });
+    eq(f.music, ['cpu', 'storage', 'gpu', 'display', 'os_orig', 'connettivita', 'porte', 'batteria'], 'lettore: niente RAM; la grafica resta perché è compilata');
+    eq(f.cam, ['storage', 'gpu', 'display', 'connettivita', 'porte', 'batteria'], 'fotocamera: niente processore, RAM e sistema');
+    eq(f.tv, [], 'televisore: nessun dato da computer');
+    eq(f.comp.length, 10, 'computer: tutti i dati tecnici');
+    // i dati trovati online di un altro tipo di prodotto correggono la tipologia (solo se ne portano i dati)
+    const mf = await U.evaluate(async () => [(await mergeFetched({ nome: 'Philips Discoverer', tipologia: 'Smartphone' }, { fields: { tipologia: 'Televisore CRT', tv_pollici: '14' } }, false)).tipologia,
+      (await mergeFetched({ nome: 'A', tipologia: 'Portatile' }, { fields: { tipologia: 'Computer desktop', cpu: 'G3' } }, false)).tipologia,
+      (await mergeFetched({ nome: 'B', tipologia: 'Mouse' }, { fields: { tipologia: 'Computer desktop' } }, false)).tipologia]);
+    eq(mf, ['Televisore CRT', 'Portatile', 'Mouse'], 'tipo corretto dai dati TV; stesso genere o senza dati: resta il tuo');
+    // un televisore salvato come smartphone torna televisore; ANNULLA lo rimette e non si ripete
+    const t = await U.evaluate(async () => { await saveDev({ id: 'tv9', nome: 'Philips Discoverer', marca: 'Philips', tipologia: 'Smartphone', display: 'CRT a colori', tv_pollici: '14 pollici', tv_standard: 'PAL', tv_ingressi: 'RF, SCART', ignoti: ['cpu', 'ram', 'luogo'], creato: Date.now() });
+      await saveDev({ id: 'ph9', nome: 'Nokia 3310', tipologia: 'Smartphone', cpu: 'MAD2', tv_pollici: '1', tv_standard: 'x', creato: Date.now() });
+      const n = await tvRetype(0); await new Promise(r => setTimeout(r, 60)); const d = devices.find(x => x.id === 'tv9');
+      const out = { n, tip: d.tipologia, ign: d.ignoti, miss: missing(d).filter(k => ['cpu', 'ram', 'os_orig'].includes(k)), nokia: devices.find(x => x.id === 'ph9').tipologia, toast: $('#toast').textContent };
+      openDetail('tv9'); await new Promise(r => setTimeout(r, 500)); out.det = [...stack.at(-1).querySelectorAll('.kv > div')].map(x => x.textContent).filter(x => /Processore|RAM|Sistema operativo/.test(x)); history.back(); await new Promise(r => setTimeout(r, 400));
+      [...$('#toast').querySelectorAll('button')].find(b => b.textContent === 'ANNULLA').click(); await new Promise(r => setTimeout(r, 100));
+      out.undo = [devices.find(x => x.id === 'tv9').tipologia, devices.find(x => x.id === 'tv9').ignoti]; out.again = await tvRetype(0); return out; });
+    eq([t.n, t.tip, t.ign, t.miss, t.nokia], [1, 'Televisore CRT', ['luogo'], [], 'Smartphone'], 'il televisore torna televisore e non chiede più processore, RAM e sistema; un telefono vero resta telefono');
+    ok(/Philips Discoverer.*Televisore CRT/.test(t.toast) && /ANNULLA/.test(t.toast), 'avviso con ANNULLA');
+    eq(t.det, [], 'nella scheda niente «Processore: sconosciuto»');
+    eq(t.undo, ['Smartphone', ['cpu', 'ram', 'luogo']], 'ANNULLA rimette tipo e dati sconosciuti');
+    eq(t.again, 0, 'dopo ANNULLA non lo ricorregge');
+    await U.context().close();
+  });
+
   await test('2.7: vetro liquido simulato su iPhone (anche con Chrome)', async () => {
     const U = await phone('U5', { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/140.0 Mobile/15E148 Safari/604.1' });
     eq(await U.evaluate(() => [LG.supported(), document.documentElement.classList.contains('lg'), document.documentElement.classList.contains('lgs')]), [false, false, true], 'simulato al posto della rifrazione');
