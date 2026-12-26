@@ -3881,7 +3881,7 @@ const sibsOf=()=>[],groupOf=d=>[d],sibTag=()=>'';
 /* 2.42: un televisore salvato con un altro tipo (es. «Smartphone») si riconosce dai dati TV compilati senza processore né sistema: torna televisore, e processore e RAM «sconosciuti» non servono più */
 const TV_KEYS=['tv_pollici','tv_tubo','tv_formato','tv_standard','tv_freq','tv_ingressi','tv_audio','tv_televideo','tv_telecomando','tv_canali','tv_telaio'];
 const tvMisfiled=d=>!['tv','acc','part'].includes(kindOf(d.tipologia))&&!d.cpu&&!d.ram&&!d.os_orig&&TV_KEYS.filter(k=>hasVal(d,k)).length>=2;
-async function tvRetype(wait){const no=LS.get('rd_tvfix_no',[]),L=devices.filter(d=>tvMisfiled(d)&&!no.includes(d.id));if(!L.length)return 0;
+async function tvRetype(wait,only){const no=LS.get('rd_tvfix_no',[]),L=devices.filter(d=>tvMisfiled(d)&&!no.includes(d.id)&&(!only||only.has(d.id)));if(!L.length)return 0;
   const prev=L.map(d=>({d,t:d.tipologia,ig:d.ignoti}));
   for(const d of L){const tx=[d.nome,d.descrizione,d.display].join(' ').toLowerCase();d.tipologia=/monitor/.test(tx)&&!/televis|\btv\b/.test(tx)?'Monitor CRT':'Televisore CRT';
     if(Array.isArray(d.ignoti))d.ignoti=d.ignoti.filter(k=>hwFits(d.tipologia,k));await saveDev(d)}
@@ -8369,7 +8369,8 @@ $('#sum').addEventListener('click',e=>{if(e.target.closest('#syncS')){ghSync(tru
   setTimeout(()=>m3Migrate().catch(()=>{}),1200);
   lgSet(LS.get('rd_glass','lite'));{const sc=()=>document.body.classList.toggle('scrolled',scrollY>($('#hdr').offsetHeight||90)-6);addEventListener('scroll',sc,{passive:true});sc()}addEventListener('resize',()=>{clearTimeout(segDrop.t);segDrop.t=setTimeout(()=>{const i=$('.segi');if(i&&i._s)i._s.init=false;segDrop()},120)});
   if(gemOn()&&navigator.onLine!==false){const cc=LS.get('rd_gem_models',null);if(!cc||Date.now()-cc.t>6*3600e3)setTimeout(()=>gemModels(true).catch(e=>logErr('Gemini · elenco modelli',e)),2500)}
-  {const w=LS.get('rd_ver','')!==APP_VER?6200:0;setTimeout(()=>tvRetype(w).catch(e=>logErr('Tipologia · televisori',e)),1300)}
+  /* solo gli oggetti già salvati all'avvio: quelli creati dopo passano dai dati online e dal modulo */
+  {const w=LS.get('rd_ver','')!==APP_VER?6200:0,ids=new Set(devices.map(d=>d.id));setTimeout(()=>tvRetype(w,ids).catch(e=>logErr('Tipologia · televisori',e)),1300)}
   if(LS.get('rd_ver','')!==APP_VER){LS.set('rd_ver',APP_VER);setTimeout(()=>toast(`RDDC aggiornata alla versione ${APP_VER}`,6000,{label:'NOVITÀ',fn:openNovita}),900)}
   if(/[?&]manutenzione=1/.test(location.search)){history.replaceState({p:0},'',location.pathname);setTimeout(openMaintenance,300)}
   if(!RM()){document.body.classList.add('boot');setTimeout(()=>document.body.classList.remove('boot'),900)}
