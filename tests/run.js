@@ -2318,10 +2318,12 @@ function ok(v, msg) { if (!v) throw new Error(msg || 'condizione falsa'); }
     // un televisore salvato come smartphone torna televisore; ANNULLA lo rimette e non si ripete
     const t = await U.evaluate(async () => { await saveDev({ id: 'tv9', nome: 'Philips Discoverer', marca: 'Philips', tipologia: 'Smartphone', display: 'CRT a colori', tv_pollici: '14 pollici', tv_standard: 'PAL', tv_ingressi: 'RF, SCART', ignoti: ['cpu', 'ram', 'luogo'], creato: Date.now() });
       await saveDev({ id: 'ph9', nome: 'Nokia 3310', tipologia: 'Smartphone', cpu: 'MAD2', tv_pollici: '1', tv_standard: 'x', creato: Date.now() });
-      const n = await tvRetype(0); await new Promise(r => setTimeout(r, 60)); const d = devices.find(x => x.id === 'tv9');
-      const out = { n, tip: d.tipologia, ign: d.ignoti, miss: missing(d).filter(k => ['cpu', 'ram', 'os_orig'].includes(k)), nokia: devices.find(x => x.id === 'ph9').tipologia, toast: $('#toast').textContent };
+      /* l'avviso si cattura alla fonte: quello della versione nuova può prendere il suo posto a schermo */
+      const seen = [], o = window.toast; window.toast = function (m, ms, act) { seen.push({ m, act }); return o.apply(this, arguments); };
+      const n = await tvRetype(0); await new Promise(r => setTimeout(r, 60)); const d = devices.find(x => x.id === 'tv9'), tt = seen.find(x => x.act && x.act.label === 'ANNULLA');
+      const out = { n, tip: d.tipologia, ign: d.ignoti, miss: missing(d).filter(k => ['cpu', 'ram', 'os_orig'].includes(k)), nokia: devices.find(x => x.id === 'ph9').tipologia, toast: tt ? tt.m + ' · ' + tt.act.label : '' };
       openDetail('tv9'); await new Promise(r => setTimeout(r, 500)); out.det = [...stack.at(-1).querySelectorAll('.kv > div')].map(x => x.textContent).filter(x => /Processore|RAM|Sistema operativo/.test(x)); history.back(); await new Promise(r => setTimeout(r, 400));
-      [...$('#toast').querySelectorAll('button')].find(b => b.textContent === 'ANNULLA').click(); await new Promise(r => setTimeout(r, 100));
+      await tt.act.fn(); window.toast = o;
       out.undo = [devices.find(x => x.id === 'tv9').tipologia, devices.find(x => x.id === 'tv9').ignoti]; out.again = await tvRetype(0); return out; });
     eq([t.n, t.tip, t.ign, t.miss, t.nokia], [1, 'Televisore CRT', ['luogo'], [], 'Smartphone'], 'il televisore torna televisore e non chiede più processore, RAM e sistema; un telefono vero resta telefono');
     ok(/Philips Discoverer.*Televisore CRT/.test(t.toast) && /ANNULLA/.test(t.toast), 'avviso con ANNULLA');
